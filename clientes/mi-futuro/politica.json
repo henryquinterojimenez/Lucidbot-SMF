@@ -1,0 +1,9 @@
+{
+  "cliente": "mi-futuro",
+  "nivel": 2,
+  "prefijo_entorno": "MIFUTURO_",
+  "recursos_sandbox": [],
+  "operaciones_deshabilitadas": [],
+  "aprobadores": [],
+  "notas": "Editar solo por una persona, con decision registrada en docs/decisiones/. El hook de Claude bloquea su edicion automatica."
+}

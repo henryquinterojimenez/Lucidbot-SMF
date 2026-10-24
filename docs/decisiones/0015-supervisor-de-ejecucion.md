@@ -1,0 +1,73 @@
+# 0015 · Supervisor de ejecución por rondas
+
+**Fecha**: 2026-10-24 · **Estado**: aceptada e implementada (local; correo sin mecanismo autorizado) · **Origen**: pedido de Henry del 2026-10-24 («cambio de dinámica») · **Cubre**: R4, R5, R7; R6 y P13 en parte
+
+## Decisión
+- La entrevista pregunta por pregunta se **suspende**. Los temas pendientes están clasificados en `tareas/entrevista-fase2.md` («Entrevista suspendida»).
+- El trabajo se organiza en **rondas**. Claude avanza solo en lo autorizado y, al cerrar cada ronda, presenta un único resumen con las decisiones humanas numeradas (H1, H2…). Henry responde en la sesión de forma breve: «H1: opción A; H2: pendiente; H3: dato».
+- No se crearon agentes nuevos:
+  - el **router** clasifica;
+  - el **director** planifica e integra;
+  - el **evaluador-independiente** revisa los cambios relevantes;
+  - el **supervisor** (`herramientas/botops/supervisor.py`) lleva la cola;
+  - el **traspaso** informa al abrir sesión.
+- Con «continúa» se autoriza una ronda nueva dentro del mismo alcance, siempre que no queden decisiones pendientes que la afecten. Una ronda nunca arranca sola.
+
+## Cola y estados
+- **Estado**: `tareas/supervisor/estado.json`. Solo cambia con `python herramientas/botops/cli.py supervisor …`.
+- **Resúmenes**: `tareas/supervisor/rondas/<ronda>.md`.
+- **Estados de tarea**: pendiente · lista · en_ejecucion · en_evaluacion · completada · bloqueada_humano · bloqueada_tecnica · cancelada.
+- **Campos de cada tarea**: id, cliente, objetivo, criterio verificable, dependencias, decisiones, alcance, responsable, archivos, evidencias, estimación, intentos, evaluaciones fallidas, resultado, motivo de bloqueo, siguiente acción e historial.
+- **Resultado de la ronda**: finalizacion_completa · parada_por_limite · bloqueo_humano · bloqueo_tecnico.
+
+## Controles que hace cumplir el código (probados en `pruebas/test_supervisor.py`)
+| Control | Cómo |
+|---|---|
+| Criterio de terminación obligatorio; entregar exige evidencias | `crear`, `entregar` |
+| Máximo 3 tareas en ejecución; ningún archivo o carpeta compartido entre ellas (P13) | `iniciar` |
+| Evaluador no vacío y distinto del responsable (normalizado) | `evaluar` |
+| 2 correcciones tras la primera evaluación fallida; a la tercera, bloqueo que solo se levanta con una decisión H nueva respondida (que el agente registra: ver dependencias) | `evaluar`, `desbloquear_tecnico` |
+| Mismo fallo con las mismas evidencias → bloqueo; desbloquear exige evidencia nueva y conserva los contadores | `evaluar`, `desbloquear_tecnico` |
+| Sin sucesoras con el mismo objetivo (normalizado) que una tarea no completada | `crear` |
+| Ronda: 10 completadas (contando las en curso) o 60 min; no se inicia lo que no cabe; al cerrar por límite, lo que seguía en ejecución queda «comprobar efectos» y se registra el exceso | `iniciar`, `cerrar_ronda` |
+| No se cierra una ronda con tareas listas y presupuesto disponible | `cerrar_ronda` |
+| Ronda nueva solo con un texto de autorización registrado (lo escribe el agente: ver dependencias) y sin otra abierta | `iniciar_ronda` |
+| Decisiones: id estable; solo una respuesta registrada desbloquea, y solo las tareas ligadas; «pendiente…» no desbloquea; el silencio no cambia nada | `nueva_decision`, `responder` |
+| Dependencia cancelada → bloqueo técnico con motivo | `_refrescar` |
+| Reanudación: lo que estaba en ejecución pasa a lista con «comprobar efectos» y conserva sus intentos; lo completado no se repite | `reanudar`, `verificar_efectos` |
+| Aviso: uno por ronda cerrada; 1 envío + 2 reintentos solo si el transporte confirma que no salió; un error ambiguo o un corte quedan en «verificar»; el destinatario no se guarda; sin mecanismo queda «no_configurado» y el resumen se conserva en local | `avisar`, `confirmar_aviso` |
+| Los textos libres del resumen pasan por `redactar()` completos; solo se protegen los ids de ronda y los nombres fechados `AAAA-MM-DD-tema` | `resumen`, `_redactar` |
+| Cerrojo entre procesos sobre el estado | `Supervisor.abrir` |
+| El hook impide editar el estado con las herramientas de archivos | `proteger.py` |
+
+## Correcciones de la ronda R-20261024-02 (pedidas por Henry)
+- **Tiempo desde el inicio real**: la ronda se abre antes de planificar. `iniciar_ronda --inicio` y `corregir_inicio` adelantan el inicio, nunca lo retrasan, como máximo 180 min respecto al inicio registrado y sin solaparse con otra ronda. Se guardan el inicio anterior, el exceso anterior y los minutos usados. R-20261024-01 se corrigió a 16:24:12: duró 61 min y excedió el límite en 1,0 min. Esa corrección se hizo con una versión anterior del código, así que no guarda `exceso_anterior` ni `minutos_usados`.
+- **Lote frente a proyecto**: `finalizacion_completa` significa «lote de la ronda completado». El resumen lo dice así y añade cuántas decisiones humanas y tareas técnicas quedan.
+- **Autoría y evaluación**: el resumen muestra, para cada tarea, quién la hizo, el resultado de la última evaluación, quién evaluó y si fue independiente. `reabrir_evaluacion` retira la tarea del lote donde se aprobó. Si se vuelve a aprobar, cuenta en la ronda abierta. T-11 y T-12 se reabrieron **antes** de que existiera esa retirada, que se añadió tras la primera evaluación de T-13. Por eso siguen en las completadas de R-20261024-01, donde el evaluador independiente las volvió a aprobar.
+
+## Lo que todavía depende del comportamiento del agente (no es un control garantizado)
+- **«Independiente»** se deduce solo del nombre del evaluador (`evaluador-independiente`). El código no puede comprobar qué agente evaluó de verdad.
+- **Usar el supervisor**: nada obliga a registrar una tarea antes de trabajar en ella.
+- **Honestidad de la evaluación**: el código exige que el nombre del evaluador sea distinto del responsable, pero no puede comprobar quién evaluó de verdad.
+- **Respuestas de Henry**: el agente las registra con `responder` cuando Henry escribe en la sesión. El código no puede distinguir si el texto lo escribió Henry, así que un agente podría registrar una respuesta falsa. Mientras no exista P14, esto es un registro, no una aprobación verificable, y nunca autoriza acciones sensibles (ADR 0007).
+- **El reloj y las estimaciones** las pone el agente. El límite de 60 minutos se mide desde el inicio registrado. La ronda se abre antes de planificar o se corrige con `--inicio`, pero que ese inicio sea el real depende de quien lo registra.
+- **La shell puede escribir el estado**, porque el hook solo cubre las herramientas de archivos. También se pueden crear sucesoras reformulando el objetivo.
+- **Máximo 3 especialistas**: el código cuenta las tareas en ejecución, no los subagentes reales que se lancen.
+- **Reanudar** es manual. El inicio de sesión solo informa, porque podría haber otra sesión con tareas en curso.
+- **Fuera de una sesión no corre nada**: con Claude Code cerrado o el computador apagado, el supervisor no hace nada. La ejecución permanente en un servidor es otra fase (ADR 0010).
+
+## Correo
+- El transporte es una función inyectable. Hoy no hay ninguno autorizado, así que el aviso queda en `no_configurado` y el resumen se guarda en local.
+- Al decidir H2 se implementa el transporte elegido, con la credencial en el archivo de variables local y nunca en el chat, junto con una prueba de envío.
+- El correo solo informa: una respuesta por correo no es una autorización.
+- No hay lector automático del buzón.
+
+## Evaluación
+Ronda 2: T-20261024-13 se aprobó en la segunda evaluación (en la primera, una reevaluación rechazada seguía contando como completada). T-21 y T-22 se registran en la cola.
+
+El evaluador independiente revisó T-20261024-04 tres veces:
+- **Primera**: lo rechazó con 3 hallazgos altos. Un evaluador vacío podía aprobar, se podía saltar el límite de correcciones y la redacción destruía los ids y las rutas.
+- **Segunda**: lo rechazó con 2 hallazgos altos, uno de ellos nuevo. La redacción por fragmentos dejaba pasar secretos, y se podía desbloquear con una decisión que ya estaba respondida.
+- **Tercera**: lo aprobó.
+
+Su hallazgo medio sobre los marcadores de `_redactar` se corrigió en T-20261024-10. Quedan abiertos los casos de baja gravedad: secretos con forma de nombre fechado, ids de ronda con 3 dígitos, la raya como separador y otros caracteres de control (ANSI) que pasan al resumen. T-20261024-09 (router) se aprobó en su segunda evaluación.

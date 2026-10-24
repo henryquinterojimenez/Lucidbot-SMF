@@ -1,0 +1,4 @@
+# Saltos de línea LF en todo el repositorio (el frontmatter y los hashes dependen de ello)
+* text=auto eol=lf
+# Especificaciones descargadas: byte a byte, para conservar su SHA-256
+conocimiento/lucidbot/especificaciones/* -text

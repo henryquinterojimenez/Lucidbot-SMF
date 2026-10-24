@@ -1,0 +1,790 @@
+{
+  "swagger": "1.0",
+  "info": {
+    "version": "beta",
+    "title": "API Documentation"
+  },
+  "tags": [
+    {
+      "name": "Tools"
+    }
+  ],
+  "security": [
+    {
+        "APIKeyHeader": []
+    }
+  ],
+  "paths": {
+    "/tools/format_number": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Format a number",
+        "operationId": "format_number",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "number",
+            "in": "formData",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "decimals",
+            "in": "formData",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "decimal_separator",
+            "in": "formData",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "thousands_separator",
+            "in": "formData",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "number"
+                }
+              },
+              "example": {
+                "data": 1995.00
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/split": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Returns an array of strings, each of which is a substring of string formed by splitting it on boundaries formed by the string separator.",
+        "operationId": "split",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "delimiter",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "number"
+                },
+                "data":{
+                  "type":"array"
+                }
+              },
+              "example": {
+                "total": 2,
+                "data":["red","blue", "white"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/urlencode": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "This API is convenient when encoding a string to be used in a query part of a URL",
+        "operationId": "urlencode",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "%2F+yes+"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/urldecode": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Decodes any %## encoding in the given string. Plus symbols ('+') are decoded to a space character.",
+        "operationId": "urldecode",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "12dskdsj"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/rawurlencode": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "URL-encode according to RFC 3986",
+        "operationId": "rawurlencode",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "12dskdsj"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/rawurldecode": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Returns a string in which the sequences with percent (%) signs followed by two hex digits have been replaced with literal characters.",
+        "operationId": "rawurldecode",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "12dskdsj"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/qrcode": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Generate a QR Code",
+        "operationId": "qrcode",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "https://chart.googleapis.com/chart?cht=qr&chs=177x177&chl=12345"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/text_to_lower": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Returns text with all alphabetic characters converted to lowercase.",
+        "operationId": "text_to_lower",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "abcde"
+              }
+            }
+          }
+        }
+      }
+    },"/tools/text_to_upper": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Returns text with all alphabetic characters converted to uppercase.",
+        "operationId": "text_to_upper",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "abcde"
+              }
+            }
+          }
+        }
+      }
+    },"/tools/text_length": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Returns the length of the given text.",
+        "operationId": "text_length",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "number"
+                }
+              },
+              "example": {
+                "data": 100
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/substring": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Returns the portion of text specified by the offset and length parameters.",
+        "operationId": "substring",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "offset",
+            "in": "formData",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "length",
+            "in": "formData",
+            "required": false,
+            "type": "number",
+            "description":""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "cde"
+              }
+            }
+          }
+        }
+      }
+    },"/tools/text_replace": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "This API returns a TEXT with all occurrences of search in the TEXT replaced with the given replace value.",
+        "operationId": "text_replace",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "search",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "replace",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "abcde"
+              }
+            }
+          }
+        }
+      }
+    },"/tools/text_replaces": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "This API returns a TEXT with all occurrences of search in the TEXT replaced with the given replace value.",
+        "operationId": "text_replaces",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "search",
+            "in": "formData",
+            "required": true,
+            "type": "array"
+          },
+          {
+            "name": "replace",
+            "in": "formData",
+            "required": true,
+            "type": "array"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "data": "abcde"
+              }
+            }
+          }
+        }
+      }
+    },"/tools/get_url_parameters": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Returns all URL query parameters",
+        "operationId": "get_url_parameters",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              },
+              "example":{
+                "parama1": "---",
+                "parama2": "---",
+                "parama3": "---"
+              }
+            }
+          }
+        }
+      }
+    },"/tools/echo": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "This API echoes back the JSON sent. This is very important if you want to generate dynamic messages.",
+        "operationId": "echo",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "content",
+            "in": "body",
+            "required": true,
+            "description":"Accept any JSON content.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                
+              }             
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+              },
+              "example":{
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/hash": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Generate a hash value (message digest)",
+        "operationId": "hash",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "algo",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description":"Default sha256"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/location_distance": {
+      "post": {
+        "tags": [
+          "Tools"
+        ],
+        "description": "Latitude/Longitude Distance Calculator",
+        "operationId": "location_distance",
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "source_latitude",
+            "in": "formData",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "source_longitude",
+            "in": "formData",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "destination_latitude",
+            "in": "formData",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "destination_longitude",
+            "in": "formData",
+            "required": true,
+            "type": "number"
+          }          
+          ,{
+            "name": "googleMapsApiKey",
+            "in": "formData",
+            "required": false,
+            "type": "string",
+            "description":"If you provide a Google Maps API key, we will use Google Maps to calculate the distance."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "meters": {
+                  "type": "number"
+                },
+                "miles": {
+                  "type": "number"
+                }
+              },
+              "example": {
+                "meters": 10000,
+                "miles": 6.213712
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "APIKeyHeader": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "X-ACCESS-TOKEN"
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "panel.lucidbot.co/api",
+  "basePath": "/"
+}

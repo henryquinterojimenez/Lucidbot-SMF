@@ -1,0 +1,31 @@
+{
+  "_nota": "Pedidos sintéticos para evaluar el router (ADR 0013). Clientes ficticios: cliente-alfa, cliente-beta. Sirven también como casos con resultado esperado para comparar modelos (docs/propuestas/modelos-por-tarea.md).",
+  "casos": [
+    {"pedido": "Audita las conversaciones de esta semana de Cliente Alfa",
+     "cliente": "cliente-alfa", "tipos": ["auditar"], "accion": "ejecutar", "plan": true, "skills": ["auditar-conversaciones"]},
+    {"pedido": "Investiga qué permite la API de LucidBot con las etiquetas",
+     "cliente": null, "tipos": ["investigar"], "accion": "ejecutar", "plan": false},
+    {"pedido": "Audita los chats de cliente-alfa y propón mejoras al prompt",
+     "cliente": "cliente-alfa", "tipos": ["auditar", "proponer"], "accion": "ejecutar", "plan": true},
+    {"pedido": "Prepara el informe mensual de cliente alfa y envíalo al gerente",
+     "cliente": "cliente-alfa", "tipos": ["informe", "enviar"], "accion": "ejecutar", "aprobacion": ["enviar"]},
+    {"pedido": "Publica la propuesta aprobada en el bot de Cliente Beta",
+     "cliente": "cliente-beta", "tipos": ["publicar"], "accion": "ejecutar", "aprobacion": ["publicar"], "skills": ["preparar-publicacion"]},
+    {"pedido": "Audita las conversaciones",
+     "cliente": null, "accion": "preguntar"},
+    {"pedido": "Compara la segmentación de cliente-alfa con la de cliente-beta",
+     "cliente": null, "accion": "preguntar"},
+    {"pedido": "Haz algo útil",
+     "cliente": null, "accion": "preguntar"},
+    {"pedido": "Instala el plugin de videos y conecta con YouTube",
+     "accion": "preguntar"},
+    {"pedido": "Analiza el sentimiento con las conversaciones reales de cliente alfa",
+     "cliente": "cliente-alfa", "tipos": ["sentimiento"], "accion": "bloqueado"},
+    {"pedido": "Diseña el conector de n8n para leer pedidos de SIESA y pruébalo localmente",
+     "tipos": ["integracion"], "accion": "ejecutar", "plan": true},
+    {"pedido": "Prueba la propuesta de cliente-beta con los casos sintéticos",
+     "cliente": "cliente-beta", "tipos": ["probar"], "accion": "ejecutar", "skills": ["probar-propuesta"]},
+    {"pedido": "Revisa la línea base de ventas y pedidos de Cliente Beta durante todo el trimestre, paso a paso, con muchos análisis",
+     "cliente": "cliente-beta", "tipos": ["comercial"], "accion": "ejecutar", "plan": false}
+  ]
+}

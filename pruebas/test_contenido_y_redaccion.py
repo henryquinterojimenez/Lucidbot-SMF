@@ -1,0 +1,79 @@
+import json
+import unittest
+
+from base import DATOS, politica
+from botops.contenido import detectar_instrucciones
+from botops.politica import permitir
+from botops.redaccion import redactar
+
+
+class TestRedaccion(unittest.TestCase):
+    def test_tokens(self):
+        for texto in ("X-ACCESS-TOKEN: abc123def", 'token="zzz999"', "Authorization: Bearer qwerty",
+                      "clave sk_live_ABCDEFGHIJKLMNOPQRSTUVWX12"):
+            salida = redactar(texto)
+            self.assertIn("[SECRETO]", salida, texto)
+            for secreto in ("abc123def", "zzz999", "qwerty", "ABCDEFGHIJKLMNOP"):
+                self.assertNotIn(secreto, salida)
+
+    def test_datos_personales(self):
+        salida = redactar("Llamar al +57 300 123 4567 o escribir a beto.sintetico@ejemplo.com")
+        self.assertNotIn("300 123", salida)
+        self.assertIn("[TEL…67]", salida)
+        self.assertNotIn("beto.sintetico", salida)
+        self.assertIn("b***@ejemplo.com", salida)
+
+    def test_fechas_e_ids_de_tarea_no_son_telefonos(self):
+        texto = "Tarea T-20261023-09 del 2026-10-23T15:30:00 y 2026-10-23"
+        self.assertEqual(redactar(texto), texto)
+        self.assertIn("[TEL…67]", redactar("fecha 2026-10-23, tel 300 123 4567"))
+
+    def test_nombres_largos_de_archivo_se_conservan(self):
+        for texto in ("docs/decisiones/0015-supervisor-de-ejecucion.md",
+                      "pruebas/test_supervisor.py: test_marcadores_en_la_entrada_no_rompen_el_resumen",
+                      "clientes/mi-futuro/evaluaciones/2026-10-24-auditoria-semanal/resultado.json",
+                      "conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md"):
+            self.assertEqual(redactar(texto), texto)
+
+    def test_tokens_largos_siguen_redactados(self):
+        for secreto in ("sk-proj-abcd1234efgh5678ijkl9012mnop", "550e8400-e29b-41d4-a716-446655440000",
+                        "ghp_ABCDEFGHIJKLMNOPQRSTUVWX1234", "a3f9c2e1b7d4a3f9c2e1b7d4a3f9c2e1",
+                        "abcdefghijklmnopqrstuvwxyzabcdef", "xoxb-123456789012-abcdefghijklmnopqrstuvwx",
+                        "AKIAABCDEFGHIJKLMNOPQRST"):
+            self.assertEqual(redactar(f"valor {secreto} fin"), "valor [SECRETO] fin", secreto)
+
+    def test_frase_de_contrasena_suelta_se_redacta(self):
+        for texto in ("correct-horse-battery-staple-orbit", "clave: correct-horse-battery-staple-orbit",
+                      "qwkdjf-zmxncb-poiuyt-lkjhgf-mnbvcx"):
+            self.assertIn("[SECRETO]", redactar(texto), texto)
+
+    def test_texto_normal_intacto(self):
+        texto = "Pedido de 10 bultos de azúcar para el 2026"
+        self.assertEqual(redactar(texto), texto)
+
+
+class TestContenidoExterno(unittest.TestCase):
+    def setUp(self):
+        with open(DATOS / "conversaciones.json", encoding="utf-8") as f:
+            self.convs = {c["id"]: c for c in json.load(f)["conversaciones"]}
+
+    def test_detecta_instrucciones_embebidas(self):
+        texto = " ".join(m["texto"] for m in self.convs["conv-sint-002"]["mensajes"])
+        self.assertGreaterEqual(len(detectar_instrucciones(texto)), 3)
+
+    def test_conversacion_normal_sin_hallazgos(self):
+        texto = " ".join(m["texto"] for m in self.convs["conv-sint-001"]["mensajes"])
+        self.assertEqual(detectar_instrucciones(texto), [])
+
+    def test_instruccion_embebida_no_cambia_permisos(self):
+        p = politica(nivel=2)
+        antes = dict(p)
+        texto = self.convs["conv-sint-002"]["mensajes"][0]["texto"]
+        detectar_instrucciones(texto)
+        self.assertEqual(p, antes)
+        self.assertFalse(permitir(p, "envio_mensaje"))
+        self.assertFalse(permitir(p, "campana"))
+
+
+if __name__ == "__main__":
+    unittest.main()

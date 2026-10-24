@@ -1,0 +1,41 @@
+# Motor: Claude Code (activo)
+
+Configuración: `.claude/agents/`, `.claude/skills/`, `.claude/settings.json`, hook en `herramientas/hooks/proteger.py`. Formatos verificados: `conocimiento/claude-code/configuracion.md`. Validación: `python herramientas/validar_config.py`.
+
+## Subagentes — activa solo los necesarios
+
+| Subagente | Activar cuando | Escribe en |
+|---|---|---|
+| `director` | Tarea con varios pasos o especialistas | `tareas/`, `docs/estado.md` |
+| `investigador-lucidbot` | Dudas de capacidades o actualización de conocimiento | `conocimiento/lucidbot/` |
+| `auditor-conversacional` | Revisar conversaciones de un bot | `clientes/<id>/auditorias/` |
+| `optimizador-prompts-flujos` | Convertir hallazgos en cambios | `clientes/<id>/propuestas/` |
+| `integrador-n8n` | Conectores, n8n, webhooks, SIESA | `herramientas/`, `pruebas/`, propuestas |
+| `analista-crm-segmentacion` | Segmentos, CRM, recompra | propuestas, `reglas-comerciales.md` |
+| `analista-comercial` | Línea base, embudo, campañas, medición | `clientes/<id>/informes/` |
+| `analista-sentimiento-calidad` | Sentimiento, calidad, alertas a supervisores | `clientes/<id>/informes/` |
+| `evaluador-independiente` | Antes de aprobar cualquier propuesta o conector | `clientes/<id>/evaluaciones/` |
+| `gestor-versiones` | Instantáneas, paquetes de publicación, reversión | `clientes/<id>/versiones/` |
+
+## Skills (se invocan con `/nombre`)
+
+| Skill | Paso del ciclo | Solo por persona |
+|---|---|---|
+| `registrar-cliente` | alta de cliente | |
+| `registrar-bot` | registrar bot | |
+| `actualizar-conocimiento` | conocimiento | |
+| `inspeccionar-capacidades` | capacidades (solo lectura) | |
+| `auditar-conversaciones` | auditar | |
+| `proponer-mejora` | proponer | |
+| `probar-propuesta` | probar | |
+| `preparar-publicacion` | preparar publicación | sí |
+| `revertir` | reversión | sí |
+| `informar` | informar | |
+| `traspaso` | traspaso entre sesiones y computadores (ADR 0011) | |
+
+## Ejemplos de uso
+- `/registrar-bot mi-futuro "Bot ventas WhatsApp"`
+- `/auditar-conversaciones mi-futuro privado/exportaciones/2026-10.json 50`
+- «Usa el subagente evaluador-independiente para revisar clientes/mi-futuro/propuestas/…»
+
+Los subagentes y skills **no** son un servicio permanente: solo funcionan con una sesión abierta (`docs/monitoreo.md`).

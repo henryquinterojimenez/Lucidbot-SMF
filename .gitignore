@@ -1,0 +1,49 @@
+# ── Secretos y credenciales (NUNCA en Git) ─────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secretos/
+**/secretos/
+credenciales*.json
+*token*.txt
+
+# ── Datos privados de clientes ─────────────────────────────────────
+# Conversaciones originales, exportaciones, datos de contacto y compras.
+clientes/*/privado/
+clientes/*/conversaciones/
+clientes/*/exportaciones/
+clientes/*/respaldos/
+**/*.conversaciones.json
+**/*.export.json
+*.csv
+*.xlsx
+!pruebas/datos-sinteticos/*.csv
+
+# ── Estudio de videos (ADR 0012): multimedia y material privado solo local ──
+cache/
+conocimiento/**/privado/
+conocimiento/**/*.mp4
+conocimiento/**/*.webm
+conocimiento/**/*.m4a
+conocimiento/**/*.wav
+
+# ── Configuración local de motores ─────────────────────────────────
+.claude/settings.local.json
+.claude/agent-memory-local/
+.codex/
+
+# ── Entorno y temporales ───────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

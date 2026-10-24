@@ -1,0 +1,15 @@
+{
+  "_nota": "Lista blanca revisada por una persona. Las consultas son EJEMPLOS sintéticos: tablas y columnas reales de SIESA pendientes de confirmar con el cliente. Usuario de BD: solo lectura, solo vistas necesarias.",
+  "consultas": {
+    "compras_cliente_por_documento": {
+      "descripcion": "Facturas de un cliente en un rango de fechas (ejemplo)",
+      "sql": "SELECT factura_id, fecha, total, lista_precios FROM vw_botops_facturas WHERE documento_cliente = ? AND fecha >= ? AND fecha <= ?",
+      "parametros": {"documento": "str", "desde": "fecha", "hasta": "fecha"}
+    },
+    "disponibilidad_producto": {
+      "descripcion": "Existencias de un producto por bodega (ejemplo)",
+      "sql": "SELECT producto_id, bodega, existencia FROM vw_botops_existencias WHERE producto_id = ?",
+      "parametros": {"producto_id": "str"}
+    }
+  }
+}
