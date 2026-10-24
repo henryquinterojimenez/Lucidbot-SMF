@@ -11,6 +11,15 @@
 | Plataforma | https://panel.lucidbot.co/api/swagger/ | En el `<script>` en línea del HTML, dentro de `window.onload`: `else if(location.href.includes('/api/swagger')) url = '../../php/images.php?id=swagger.json';` y después `SwaggerUIBundle({ url: url, ... })`. La ruta relativa se resolvió contra `/api/swagger/` | https://panel.lucidbot.co/php/images.php?id=swagger.json | JSON, `"swagger": "2.0"` (servido con `content-type: text/html`) | `info.version` = **1.1**, `info.title` = "API Docs" | `especificaciones/plataforma-openapi.json` (98 037 bytes) | `9424bd6fa547b0e944a711d64a122e45deec437cf01ab6aab843031e03c6a848` |
 | Herramientas | https://panel.lucidbot.co/api/swagger/tools | Mismo patrón: `else if(location.href.includes('/api/swagger')) url = '../../php/images.php?id=swagger-tools.json';`. La página no tiene barra final, así que la base relativa es `/api/swagger/` | https://panel.lucidbot.co/php/images.php?id=swagger-tools.json | JSON, `"swagger": "1.0"` (valor no estándar; la estructura es Swagger 2.0) | `info.version` = **beta**, `info.title` = "API Documentation" | `especificaciones/herramientas-openapi.json` (19 229 bytes) | `f48d2fd6cf5dd1ac19b2685c5b1a5bc4a687dd1ccee4eebf6320905bdd0616c6` |
 
+Actualización 2026-10-24 (tarea T-20261024-26): S-02 cambió sin subir `info.version` (sigue en 1.1). La copia revisada **no se sobrescribió**; la nueva se guardó aparte, descargada por GET público de la URL de la especificación (S-02, no de la API) y verificada contra el hash detectado en `swagger-variantes.md`.
+
+| Copia | Archivo | Fecha | Bytes | Operaciones | SHA-256 |
+|---|---|---|---|---|---|
+| Revisada (original) | `especificaciones/plataforma-openapi.json` | 2026-10-23 | 98 037 | 65 | `9424bd6fa547b0e944a711d64a122e45deec437cf01ab6aab843031e03c6a848` |
+| Actual | `especificaciones/plataforma-openapi-2026-10-24.json` | 2026-10-24 | 101 438 | 69 (+4 `/broadcasts`, ninguna quitada ni modificada) | `9874c95704c3ab94376207ebcac5fd62cc39fadee4719f225ad70b1402a60bbe` |
+
+El conector (`herramientas/botops/conector_lucidbot.py`) usa la unión de ambas copias y bloquea toda escritura en nivel ≤ 2.
+
 Notas de localización:
 - **No se adivinó ninguna ruta.** Las dos URL salen del código de las páginas. No se probaron `/swagger.json` ni otras rutas.
 - Las páginas tienen otras ramas que no aplican a este dominio: si el host empieza por `https://api.chatrace` (o `https://api.chat` en la de herramientas), cargan `swagger.json?v=21` / `swagger-tools.json?v=2`. En otro caso cargan `swagger-wt.json?v=22` / `swagger-tools-wt.json?v=2`. El favicon apunta a `appcontx.com`. **Indicio (no confirmado):** LucidBot parece una marca blanca de la plataforma Chatrace/Appcontx. Esas variantes no se descargaron.
@@ -41,9 +50,9 @@ Notas de localización:
 
 ## 4. Catálogo completo de endpoints
 
-### 4.1 API de plataforma: 65 operaciones (54 rutas)
+### 4.1 API de plataforma: 65 operaciones revisadas el 2026-10-23 (54 rutas según el conteo original) + 4 de `/broadcasts` detectadas el 2026-10-24 (69 en total)
 
-Etiquetas usadas en las operaciones: Accounts, Contacts, Pipelines, AI Agents, Templates, Appointment Management, Ecommerce. Solo Accounts y Contacts aparecen en el bloque `tags` raíz.
+Etiquetas usadas en las operaciones: Accounts, Contacts, Pipelines, AI Agents, Templates, Appointment Management, Ecommerce, Broadcasts (nueva el 2026-10-24). Solo Accounts y Contacts aparecen en el bloque `tags` raíz.
 
 #### Accounts (18)
 | Método | Ruta | Resumen (operationId) | Notas |
@@ -138,6 +147,16 @@ Etiquetas usadas en las operaciones: Accounts, Contacts, Pipelines, AI Agents, T
 | GET | /products/{product_id} | Producto (getProductById) | |
 | POST | /products/{product_id} | Actualizar producto (updateProduct) | price, active, stock. **Afecta al catálogo** |
 
+#### Broadcasts (4, nuevas el 2026-10-24; solo en `plataforma-openapi-2026-10-24.json`)
+| Método | Ruta | Resumen | Notas |
+|---|---|---|---|
+| GET | /broadcasts | Lista de difusiones | Arreglo `data` con `"maximum": "100"`, sin paginación; 400 "Invalid parameters". Lectura (nivel 1) |
+| GET | /broadcasts/{broadcast_id} | Difusión por id | 404 "Broadcast not found". Lectura (nivel 1) |
+| POST | /broadcasts/{broadcast_id}/cancel | Cancelar una difusión | Sin cuerpo; devuelve `{"success": true}`. **Escritura de nivel 3** (`escritura_externa`): altera campañas en curso. Bloqueada en la etapa actual |
+| POST | /broadcasts/{broadcast_id}/resend | Reenviar una difusión | Sin cuerpo; devuelve `{"success": true}`. **Envío masivo, escritura de nivel 3** (`envio_mensaje`). Bloqueada en la etapa actual |
+
+El esquema `Broadcast` se referencia pero **no está definido** en `definitions` (`$ref` colgante); la variante Chatrace S-08 sí lo define (id, name, status, sent_at…), sin valor como referencia de LucidBot. Esta corrección §5 ya está actualizado: ahora hay `resend`, pero no hay endpoint documentado para crear o programar difusiones.
+
 Esquemas en `definitions`: Cart, Order, ProductCart, Custom_field (tipos 0-7), Admin, Team, Tag, Pipeline, PipelineStage, OpportunityComment, Opportunity, Product, Calendar, Agent, Appointment, Contact, Account.
 
 ### 4.2 API de herramientas: 17 operaciones, todas `POST`, etiqueta "Tools"
@@ -173,7 +192,7 @@ Ninguna capacidad figura como "comprobada": no se ha probado con cuenta real. La
 | Campos personalizados | GET/POST /accounts/custom_fields, GET …/{id}, GET …/name/{name}. GET/POST/DELETE /contacts/{id}/custom_fields/{cf}. GET/POST/DELETE /accounts/bot_fields/{id}. GET /pipelines/{id}/custom_fields | — | L/E | S-02 | Documentada en especificación (sin editar ni borrar la definición del campo) |
 | Etiquetas | GET/POST /accounts/tags, GET/DELETE /accounts/tags/{id}, GET /accounts/tags/name/{n}. GET /contacts/{id}/tags, POST/DELETE /contacts/{id}/tags/{tag} | — | L/E | S-02 | Documentada en especificación |
 | Obtener mensajes e historial de conversación | Ninguno de lectura. Solo hay `POST /contacts/{id}/ai/save_messages` (escritura) y marcas de tiempo `last_sent`, `last_seen` y `last_interaction` en Contact | — | — | S-02: no existe GET de mensajes ni de conversaciones | No encontrada en especificación |
-| Enviar mensajes / flujos | POST /contacts/{id}/send/{flow_id}, /send/text, /send/file, /send_content, /send/products. POST /contacts (`actions.send_flow`) | /tools/echo ayuda a construir contenido dinámico, pero no envía | E | S-02 | Documentada en especificación (por contacto individual; no hay difusión masiva documentada) |
+| Enviar mensajes / flujos | POST /contacts/{id}/send/{flow_id}, /send/text, /send/file, /send_content, /send/products. POST /contacts (`actions.send_flow`) | /tools/echo ayuda a construir contenido dinámico, pero no envía | E | S-02 | Documentada en especificación (por contacto individual). **Difusión masiva**: desde el 2026-10-24 la especificación tiene `POST /broadcasts/{broadcast_id}/resend` (reenvío de una difusión, nivel 3, bloqueado; ver §4.1) |
 | Gestionar flujos | GET /accounts/flows (solo id y name) | — | L | S-02. No hay crear, editar, borrar ni leer el contenido del flujo | Ambigua (solo listado; no se gestionan) |
 | Disparadores | Ninguno | — | — | S-02. Solo hay efectos indirectos: etiquetas, campos y `actions` podrían activar automatizaciones (sin evidencia) | No encontrada en especificación |
 | CRM (embudos/negocios) | 13 endpoints /pipelines/… (embudos, etapas, oportunidades CRUD, transferencia, comentarios) | — | L/E | S-02 | Documentada en especificación (no se crean embudos ni etapas) |
@@ -227,6 +246,11 @@ Recomendación: solo lectura por defecto. Cada operación de escritura debe habi
 19. POST /contacts/{contact_id}/order/{order_id} (estado 13 = cancelado)
 20. POST /products/{product_id} (precio, stock, active)
 
+**Difusiones (nuevas el 2026-10-24):**
+21. POST /broadcasts/{broadcast_id}/resend: reenvío masivo de una difusión (nivel 3, `envio_mensaje`).
+22. POST /broadcasts/{broadcast_id}/cancel: cancela una difusión en curso (nivel 3, `escritura_externa`).
+Cualquier escritura que aparezca en una especificación futura queda bloqueada por defecto en el conector (toda operación que no sea GET exige nivel 3).
+
 **Otros de escritura (riesgo medio):** POST /contacts/{id}/tags/{tag} y POST /contacts/{id}/custom_fields/{cf}, que pueden activar automatizaciones. Las escrituras de CRM (crear, actualizar o transferir oportunidades y comentarios). POST /contacts/{id}/cart/{product}. POST …/generateSingleUseLink (genera un enlace compartible de la configuración).
 
 ## 8. Dudas y pruebas pendientes con cuenta real
@@ -241,4 +265,4 @@ Recomendación: solo lectura por defecto. Cada operación de escritura debe habi
 8. **Formato de error real** (cuerpo JSON de 4xx y 5xx) y comportamiento ante IDs inexistentes.
 9. **Inconsistencias de la especificación que hay que verificar:** el operationId `getProductById` duplicado (calendarios y productos), `getUserByName` para obtener un contacto por id, `GET /pipelines/{pipeline_id}/custom_fields` sin parámetro declarado, `swagger: "1.0"` en herramientas y etiquetas no declaradas en `tags`.
 10. **Respuesta de `send_*`:** ¿respeta la ventana de 24 h de WhatsApp o Messenger? ¿Qué devuelve si el contacto está fuera de la ventana o desuscrito?
-11. **Variantes S-05:** **revisadas el 2026-10-24** (S-06 a S-09, `swagger-variantes.md`). Pendiente derivado: S-02 cambió sin subir de versión (4 operaciones `/broadcasts`); hay que actualizar la copia en `especificaciones/` y el catálogo §4.
+11. **Variantes S-05:** **revisadas el 2026-10-24** (S-06 a S-09, `swagger-variantes.md`). Derivado resuelto el 2026-10-24 (T-20261024-26): S-02 cambió sin subir de versión (4 operaciones `/broadcasts`); la nueva copia está en `especificaciones/plataforma-openapi-2026-10-24.json` (hashes en §1), el catálogo §4.1 las incluye y el conector las reconoce con `resend`/`cancel` bloqueadas. Sigue pendiente validar con cuenta real el significado de `status` y qué devuelve `GET /broadcasts`.

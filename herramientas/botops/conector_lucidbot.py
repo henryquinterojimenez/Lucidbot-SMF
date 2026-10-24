@@ -1,7 +1,7 @@
 """Conector a la API de plataforma de LucidBot con política aplicada en código.
 
-- Solo acepta operaciones presentes en la especificación guardada
-  (conocimiento/lucidbot/especificaciones/plataforma-openapi.json): no se
+- Solo acepta operaciones presentes en las especificaciones guardadas
+  (conocimiento/lucidbot/especificaciones/plataforma-openapi*.json): no se
   inventan endpoints.
 - Cada operación se clasifica y pasa por politica.permitir() ANTES de tocar
   la red. Con la etapa actual (nivel ≤ 2) solo las lecturas GET son posibles.
@@ -23,6 +23,13 @@ from .aislamiento import RAIZ, credencial
 from .politica import Decision, permitir
 
 ESPEC = RAIZ / "conocimiento" / "lucidbot" / "especificaciones" / "plataforma-openapi.json"
+# Copia posterior (2026-10-24, S-02 cambió sin subir de versión: +4 operaciones
+# /broadcasts). Decisión conservadora: se usa la UNIÓN de ambas copias, así que
+# nada de lo ya revisado desaparece y las rutas nuevas quedan reconocidas, pero
+# toda operación que no sea GET se clasifica en nivel 3 y se rechaza en la
+# etapa actual. Una escritura nueva nunca puede quedar como lectura.
+ESPEC_NUEVA = ESPEC.with_name("plataforma-openapi-2026-10-24.json")
+ESPECS = (ESPEC, ESPEC_NUEVA)
 URL_BASE = "https://panel.lucidbot.co/api"
 _METODOS = ("get", "post", "put", "patch", "delete")
 
@@ -38,20 +45,25 @@ def clasificar(metodo: str, ruta: str) -> str:
         return "lectura_datos"
     if "/send" in ruta or ruta.endswith("/send_content"):
         return "envio_mensaje"
+    if ruta.startswith("/broadcasts") and ruta.endswith("/resend"):
+        return "envio_mensaje"  # reenvía una difusión masiva
+    # /broadcasts/{id}/cancel y cualquier otra escritura nueva: escritura_externa
     if ruta.startswith("/agents/") or ruta.endswith("/install"):
         return "publicacion"  # cambia el comportamiento del bot
     return "escritura_externa"
 
 
-def cargar_operaciones(espec: Path = ESPEC) -> dict[tuple[str, str], str]:
-    with open(espec, encoding="utf-8") as f:
-        rutas = json.load(f)["paths"]
-    return {
-        (m.upper(), ruta): clasificar(m, ruta)
-        for ruta, metodos in rutas.items()
-        for m in metodos
-        if m in _METODOS
-    }
+def cargar_operaciones(espec: Path | None = None) -> dict[tuple[str, str], str]:
+    """Operaciones de `espec`; sin argumento, la unión de ESPECS."""
+    operaciones: dict[tuple[str, str], str] = {}
+    for archivo in ([espec] if espec is not None else ESPECS):
+        with open(archivo, encoding="utf-8") as f:
+            rutas = json.load(f)["paths"]
+        for ruta, metodos in rutas.items():
+            for m in metodos:
+                if m in _METODOS:
+                    operaciones[(m.upper(), ruta)] = clasificar(m, ruta)
+    return operaciones
 
 
 def _transporte_urllib(metodo, url, cabeceras, cuerpo):  # pragma: no cover - red real

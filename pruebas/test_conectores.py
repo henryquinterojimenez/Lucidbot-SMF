@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 from base import RAIZ, politica
-from botops.conector_lucidbot import ConectorLucidBot, ErrorConector, cargar_operaciones
+from botops.conector_lucidbot import ESPEC, ConectorLucidBot, ErrorConector, cargar_operaciones
+from botops.politica import NIVEL_MINIMO
 from botops.siesa_guard import ErrorSiesa, cargar_permitidas, preparar
 
 
@@ -25,7 +26,7 @@ class TestConectorLucidBot(unittest.TestCase):
 
     def test_especificacion_cargada(self):
         ops = cargar_operaciones()
-        self.assertEqual(len(ops), 65)
+        self.assertEqual(len(ops), 69)  # 65 revisadas + 4 de /broadcasts (2026-10-24)
         self.assertEqual(ops[("GET", "/accounts/me")], "lectura_datos")
         self.assertEqual(ops[("POST", "/contacts/{contact_id}/send/text")], "envio_mensaje")
         self.assertEqual(ops[("POST", "/agents/{agent_id}")], "publicacion")
@@ -60,6 +61,80 @@ class TestConectorLucidBot(unittest.TestCase):
     def test_parametro_de_ruta_escapado(self):
         self.c.llamar("GET", "/contacts/{contact_id}", {"contact_id": "../accounts/me"})
         self.assertTrue(self.transporte.llamadas[0][1].endswith("/contacts/..%2Faccounts%2Fme"))
+
+
+class TestBroadcasts(unittest.TestCase):
+    """Operaciones /broadcasts (S-02 del 2026-10-24). Solo transporte simulado."""
+
+    RESEND = ("POST", "/broadcasts/{broadcast_id}/resend")
+    CANCEL = ("POST", "/broadcasts/{broadcast_id}/cancel")
+    PARAMS = {"broadcast_id": "1"}
+
+    def setUp(self):
+        self.transporte = TransporteFalso()
+        mi_futuro = json.loads((RAIZ / "clientes" / "mi-futuro" / "politica.json")
+                               .read_text(encoding="utf-8"))
+        self.politicas = {"mi-futuro": mi_futuro, "cliente-alfa": politica()}
+        self.entorno = {"MIFUTURO_LUCIDBOT_TOKEN": "tok-sint", "CLIENTEALFA_LUCIDBOT_TOKEN": "tok-sint"}
+
+    def conector(self, cliente):
+        return ConectorLucidBot(self.politicas[cliente], self.entorno, self.transporte)
+
+    def test_clasificacion(self):
+        ops = cargar_operaciones()
+        self.assertEqual(ops[("GET", "/broadcasts")], "lectura_datos")
+        self.assertEqual(ops[("GET", "/broadcasts/{broadcast_id}")], "lectura_datos")
+        self.assertEqual(ops[self.RESEND], "envio_mensaje")
+        self.assertEqual(ops[self.CANCEL], "escritura_externa")
+        self.assertEqual(NIVEL_MINIMO[ops[self.RESEND]], 3)
+        self.assertEqual(NIVEL_MINIMO[ops[self.CANCEL]], 3)
+
+    def test_la_copia_revisada_sigue_intacta(self):
+        revisadas = cargar_operaciones(ESPEC)
+        self.assertEqual(len(revisadas), 65)
+        self.assertNotIn(self.RESEND, revisadas)
+
+    def test_resend_y_cancel_rechazados_sin_tocar_red(self):
+        for cliente in self.politicas:
+            c = self.conector(cliente)
+            for metodo, ruta in (self.RESEND, self.CANCEL):
+                with self.subTest(cliente=cliente, ruta=ruta):
+                    self.assertFalse(c.autorizar(metodo, ruta))
+                    with self.assertRaises(ErrorConector):
+                        c.llamar(metodo, ruta, self.PARAMS)
+        self.assertEqual(self.transporte.llamadas, [])
+
+    def test_resend_y_cancel_rechazados_aun_con_autorizacion_y_nivel_3(self):
+        # La etapa global (nivel <= 2) prevalece sobre el nivel del cliente y la autorización.
+        aut = {"cliente": "cliente-alfa", "aprobador": "aprobador@sintetico",
+               "operaciones": ["envio_mensaje", "escritura_externa"],
+               "recursos": [self.RESEND[1], self.CANCEL[1]]}
+        c = ConectorLucidBot(politica(nivel=3), self.entorno, self.transporte)
+        for metodo, ruta in (self.RESEND, self.CANCEL):
+            with self.assertRaises(ErrorConector, msg=ruta):
+                c.llamar(metodo, ruta, self.PARAMS, autorizacion=aut)
+        self.assertEqual(self.transporte.llamadas, [])
+
+    def test_get_broadcasts_solo_lectura(self):
+        c = self.conector("mi-futuro")
+        self.assertTrue(c.autorizar("GET", "/broadcasts"))
+        self.assertTrue(c.autorizar("GET", "/broadcasts/{broadcast_id}"))
+        c.llamar("GET", "/broadcasts", consulta={"limit": 5})
+        c.llamar("GET", "/broadcasts/{broadcast_id}", self.PARAMS)
+        self.assertEqual([m for m, *_ in self.transporte.llamadas], ["GET", "GET"])
+        self.assertEqual(self.transporte.llamadas[0][1], "https://panel.lucidbot.co/api/broadcasts?limit=5")
+        for metodo in ("PUT", "PATCH", "DELETE"):  # métodos no declarados para esas rutas
+            self.assertFalse(c.autorizar(metodo, "/broadcasts"))
+            self.assertFalse(c.autorizar(metodo, "/broadcasts/{broadcast_id}"))
+        self.assertFalse(c.autorizar("POST", "/broadcasts"))
+        self.assertEqual(len(self.transporte.llamadas), 2)
+
+    def test_cualquier_escritura_de_la_especificacion_esta_en_nivel_3(self):
+        for (metodo, ruta), tipo in cargar_operaciones().items():
+            if metodo != "GET":
+                with self.subTest(op=f"{metodo} {ruta}"):
+                    self.assertGreaterEqual(NIVEL_MINIMO[tipo], 3)
+                    self.assertFalse(self.conector("mi-futuro").autorizar(metodo, ruta))
 
 
 class TestSiesa(unittest.TestCase):

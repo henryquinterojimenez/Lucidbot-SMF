@@ -47,3 +47,8 @@ node_modules/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Supervisor (ADR 0015): cerrojo, temporales y marcas de envío por intento
+tareas/supervisor/estado.lock
+tareas/supervisor/estado.tmp
+tareas/supervisor/avisos/

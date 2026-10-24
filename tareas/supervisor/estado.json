@@ -1375,13 +1375,18 @@
     "conocimiento/herramientas-externas/claude-video/",
     "conocimiento/lucidbot/videos/"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "conocimiento/herramientas-externas/claude-video/instalacion-2026-10-24.md",
+    "conocimiento/lucidbot/videos/fichas/ (3 fichas, análisis de transcripción) e inventario.md",
+    "estudio-videos/ fuera del repo: Watch 03ceb42f, yt-dlp 2026.10.21 (sha256 94a3a3e2…)",
+    "reversión ensayada sobre una copia; sin huella global"
+   ],
    "estimacion_min": 40,
-   "estado": "lista",
-   "intentos": 0,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "aprobada; medias: fecha de publicacion disponible en metadatos y no registrada; catalogo y ficha de Watch sin enlace a la instalacion; baja: el ensayo de reversion no aisla la copia",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -1391,6 +1396,34 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:15:03-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:24:00-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:31:57-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-03",
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:31:57-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medias: fecha de publicacion disponible en metadatos y no registrada; catalogo y ficha de Watch sin enlace a la instalacion; baja: el ensayo de reversion no aisla la copia"
     }
    ]
   },
@@ -1408,13 +1441,28 @@
     "herramientas/botops/cli.py",
     "pruebas/test_supervisor.py"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "supervisor.py: entregar ejecuta las pruebas en tareas de código y liga la evidencia a la huella; evaluar rechaza aprobar si el código cambió",
+    "pruebas/test_supervisor.py: EntregaConPruebas",
+    "pruebas ejecutadas al entregar: Ran 177 tests in 14.579s · OK (huella ff557c2c92b200f4)",
+    "corrección 1: huella del conjunto probado (herramientas, pruebas, conectores) más lo declarado; también en tareas de documentación; entrega rechazada si hay cambios de código que no declara ninguna tarea; tiempo máximo de las pruebas controlado",
+    "pruebas/test_supervisor.py: 3 casos nuevos",
+    "pruebas ejecutadas al entregar: Ran 185 tests in 17.334s · OK",
+    "revisión entregada: huella b238669ddd0706fc"
+   ],
    "estimacion_min": 15,
-   "estado": "lista",
-   "intentos": 0,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
-   "resultado": "",
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "3890ccd765a1",
+     "evidencias": "9b3b3a0cdeb0",
+     "hallazgo": "alta: huella de la entrega no coincide con el codigo actual; medias: la huella no cubre lo probado, depende de declarar bien los archivos, sin deteccion de cambios no declarados",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; medias: huella calculada despues de las pruebas; declarados incluye tareas completadas antiguas",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -1424,6 +1472,64 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:18:04-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:19:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:30:06-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T18:35:31-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T18:37:00-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:39:11-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-03",
+   "entrega": {
+    "fecha": "2026-10-24T18:36:42-05:00",
+    "pruebas": "Ran 185 tests in 17.334s · OK",
+    "huella": "b238669ddd0706fc"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:30:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: huella de la entrega no coincide con el codigo actual; medias: la huella no cubre lo probado, depende de declarar bien los archivos, sin deteccion de cambios no declarados"
+    },
+    {
+     "fecha": "2026-10-24T18:39:11-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; medias: huella calculada despues de las pruebas; declarados incluye tareas completadas antiguas"
     }
    ]
   },
@@ -1442,13 +1548,19 @@
     "herramientas/botops/conector_lucidbot.py",
     "pruebas/test_conectores.py"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "conocimiento/lucidbot/especificaciones/plataforma-openapi-2026-10-24.json",
+    "api-swagger.md: hashes 9424bd6f… y 9874c957…, §4.1 broadcasts",
+    "conector_lucidbot.py: resend envio_mensaje y cancel escritura_externa (nivel 3); GET de broadcasts lectura",
+    "pruebas/test_conectores.py: TestBroadcasts",
+    "174 pruebas OK"
+   ],
    "estimacion_min": 25,
-   "estado": "lista",
-   "intentos": 0,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "aprobada; bajas: copia revisada conservada y nueva aparte (cumple conservar), §5 de api-swagger sin corregir",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -1458,6 +1570,34 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:14:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:17:27-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:29:37-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-03",
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:29:37-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; bajas: copia revisada conservada y nueva aparte (cumple conservar), §5 de api-swagger sin corregir"
     }
    ]
   },
@@ -1474,13 +1614,27 @@
     "herramientas/botops/redaccion.py",
     "pruebas/test_contenido_y_redaccion.py"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "redaccion.py: identificadores en contexto (comillas invertidas, plugin:skill, agentes y skills del proyecto) y «clave» como etiqueta de credencial",
+    "pruebas/test_contenido_y_redaccion.py: 2 pruebas nuevas",
+    "pruebas ejecutadas al entregar: Ran 179 tests in 14.227s · OK (huella ce46c50c8b8af821)",
+    "corrección 1: sin excepción por comillas invertidas; plugin:skill solo con plugins instalados (installed_plugins.json); «clave» fuera de las etiquetas de credencial",
+    "pruebas: comillas invertidas, prefijos inventados y prosa con «clave»",
+    "pruebas ejecutadas al entregar: Ran 180 tests in 14.727s · OK (huella adea98fe11a399d3)"
+   ],
    "estimacion_min": 15,
-   "estado": "lista",
-   "intentos": 0,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
-   "resultado": "",
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "0201bbca8cc4",
+     "evidencias": "8d2036e1c00e",
+     "hallazgo": "altas: comillas invertidas y prefijo inventado con dos puntos dejan pasar frases de contrasena; media: clave como etiqueta redacta prosa",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; bajas: plugin:frase con espacio de nombres instalado, dependencia de la maquina",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -1490,6 +1644,64 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:19:11-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:21:35-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:30:07-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T18:30:21-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T18:31:47-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:35:30-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-03",
+   "entrega": {
+    "huella": "adea98fe11a399d3",
+    "pruebas": "Ran 180 tests in 14.727s · OK",
+    "fecha": "2026-10-24T18:31:47-05:00"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:30:07-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "altas: comillas invertidas y prefijo inventado con dos puntos dejan pasar frases de contrasena; media: clave como etiqueta redacta prosa"
+    },
+    {
+     "fecha": "2026-10-24T18:35:30-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; bajas: plugin:frase con espacio de nombres instalado, dependencia de la maquina"
     }
    ]
   },
@@ -1507,13 +1719,16 @@
    "archivos": [
     ".git/"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "commit local e21eefe con 144 archivos de lista explícita revisada (revisar_commit.py: solo datos sintéticos, ejemplo público de Swagger y plantilla ficticia)",
+    "sin remoto ni push"
+   ],
    "estimacion_min": 10,
-   "estado": "en_ejecucion",
+   "estado": "completada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "aprobada; bajas: .gitignore nuevo sin commit, script de revision fuera del repo",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -1529,9 +1744,30 @@
      "de": "lista",
      "a": "en_ejecucion",
      "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:14:24-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:31:58-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261024-03"
+   "ronda": "R-20261024-03",
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:31:58-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; bajas: .gitignore nuevo sin commit, script de revision fuera del repo"
+    }
+   ]
   },
   "T-20261024-29": {
    "id": "T-20261024-29",
@@ -1547,13 +1783,16 @@
    "archivos": [
     "docs/propuestas/plugins-h5.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "docs/propuestas/plugins-h5.md",
+    "parte A (proyecto) y parte B (global) separadas; nada aplicado; citas de la documentación oficial de plugins"
+   ],
    "estimacion_min": 10,
-   "estado": "lista",
-   "intentos": 0,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "aprobada; media: falta synced/ (syncClaudeAiPlugins movería lo sincronizado a la papelera); bajas: comprobar tambien extraKnownMarketplaces, duplicado superpowers 6.2.0",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -1563,6 +1802,34 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:24:43-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:25:29-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:29:38-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-03",
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:29:38-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; media: falta synced/ (syncClaudeAiPlugins movería lo sincronizado a la papelera); bajas: comprobar tambien extraKnownMarketplaces, duplicado superpowers 6.2.0"
     }
    ]
   },
@@ -1580,13 +1847,16 @@
    "archivos": [
     "docs/propuestas/aviso-lucidbot-clave.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "docs/propuestas/aviso-lucidbot-clave.md",
+    "no enviado; sin el valor de la clave"
+   ],
    "estimacion_min": 10,
-   "estado": "lista",
-   "intentos": 0,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "aprobada; baja: atribucion del rango de fechas de Wayback",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -1596,6 +1866,34 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:14:26-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:15:52-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:31:58-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-03",
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:31:58-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; baja: atribucion del rango de fechas de Wayback"
     }
    ]
   },
@@ -1613,6 +1911,224 @@
     "pruebas/test_hook_y_segmentacion.py",
     "docs/propuestas/bloqueo-conectores.md"
    ],
+   "evidencias": [
+    "proteger.py: cuerpo idéntico al resumen del supervisor, una vez por intento (marca atómica)",
+    "pruebas/test_hook_y_segmentacion.py: contenido y duplicados",
+    "bloqueo-conectores.md: instrucciones manuales, frase de deny corregida, límites reales",
+    ".gitignore: marcas y cerrojo del supervisor",
+    "settings.json sin modificar",
+    "pruebas ejecutadas al entregar: Ran 180 tests in 14.716s · OK (huella 6a0ba0e0468048c2)",
+    "corrección 1: asunto idéntico al del supervisor (asunto_aviso), errores bloquean (también en main), documento sin contradicciones ni duplicados, comando válido en PowerShell",
+    "pruebas: asunto con contenido libre y entradas raras",
+    "pruebas ejecutadas al entregar: Ran 182 tests in 17.608s · OK (huella e12a37f363227a12)"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "9b81c3be0cae",
+     "evidencias": "841488923bef",
+     "hallazgo": "alta: el asunto admite contenido libre sin control; medias: excepciones dejan pasar el envio, documento contradictorio, comando no valido en PowerShell",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; media: asunto_aviso en supervisor.py no declarado; bajas: documento con seccion Limites duplicada, .gitignore no declarado, main deja pasar JSON invalido",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T18:13:24-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:22:06-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:24:42-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:30:08-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T18:31:59-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T18:33:37-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:35:31-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-03",
+   "entrega": {
+    "huella": "e12a37f363227a12",
+    "pruebas": "Ran 182 tests in 17.608s · OK",
+    "fecha": "2026-10-24T18:33:37-05:00"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:30:08-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: el asunto admite contenido libre sin control; medias: excepciones dejan pasar el envio, documento contradictorio, comando no valido en PowerShell"
+    },
+    {
+     "fecha": "2026-10-24T18:35:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; media: asunto_aviso en supervisor.py no declarado; bajas: documento con seccion Limites duplicada, .gitignore no declarado, main deja pasar JSON invalido"
+    }
+   ]
+  },
+  "T-20261024-32": {
+   "id": "T-20261024-32",
+   "cliente": "comun",
+   "objetivo": "Documentar la ronda 3 y corregir los hallazgos medios y bajos de documentacion",
+   "criterio": "fichas con fecha de publicacion de los metadatos; catalogo y ficha de Watch enlazan la instalacion; ADR 0012, ADR 0015, fuentes.md, api-swagger Â§5, plugins-h5, bloqueo-conectores, aviso-lucidbot, estado.md y registro.md coherentes con la cola; validador valido",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion local",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/",
+    "conocimiento/herramientas-externas/",
+    "docs/decisiones/",
+    "docs/propuestas/",
+    "docs/estado.md",
+    "tareas/registro.md",
+    "conocimiento/lucidbot/fuentes.md",
+    "conocimiento/lucidbot/api-swagger.md"
+   ],
+   "evidencias": [
+    "fichas e inventario con upload_date de los metadatos",
+    "catálogo y revisión de Watch enlazan la instalación",
+    "ADR 0012 y 0015, fuentes.md, api-swagger §5, plugins-h5 (synced, extraKnownMarketplaces, duplicado 6.2.0), bloqueo-conectores (sin duplicados), aviso-lucidbot (atribución), estado.md y registro.md",
+    "validar_config válida",
+    "revisión entregada: huella 7b5b6b77d2e525e4",
+    "corrección 1: estado.md, registro.md (R9, R11, P16, P18, fila de la ronda) y ADR 0012 coherentes con la cola",
+    "fuentes.md advertencia 2 y PuAodKZy2Vk; ADR 0015 con el alcance real de la huella y sus límites; fichas con timestamp y directo; plugins-h5 y api-swagger ajustados",
+    "revisión entregada: huella f3eb1246755b3a9d"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "2c51a5a86c84",
+     "evidencias": "dea2a8edc186",
+     "hallazgo": "alta: estado.md, registro.md y ADR 0012 contradicen la cola (sin herramientas instaladas, sin commits, Watch pendiente); medias: fuentes.md y R11 siguen con videos Localizada; ADR 0015 exagera el alcance de la huella",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; bajas: frase rota en api-swagger 4.1, titulo de plan-procesamiento de Watch",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T18:37:28-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:37:29-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:39:13-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:46:33-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T18:46:34-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T18:47:26-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T18:49:31-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-03",
+   "entrega": {
+    "fecha": "2026-10-24T18:47:26-05:00",
+    "huella": "f3eb1246755b3a9d"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T18:46:33-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: estado.md, registro.md y ADR 0012 contradicen la cola (sin herramientas instaladas, sin commits, Watch pendiente); medias: fuentes.md y R11 siguen con videos Localizada; ADR 0015 exagera el alcance de la huella"
+    },
+    {
+     "fecha": "2026-10-24T18:49:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; bajas: frase rota en api-swagger 4.1, titulo de plan-procesamiento de Watch"
+    }
+   ]
+  },
+  "T-20261024-33": {
+   "id": "T-20261024-33",
+   "cliente": "comun",
+   "objetivo": "Endurecer la entrega: huella antes y despues de las pruebas y cambios sin dueno solo desde el ultimo commit",
+   "criterio": "la huella se calcula antes y despues de ejecutar las pruebas y la entrega se rechaza si difieren; la comprobacion de cambios sin dueno solo cuenta tareas posteriores al ultimo commit; avisa si git falla; pruebas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_supervisor.py"
+   ],
    "evidencias": [],
    "estimacion_min": 20,
    "estado": "lista",
@@ -1625,7 +2141,74 @@
    "siguiente_accion": "",
    "historial": [
     {
-     "fecha": "2026-10-24T18:13:24-05:00",
+     "fecha": "2026-10-24T18:49:46-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    }
+   ]
+  },
+  "T-20261024-34": {
+   "id": "T-20261024-34",
+   "cliente": "comun",
+   "objetivo": "Corregir el texto de la decision H8 y la redaccion de nombres de herramientas en el resumen",
+   "criterio": "metodo del supervisor para corregir el texto de una decision pendiente con registro; H8 sin mojibake; nombres de herramientas mcp__ conservados en el resumen sin abrir huecos de redaccion; pruebas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/supervisor.py",
+    "herramientas/botops/redaccion.py",
+    "pruebas/test_supervisor.py",
+    "pruebas/test_contenido_y_redaccion.py"
+   ],
+   "evidencias": [],
+   "estimacion_min": 20,
+   "estado": "lista",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T18:49:47-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    }
+   ]
+  },
+  "T-20261024-35": {
+   "id": "T-20261024-35",
+   "cliente": "comun",
+   "objetivo": "Ajustes menores de documentacion pendientes de la ronda 3",
+   "criterio": "frase de api-swagger 4.1 corregida; plan-procesamiento de Watch actualizado a instalado; detalles de forma de bloqueo-conectores",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/api-swagger.md",
+    "conocimiento/herramientas-externas/claude-video/plan-procesamiento.md",
+    "docs/propuestas/bloqueo-conectores.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 10,
+   "estado": "lista",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T18:49:48-05:00",
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
@@ -1846,10 +2429,20 @@
   {
    "id": "R-20261024-03",
    "inicio": "2026-10-24T18:13:07-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
-   "completadas": [],
+   "fin": "2026-10-24T18:49:31-05:00",
+   "estado": "cerrada",
+   "resultado": "finalizacion_completa",
+   "completadas": [
+    "T-20261024-26",
+    "T-20261024-29",
+    "T-20261024-24",
+    "T-20261024-28",
+    "T-20261024-30",
+    "T-20261024-27",
+    "T-20261024-31",
+    "T-20261024-25",
+    "T-20261024-32"
+   ],
    "autorizacion": "Henry: «Continúa con la ronda 3» con respuestas H5, H6, H9 y H8 (2026-10-24); ronda abierta antes de planificar",
    "limites": {
     "tareas_ronda": 10,
@@ -1866,6 +2459,12 @@
    "id_mensaje": null
   },
   "R-20261024-02": {
+   "estado": "no_configurado",
+   "intentos": 0,
+   "errores": [],
+   "id_mensaje": null
+  },
+  "R-20261024-03": {
    "estado": "no_configurado",
    "intentos": 0,
    "errores": [],

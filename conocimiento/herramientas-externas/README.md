@@ -36,7 +36,7 @@ La aprobación se registra en la ficha con la fecha, la versión, el commit y lo
 ## Catálogo
 | Herramienta | Tipo | Ficha | Versión revisada | Licencia | Estado | Aprobada para |
 |---|---|---|---|---|---|---|
-| Watch (`bradautomates/claude-video`) | plugin de Claude Code (skill + hook) | `claude-video/revision-2026-10-24.md` · `claude-video/plan-procesamiento.md` | v0.3.2 · `03ceb42f7fa2c4439aca01752118044baabffb8f` | MIT | revisada — instalación pendiente de autorización (H3, 2026-10-24: Henry autorizó la opción A en la sesión; se registra como «aprobada» en la ficha al instalar con esas condiciones; el agente no cambia el estado por su cuenta) | — |
+| Watch (`bradautomates/claude-video`) | plugin de Claude Code (skill + hook) | `claude-video/revision-2026-10-24.md` · `claude-video/plan-procesamiento.md` | v0.3.2 · `03ceb42f7fa2c4439aca01752118044baabffb8f` | MIT | revisada — instalación pendiente de autorización (H3, 2026-10-24: Henry autorizó la opción A; **instalada el 2026-10-24** en `estudio-videos/`, solo subtítulos, ver `claude-video/instalacion-2026-10-24.md`; el estado «aprobada» lo escribe Henry en la ficha, no el agente) | — |
 | `instagram-agent-skill` | skill | — | — | — | pendiente de aclaración (falta la URL exacta, U13) | — |
 | example-skills (marketplace `anthropic-agent-skills`) | plugin de usuario **activo**, sin hooks | `example-skills/ficha-2026-10-24.md` | `dbd4588f9e10` | varias por skill (`doc-coauthoring` sin licencia en su carpeta) | en revisión | — |
 | ui-ux-pro-max (marketplace `ui-ux-pro-max-skill`) | plugin de usuario **activo**; su skill `design` envía datos a Gemini, Atlas Cloud y MuAPI | `ui-ux-pro-max/ficha-2026-10-24.md` | 2.15.0 | MIT | en revisión | — |

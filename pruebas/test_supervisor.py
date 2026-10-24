@@ -369,6 +369,70 @@ class InformeYTiempo(Base):
             self.s.corregir_inicio(r["id"], (T0 + timedelta(minutes=10)).isoformat(), "dos")
 
 
+class EntregaConPruebas(Base):
+    """T-20261024-25: en tareas de código la entrega ejecuta las pruebas y queda ligada a la revisión."""
+
+    def preparar(self):
+        (self.raiz / "herramientas").mkdir()
+        (self.raiz / "herramientas" / "x.py").write_text("A = 1\n", encoding="utf-8")
+        self.s.iniciar_ronda("pedido")
+        self.s.crear("T-20261024-01", "cambio de código", "pruebas en verde", archivos=["herramientas/x.py"])
+        self.s.iniciar("T-20261024-01")
+
+    def test_pruebas_que_fallan_impiden_entregar(self):
+        self.preparar()
+        with self.assertRaises(ErrorSupervisor):
+            self.s.entregar("T-20261024-01", ["x"], pruebas=lambda: (False, "FAILED (failures=1)"))
+        self.assertEqual(self.s.d["tareas"]["T-20261024-01"]["estado"], "en_ejecucion")
+
+    def test_la_evidencia_queda_ligada_a_la_revision(self):
+        self.preparar()
+        t = self.s.entregar("T-20261024-01", ["x"], pruebas=lambda: (True, "Ran 3 tests · OK"))
+        self.assertTrue(any("Ran 3 tests · OK" in e for e in t["evidencias"]))
+        self.assertIn(t["entrega"]["huella"], t["evidencias"][-1])
+        (self.raiz / "herramientas" / "x.py").write_text("A = 2\n", encoding="utf-8")
+        with self.assertRaises(ErrorSupervisor):
+            self.s.evaluar("T-20261024-01", True, "evaluador-independiente")
+        (self.raiz / "herramientas" / "x.py").write_text("A = 1\n", encoding="utf-8")
+        self.assertEqual(self.s.evaluar("T-20261024-01", True, "evaluador-independiente")["estado"], "completada")
+
+    def test_cambio_en_el_conjunto_probado_invalida_la_entrega(self):
+        self.preparar()
+        (self.raiz / "pruebas").mkdir()
+        (self.raiz / "pruebas" / "test_y.py").write_text("x = 1\n", encoding="utf-8")
+        self.s.entregar("T-20261024-01", ["x"], pruebas=lambda: (True, "OK"))
+        (self.raiz / "pruebas" / "test_y.py").write_text("x = 2\n", encoding="utf-8")  # dependencia no declarada
+        with self.assertRaises(ErrorSupervisor):
+            self.s.evaluar("T-20261024-01", True, "evaluador-independiente")
+
+    def test_documentacion_tambien_queda_ligada(self):
+        self.s.iniciar_ronda("pedido")
+        (self.raiz / "docs").mkdir()
+        (self.raiz / "docs" / "x.md").write_text("uno", encoding="utf-8")
+        self.tarea(1, archivos=["docs/x.md"])
+        self.s.iniciar("T-20261024-01")
+        self.s.entregar("T-20261024-01", ["docs/x.md"], pruebas=lambda: (_ for _ in ()).throw(AssertionError()))
+        (self.raiz / "docs" / "x.md").write_text("dos", encoding="utf-8")
+        with self.assertRaises(ErrorSupervisor):
+            self.s.evaluar("T-20261024-01", True, "evaluador-independiente")
+
+    def test_cambios_no_declarados_impiden_entregar(self):
+        self.preparar()
+        self.s._no_declarados = lambda t: ["herramientas/otro.py"]
+        with self.assertRaises(ErrorSupervisor):
+            self.s.entregar("T-20261024-01", ["x"], pruebas=lambda: (True, "OK"))
+
+    def test_tareas_sin_codigo_no_ejecutan_pruebas(self):
+        self.s.iniciar_ronda("pedido")
+        self.tarea(1, archivos=["docs/x.md"])
+        self.s.iniciar("T-20261024-01")
+
+        def no_debe_llamarse():
+            raise AssertionError("no es una tarea de código")
+        self.assertEqual(self.s.entregar("T-20261024-01", ["docs/x.md"], pruebas=no_debe_llamarse)["estado"],
+                         "en_evaluacion")
+
+
 class Presupuesto(Base):
     def test_parada_por_tiempo_con_exceso(self):
         self.s.iniciar_ronda("pedido")

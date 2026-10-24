@@ -42,6 +42,33 @@ class TestRedaccion(unittest.TestCase):
                         "AKIAABCDEFGHIJKLMNOPQRST"):
             self.assertEqual(redactar(f"valor {secreto} fin"), "valor [SECRETO] fin", secreto)
 
+    def test_identificadores_de_skills_y_agentes_se_conservan(self):
+        from botops import redaccion
+        redaccion._plugins_instalados.cache_clear()
+        original = redaccion._plugins_instalados
+        redaccion._plugins_instalados = lambda: frozenset({"superpowers"})  # registro sintético
+        try:
+            for texto in ("superpowers:subagent-driven-development", "agente optimizador-prompts-flujos",
+                          "skill inspeccionar-capacidades", "test_reabrir_y_fallar_retira_la_tarea_del_lote"):
+                self.assertEqual(redactar(texto), texto)
+            self.assertIn("[SECRETO]", redactar("inventado:correct-horse-battery-staple-orbit"))
+        finally:
+            redaccion._plugins_instalados = original
+
+    def test_identificadores_no_abren_huecos(self):
+        for texto in ("clave:correct-horse-battery-staple-orbit", "clave: correct-horse-battery-staple-orbit",
+                      "token:correct-horse-battery-staple-orbit", "agente correct-horse-battery-staple-orbit",
+                      "`correct-horse-battery-staple-orbit`", "secreto `qwkdjf-zmxncb-poiuyt-lkjhgf-mnbvcx`",
+                      "x:correct-horse-battery-staple-orbit", "pw:correct-horse-battery-staple-orbit",
+                      "(frase:correct-horse-battery-staple-orbit)", "correct-horse-battery-staple-orbit`"):
+            salida = redactar(texto)
+            self.assertNotIn("battery-staple", salida, texto)
+            self.assertNotIn("poiuyt-lkjhgf", salida, texto)
+            self.assertIn("[SECRETO]", salida, texto)
+        for prosa in ("la clave de API se configura aparte", "Idea clave: usar el supervisor",
+                      "Punto clave: revisar", "palabra clave: lucidbot", "Decisión clave = conservar"):
+            self.assertEqual(redactar(prosa), prosa)
+
     def test_frase_de_contrasena_suelta_se_redacta(self):
         for texto in ("correct-horse-battery-staple-orbit", "clave: correct-horse-battery-staple-orbit",
                       "qwkdjf-zmxncb-poiuyt-lkjhgf-mnbvcx"):

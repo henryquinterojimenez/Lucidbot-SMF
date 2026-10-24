@@ -106,8 +106,14 @@ def cliente_activo(raiz: str) -> str | None:
 
 
 def _aviso_gmail(entrada: dict, raiz: str) -> str | None:
-    """Único envío admitido: el aviso de una ronda que el supervisor tiene en «enviando»,
-    a un solo destinatario configurado por la persona, sin copias, adjuntos ni hilos."""
+    """Único envío admitido: el aviso de una ronda que el supervisor tiene en «enviando», a un solo
+    destinatario configurado por la persona, sin copias, adjuntos ni hilos, con un cuerpo IDÉNTICO al
+    resumen que el supervisor genera desde el registro de esa ronda, asunto IDÉNTICO al que genera el
+    supervisor, y una sola vez por intento. Cualquier error al comprobarlo bloquea el envío.
+
+    Límites: compara campos y texto; no ve qué hace el conector con ellos. La redacción del resumen
+    cubre claves, correos y teléfonos, no nombres propios. Solo actúa si settings.json dirige las
+    herramientas de Gmail al hook (H8)."""
     destino = os.environ.get("BOTOPS_AVISO_DESTINO", "").strip().lower()
     if not destino:
         return "no hay destinatario de avisos configurado (BOTOPS_AVISO_DESTINO, decisión H2)"
@@ -119,18 +125,30 @@ def _aviso_gmail(entrada: dict, raiz: str) -> str | None:
     m = _ASUNTO_AVISO.match(entrada.get("subject") or "")
     if not m:
         return "el asunto debe ser «[TICDS BotOps] Ronda R-AAAAMMDD-NN: …»"
-    cuerpo = entrada.get("body") or ""
+    ronda = m.group(1)
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from botops.supervisor import _redactar  # la misma redacción que genera el resumen
-    if _redactar(cuerpo) != cuerpo:
-        return "el cuerpo contiene datos sin redactar"
+    from botops.supervisor import ErrorSupervisor, Supervisor
     try:
-        estado = json.loads((Path(raiz) / "tareas" / "supervisor" / "estado.json").read_text(encoding="utf-8"))
-        aviso = estado["avisos"][m.group(1)]
-    except (OSError, ValueError, KeyError):
+        s = Supervisor(Path(raiz))
+        aviso = s.d["avisos"][ronda]
+        esperado = s.resumen(ronda)
+        asunto = s.asunto_aviso(ronda)
+    except (OSError, ValueError, KeyError, ErrorSupervisor):
         return "el supervisor no tiene ese aviso preparado"
+    if entrada.get("subject") != asunto:
+        return "el asunto no es el que genera el supervisor para esa ronda"
     if aviso.get("estado") != "enviando":
-        return f"el aviso de {m.group(1)} no está en «enviando» (está «{aviso.get('estado')}»)"
+        return f"el aviso de {ronda} no está en «enviando» (está «{aviso.get('estado')}»)"
+    cuerpo = (entrada.get("body") or "").replace("\r\n", "\n")
+    if cuerpo.strip() != esperado.strip():
+        return "el cuerpo no es el resumen generado por el supervisor para esa ronda"
+    # Un solo envío por intento: la marca se crea de forma atómica; un segundo intento igual se bloquea.
+    marca = Path(raiz) / "tareas" / "supervisor" / "avisos" / f"{ronda}-intento-{aviso.get('intentos', 0)}.marca"
+    marca.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        os.close(os.open(marca, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+    except FileExistsError:
+        return f"ya se permitió un envío para {ronda} en este intento: no se duplica"
     return None
 
 
@@ -141,7 +159,10 @@ def evaluar(evento: dict, raiz: str) -> str | None:
 
     if herramienta.startswith(_CONECTORES) and herramienta not in _CONECTORES_LECTURA:
         if herramienta == "mcp__claude_ai_Gmail__send_message":
-            motivo = _aviso_gmail(entrada, raiz)
+            try:
+                motivo = _aviso_gmail(entrada, raiz)
+            except Exception as e:  # noqa: BLE001 - ante cualquier duda, no se envía
+                motivo = f"no se pudo comprobar el aviso ({type(e).__name__})"
             return f"envío por Gmail bloqueado: {motivo}" if motivo else None
         return f"{herramienta}: los conectores de claude.ai solo leen; no envían, comparten ni modifican nada (H8)"
 
@@ -178,7 +199,10 @@ def main() -> int:
     except json.JSONDecodeError:
         return 0  # sin evento válido no hay nada que evaluar
     raiz = os.environ.get("CLAUDE_PROJECT_DIR") or evento.get("cwd") or os.getcwd()
-    motivo = evaluar(evento, raiz)
+    try:
+        motivo = evaluar(evento, raiz)
+    except Exception as e:  # noqa: BLE001 - un error del hook no debe dejar pasar la acción
+        motivo = f"error del hook ({type(e).__name__}); la acción se bloquea por precaución"
     if motivo:
         print(f"[TICDS BotOps] BLOQUEADO: {motivo}", file=sys.stderr)
         return 2

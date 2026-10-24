@@ -45,6 +45,22 @@
 - **Lote frente a proyecto**: `finalizacion_completa` significa «lote de la ronda completado». El resumen lo dice así y añade cuántas decisiones humanas y tareas técnicas quedan.
 - **Autoría y evaluación**: el resumen muestra, para cada tarea, quién la hizo, el resultado de la última evaluación, quién evaluó y si fue independiente. `reabrir_evaluacion` retira la tarea del lote donde se aprobó. Si se vuelve a aprobar, cuenta en la ronda abierta. T-11 y T-12 se reabrieron **antes** de que existiera esa retirada, que se añadió tras la primera evaluación de T-13. Por eso siguen en las completadas de R-20261024-01, donde el evaluador independiente las volvió a aprobar.
 
+## Entrega con pruebas ligada a la revisión (ronda R-20261024-03)
+- **Tareas de código** (las que declaran archivos en `herramientas/`, `pruebas/`, `conectores/`, `.claude/` o `.py`): `entregar` ejecuta las pruebas y rechaza la entrega si alguna falla.
+- **Huella de la entrega**: se guarda para toda tarea. Cubre los archivos declarados y, en las de código, los `.py` y `.json` de `herramientas/`, `pruebas/` y `conectores/`. No cubre todo lo que leen las pruebas (ver límites).
+- **Aprobar**: `evaluar` no aprueba si la huella cambió desde la entrega. Hay que volver a entregar.
+- **Cambios sin dueño**: `entregar` se rechaza si Git muestra cambios de código que no declara ninguna tarea de la cola.
+- Se añadió tras dos entregas de la ronda 2 cuya evidencia de pruebas no era cierta al entregar.
+
+Límites:
+- Las pruebas que ejecuta el evaluador no se registran ni se ligan a la revisión.
+- Dos tareas de código evaluadas en paralelo se invalidan entre sí si una cambia código: es lo pedido, pero obliga a volver a entregar.
+- Pendientes señalados por el evaluador (medios):
+  - La huella se calcula después de ejecutar las pruebas, no antes y después.
+  - La comprobación de cambios sin dueño cuenta como declarados los archivos de tareas ya completadas, así que no detecta un cambio ajeno en archivos centrales como `supervisor.py`. La huella sí lo detecta.
+  - Fuera de la huella quedan archivos que también leen las pruebas: `.claude/agents`, `.claude/skills`, `docs/playbooks.md`, `tareas/registro.md`, `conocimiento/`, `docs/decisiones/` y `clientes/*/politica.json`.
+  - Si `git status` falla, la comprobación de cambios sin dueño se omite sin aviso, y solo mira las carpetas `herramientas/`, `pruebas/`, `conectores/` y `.claude/`.
+
 ## Lo que todavía depende del comportamiento del agente (no es un control garantizado)
 - **«Independiente»** se deduce solo del nombre del evaluador (`evaluador-independiente`). El código no puede comprobar qué agente evaluó de verdad.
 - **Usar el supervisor**: nada obliga a registrar una tarea antes de trabajar en ella.

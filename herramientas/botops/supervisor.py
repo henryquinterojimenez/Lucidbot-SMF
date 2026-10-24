@@ -26,6 +26,8 @@ import hashlib
 import json
 import os
 import re
+import subprocess
+import sys
 import time
 import unicodedata
 from contextlib import contextmanager
@@ -252,13 +254,85 @@ class Supervisor:
         self._mover(t, "en_ejecucion", f"intento {t['intentos']}")
         return t
 
-    def entregar(self, tid: str, evidencias) -> dict:
+    CODIGO = ("herramientas", "pruebas", "conectores", ".claude")
+
+    @classmethod
+    def _es_codigo(cls, t: dict) -> bool:
+        return any(a.endswith(".py") or a.strip("/").split("/")[0] in cls.CODIGO for a in t["archivos"])
+
+    def _conjunto_probado(self) -> set:
+        """Lo que ejecutan las pruebas: código y datos de herramientas/, pruebas/ y conectores/."""
+        rutas = set()
+        for carpeta in ("herramientas", "pruebas", "conectores"):
+            base = self.raiz / carpeta
+            if base.is_dir():
+                rutas |= {x for x in base.rglob("*") if x.is_file() and "__pycache__" not in x.parts
+                          and x.suffix in (".py", ".json")}
+        return rutas
+
+    def _huella(self, t: dict) -> str:
+        """Revisión exacta de lo entregado: archivos declarados por la tarea más, si es de código, todo el
+        conjunto que ejecutan las pruebas. Si cambia cualquiera de ellos, la evidencia deja de valer
+        (también cuando lo cambia otra tarea en paralelo: entonces hay que volver a entregar)."""
+        rutas = set()
+        for a in t["archivos"]:
+            p = self.raiz / a
+            if p.is_dir():
+                rutas |= {x for x in p.rglob("*") if x.is_file() and "__pycache__" not in x.parts}
+            elif p.is_file():
+                rutas.add(p)
+        if self._es_codigo(t):
+            rutas |= self._conjunto_probado()
+        h = hashlib.sha256()
+        for p in sorted(rutas):
+            h.update(p.relative_to(self.raiz).as_posix().encode() + b"\0" + p.read_bytes() + b"\0")
+        return h.hexdigest()[:16]
+
+    def _no_declarados(self, t: dict) -> list:
+        """Archivos de código modificados respecto al último commit que no declara ninguna tarea de la cola
+        (en curso o ya completada desde ese commit). Detecta cambios hechos fuera de cualquier tarea."""
+        r = subprocess.run(["git", "-C", str(self.raiz), "status", "--porcelain", "-uall"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            return []
+        declarados = [a for x in self.d["tareas"].values()
+                      if x["estado"] != "cancelada" for a in x["archivos"]]
+        cambiados = [l[3:].strip().strip('"') for l in r.stdout.splitlines() if l.strip()]
+        return sorted(c for c in cambiados if c.split("/")[0] in self.CODIGO
+                      and not any(_solapan(c, a) for a in declarados))
+
+    def _ejecutar_pruebas(self) -> tuple[bool, str]:
+        try:
+            r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "pruebas"], cwd=self.raiz,
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+        except subprocess.TimeoutExpired:
+            return False, "las pruebas superaron 600 s"
+        final = [l for l in r.stderr.strip().splitlines() if l.startswith(("Ran ", "OK", "FAILED"))]
+        return r.returncode == 0, " · ".join(final[-2:]) or f"código {r.returncode}"
+
+    def entregar(self, tid: str, evidencias, pruebas=None) -> dict:
+        """En tareas de código se ejecutan las pruebas aquí mismo y se rechaza la entrega si fallan;
+        el resultado queda ligado a la huella de los archivos (pruebas: función inyectable en pruebas)."""
         t = self._t(tid)
         if t["estado"] != "en_ejecucion":
             raise ErrorSupervisor(f"{tid} no está en ejecución")
         evidencias = [e for e in evidencias if str(e).strip()]
         if not evidencias:
             raise ErrorSupervisor("entregar exige evidencias")
+        sobran = self._no_declarados(t)
+        if sobran:
+            raise ErrorSupervisor("hay cambios de código que no declara ninguna tarea: "
+                                  + ", ".join(sobran[:10]))
+        entrega = {"fecha": self._ahora().isoformat(timespec="seconds")}
+        if self._es_codigo(t):
+            ok, resumen = (pruebas or self._ejecutar_pruebas)()
+            if not ok:
+                raise ErrorSupervisor(f"las pruebas fallan; no se entrega: {resumen}")
+            entrega["pruebas"] = resumen
+            evidencias.append(f"pruebas ejecutadas al entregar: {resumen}")
+        entrega["huella"] = self._huella(t)  # también en tareas de documentación
+        t["entrega"] = entrega
+        evidencias.append(f"revisión entregada: huella {entrega['huella']}")
         t["evidencias"] += [e for e in evidencias if e not in t["evidencias"]]
         self._mover(t, "en_evaluacion")
         return t
@@ -271,6 +345,10 @@ class Supervisor:
             raise ErrorSupervisor("indica quién evaluó (--evaluador)")
         if _norm(evaluador) == _norm(t["responsable"]):
             raise ErrorSupervisor("el evaluador debe ser distinto del responsable")
+        entrega = t.get("entrega")
+        if aprobado and entrega and self._huella(t) != entrega["huella"]:
+            raise ErrorSupervisor("el código cambió después de la entrega: la evidencia ya no corresponde a lo "
+                                  "evaluado; registra el fallo y vuelve a entregar")
         t.setdefault("evaluaciones", []).append({
             "fecha": self._ahora().isoformat(timespec="seconds"), "evaluador": evaluador, "aprobado": aprobado,
             "independiente": _norm(evaluador) == EVALUADOR_INDEPENDIENTE, "hallazgo": hallazgo})
@@ -593,6 +671,12 @@ class Supervisor:
         ruta.write_text(texto, encoding="utf-8")
         return ruta
 
+    def asunto_aviso(self, ronda_id: str) -> str:
+        r = next((x for x in self.d["rondas"] if x["id"] == ronda_id), None)
+        if not r:
+            raise ErrorSupervisor(f"ronda inexistente: {ronda_id}")
+        return f"[TICDS BotOps] Ronda {ronda_id}: {r['resultado'] or r['estado']}"
+
     def avisar(self, ronda_id: str, destinatario: str | None = None, transporte=None) -> dict:
         """Un aviso por ronda. transporte(asunto, cuerpo, destinatario) -> id de mensaje.
         El destinatario no se guarda en el estado."""
@@ -611,7 +695,7 @@ class Supervisor:
         if transporte is None or not destinatario:
             a["estado"] = "no_configurado"
             return a
-        asunto = f"[TICDS BotOps] Ronda {ronda_id}: {r['resultado'] or r['estado']}"
+        asunto = self.asunto_aviso(ronda_id)
         cuerpo = self.resumen(ronda_id)
         while a["intentos"] < 1 + LIMITES["reintentos_aviso"]:
             a["intentos"] += 1

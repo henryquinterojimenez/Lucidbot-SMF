@@ -37,24 +37,48 @@ class TestConectores(unittest.TestCase):
             os.environ["BOTOPS_AVISO_DESTINO"] = self._antes
         self._tmp.cleanup()
 
-    def poner_aviso(self, estado):
+    def poner_aviso(self, estado, intentos=1):
+        ronda = {"id": "R-20261024-02", "inicio": "2026-10-24T09:00:00-05:00", "fin": "2026-10-24T09:30:00-05:00",
+                 "estado": "cerrada", "resultado": "finalizacion_completa", "completadas": [],
+                 "autorizacion": "pedido", "limites": {"tareas_ronda": 10, "minutos_ronda": 60}, "exceso_min": 0}
         with open(self.estado, "w", encoding="utf-8") as f:
-            json.dump({"avisos": {"R-20261024-02": {"estado": estado}}}, f)
+            json.dump({"version": 1, "tareas": {}, "decisiones": {}, "rondas": [ronda],
+                       "avisos": {"R-20261024-02": {"estado": estado, "intentos": intentos}}}, f)
+        sys.path.insert(0, os.path.join(str(RAIZ), "herramientas"))
+        from botops.supervisor import Supervisor
+        self.resumen = Supervisor(self.raiz).resumen("R-20261024-02")
 
     def aviso(self, **cambios):
-        entrada = {"to": ["persona@ejemplo.test"], "subject": "[TICDS BotOps] Ronda R-20261024-02: lote completado",
-                   "body": "Resumen sin datos sensibles. Ver tareas/supervisor/rondas/R-20261024-02.md"}
+        entrada = {"to": ["persona@ejemplo.test"], "subject": "[TICDS BotOps] Ronda R-20261024-02: finalizacion_completa",
+                   "body": self.resumen}
         entrada.update(cambios)
         return evaluar(ev("mcp__claude_ai_Gmail__send_message", **entrada), self.raiz)
 
-    def test_aviso_valido_permitido(self):
+    def test_aviso_valido_permitido_una_sola_vez_por_intento(self):
         self.assertIsNone(self.aviso())
+        self.assertIsNotNone(self.aviso())  # duplicado del mismo intento
+        self.poner_aviso("enviando", intentos=2)  # reintento registrado por el supervisor
+        self.assertIsNone(self.aviso())
+
+    def test_asunto_con_contenido_libre_se_bloquea(self):
+        for asunto in ("[TICDS BotOps] Ronda R-20261024-02: token=sk_live_ABCDEFGHIJKLMNOP1234 Juan 3001234567",
+                       "[TICDS BotOps] Ronda R-20261024-02: lote completado", 123):
+            self.assertIsNotNone(self.aviso(subject=asunto), asunto)
+
+    def test_entradas_raras_bloquean(self):
+        for cambios in (dict(body=123), dict(body=None), dict(to="persona@ejemplo.test"), dict(subject=None)):
+            self.assertIsNotNone(self.aviso(**cambios), cambios)
+
+    def test_contenido_distinto_del_resumen_se_bloquea(self):
+        for cuerpo in ("Hola", self.resumen + "\nDato extra", self.resumen.replace("R-20261024-02", "R-20261024-03"),
+                       "token=abc123 secreto"):
+            self.assertIsNotNone(self.aviso(body=cuerpo), cuerpo[:30])
 
     def test_aviso_fuera_de_condiciones(self):
         casos = [dict(to=["otra@ejemplo.test"]), dict(to=["persona@ejemplo.test", "otra@ejemplo.test"]),
                  dict(cc=["otra@ejemplo.test"]), dict(bcc=["x@ejemplo.test"]), dict(draftId="d1"),
                  dict(attachments=[{"content": "eA=="}]), dict(replyThreadId="t1"), dict(subject="Hola"),
-                 dict(body="token=abc123 secreto"), dict(subject="[TICDS BotOps] Ronda R-20261024-09: x"),
+                 dict(subject="[TICDS BotOps] Ronda R-20261024-09: x"),
                  {"from": "otro@ejemplo.test"}, dict(replyTo="x@ejemplo.test"), dict(inReplyTo="<id>"),
                  dict(htmlBody='<img src="https://ejemplo.test/p.gif?d=dato">'), dict(includeSignature=True)]
         for cambios in casos:

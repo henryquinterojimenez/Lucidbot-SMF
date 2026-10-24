@@ -24,7 +24,7 @@ S: S-05 pasa de Localizada a Leída a través de S-06 a S-09; S-10 (documentaci�
 
 ## Advertencias de calidad
 1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`).
-2. **Ningún video analizado.** YouTube no entregó transcripciones sin sesión. Los videos figuran como *Localizada* (solo título y descripción). El CRM y Lucid Voice se explican casi solo en video.
+2. **Videos: solo análisis de transcripción, sin análisis visual.** Desde el 2026-10-24 hay 3 fichas (`videos/`), hechas con Watch a partir de subtítulos automáticos; nada comprobado en LucidBot. Antes, YouTube no entregaba transcripciones sin sesión. Los demás videos siguen como *Localizada* (solo título y descripción). El CRM y Lucid Voice se explican casi solo en video.
 3. **Skool es privado**: solo se revisó la parte pública.
 4. **Canal de YouTube indicado** (`@LucidBot-qg3gd`) devuelve 404; el canal vigente es `@lucidbotco` [R1-06, R1-07].
 5. **Indicio de marca blanca** (Chatrace/Appcontx) en Swagger y en Zapier («Appcontx») [S-05, R2]. Las variantes declaran los servidores `api.appcontx.com` (S-06, S-07) y `api.chatrace.com` (S-08, S-09), y el código de la tienda usa `whitelabel.id` y el dominio `tapthetable` [T-02, T-04]. No confirmado oficialmente.
@@ -47,7 +47,7 @@ S: S-05 pasa de Localizada a Leída a través de S-06 a S-09; S-10 (documentaci�
 | …/articles/10847173-dominando-el-crm-de-lucidbot-al-100 | Parcialmente revisada (videos sin transcripción) | R1-05 |
 | …/collections/11974329-cursos-complentarios | Parcialmente revisada (casi todo video) | R2 |
 | https://www.youtube.com/@LucidBot-qg3gd | Pendiente de acceso (404) | R1-06 |
-| https://www.youtube.com/watch?v=PuAodKZy2Vk | Localizada (sin transcripción) | R1-08 |
+| https://www.youtube.com/watch?v=PuAodKZy2Vk | Parcialmente revisada: análisis de transcripción hasta ~38:00, sin análisis visual (`videos/fichas/2026-10-24-PuAodKZy2Vk.md`) | R1-08 |
 | https://www.skool.com/lucidbot/about | Parcialmente revisada (solo parte pública) | R1-09 |
 | https://panel.lucidbot.co/store/ | Parcialmente revisada (el catálogo se carga con un POST que no se ejecutó) | T-01, T-02 |
 | https://herramientas.lucidbot.co | Leída (enlaza a 2 GPT de ChatGPT, Pendiente de acceso) | T-07, T-08, T-09 |

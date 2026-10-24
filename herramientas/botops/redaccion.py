@@ -1,7 +1,10 @@
 """Redacción de secretos y datos personales antes de escribir informes o logs."""
 from __future__ import annotations
 
+import json
 import re
+from functools import lru_cache
+from pathlib import Path
 
 _PARTE_PALABRA = re.compile(r"[a-z]{1,20}")
 _PARTE_NUMERO = re.compile(r"\d{1,8}")
@@ -18,13 +21,40 @@ def _nombre_legible(token: str) -> bool:
     return sum(1 for x in partes if len(x) >= 2 and x.isalpha()) >= 2
 
 
+@lru_cache(maxsize=1)
+def _identificadores_del_proyecto() -> frozenset[str]:
+    """Nombres de agentes y skills del repositorio: se citan sueltos en informes y no son secretos."""
+    claude = Path(__file__).resolve().parents[2] / ".claude"
+    return frozenset({p.stem for p in (claude / "agents").glob("*.md")}
+                     | {p.name for p in (claude / "skills").glob("*") if p.is_dir()})
+
+
+@lru_cache(maxsize=1)
+def _plugins_instalados() -> frozenset[str]:
+    """Espacios de nombres de skills de plugins instalados (superpowers, example-skills…), leídos del
+    registro local de Claude Code. Solo con un espacio de nombres conocido se conserva «plugin:skill»."""
+    registro = Path.home() / ".claude" / "plugins" / "installed_plugins.json"
+    try:
+        datos = json.loads(registro.read_text(encoding="utf-8"))
+        claves = (datos.get("plugins") or datos) if isinstance(datos, dict) else {}
+        return frozenset(str(k).split("@")[0] for k in claves)
+    except (OSError, ValueError):
+        return frozenset()
+
+
 def _es_nombre_de_archivo(m: re.Match) -> bool:
-    """Solo se conserva un nombre legible que además está en contexto de archivo: dentro de una ruta
-    (precedido de /), con extensión (seguido de .md, .py…) o como nombre de prueba (test_…). Una frase
-    de contraseña suelta en minúsculas con guiones no cumple el contexto y se sigue redactando."""
+    """Solo se conserva un nombre legible en contexto de identificador conocido: dentro de una ruta
+    (precedido de / o \\), con extensión (.md, .py…), como prueba (test_…), como skill de un plugin
+    instalado (plugin:skill) o si es un agente o skill del proyecto. Las comillas invertidas o un
+    prefijo inventado con dos puntos no bastan: una frase de contraseña se sigue redactando."""
     token, texto = m.group(0), m.string
-    contexto = (m.start() > 0 and texto[m.start() - 1] in "/\\") or token.startswith("test_") \
-        or re.match(r"\.[A-Za-z0-9]{1,5}\b", texto[m.end():])
+    antes = texto[m.start() - 1] if m.start() > 0 else ""
+    despues = texto[m.end():]
+    espacio = re.search(r"(?:^|[\s(`])([a-z][a-z0-9-]*):$", texto[:m.start()]) if antes == ":" else None
+    contexto = (antes in ("/", "\\") or token.startswith("test_")
+                or re.match(r"\.[A-Za-z0-9]{1,5}\b", despues)
+                or (espacio and espacio.group(1) in _plugins_instalados())
+                or token in _identificadores_del_proyecto())
     return bool(contexto) and _nombre_legible(token)
 
 

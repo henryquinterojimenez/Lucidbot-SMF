@@ -1,6 +1,6 @@
 # 0012 · Estudio de videos: qué va a Git y qué queda solo en local
 
-**Fecha**: 2026-10-24 · **Estado**: aceptada · **Origen**: entrevista E11 · Instalación de Watch: **pendiente** (P18)
+**Fecha**: 2026-10-24 · **Estado**: aceptada · **Origen**: entrevista E11 · Instalación de Watch: **hecha el 2026-10-24** por H3, solo subtítulos, en `estudio-videos/` fuera del repositorio (`conocimiento/herramientas-externas/claude-video/instalacion-2026-10-24.md`)
 
 ## Decisión (opción a)
 | En el repositorio privado (Git) | Solo en almacenamiento local, excluido de Git |
@@ -25,10 +25,10 @@
 
 ## Ubicaciones
 - Fichas e inventario: `conocimiento/lucidbot/videos/` (plantilla y reglas en su `README.md`).
-- Caché local: `cache/videos/` en la raíz, ignorada por Git. Se puede cambiar con `BOTOPS_CACHE_VIDEOS`.
+- Caché local: `cache/videos/` en la raíz, ignorada por Git. Se puede cambiar con `BOTOPS_CACHE_VIDEOS`. Desde H3 (2026-10-24), la caché de Watch está en `estudio-videos/cache/`, fuera del repositorio, porque Watch se usa en esa carpeta aparte. La limpieza configurable de la regla 5 sigue pendiente.
   - No debe estar en una carpeta sincronizada (OneDrive u otra). Si `Documents` se sincroniza, conviene moverla fuera.
 
 ## Pendiente
-- P18: revisar el código, las dependencias y la licencia de Watch → `conocimiento/herramientas-externas/claude-video/`.
-- Plan de procesamiento por lotes (P19), después de la revisión.
-- Instalar Watch: requiere tu autorización expresa.
+- P18: revisión hecha y Watch instalado por H3 el 2026-10-24 (solo subtítulos) → `conocimiento/herramientas-externas/claude-video/`.
+- Procesamiento por lotes (P19): hay 3 videos de prueba; el resto del canal, pendiente.
+- Limpieza configurable de la caché (regla 5): pendiente.
