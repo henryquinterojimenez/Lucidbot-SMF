@@ -6985,6 +6985,209 @@
      "hallazgo": "aprobada; bajas pendientes en P33: estado.md no precisa que el grep exento es solo Bash; catalogo ACCOUNT_ID sin salvedad acc/page_id; prefijo no textual da TypeError"
     }
    ]
+  },
+  "T-20261025-19": {
+   "id": "T-20261025-19",
+   "cliente": "mi-futuro",
+   "objetivo": "Minimizacion local sin IA de una muestra copiada del panel: plantilla de texto a botops-conversaciones-v1 con seudonimos, redaccion de datos personales e informe de revision humana que solo da recuentos",
+   "criterio": "script stdlib con pruebas sinteticas: redacta telefonos, correos, nombres autodeclarados, direcciones, documentos y URL; marca restos para revision humana sin imprimir contenido; salida valida con el validador del formato",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/preparar_muestra.py",
+    "pruebas/test_preparar_muestra.py"
+   ],
+   "evidencias": [
+    "herramientas/botops/preparar_muestra.py",
+    "pruebas/test_preparar_muestra.py",
+    "pruebas ejecutadas al entregar: Ran 373 tests in 37.360s · OK (skipped=1)",
+    "revisión entregada: huella 9fb45db439876cb5",
+    "pruebas ejecutadas al entregar: Ran 379 tests in 35.221s · OK (skipped=1)",
+    "revisión entregada: huella a139bdadb5b6d6a6",
+    "pruebas ejecutadas al entregar: Ran 381 tests in 36.771s · OK (skipped=1)",
+    "revisión entregada: huella c50cbf528f00f287"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 3,
+   "evaluaciones_fallidas": 2,
+   "fallos": [
+    {
+     "firma": "254f57af17ff",
+     "evidencias": "381edb09d24b",
+     "hallazgo": "ALTA: nombres autodeclarados en minusculas o mayusculas, al inicio o sueltos pasan sin senal; direcciones con Cll, Cr, Ak y Av con nombre pasan. MEDIA: regla de lugar y TV/Manzana comen texto comercial; precios sin signo de 100.000 o mas y fechas se borran como telefono; 'soy Mayorista' pasa a [NOMBRE]; cabecera mal formada se pega en silencio; placas, correos disfrazados y usuarios sin senal. BAJA: etiquetas sin restos, salida igual a entrada, prueba laxa",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "120c3b8f2572",
+     "evidencias": "8fd92bc40471",
+     "hallazgo": "Correccion 1 NO aprobada. ALTA: telefono tras palabra de precio (son, pago, total, domicilio) o antes de mil se protege como precio y sale intacto sin senal (regresion); 'Ana de la Torre' sin disparador sin senal. MEDIA: via sin limite de palabra come texto comercial; direcciones sin # sin senal; cabeceras con -- o raya se pegan; disparadores comen segmento; placas falsas SAL 500 GR; usuarios sin senal; nombres en minusculas. BAJA: importes y pedidos sin clave borrados; coste cuadratico; errores sin capturar en main y BOM",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda correccion; sin altos. Medios y bajos pendientes en P36",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T15:24:31-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T15:24:32-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T15:28:44-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T15:35:09-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-25T15:35:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-25T15:49:56-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T15:57:56-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-25T15:57:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-25T16:00:55-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T16:12:45-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-03",
+   "entrega": {
+    "fecha": "2026-10-25T16:00:18-05:00",
+    "pruebas": "Ran 381 tests in 36.771s · OK (skipped=1)",
+    "huella": "c50cbf528f00f287"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T15:35:09-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: nombres autodeclarados en minusculas o mayusculas, al inicio o sueltos pasan sin senal; direcciones con Cll, Cr, Ak y Av con nombre pasan. MEDIA: regla de lugar y TV/Manzana comen texto comercial; precios sin signo de 100.000 o mas y fechas se borran como telefono; 'soy Mayorista' pasa a [NOMBRE]; cabecera mal formada se pega en silencio; placas, correos disfrazados y usuarios sin senal. BAJA: etiquetas sin restos, salida igual a entrada, prueba laxa"
+    },
+    {
+     "fecha": "2026-10-25T15:57:56-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Correccion 1 NO aprobada. ALTA: telefono tras palabra de precio (son, pago, total, domicilio) o antes de mil se protege como precio y sale intacto sin senal (regresion); 'Ana de la Torre' sin disparador sin senal. MEDIA: via sin limite de palabra come texto comercial; direcciones sin # sin senal; cabeceras con -- o raya se pegan; disparadores comen segmento; placas falsas SAL 500 GR; usuarios sin senal; nombres en minusculas. BAJA: importes y pedidos sin clave borrados; coste cuadratico; errores sin capturar en main y BOM"
+    },
+    {
+     "fecha": "2026-10-25T16:12:45-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda correccion; sin altos. Medios y bajos pendientes en P36"
+    }
+   ]
+  },
+  "T-20261025-20": {
+   "id": "T-20261025-20",
+   "cliente": "mi-futuro",
+   "objetivo": "Instrucciones de extraccion manual desde el panel y guia de auditoria de la muestra de Mi Futuro, con la pregunta pendiente de U20",
+   "criterio": "documento con seleccion de la muestra, plantilla, pasos en el panel sin tocar flujos, puerta U20 y revision humana, y rubrica con las 7 dimensiones pedidas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-10-25-muestra-real-procedimiento.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/propuestas/2026-10-25-muestra-real-procedimiento.md",
+    "revisión entregada: huella 54f372e741957cb4"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios: sobrevalora la minimizacion, formato de hora, abrir conversaciones puede cambiar no leido; bajos: exportacion de contactos si documentada, metricas por grupo. Se ajusta el documento con la correccion de T-19",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T15:24:31-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T15:24:33-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T15:28:45-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T15:35:10-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-03",
+   "entrega": {
+    "fecha": "2026-10-25T15:28:45-05:00",
+    "huella": "54f372e741957cb4"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T15:35:10-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios: sobrevalora la minimizacion, formato de hora, abrir conversaciones puede cambiar no leido; bajos: exportacion de contactos si documentada, metricas por grupo. Se ajusta el documento con la correccion de T-19"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -7497,6 +7700,23 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261025-03",
+   "inicio": "2026-10-25T15:24:30-05:00",
+   "fin": "2026-10-25T16:12:51-05:00",
+   "estado": "cerrada",
+   "resultado": "finalizacion_completa",
+   "completadas": [
+    "T-20261025-20",
+    "T-20261025-19"
+   ],
+   "autorizacion": "Henry 2026-10-25, mensaje en la sesion: auditar hasta 30 conversaciones reales de Mi Futuro (autorizacion de Henry dentro de sus facultades, NO de Mi Futuro; U20 sin confirmar). Esta ronda solo prepara lo independiente sin datos reales: extraccion manual y minimizacion local. Referencia escrita por el agente, no prueba independiente",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -7623,6 +7843,29 @@
     "quien": "Henry",
     "evidencia": "Recepción confirmada personalmente por Henry"
    }
+  },
+  "R-20261025-03": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179296277173.23936.10511736675752316423@ticds.com>",
+   "huella_cuerpo": "1fcfe382f1ba7b453a404a3ee7b4688d1eca1485058611b5874ba0fd69d4b75c",
+   "historial": [
+    {
+     "fecha": "2026-10-25T16:12:51-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T16:12:54-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
   }
  }
 }
