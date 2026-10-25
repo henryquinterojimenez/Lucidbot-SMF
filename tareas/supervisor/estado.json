@@ -2760,13 +2760,29 @@
     "clientes/mi-futuro/auditorias/",
     "pruebas/datos-sinteticos/"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-24-auditoria-sintetica.md",
+    "pruebas/datos-sinteticos/supermercado-auditoria.json",
+    "28 conversaciones sintéticas (7 de control); 9 preguntas de auditoría con 4 planos; propuestas M1-M9 con prueba; tabla de evidencias para el bot real",
+    "pruebas ejecutadas al entregar: Ran 190 tests in 21.412s · OK",
+    "revisión entregada: huella 5d371301a9902ca1",
+    "corrección 1: operación y veredicto de permitir en cada paso; pruebas sintéticas locales (permitidas) y de simulador marcadas como bloqueadas; citas redactadas de verdad; tabla por conversación; X1-X4 con cuatro planos; M10 para H9; teléfonos y direcciones inequívocamente ficticios",
+    "pruebas ejecutadas al entregar: Ran 190 tests in 18.936s · OK",
+    "revisión entregada: huella 9afcbcf001cec146"
+   ],
    "estimacion_min": 40,
-   "estado": "lista",
-   "intentos": 0,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
-   "resultado": "",
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "9205df60d195",
+     "evidencias": "6e427b9a7f14",
+     "hallazgo": "alta: falta la operacion de politica por paso y no advierte que prueba_sandbox esta bloqueada para mi-futuro; medias: cita sup-021 sin redactar pese a afirmarlo, falta registro por conversacion, X1-X4 sin planos",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; metricas reproducibles desde la tabla; bajas: criterio de sentimiento en sup-025 y de frustracion en sup-019, redactar deforma importes",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -2776,6 +2792,478 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:30:36-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:35:54-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:40:14-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T19:40:14-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T19:44:10-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:47:04-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-05",
+   "entrega": {
+    "fecha": "2026-10-24T19:43:51-05:00",
+    "pruebas": "Ran 190 tests in 18.936s · OK",
+    "huella": "9afcbcf001cec146"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:40:14-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: falta la operacion de politica por paso y no advierte que prueba_sandbox esta bloqueada para mi-futuro; medias: cita sup-021 sin redactar pese a afirmarlo, falta registro por conversacion, X1-X4 sin planos"
+    },
+    {
+     "fecha": "2026-10-24T19:47:04-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; metricas reproducibles desde la tabla; bajas: criterio de sentimiento en sup-025 y de frustracion en sup-019, redactar deforma importes"
+    }
+   ]
+  },
+  "T-20261024-42": {
+   "id": "T-20261024-42",
+   "cliente": "comun",
+   "objetivo": "Aislar la prueba del CLI del estado real y dejar constancia del incidente H10",
+   "criterio": "test_cli_supervisor usa solo almacenamiento temporal y comprueba que el estado real no cambia (huella antes y despues); incidente H10 documentado sin borrar historial",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "pruebas/test_cli_supervisor.py"
+   ],
+   "evidencias": [
+    "pruebas/test_cli_supervisor.py: setUp/tearDown comparan la huella del estado real; supervisor.RAIZ también apunta al temporal",
+    "mutación (quitar el aislamiento) hace fallar la prueba; el estado real se restauró byte a byte tras ese ensayo",
+    "pruebas ejecutadas al entregar: Ran 190 tests in 18.507s · OK",
+    "revisión entregada: huella 7a07ed80356047b5",
+    "reentrega sin cambios en la prueba; la huella incluye ahora los datos sintéticos de T-41",
+    "evaluación anterior favorable (sin altas)",
+    "pruebas ejecutadas al entregar: Ran 190 tests in 18.915s · OK",
+    "revisión entregada: huella 4293b4c01ece7e55"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "f367381e86c1",
+     "evidencias": "4ff8a57e789d",
+     "hallazgo": "veredicto favorable, pero la huella cambio despues de la entrega por pruebas/datos-sinteticos/supermercado-auditoria.json de T-41 (conjunto probado); hay que volver a entregar",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada tras reentrega; misma prueba, huella coincidente; media: ensayo de mutacion sobre el estado real; baja: linea supervisor.RAIZ sin efecto",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:30:26-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:31:22-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:31:56-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:37:31-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T19:37:32-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T19:37:52-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:39:13-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-05",
+   "entrega": {
+    "fecha": "2026-10-24T19:37:33-05:00",
+    "pruebas": "Ran 190 tests in 18.915s · OK",
+    "huella": "4293b4c01ece7e55"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:37:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "veredicto favorable, pero la huella cambio despues de la entrega por pruebas/datos-sinteticos/supermercado-auditoria.json de T-41 (conjunto probado); hay que volver a entregar"
+    },
+    {
+     "fecha": "2026-10-24T19:39:13-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada tras reentrega; misma prueba, huella coincidente; media: ensayo de mutacion sobre el estado real; baja: linea supervisor.RAIZ sin efecto"
+    }
+   ]
+  },
+  "T-20261024-43": {
+   "id": "T-20261024-43",
+   "cliente": "comun",
+   "objetivo": "Completar en fuentes.md las referencias de los videos ss3yKhsmuqM y 82yhOAu6eNQ",
+   "criterio": "fuentes.md con las dos referencias, su estado de conocimiento y enlace a sus fichas; cobertura coherente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/fuentes.md"
+   ],
+   "evidencias": [
+    "fuentes.md: índice V con V-01 y V-02, cobertura 112 (R1-08 pasa a Parcialmente revisada), filas de URL con enlace a las fichas",
+    "revisión entregada: huella 0c51ca8ffc4917eb"
+   ],
+   "estimacion_min": 8,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; sumas correctas; bajas: V-01/V-02 solo en fuentes, R1-08 con dos estados, redaccion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:30:27-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:32:06-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:32:31-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:37:18-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-05",
+   "entrega": {
+    "fecha": "2026-10-24T19:32:31-05:00",
+    "huella": "0c51ca8ffc4917eb"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:37:18-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; sumas correctas; bajas: V-01/V-02 solo en fuentes, R1-08 con dos estados, redaccion"
+    }
+   ]
+  },
+  "T-20261024-44": {
+   "id": "T-20261024-44",
+   "cliente": "comun",
+   "objetivo": "Aclaracion legible de H9 enlazada al registro original",
+   "criterio": "texto legible de H9 junto al borrador del aviso, enlazado a decisiones.H9 de estado.json, sin modificar la decision ni enviar el aviso",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/propuestas/aviso-lucidbot-clave.md"
+   ],
+   "evidencias": [
+    "aviso-lucidbot-clave.md: sección «Registro de la decisión H9 (versión legible)» enlazada a decisiones.H9; original sin cambios; aviso no enviado",
+    "revisión entregada: huella c0094278ea4f41ea"
+   ],
+   "estimacion_min": 8,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; transcripcion fiel; H9 original intacta",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:30:29-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:32:40-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:32:53-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:37:19-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-05",
+   "entrega": {
+    "fecha": "2026-10-24T19:32:53-05:00",
+    "huella": "c0094278ea4f41ea"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:37:19-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; transcripcion fiel; H9 original intacta"
+    }
+   ]
+  },
+  "T-20261024-45": {
+   "id": "T-20261024-45",
+   "cliente": "comun",
+   "objetivo": "Registrar la ronda 5 y quitar la linea sin efecto de la prueba del CLI",
+   "criterio": "docs/estado.md y tareas/registro.md coherentes con la cola (H10 retirada con incidente trazado, auditoria sintetica, fuentes, H9 legible); linea supervisor.RAIZ sin efecto retirada de la prueba con la evidencia corregida; validador valido",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion y prueba",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/estado.md",
+    "tareas/registro.md",
+    "pruebas/test_cli_supervisor.py"
+   ],
+   "evidencias": [
+    "docs/estado.md y tareas/registro.md: ronda 5, H10 retirada con historial, auditoría sintética",
+    "pruebas/test_cli_supervisor.py: quitada la línea supervisor.RAIZ sin efecto",
+    "pruebas ejecutadas al entregar: Ran 190 tests in 18.643s · OK",
+    "revisión entregada: huella 6791ab2a19f60e97"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; bajas: evidencia de T-42 sobre supervisor.RAIZ corregida solo aqui, estado.md sin V-01/V-02",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:40:44-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:40:45-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:44:31-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:46:26-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-05",
+   "entrega": {
+    "fecha": "2026-10-24T19:44:11-05:00",
+    "pruebas": "Ran 190 tests in 18.643s · OK",
+    "huella": "6791ab2a19f60e97"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:46:26-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; bajas: evidencia de T-42 sobre supervisor.RAIZ corregida solo aqui, estado.md sin V-01/V-02"
+    }
+   ]
+  },
+  "T-20261024-46": {
+   "id": "T-20261024-46",
+   "cliente": "comun",
+   "objetivo": "Evitar que redactar confunda importes con separador de miles con telefonos",
+   "criterio": "importes como $100.000 o 120.000 COP se conservan; telefonos siguen redactados; pruebas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/redaccion.py",
+    "pruebas/test_contenido_y_redaccion.py"
+   ],
+   "evidencias": [
+    "redaccion.py: _IMPORTE (grupos exactos de tres con punto y decimales opcionales) no se toma por teléfono",
+    "pruebas: importes conservados y teléfonos (incluido 300.123.4567) redactados",
+    "pruebas ejecutadas al entregar: Ran 191 tests in 17.987s · OK",
+    "revisión entregada: huella 4c07ab693ffdf94a",
+    "corrección 1: la exención de importes exige contexto de moneda ($ delante, o COP o pesos detrás, con decimales opcionales); sin moneda se redacta (cédulas y teléfonos con puntos)",
+    "pruebas: cédulas, móviles de 9 dígitos, indicativo sin + y el importe sin moneda se redactan; importes con moneda se conservan",
+    "pruebas ejecutadas al entregar: Ran 191 tests in 26.873s · OK",
+    "revisión entregada: huella 1ec56a5bbf46789a"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "ae4891e118d4",
+     "evidencias": "81954f83c2bc",
+     "hallazgo": "alta: la exencion de importes deja pasar cedulas y telefonos de 9 digitos con puntos; faltan pruebas negativas",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; riesgo residual aceptado: moneda falsa pegada al numero; falso positivo seguro con numeros contiguos",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:47:05-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:47:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:48:28-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:50:31-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T19:50:32-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T19:52:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:53:25-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-05",
+   "entrega": {
+    "fecha": "2026-10-24T19:51:41-05:00",
+    "pruebas": "Ran 191 tests in 26.873s · OK",
+    "huella": "1ec56a5bbf46789a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:50:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: la exencion de importes deja pasar cedulas y telefonos de 9 digitos con puntos; faltan pruebas negativas"
+    },
+    {
+     "fecha": "2026-10-24T19:53:25-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; riesgo residual aceptado: moneda falsa pegada al numero; falso positivo seguro con numeros contiguos"
     }
    ]
   }
@@ -2964,9 +3452,9 @@
     "retirar"
    ],
    "tareas": [],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null,
+   "estado": "respondida",
+   "respuesta": "retirar",
+   "fecha_respuesta": "2026-10-24T19:30:26-05:00",
    "historial": [
     {
      "fecha": "2026-10-24T19:14:41-05:00",
@@ -3088,6 +3576,27 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261024-05",
+   "inicio": "2026-10-24T19:30:25-05:00",
+   "fin": "2026-10-24T19:53:26-05:00",
+   "estado": "cerrada",
+   "resultado": "finalizacion_completa",
+   "completadas": [
+    "T-20261024-43",
+    "T-20261024-44",
+    "T-20261024-42",
+    "T-20261024-45",
+    "T-20261024-41",
+    "T-20261024-46"
+   ],
+   "autorizacion": "Henry: «Continúa con la primera auditoría sintética de Mi Futuro, T-20261024-41» (2026-10-24); ronda abierta antes de planificar",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -3110,6 +3619,12 @@
    "id_mensaje": null
   },
   "R-20261024-04": {
+   "estado": "no_configurado",
+   "intentos": 0,
+   "errores": [],
+   "id_mensaje": null
+  },
+  "R-20261024-05": {
    "estado": "no_configurado",
    "intentos": 0,
    "errores": [],

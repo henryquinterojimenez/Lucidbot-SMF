@@ -20,7 +20,7 @@
 | Catálogo de herramientas externas (ADR 0014) e inventario | `conocimiento/herramientas-externas/`. Instalada: Watch (H3, solo subtítulos, carpeta aparte). Ninguna figura como «aprobada» en el catálogo: esa marca la pone Henry |
 
 ## Qué NO está operativo
-- **Pendiente de Henry**: aplicar H8 y la parte A de H5 en `settings.json` con la guía única `docs/propuestas/guia-manual-h8-h5a.md`; retirar el artefacto H10; confirmar la parte B de H5 (cambios globales) y enviar el aviso a LucidBot (H9, borrador en `docs/propuestas/aviso-lucidbot-clave.md`).
+- **Pendiente de Henry**: aplicar H8 y la parte A de H5 en `settings.json` con la guía única `docs/propuestas/guia-manual-h8-h5a.md`; confirmar la parte B de H5 (cambios globales) y enviar el aviso a LucidBot (H9, borrador en `docs/propuestas/aviso-lucidbot-clave.md`).
 - **Barrera técnica para Gmail, Drive y Sheets**: preparada y no aplicada (H8). Hoy solo la impide una instrucción.
 - **Actualizaciones automáticas** de plugins de usuario (incluidos los desactivados): siguen activas. Los cambios posibles están en `conocimiento/herramientas-externas/actualizaciones.md` y los aplica la persona (H5).
 - **Aviso por correo del resumen de ronda**: sin destinatario ni mecanismo autorizado (H2). El resumen queda en local.
@@ -47,8 +47,10 @@ Nuevos requisitos R1-R13 con su cobertura en `tareas/registro.md`; entrevista en
 Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instalado el 2026-10-24** por H3 en `estudio-videos/`, fuera del repositorio. Usa solo subtítulos, sin claves de terceros, y no está registrado como plugin. Se probó con 3 videos públicos: dos con la transcripción completa y el curso hasta 60:47 de 62:10, porque después no hay subtítulos. Hay síntesis en `conocimiento/lucidbot/videos/sintesis-2026-10-24.md`, con resultado de análisis de transcripción y sin análisis visual (`conocimiento/herramientas-externas/claude-video/instalacion-2026-10-24.md`, `conocimiento/lucidbot/videos/`).
 
 ## Siguiente paso
+**Primera auditoría sintética de Mi Futuro** (R-20261024-05): `clientes/mi-futuro/auditorias/2026-10-24-auditoria-sintetica.md`, sobre 28 conversaciones sintéticas (`pruebas/datos-sinteticos/supermercado-auditoria.json`). Es una **demostración**, no un diagnóstico del bot real. Incluye la lista de evidencias necesarias del bot real para confirmar o descartar cada hipótesis.
+
 **Hacia la primera auditoría (Mi Futuro)**: la lista de comprobaciones de solo lectura derivada de los videos ya está en `clientes/mi-futuro/propuestas/2026-10-24-aplicacion-videos.md`. Para ejecutarla falta el acceso (U1-U4) y, para usar conversaciones reales, la autorización de tratamiento de datos (U20). Mientras tanto se puede preparar la auditoría con datos sintéticos.
 
-Al terminar cada ronda, el supervisor presenta las decisiones humanas pendientes (al cierre de R-20261024-04 siguen abiertas H2, H7, H8 y el artefacto H10; se ven en `tareas/supervisor/rondas/`). Las tareas locales siguientes se planifican en la próxima ronda, que empieza cuando Henry escribe «continúa». Para trabajar con datos reales de Mi Futuro sigue siendo necesario:
+Al terminar cada ronda, el supervisor presenta las decisiones humanas pendientes (siguen abiertas H2, H7 y H8; H10 se retiró el 2026-10-24 con autorización de Henry y conserva su historial; se ven en `tareas/supervisor/rondas/`). Las tareas locales siguientes se planifican en la próxima ronda, que empieza cuando Henry escribe «continúa». Para trabajar con datos reales de Mi Futuro sigue siendo necesario:
 1. El usuario o el cliente entrega **U1-U4** de `tareas/registro.md` (token de solo lectura como variable de entorno, autorización de lectura, lista de bots, vía para obtener conversaciones).
 2. Con eso: `/registrar-bot` → `/inspeccionar-capacidades mi-futuro` (solo GET) → resolver P3 (¿se lee el prompt?) → instantánea propia → primera auditoría y línea base.

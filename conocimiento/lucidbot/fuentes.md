@@ -8,17 +8,20 @@ Consulta: 2026-10-23; ampliado el 2026-10-24 (tienda, herramientas y variantes d
 | R2 | `sintesis-flujos-integraciones-ia.md` | Colecciones Flujos, Integraciones, OpenAI, Cursos complementarios | 64 |
 | S | `api-swagger.md` + `especificaciones/` + `swagger-variantes.md` | Swagger de plataforma y de herramientas, y variantes de marca blanca (S-06 a S-10) | 10 |
 | T | `tienda-y-herramientas.md` | Tienda de plantillas (`panel.lucidbot.co/store`) y `herramientas.lucidbot.co` | 9 |
+| V | `videos/` (fichas, inventario y síntesis) | Videos del canal analizados con Watch, solo transcripción: V-01 ss3yKhsmuqM y V-02 82yhOAu6eNQ (el curso PuAodKZy2Vk es R1-08) | 2 |
 
 ## Cobertura real
 
-| Estado | R1 | R2 | S | T | Total |
-|---|---|---|---|---|---|
-| Leída | 13 | 41 | 9 | 3 | **66** |
-| Parcialmente revisada | 7 | 2 | 0 | 2 | **11** |
-| Localizada | 6 | 20 | 1 | 1 | **28** |
-| Pendiente de acceso | 1 | 1 | 0 | 3 | **5** |
-| Capacidad comprobada | 0 | 0 | 0 | 0 | **0** |
-| **Total** | 27 | 64 | 10 | 9 | **110** |
+| Estado | R1 | R2 | S | T | V | Total |
+|---|---|---|---|---|---|---|
+| Leída | 13 | 41 | 9 | 3 | 0 | **66** |
+| Parcialmente revisada | 8 | 2 | 0 | 2 | 2 | **14** |
+| Localizada | 5 | 20 | 1 | 1 | 0 | **27** |
+| Pendiente de acceso | 1 | 1 | 0 | 3 | 0 | **5** |
+| Capacidad comprobada | 0 | 0 | 0 | 0 | 0 | **0** |
+| **Total** | 27 | 64 | 10 | 9 | 2 | **112** |
+
+R1: R1-08 (el curso PuAodKZy2Vk) pasa de Localizada a Parcialmente revisada el 2026-10-24, con transcripción hasta 60:47 y sin imagen. La tabla de `sintesis-plataforma-api-crm.md` conserva su estado original de 2026-10-23. V: los dos videos son «Parcialmente revisada» porque falta la imagen; uno tiene la transcripción completa en español y el otro también, tras descartar una pista en árabe.
 
 S: S-05 pasa de Localizada a Leída a través de S-06 a S-09; S-10 (documentación de Chatrace citada en S-08) queda Localizada.
 
@@ -47,6 +50,8 @@ S: S-05 pasa de Localizada a Leída a través de S-06 a S-09; S-10 (documentaci�
 | …/articles/10847173-dominando-el-crm-de-lucidbot-al-100 | Parcialmente revisada (videos sin transcripción) | R1-05 |
 | …/collections/11974329-cursos-complentarios | Parcialmente revisada (casi todo video) | R2 |
 | https://www.youtube.com/@LucidBot-qg3gd | Pendiente de acceso (404) | R1-06 |
+| https://www.youtube.com/watch?v=ss3yKhsmuqM («Cómo configurar Lucid Bot para eCommerce en 2026», publicado 2026-03-30) | Parcialmente revisada: análisis de transcripción completo, sin análisis visual (`videos/fichas/2026-10-24-ss3yKhsmuqM.md`) | V-01 |
+| https://www.youtube.com/watch?v=82yhOAu6eNQ («Llegó Lucid Voice renovado», publicado 2026-08-26) | Parcialmente revisada: análisis de transcripción completo con subtítulos en español; la pista árabe se descartó; sin análisis visual (`videos/fichas/2026-10-24-82yhOAu6eNQ.md`) | V-02 |
 | https://www.youtube.com/watch?v=PuAodKZy2Vk | Parcialmente revisada: análisis de transcripción completo hasta 60:47 (después no hay subtítulos), sin análisis visual (`videos/fichas/2026-10-24-PuAodKZy2Vk.md`) | R1-08 |
 | https://www.skool.com/lucidbot/about | Parcialmente revisada (solo parte pública) | R1-09 |
 | https://panel.lucidbot.co/store/ | Parcialmente revisada (el catálogo se carga con un POST que no se ejecutó) | T-01, T-02 |

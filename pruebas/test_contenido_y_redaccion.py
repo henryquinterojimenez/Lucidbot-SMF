@@ -83,6 +83,16 @@ class TestRedaccion(unittest.TestCase):
                       "qwkdjf-zmxncb-poiuyt-lkjhgf-mnbvcx"):
             self.assertIn("[SECRETO]", redactar(texto), texto)
 
+    def test_importes_no_son_telefonos(self):
+        for texto in ("Pedidos superiores a $100.000 tienen domicilio gratis", "Total 1.250.000,50 COP",
+                      "Bulto de 50 kg a $ 120.000", "Son 85.000 pesos"):
+            self.assertEqual(redactar(texto), texto)
+        # Sin contexto de moneda se redacta: cédulas y teléfonos también se escriben en grupos de tres.
+        for texto in ("Llama al 300.123.4567", "tel 300 123 4567", "+57 300 123 4567", "3001234567",
+                      "C.C. 1.020.345.678", "CC 79.456.123", "45.678.901", "Llama al 612.345.678",
+                      "Cel 987.654.321", "573.001.234.567", "Bulto de 50 kg a 120.000"):
+            self.assertIn("[TEL…", redactar(texto), texto)
+
     def test_texto_normal_intacto(self):
         texto = "Pedido de 10 bultos de azúcar para el 2026"
         self.assertEqual(redactar(texto), texto)

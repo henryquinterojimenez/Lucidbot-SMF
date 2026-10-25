@@ -10,6 +10,14 @@ from pathlib import Path
 # Servidor y herramienta: palabras solo de letras separadas por un guion bajo (sin dígitos ni «__» internos),
 # para que un token aleatorio con prefijo «mcp__» no pase por nombre de herramienta.
 _HERRAMIENTA_MCP = re.compile(r"mcp__[A-Za-z]{1,20}(?:_[A-Za-z]{1,20}){0,5}(?:__[a-z]{1,20}(?:_[a-z]{1,20}){0,8})?")
+_IMPORTE = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?")
+
+
+def _es_importe(m: re.Match) -> bool:
+    if not _IMPORTE.fullmatch(m.group(1)):
+        return False
+    antes, despues = m.string[:m.start()], m.string[m.end():]
+    return bool(re.search(r"\$\s?$", antes) or re.match(r"(?:,\d{1,2})?\s?(COP|pesos)\b", despues, re.I))
 _PARTE_PALABRA = re.compile(r"[a-z]{1,20}")
 _PARTE_NUMERO = re.compile(r"\d{1,8}")
 
@@ -73,9 +81,11 @@ _PATRONES = [
     # Correos
     (re.compile(r"\b([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b"), r"\1***@\2"),
     # Teléfonos (≥ 7 dígitos con separadores opcionales y prefijo +); conserva los 2 últimos.
-    # No son teléfonos: fechas ISO (AAAA-MM-DD) ni ids de tarea (T-AAAAMMDD-NN).
+    # No son teléfonos: fechas ISO (AAAA-MM-DD), ids de tarea (T-AAAAMMDD-NN) ni importes con
+    # separador de miles CON contexto de moneda ($100.000 · 1.250.000,50 COP). Sin moneda, un número
+    # en grupos de tres se sigue redactando: puede ser una cédula (C.C. 1.020.345.678) o un teléfono.
     (re.compile(r"(?<![\w])(?<!T-)(?!\d{4}-\d{2}-\d{2}(?!\d))(\+?\d[\d\s\-().]{5,}\d)(?![\w])"),
-     lambda m: "[TEL…" + re.sub(r"\D", "", m.group(1))[-2:] + "]"),
+     lambda m: m.group(0) if _es_importe(m) else "[TEL…" + re.sub(r"\D", "", m.group(1))[-2:] + "]"),
 ]
 
 

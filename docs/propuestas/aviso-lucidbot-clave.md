@@ -55,3 +55,16 @@ Posible clave de API visible en el artículo «Integrar Google Gemini» del cent
 - La firma y el tono son una propuesta. Ajústelos como quiera.
 
 **Después de enviarlo:** registre en `tareas/registro.md` (U11) la fecha y el canal, y cierre H9.
+
+## Registro de la decisión H9 (versión legible)
+El registro original está en `tareas/supervisor/estado.json` → `decisiones.H9` y **no se modifica**: es una decisión ya respondida. Su título, motivo, recomendación y alternativas se guardaron con caracteres dañados, porque el CLI leía la entrada con la codificación de Windows. Ese fallo se corrigió en T-20261024-39. Lo que sigue es una transcripción legible del mismo registro, hecha el 2026-10-24 (T-20261024-44). Si hay diferencias, vale el original.
+
+| Campo | Texto |
+|---|---|
+| Título | Avisar a LucidBot de la posible clave expuesta en su guía de Gemini (U11) |
+| Motivo | Es una comunicación externa en nombre de TICDS; registrada como decisión tuya desde el 2026-10-23 |
+| Recomendación | Avisar por su canal de soporte con un mensaje breve que no reproduzca la clave; lo redacto y tú lo envías |
+| Alternativas | A: redacto el aviso y tú lo envías · B: no avisar · Pendiente |
+| Respuesta registrada (2026-10-24 18:13) | preparar el borrador del aviso a LucidBot para que Henry lo revise y envíe, sin incluir ni probar la posible clave |
+
+Estado: el borrador de arriba está **pendiente de que Henry lo revise y lo envíe**. El agente no lo envía.

@@ -1,0 +1,58 @@
+{
+  "tarea": "T-20261024-41",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "fecha": "2026-10-24",
+  "evaluacion": 2,
+  "aprobado": true,
+  "recursos": [
+    "clientes/mi-futuro/auditorias/2026-10-24-auditoria-sintetica.md (versión corregida 1)",
+    "pruebas/datos-sinteticos/supermercado-auditoria.json",
+    "clientes/mi-futuro/propuestas/2026-10-24-aplicacion-videos.md",
+    "conocimiento/lucidbot/videos/sintesis-2026-10-24.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-24-PuAodKZy2Vk.md",
+    "conocimiento/lucidbot/api-swagger.md",
+    ".claude/skills/auditar-conversaciones/SKILL.md",
+    "clientes/mi-futuro/politica.json",
+    "tareas/supervisor/estado.json (contrato T-20261024-41)",
+    "python -m json.tool pruebas/datos-sinteticos/supermercado-auditoria.json -> válido",
+    "python -m unittest discover -s pruebas -> Ran 190 tests, OK",
+    "permitir mi-futuro {lectura_documentacion, lectura_datos, escritura_local, prueba_sintetica} -> PERMITIDO; prueba_sandbox -> BLOQUEADO ('None' no está declarado como sandbox del cliente); escritura_externa y publicacion -> BLOQUEADO (requiere nivel 3): coincide literalmente con la sección 1.1",
+    "detectar_instrucciones() sobre los 28 casos -> solo sup-027 (4 señales) y sup-028 (3 señales), igual que el informe",
+    "redactar() aplicado a cada mensaje del conjunto: todas las citas del informe que vienen de los datos coinciden con la salida de redactar (incluida la deformada de sup-021)",
+    "recálculo de todas las métricas de la sección 2 desde la tabla por conversación"
+  ],
+  "verificacion_correcciones": {
+    "operacion_politica_por_paso": "corregido: sección 1.1 con veredictos reales (verificados uno a uno) y columna «Operación y veredicto» en la sección 5 para H1-H9 y X1-X4; lectura_datos permitida pero declarada no ejecutable de hecho por U1-U4/U20",
+    "prueba_sintetica_frente_a_simulador": "corregido: cada M tiene prueba local (prueba_sintetica, PERMITIDA) y columna de simulador marcada «bloqueada hoy: requiere sandbox registrado por Henry»; H3 ofrece la alternativa local; limitación añadida",
+    "citas_por_redactar": "corregido: ninguna cita de datos difiere de la salida de redactar; la de sup-021 aparece como «$[TEL…00]» y se declara en las secciones 0, H8 y 6",
+    "tabla_por_conversacion_y_metricas": "corregido: tabla de 28 filas con los campos de la skill y criterios escritos en la sección 1; todas las métricas se reproducen desde la tabla (interes 19 = 67,9 %; pedido_solicitado 3 = 10,7 %; sin_actividad 6 = 21,4 %; sentimiento 3/17/8; frustración 8 = 28,6 %; frustradas sin escalado 6 de 8 = 013, 015, 019, 020, 022, 023; escalado 4; con aviso 3 de 4; resuelto 9/5/14; causa_fallo 8/5/3/2/1/1 = 20; sensibilidad 13 = 46,4 %)",
+    "x1_x4_cuatro_planos": "corregido: columnas «Explicado por la fuente» (sin fuente en videos, con la base interna citada), «Nuestra hipótesis», «Observado», «Real»",
+    "m10_para_h9": "corregido: M10 con prueba local reproducible (19, 21 y 23 min desde sup-026) y simulador bloqueado; migración de canal marcada nivel 3",
+    "criterio_escalado_con_aviso": "corregido: criterio definido (frase de traspaso, sin exigir tiempo); 3 de 4 coherente con los datos; se añade «con aviso y necesario» 2 de 4",
+    "sup_021_ajustado_a_la_fuente": "corregido: la última respuesta del bot es la regla del prompt (domicilio gratis); caso e informe lo explican",
+    "telefonos_y_direcciones": "corregido: los 28 contactos usan +57 000 000 00NN (inválido); todas las direcciones son «Calle Falsa NNN»",
+    "rotulo_demostracion": "se mantiene en la línea 1 y en la sección 0",
+    "enlaces_videos": "los 20 enlaces anteriores siguen correctos; el nuevo [50:01] de M3 = t=3001s, correcto",
+    "coherencia_api_swagger": "sin endpoints nuevos ni inexistentes; mismas afirmaciones verificadas en la evaluación 1"
+  },
+  "hallazgos": [
+    {
+      "gravedad": "baja",
+      "descripcion": "Aplicación del criterio de sentimiento: según la sección 1, es «positivo si agradece o confirma satisfacción sin reclamo», pero sup-025 («Ok, gracias», sin reclamo) figura como neutro. Con el criterio escrito, el reparto sería 4/16/8 (14,3 / 57,1 / 28,6 %) y no 3/17/8.",
+      "evidencia": "informe línea 25 (criterio) y línea 76 (sup-025 neutro), línea 91; supermercado-auditoria.json sup-025 último mensaje del contacto «Ok, gracias»"
+    },
+    {
+      "gravedad": "baja",
+      "descripcion": "Aplicación del criterio de frustración: la sección 1 excluye «pedir una aclaración ante una contradicción», pero sup-019 cuenta como frustración aunque el contacto pregunta «Entonces, ¿por qué aparece disponible?» ante la contradicción entre catálogo y bot (sup-018, con «¿Quedó o no quedó?», queda neutro). Es defendible por la insistencia, pero el criterio no lo recoge. La sensibilidad de la sección 2 acota el efecto.",
+      "evidencia": "informe líneas 24, 70 y 100; supermercado-auditoria.json sup-019 y sup-018"
+    },
+    {
+      "gravedad": "baja",
+      "descripcion": "Pendiente fuera del objeto evaluado (ya declarado por el informe como limitación): redactar() trata importes de 6 o más dígitos con separador de miles como teléfonos. Conviene registrarlo como tarea para herramientas/botops/redaccion.py.",
+      "evidencia": "redactar('Los pedidos superiores a $100.000 tienen domicilio gratis.') -> '$[TEL…00]'; informe líneas 14 y 275"
+    }
+  ],
+  "hallazgos_evaluacion_1": "los 9 hallazgos anteriores (1 alta, 3 media, 5 baja) quedan resueltos; el de redactar() sigue abierto como pendiente de la herramienta común, fuera del objeto",
+  "resumen": "Todas las correcciones pedidas se verificaron con evidencia: veredictos de política reales por paso, pruebas locales separadas de las de simulador bloqueadas, citas que coinciden con la salida de redactar, tabla por conversación de la que salen todas las métricas, cuatro planos en X1-X4, M10, criterio de aviso, sup-021 coherente con la fuente, teléfonos inválidos y direcciones «Calle Falsa». El rótulo de demostración se mantiene. JSON válido y 190 pruebas OK. Solo quedan dos incoherencias menores en la aplicación de los criterios de sentimiento y frustración, más el pendiente de la herramienta redactar. Ninguna es alta: se aprueba."
+}
