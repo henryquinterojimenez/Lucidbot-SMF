@@ -5,6 +5,7 @@
 - `conocimiento/herramientas-externas/n8n/inventario-2026-10-24.md`: en este equipo no hay ni skills ni MCP de n8n.
 - `n8n-mcp/ficha-2026-10-24.md` y `n8n-skills/ficha-2026-10-24.md`.
 - ADR 0009 (secretos), ADR 0010 (tres entornos), ADR 0014 (herramientas externas).
+- **Versión y runtime: `docs/propuestas/n8n-mcp-runtime.md` (R-07) prevalece** sobre lo que aquí dice «2.99.0 o 2.96.2» y «actualizar Node»: propone 2.94.0 (2.94.3 desde el 2026-10-26) con un Node portable 24.22.1 que no cambia el global.
 - E4: el n8n de TICDS está en un VPS, tiene automatizaciones de producción y no hay instalación de pruebas.
 
 La referencia `docs/nuevos/prompt-conectar-proyecto-a-n8n.md` propone una variable distinta por proyecto. **Se conserva esa idea, pero no es aislamiento de seguridad**: evita que un proyecto use por error la instancia de otro, nada más. Cualquier proceso del usuario puede leer cualquier variable. Esta propuesta corrige lo demás:
@@ -15,7 +16,7 @@ La referencia `docs/nuevos/prompt-conectar-proyecto-a-n8n.md` propone una variab
 
 ## Etapa 1 — sin instancia (lo único que se propone habilitar ahora)
 **Objetivo**: diseñar workflows, consultar la documentación de nodos y validar JSON sintético. Sin URL ni API key.
-- **n8n-mcp** en modo A, «solo documentación y validación», **lanzado siempre por el lanzador propio** (ficha §0). El paquete ejecuta `dotenv` sobre el directorio de trabajo, y Claude Code arranca los servidores de `.mcp.json` en la raíz del proyecto, donde está el archivo de variables de BotOps. Por eso el lanzador ya es necesario en la etapa 1: fija una carpeta vacía como directorio de trabajo y entrega un entorno mínimo. La versión se fija al instalar, con al menos 7 días sin avisos nuevos: 2.99.0 si los cumple, si no 2.96.2. Detalle en la ficha:
+- **n8n-mcp** en modo A, «solo documentación y validación», **lanzado siempre por el lanzador propio** (ficha §0). El paquete ejecuta `dotenv` sobre el directorio de trabajo, y Claude Code arranca los servidores de `.mcp.json` en la raíz del proyecto, donde está el archivo de variables de BotOps. Por eso el lanzador ya es necesario en la etapa 1: fija una carpeta vacía como directorio de trabajo y entrega un entorno mínimo. La versión se fija al instalar, con al menos 7 días sin avisos nuevos: 2.99.0 si los cumple, si no 2.96.2 (superado: ver `n8n-mcp-runtime.md`). Detalle en la ficha:
   - instalación fijada con lockfile, fuera del repositorio;
   - `N8N_MCP_TELEMETRY_DISABLED=true` y `N8N_MCP_VERSION_CHECK_DISABLED=true`;
   - `N8N_API_URL`, `N8N_API_KEY` y `N8N_MCP_ACCESS_TOKEN` **definidas y vacías**, porque el paquete ejecuta `dotenv` sobre el directorio de trabajo;
@@ -23,7 +24,7 @@ La referencia `docs/nuevos/prompt-conectar-proyecto-a-n8n.md` propone una variab
   - se arranca desde una carpeta sin archivo de variables;
   - configuración solo de este proyecto.
   
-  Antes hay que actualizar Node, porque 24.15 no cumple el mínimo de 2.96.2 y versiones posteriores.
+  Antes hay que actualizar Node, porque 24.15 no cumple el mínimo de 2.96.2 y versiones posteriores (superado: Node portable, sin tocar el global).
 - **n8n-skills 1.37.1** (commit `e037563e…`): copiar solo las 6 skills mínimas con `LICENSE` y `NOTICES` a `.claude/skills/` de este proyecto. No se instala el plugin de usuario ni sus hooks:
   - la router se inyecta en todas las sesiones y compite con ADR 0013;
   - los hooks de antes y después de `get_node` y `validate_workflow` sí se dispararían con el MCP del modo A. Solo añaden recordatorios, pero son más texto de un tercero en el contexto. Se prescinde de ellos.
@@ -87,8 +88,8 @@ Solo cuando exista la instancia de pruebas aislada (P22, `conectores/n8n/propues
 | Workflow ejecutado en pruebas | Ejecución en la instancia de pruebas con datos sintéticos y evidencia guardada |
 
 ## Qué necesita aprobación (ADR 0014)
-1. **Etapa 1**: instalar n8n-mcp fijado (2.99.0 o 2.96.2, según el periodo de espera) en modo A con el lanzador propio, y copiar 6 skills de n8n-skills 1.37.1 a este proyecto. Además:
-   - actualizar Node a ≥ 24.22.1, que es un cambio del sistema;
+1. **Etapa 1**: instalar n8n-mcp fijado (versión según `n8n-mcp-runtime.md`) en modo A con el lanzador propio, y copiar 6 skills de n8n-skills 1.37.1 a este proyecto. Además:
+   - Node 24.22.1 portable fuera del repositorio (antes: actualizar el Node global; superado);
    - opcionalmente, poner `enabled: false` en `~/.n8n-mcp/telemetry.json`. Es un **cambio global del usuario**: afecta a cualquier otro uso de n8n-mcp en este equipo y se aprueba aparte. La variable del lanzador basta para BotOps.
    
    **No se cambia ningún otro proyecto** ni se crean variables globales.

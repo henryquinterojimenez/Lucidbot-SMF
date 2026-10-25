@@ -21,20 +21,34 @@ Alternativa: el mismo bloque en `.claude/settings.local.json`, que solo se aplic
 
 **Comprobación**: la de la guía única. Primero la simulada y después la de carga en una sesión nueva.
 
-## Parte B — Cambios globales (afectan a todos tus proyectos; se presentan por separado y **no se aplican sin tu confirmación**)
-| # | Cambio | Cómo | Efecto global | Versiones |
-|---|---|---|---|---|
-| B1 | Desactivar la actualización automática de `claude-plugins-official` | `/plugin` → Marketplaces → `claude-plugins-official` → **Disable auto-update** (lo haces tú en una sesión) | Dejan de actualizarse solos superpowers 7.0.0 y los plugins desactivados de ese marketplace (code-review, context7, github, frontend-design, skill-creator, security-guidance, code-simplifier) **en todos los proyectos**. Las actualizaciones pasan a ser manuales (`claude plugin update <plugin>@<marketplace>`) | Se conservan |
-| B2 | Lo mismo para `anthropic-agent-skills` (example-skills) | Igual que B1 | Ídem | Se conservan |
-| B3 | Lo mismo para `ui-ux-pro-max-skill` | Igual que B1 | Ídem | Se conservan |
-| B4 | gstack: sin consultas de versión ni actualización | Crear a mano `~/.gstack/config.yaml` con `update_check: false`, `auto_upgrade: false` y `telemetry: off`, sin ejecutar `gstack-config` | Las skills de gstack dejan de consultar GitHub en todos los proyectos | Se conservan (v1.61.0.0) |
+## Parte B (H5-B) — Cambios globales: **no aprobados**; detalle exacto para decidir
+**Estado (R-07)**: Henry no aprobó H5-B y pidió los nombres exactos. H5-A está autorizado y pendiente de aplicación manual (guía única); no se vuelve a pedir. Nada de esta parte está aplicado.
 
-Después de B1 a B3, la comprobación es esta: `~/.claude/plugins/known_marketplaces.json` **y** `extraKnownMarketplaces` de `~/.claude/settings.json` deben mostrar `"autoUpdate": false` (en `extraKnownMarketplaces` solo aparecen hoy `anthropic-agent-skills` y `ui-ux-pro-max-skill`; `claude-plugins-official` se comprueba en `known_marketplaces.json`), porque según la documentación de carga manda primero la clave del archivo de settings, donde hoy hay `true` en dos de ellos. Tras unos días de uso, `lastUpdated` de `installed_plugins.json` no debe haber cambiado.
+Datos leídos el 2026-10-24 (solo lectura) de `~/.claude/plugins/installed_plugins.json`, `~/.claude/plugins/known_marketplaces.json` y `~/.claude/settings.json`. Todos los plugins están instalados con scope **user**, sin `projectPath`.
+
+| Plugin | Marketplace exacto (`plugin@marketplace`) | Repositorio del marketplace | Versión | ¿Activado? | `autoUpdate` hoy |
+|---|---|---|---|---|---|
+| superpowers | `superpowers@claude-plugins-official` | `anthropics/claude-plugins-official` | 7.0.0 | sí | sin clave → por defecto **activada** (marketplace oficial) |
+| superpowers (copia) | `superpowers@superpowers-marketplace` | `obra/superpowers-marketplace` | 6.2.0 | no (no figura en `enabledPlugins`) | sin clave → por defecto desactivada (tercero) |
+| example-skills | `example-skills@anthropic-agent-skills` | `anthropics/skills` | `dbd4588f9e10` | sí | **`true`** explícito (marketplace oficial de Anthropic: por defecto también se actualizaría, así que B2 necesita `false` explícito; quitar la clave no basta) |
+| ui-ux-pro-max | `ui-ux-pro-max@ui-ux-pro-max-skill` | `nextlevelbuilder/ui-ux-pro-max-skill` | 2.15.0 | sí | **`true`** explícito |
+
+| # | Cambio exacto | Cómo | A qué afecta |
+|---|---|---|---|
+| B1 | Marketplace `claude-plugins-official`: **Disable auto-update** | Tú, en `/plugin` → Marketplaces | **Todos tus proyectos** de este usuario y equipo: superpowers 7.0.0 y los demás plugins de ese marketplace (frontend-design, code-review, context7, skill-creator, code-simplifier, github, security-guidance, todos desactivados) dejan de actualizarse solos. Se actualizan a mano con `claude plugin update <plugin>@claude-plugins-official` |
+| B2 | Marketplace `anthropic-agent-skills`: **Disable auto-update** (`autoUpdate: false`) | Igual que B1 | **Todos tus proyectos**: example-skills se queda en `dbd4588f9e10` |
+| B3 | Marketplace `ui-ux-pro-max-skill`: **Disable auto-update** (`autoUpdate: false`) | Igual que B1 | **Todos tus proyectos**: ui-ux-pro-max se queda en 2.15.0 |
+| B4 | gstack 1.61.0.0: crear `~/.gstack/config.yaml` con **una línea**: `update_check: false` | Archivo nuevo (hoy no existe). No se ejecuta `gstack-config` | **Todos tus proyectos**: hoy 50 skills de `~/.claude/skills/` (review, ship, land-and-deploy, qa, entre otras; scope de usuario) llaman a `gstack-update-check` en su preámbulo, y todas dejan de consultar: `bin/gstack-update-check` termina en su paso 0 sin consultar la versión remota. `auto_upgrade` (ya `false`) y `telemetry` (ya `off`) son los valores por defecto de `bin/gstack-config`, así que no hace falta escribirlos; si quieres dejarlos explícitos, se añaden con esos mismos valores. Reversión: borrar el archivo |
+
+- `superpowers-marketplace` no necesita cambio: no tiene la actualización automática activada y su copia está desactivada.
+- `thedotmack` (claude-mem 13.14.0, desactivado) no forma parte de lo pedido; tampoco tiene la actualización automática activada.
+- Comprobación tras B1 a B3: `autoUpdate: false` en `known_marketplaces.json` y, para `anthropic-agent-skills` y `ui-ux-pro-max-skill`, también en `extraKnownMarketplaces` de `~/.claude/settings.json`, donde hoy está el `true` explícito. Tras unos días, `lastUpdated` de `installed_plugins.json` no cambia.
+- Ningún cambio de B toca el repositorio ni las versiones instaladas.
+- **Reversión**: B1 a B3, en `/plugin` → Marketplaces → *Enable auto-update*; B4, borrar `~/.gstack/config.yaml`. La precedencia de `extraKnownMarketplaces` sobre `known_marketplaces.json` sale de la documentación de carga de plugins de Claude Code, citada en la ficha de actualizaciones.
 
 **Skills sincronizadas desde claude.ai** (`~/.claude/skills/synced/`, también identificadas): se actualizan solas con la cuenta. La única vía documentada para cortarlo, `syncClaudeAiPlugins: false`, retira lo ya sincronizado, de modo que **no conserva las versiones**. Por eso no la propongo; si la quieres, es un cambio global aparte.
 
 **No propuesto** (más amplio de lo pedido; lo menciono para que sepas que existe): la variable `DISABLE_AUTOUPDATER=1` también cortaría las actualizaciones de Claude Code, y desinstalar los plugins desactivados cambiaría lo instalado.
 
-## Respuesta que necesito
-- **Parte A**: la aplicas tú en `settings.json`, o me pides la variante `settings.local.json`.
-- **Parte B**: confirma B1, B2, B3 y B4, o solo algunos. B1 a B3 los haces tú desde `/plugin`, porque son de tu configuración de usuario. B4 puedo crearlo yo si lo confirmas, ya que es un archivo nuevo de configuración fuera del repositorio.
+## Respuesta que necesito (H5-B)
+Confirma B1, B2, B3 y B4, o solo algunos. B1 a B3 los haces tú desde `/plugin`, porque son de tu configuración de usuario. B4 lo creo yo si lo confirmas: es un archivo nuevo fuera del repositorio.

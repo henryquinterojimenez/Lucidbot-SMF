@@ -1,0 +1,81 @@
+{
+  "_descripcion": "Skills de terceros incorporadas al proyecto. validar_config.py comprueba que cada archivo conserva su SHA-256 y trata como aviso, no error, las reglas de estilo propias (p. ej. 500 líneas). No editar los archivos: cualquier cambio exige nueva revisión (ADR 0014).",
+  "paquetes": [
+    {
+      "nombre": "n8n-skills",
+      "version": "1.37.1",
+      "origen": "https://github.com/czlonkowski/n8n-skills",
+      "commit": "e037563e101749e630e6688d121d04529fe6ee7b",
+      "licencia": "MIT (LICENSE); NOTICES y NOTICES-APACHE-2.0.txt copiados tal cual",
+      "ficha": "conocimiento/herramientas-externas/n8n-skills/ficha-2026-10-24.md",
+      "aprobado": "2026-10-24 (ronda R-20261024-07, Henry)",
+      "excluido": "plugin global, hooks, router using-n8n-mcp-skills y demás skills",
+      "skills": {
+        "n8n-code-javascript": {
+          "BUILTIN_FUNCTIONS.md": "6cca556ec8b9efe902b4ec637d86ac5411919825590dab53041bbae87025a5ab",
+          "COMMON_PATTERNS.md": "692a2a274a63000ac3afc404a520b457d6b2ea1964e3e34dab23628a9a8fafe1",
+          "DATA_ACCESS.md": "a312c301a1501eb26417e115933f1a05bc8d10132e43687948a0718cc6288d35",
+          "ERROR_PATTERNS.md": "18fa29948d1c06af82b5f6f9ec4f6a681df536614bb1a6a4c1d129e0a5b06b8f",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "17716414a3160ffba331090845a408038ecf6daae1d80dea23752373a1d7573f",
+          "SKILL.md": "118710b320a4eb864c133aa1aaf220c0b73e5cfecea8561218434403611bc576"
+        },
+        "n8n-error-handling": {
+          "API_WORKFLOWS.md": "f71d8c42411011fa9909631f1ab8fe247210fc9fbffd8da927a302f96a883f7d",
+          "ERROR_WORKFLOWS.md": "3e0c60aca7b1cd81cf3097e1a95a2555a358e976f77a3b83ef30b2b27051225a",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NODE_ERROR_OUTPUTS.md": "059d5704fd1161bd737781c917c5f190c091ad62b08cc2a0a4cf204e34c2d14f",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "1733d1753a6924de0a7d62e5d4c11ede5a0dece696304edebf3945a25d50e4a0",
+          "RESPONSE_SHAPES.md": "e02228d2f22837e4aeaf8464a3ee50cc92d7b5a136cf88589df53c415909d42f",
+          "SKILL.md": "cc4194e1ddd3130198162c26c458871f6298ef4bdf4ac778f9e9af8a23e6d7ab"
+        },
+        "n8n-expression-syntax": {
+          "COMMON_MISTAKES.md": "c853ad9fef40cf168d9d628fa65f6eeaffb13c079b42e0e7573cbbbc91672185",
+          "EXAMPLES.md": "91329b5d8bc7bf93dcb054ab3aab283df8a591ba988b23fbe56d30b5ca73c24b",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "a80387ed9e31cd347a677fe8d4ac189c3ae573a4fdb04a7ec33ed6f756e9220d",
+          "SKILL.md": "cfd2d2410fdcc179fce3bea3cced247c60ecb56a9803187f3c48fc0b4ab41c76"
+        },
+        "n8n-node-configuration": {
+          "DEPENDENCIES.md": "9da4e555505dd358cdc764a90ac0f279cb2e2ab5414065fb457eabb24be0cd4a",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NATIVE_NODES.md": "8796c6e5526906899e228920c8aa53547c903286a488f2b0f9b5e768e303b918",
+          "NODE_FAMILY_GOTCHAS.md": "9588ee3cdf1355cd49ff345eb4ead6cfc8137629ca8d957367acb79168b81a0d",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "OPERATION_PATTERNS.md": "929e7c4f6d27ec57cdbb733b4deb8371dee77ed680412a97a90e0399acde7c8a",
+          "README.md": "d2ec0f45238487f09003c9713968e9722d59850c0dbbcf30d668a2f5d26a5b28",
+          "SKILL.md": "cc1576fd0b1af0ff31539a10afff6b42a05e4b12d8f9e3382c11bf948b8c099b"
+        },
+        "n8n-validation-expert": {
+          "ERROR_CATALOG.md": "a63f9c7a0eb05e9ea7b49335ce6c6906d9cd13e80ae6a7a61b2463eb622567dc",
+          "FALSE_POSITIVES.md": "4c2c8d06adc08908b0724f8e856ac65b384c027cc8712f3b6daed566e060383d",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "9b3dbcc686c12eebea1e31c5fce9b251b1bc49d6bdf2c86973e658b6458ea153",
+          "REVIEW_CHECKLIST.md": "8cf5e9dbf7dd6a3a498ef85680da05e65d927ad3e53e4b9a37951a0ff3d6f8de",
+          "SKILL.md": "cc0c674063878889004a849075553938052cd49d902e56ddb36b8036cd3adc72"
+        },
+        "n8n-workflow-patterns": {
+          "ai_agent_workflow.md": "c63e7bdc94008cdd8b3901fc0e56f1455ab54d6b386615b0cdc5132c97435715",
+          "database_operations.md": "5b789085bda7f2f40386928a9ce68478bac10d94dee7be7aa092f1da9959cdea",
+          "http_api_integration.md": "cbbf219a3b13710f4e3172ffb449499c5c8b919404e48e55430f7b6b0a0675a5",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "a236c42fc7216e4b052dfe15da74e5e8900d1e010ebc622e1d0157d181df6626",
+          "scheduled_tasks.md": "3be7784b7ec93fa508bd4cdeea613831795400597c25b70ac8d032138ccee246",
+          "SKILL.md": "0bf1f5992ef91c0cdfb92c912d4a5460affc259d572fac329929842f6be8161e",
+          "webhook_processing.md": "83da6dc3de2c340b37eb4bbf97d14d893cd5e664bcc03d9b9f1d35532ff9b040"
+        }
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ Comprobaciones según conocimiento/claude-code/configuracion.md.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -16,7 +17,37 @@ HERRAMIENTAS = {"Read", "Write", "Edit", "MultiEdit", "Grep", "Glob", "Bash", "P
                 "WebFetch", "WebSearch", "NotebookEdit", "Agent", "Skill"}
 # Rutas del repositorio citadas entre backticks en los cuerpos.
 RUTA_CITADA = re.compile(r"`((?:docs|herramientas|conocimiento|conectores|motores|pruebas|tareas)/[^`*<>\s]+?)`")
+# Skills de terceros incorporadas sin editar (ADR 0014): huellas y procedencia registradas aquí.
+TERCEROS = RAIZ / "conocimiento" / "herramientas-externas" / "skills-terceros.json"
 errores: list[str] = []
+avisos: list[str] = []
+
+
+def skills_terceros() -> dict[str, dict[str, str]]:
+    """{carpeta: {archivo: sha256}} de las skills de terceros registradas."""
+    if not TERCEROS.is_file():
+        return {}
+    try:
+        datos = json.loads(TERCEROS.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        errores.append(f"skills-terceros.json inválido: {e}")
+        return {}
+    return {nombre: archivos for paquete in datos.get("paquetes", [])
+            for nombre, archivos in paquete.get("skills", {}).items()}
+
+
+def comprobar_huellas(carpeta: Path, esperadas: dict[str, str]) -> None:
+    """Una skill de terceros debe coincidir archivo por archivo con lo revisado: ni cambios ni añadidos."""
+    # Recorre también las subcarpetas: un hook o script anidado cuenta como archivo añadido.
+    reales = {f.relative_to(carpeta).as_posix() for f in carpeta.rglob("*") if f.is_file()}
+    for nombre in sorted(reales - set(esperadas)):
+        errores.append(f"skills/{carpeta.name}: archivo no registrado {nombre}")
+    for nombre, sha in sorted(esperadas.items()):
+        ruta = carpeta / nombre
+        if not ruta.is_file():
+            errores.append(f"skills/{carpeta.name}: falta el archivo registrado {nombre}")
+        elif hashlib.sha256(ruta.read_bytes()).hexdigest() != sha:
+            errores.append(f"skills/{carpeta.name}: {nombre} no coincide con la huella revisada")
 
 
 def frontmatter(ruta: Path) -> tuple[dict, str]:
@@ -72,6 +103,7 @@ def validar_agentes() -> list[str]:
 
 def validar_skills() -> list[str]:
     nombres = []
+    terceros = skills_terceros()
     for carpeta in sorted(p for p in (RAIZ / ".claude" / "skills").iterdir() if p.is_dir()):
         ruta = carpeta / "SKILL.md"
         if not ruta.is_file():
@@ -86,9 +118,15 @@ def validar_skills() -> list[str]:
             errores.append(f"skills/{carpeta.name}: description fuera de 40-1536 caracteres")
         if fm.get("disable-model-invocation", "false") not in ("true", "false"):
             errores.append(f"skills/{carpeta.name}: disable-model-invocation debe ser true/false")
-        if len(cuerpo.splitlines()) > 500:
-            errores.append(f"skills/{carpeta.name}: SKILL.md supera 500 líneas")
-        rutas_citadas(ruta, cuerpo)
+        if carpeta.name in terceros:
+            # Contenido revisado que no se edita: el estilo propio es aviso; la integridad, error.
+            comprobar_huellas(carpeta, terceros[carpeta.name])
+            if len(cuerpo.splitlines()) > 500:
+                avisos.append(f"skills/{carpeta.name}: SKILL.md de terceros supera 500 líneas")
+        else:
+            if len(cuerpo.splitlines()) > 500:
+                errores.append(f"skills/{carpeta.name}: SKILL.md supera 500 líneas")
+            rutas_citadas(ruta, cuerpo)
         nombres.append(nombre)
     return nombres
 
@@ -119,6 +157,9 @@ def main() -> int:
         errores.append("CLAUDE.md no importa @AGENTS.md")
     print(f"Agentes ({len(agentes)}): {', '.join(agentes)}")
     print(f"Skills ({len(skills)}): {', '.join(skills)}")
+    if avisos:
+        print(f"\n{len(avisos)} AVISO(S):")
+        print("\n".join(" - " + a for a in avisos))
     if errores:
         print(f"\n{len(errores)} ERROR(ES):")
         print("\n".join(" - " + e for e in errores))
