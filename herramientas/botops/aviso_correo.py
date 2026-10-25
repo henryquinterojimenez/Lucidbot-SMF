@@ -1,13 +1,24 @@
-"""Aviso de fin de ronda por correo corporativo (H2, T-20261024-61). Preparado; NO envía todavía.
+"""Aviso de fin de ronda por correo corporativo (H2, H11, T-20261024-61). Preparado; NO envía todavía.
 
-Se integra con Supervisor.avisar() como `transporte(asunto, cuerpo, destinatario)` y aplica las
-mismas restricciones que el hook de Gmail (herramientas/hooks/proteger.py, _aviso_gmail):
-  - un solo destinatario, el autorizado en H2, y el remitente corporativo autorizado;
-  - asunto y cuerpo IDÉNTICOS a los que genera el supervisor para esa ronda, con el aviso en «enviando»;
-  - sin copias, adjuntos ni HTML: solo texto;
-  - sin secretos: ni la clave ni el usuario SMTP pueden aparecer en el asunto o el cuerpo;
-  - una sola vez por intento: marca atómica compartida con el hook, así que entre los dos tampoco
-    se duplica.
+Se integra con Supervisor.avisar() como `transporte(asunto, cuerpo, destinatario)`. Antes de conectar:
+  - politica.permitir(POLITICA_INTERNA, "aviso_cierre_ronda", mensaje=…) (H11, opción B): remitente
+    y destinatario fijos, solo los campos del aviso, sin secretos ni datos que la redacción ocultaría,
+    e intento dentro del límite;
+  - asunto y cuerpo IDÉNTICOS a los que genera el supervisor desde el registro de la ronda, con el
+    aviso en «enviando» (estado persistente en tareas/supervisor/estado.json);
+  - ni la clave ni el usuario SMTP pueden aparecer en el asunto o el cuerpo;
+  - una marca atómica por ronda e intento (tareas/supervisor/avisos/), la misma que usa el hook.
+
+Resultado de cada intento (no se promete entrega exactamente una vez; SMTP no lo garantiza):
+  - FALLO CONFIRMADO, el mensaje no fue aceptado: no se pudo conectar o autenticar, el servidor
+    rechazó remitente o destinatario, o respondió con un error a los datos (SMTPDataError). Lanza
+    EnvioNoRealizado y avisar() puede reintentar con un intento nuevo;
+  - RESULTADO INCIERTO, el servidor pudo aceptarlo sin que llegara la confirmación (corte, tiempo
+    agotado o error de red durante o después de enviar los datos): lanza ResultadoIncierto y avisar()
+    deja el aviso en «verificar» para conciliación manual, sin reintentar;
+  - ACEPTADO: el servidor respondió 250; se devuelve el Message-ID. Aceptado no es entregado.
+Como mucho sale un envío automático por intento; con un resultado incierto puede haber llegado uno
+que no consta, y por eso se concilia a mano antes de cualquier otro.
 
 Variables (proveedor de secretos, ADR 0009; aquí solo se leen sus NOMBRES en los mensajes):
   - BOTOPS_MAIL_FROM y BOTOPS_MAIL_TO: remitente y destinatario (H2);
@@ -18,15 +29,10 @@ Variables (proveedor de secretos, ADR 0009; aquí solo se leen sus NOMBRES en lo
     comprueba en cada envío. Sin él, transporte_configurado() devuelve None y el aviso queda
     «no_configurado»: nada sale.
 
-Excepción a politica.py PROPUESTA, pendiente de decisión de Henry (ADR 0015, «Correo»): el aviso es interno, a la persona responsable, sobre
-el propio proyecto (cliente «comun»); no es «envio_mensaje» a contactos de un cliente.
-
-Las direcciones autorizadas se guardan como SHA-256 para no publicar correos personales en Git;
-un hash de un correo se puede adivinar, así que es discreción, no secreto.
+Las direcciones autorizadas están en politica.py como SHA-256 (AVISO_REMITENTES, AVISO_DESTINOS).
 """
 from __future__ import annotations
 
-import hashlib
 import os
 import re
 import smtplib
@@ -35,13 +41,11 @@ from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from pathlib import Path
 
+from . import politica
 from .aislamiento import RAIZ
 from .secretos import leer_archivo_env, proveedor_por_defecto
 from .supervisor import EnvioNoRealizado, ErrorSupervisor
 
-# H2 (2026-10-24): destinatario y remitente autorizados por Henry.
-DESTINOS_AUTORIZADOS = {"2161c00284111bbebecbece7db1128e543dc5d03c719d26dea12df150139978b"}
-REMITENTES_AUTORIZADOS = {"4a6ce39a8a47ef92b6673196476f9becd93363274d32c5c72b39e79e351284ff"}
 DIRECCIONES = ("BOTOPS_MAIL_FROM", "BOTOPS_MAIL_TO")
 SMTP = ("BOTOPS_MAIL_SMTP_HOST", "BOTOPS_MAIL_SMTP_PUERTO", "BOTOPS_MAIL_USUARIO", "BOTOPS_MAIL_CLAVE")
 INTERRUPTOR = "BOTOPS_MAIL_ENVIO"
@@ -59,8 +63,13 @@ class AvisoYaIntentado(Exception):
     deja el aviso en «verificar» en vez de reintentar con una marca nueva."""
 
 
+class ResultadoIncierto(Exception):
+    """El servidor pudo aceptar el mensaje sin que llegara la confirmación. NO deriva de
+    EnvioNoRealizado: avisar() lo deja en «verificar» para conciliación y no reintenta."""
+
+
 def _huella(direccion: str) -> str:
-    return hashlib.sha256(direccion.strip().lower().encode("utf-8")).hexdigest()
+    return politica._huella(direccion)
 
 
 def interruptor_activo(raiz: Path = RAIZ) -> bool:
@@ -80,8 +89,8 @@ def comprobar(proveedor=None, interruptor=interruptor_activo) -> dict:
     hook = (proveedor.get(DESTINO_HOOK) or "").strip().lower()
     return {
         "faltan": faltan,
-        "remitente_autorizado": bool(remitente) and _huella(remitente) in REMITENTES_AUTORIZADOS,
-        "destino_autorizado": bool(destino) and _huella(destino) in DESTINOS_AUTORIZADOS,
+        "remitente_autorizado": bool(remitente) and _huella(remitente) in politica.AVISO_REMITENTES,
+        "destino_autorizado": bool(destino) and _huella(destino) in politica.AVISO_DESTINOS,
         # El hook de Gmail usa su propia variable; si existe, tiene que ser el mismo destinatario.
         "destino_coincide_con_hook": not hook or hook == destino.strip().lower(),
         "envio_activo": interruptor(),
@@ -107,10 +116,6 @@ class TransporteSMTP:
             raise AvisoNoPermitido("el envío no está activado por la persona (interruptor apagado)")
         if not _CORREO.match(destinatario.strip().lower()) or destinatario.strip().lower() != self.destino.lower():
             raise AvisoNoPermitido("el aviso solo puede ir al destinatario configurado")
-        if _huella(self.destino) not in DESTINOS_AUTORIZADOS:
-            raise AvisoNoPermitido("el destinatario configurado no es el autorizado en H2")
-        if _huella(self.remitente) not in REMITENTES_AUTORIZADOS:
-            raise AvisoNoPermitido("el remitente configurado no es el autorizado en H2")
         m = _ASUNTO.match(asunto or "")
         if not m:
             raise AvisoNoPermitido("el asunto debe ser «[TICDS BotOps] Ronda R-AAAAMMDD-NN: …»")
@@ -129,6 +134,12 @@ class TransporteSMTP:
         for secreto in (self._clave, self.usuario):
             if secreto and len(secreto) >= 4 and (secreto in cuerpo or secreto in asunto):
                 raise AvisoNoPermitido("el aviso contiene un dato de acceso; no se envía")
+        # Control central (H11 B): la política decide sobre el mensaje completo que saldría.
+        decision = politica.permitir(politica.POLITICA_INTERNA, "aviso_cierre_ronda", mensaje={
+            "remitente": self.remitente, "destinatario": self.destino, "asunto": asunto,
+            "cuerpo": cuerpo, "ronda": ronda, "intento": aviso.get("intentos")}, registro=self.s)
+        if not decision:
+            raise AvisoNoPermitido(f"política del aviso de ronda: {decision.motivo}")
         # Misma marca que el hook: un solo envío por ronda e intento, venga de donde venga.
         marca = self.s.carpeta / "avisos" / f"{ronda}-intento-{aviso.get('intentos', 0)}.marca"
         marca.parent.mkdir(parents=True, exist_ok=True)
@@ -162,17 +173,20 @@ class TransporteSMTP:
                     pass
             raise EnvioNoRealizado(f"no se pudo conectar o autenticar ({type(e).__name__})") from None
         try:
-            # send_message: a partir de aquí un fallo es ambiguo (pudo llegar) salvo rechazo explícito.
             rechazados = conexion.send_message(msg, from_addr=self.remitente, to_addrs=[self.destino])
-        except (smtplib.SMTPRecipientsRefused, smtplib.SMTPSenderRefused) as e:
+        except (smtplib.SMTPRecipientsRefused, smtplib.SMTPSenderRefused, smtplib.SMTPDataError) as e:
+            # Respuesta negativa explícita del servidor: el mensaje no fue aceptado.
             raise EnvioNoRealizado(f"el servidor rechazó el mensaje ({type(e).__name__})") from None
+        except Exception as e:  # noqa: BLE001 - corte, tiempo agotado o red: pudo aceptarse
+            raise ResultadoIncierto(f"sin confirmación del servidor ({type(e).__name__}); conciliar") from None
         finally:
             try:
                 conexion.quit()
-            except (OSError, smtplib.SMTPException):
+            except Exception:  # noqa: BLE001 - tras un 250 el mensaje ya fue aceptado
                 pass
         if rechazados:
-            raise EnvioNoRealizado("el servidor rechazó el destinatario")
+            # Con un solo destinatario no debería ocurrir; si ocurre, no se sabe qué aceptó el servidor.
+            raise ResultadoIncierto("respuesta parcial del servidor; conciliar")
         return msg["Message-ID"]
 
 

@@ -124,5 +124,123 @@ class TestPuertasPublicacion(unittest.TestCase):
         self._falla("cambio", {"recursos": ["bot-1", "bot-2"]}, "fuera del alcance")
 
 
+class AvisoCierreRonda(unittest.TestCase):
+    """H11 B: operación propia del aviso de ronda. Direcciones sintéticas sustituyen a las autorizadas."""
+    REMITENTE, DESTINO = "remitente@empresa.test", "persona@ejemplo.test"
+
+    def setUp(self):
+        from unittest import mock
+        import botops.politica as pol
+        self.pol = pol
+        self.parches = [mock.patch.object(pol, "AVISO_REMITENTES", {pol._huella(self.REMITENTE)}),
+                        mock.patch.object(pol, "AVISO_DESTINOS", {pol._huella(self.DESTINO)})]
+        for p in self.parches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.parches:
+            p.stop()
+
+    def mensaje(self, **cambios):
+        m = {"remitente": self.REMITENTE, "destinatario": self.DESTINO,
+             "asunto": "[TICDS BotOps] Ronda R-20261024-08: finalizacion_completa",
+             "cuerpo": "# Resumen de ronda R-20261024-08\n- T-20261024-59 completada; ver 2026-10-24-auditoria-sintetica.md",
+             "ronda": "R-20261024-08", "intento": 1}
+        m.update(cambios)
+        return m
+
+    class Registro:
+        """Supervisor sintético: lo que guarda su estado persistente para la ronda."""
+        def __init__(self, prueba, estado="enviando", intentos=1):
+            base = prueba.mensaje()
+            self.d = {"avisos": {base["ronda"]: {"estado": estado, "intentos": intentos}}}
+            self._asunto, self._cuerpo = base["asunto"], base["cuerpo"]
+
+        def asunto_aviso(self, ronda):
+            return self._asunto
+
+        def resumen(self, ronda):
+            return self._cuerpo
+
+    def permitir(self, m, politica=None, registro="por_defecto"):
+        if registro == "por_defecto":
+            registro = self.Registro(self, intentos=m.get("intento") if isinstance(m, dict) else 1)
+        return permitir(politica or self.pol.POLITICA_INTERNA, "aviso_cierre_ronda", mensaje=m,
+                        registro=registro)
+
+    def test_tiene_que_coincidir_con_el_registro_persistente(self):
+        m = self.mensaje()
+        self.assertFalse(self.permitir(m, registro=None))
+        self.assertFalse(self.permitir(m, registro=self.Registro(self, estado="enviado")))
+        self.assertFalse(self.permitir(m, registro=self.Registro(self, estado="verificar")))
+        self.assertFalse(self.permitir(m, registro=self.Registro(self, intentos=2)))
+        libre = self.mensaje(cuerpo="Texto libre sin datos sensibles")
+        d = self.permitir(libre, registro=self.Registro(self))
+        self.assertFalse(d)
+        self.assertIn("resumen generado desde el registro", d.motivo)
+        self.assertTrue(self.permitir(m, registro=self.Registro(self)))
+
+    def test_datos_pegados_a_un_nombre_fechado(self):
+        for cuerpo in ("ver 2026-10-24-3001234567", "2026-10-24-juan@gmail.com"):
+            self.assertFalse(self.permitir(self.mensaje(cuerpo=cuerpo), registro=None), cuerpo)
+            from botops.politica import _validar_aviso
+            self.assertIsNotNone(_validar_aviso(self.mensaje(cuerpo=cuerpo)), cuerpo)
+        from botops.politica import _validar_aviso
+        self.assertIsNone(_validar_aviso(self.mensaje(cuerpo="ver 2026-10-24-auditoria-sintetica.md")))
+
+    def test_aviso_valido(self):
+        d = self.permitir(self.mensaje())
+        self.assertTrue(d, d.motivo)
+
+    def test_solo_en_el_ambito_interno(self):
+        self.assertFalse(self.permitir(self.mensaje(), politica(cliente="cliente-alfa", nivel=2)))
+        self.assertFalse(self.permitir(self.mensaje(), dict(self.pol.POLITICA_INTERNA, nivel=1)))
+
+    def test_direcciones(self):
+        for cambios in ({"remitente": "otro@empresa.test"}, {"destinatario": "otra@ejemplo.test"},
+                        {"destinatario": f"{self.DESTINO},otra@ejemplo.test"}, {"destinatario": [self.DESTINO]},
+                        {"remitente": None}, {"destinatario": f"Persona <{self.DESTINO}>"}):
+            self.assertFalse(self.permitir(self.mensaje(**cambios)), cambios)
+
+    def test_sin_copias_adjuntos_ni_campos_extra(self):
+        for extra in ({"cc": ["x@ejemplo.test"]}, {"bcc": "x@ejemplo.test"}, {"adjuntos": [b"x"]},
+                      {"html": "<b>x</b>"}, {"responder_a": "x@ejemplo.test"}):
+            d = self.permitir(self.mensaje(**extra))
+            self.assertFalse(d, extra)
+            self.assertIn("solo admite", d.motivo)
+        m = self.mensaje()
+        del m["intento"]
+        self.assertFalse(self.permitir(m))
+        self.assertFalse(self.permitir(None))
+
+    def test_asunto_y_ronda(self):
+        for cambios in ({"asunto": "Hola"}, {"asunto": "[TICDS BotOps] Ronda R-20261024-09: x"},
+                        {"asunto": "[TICDS BotOps] Ronda R-20261024-08: x\nBcc: y@ejemplo.test"}, {"ronda": "R-1"}):
+            self.assertFalse(self.permitir(self.mensaje(**cambios)), cambios)
+
+    def test_sin_secretos_ni_datos_personales(self):
+        for cuerpo in ("Resumen con token=sk_live_ABCDEFGHIJKLMNOP1234", "Contacto 3001234567 pidió precio",
+                       "Escribir a cliente@ejemplo.test", "clave: " + "A" * 30, "", " "):
+            d = self.permitir(self.mensaje(cuerpo=cuerpo))
+            self.assertFalse(d, cuerpo)
+        self.assertFalse(self.permitir(self.mensaje(asunto="[TICDS BotOps] Ronda R-20261024-08: llamar 3001234567")))
+
+    def test_intento_persistente(self):
+        for intento in (0, 4, "1", True, None):
+            self.assertFalse(self.permitir(self.mensaje(intento=intento)), intento)
+        self.assertTrue(self.permitir(self.mensaje(intento=3)))
+
+    def test_direcciones_reales_registradas(self):
+        self.parches[0].stop()
+        self.parches[1].stop()
+        try:
+            self.assertEqual(len(self.pol.AVISO_REMITENTES), 1)
+            self.assertEqual(len(self.pol.AVISO_DESTINOS), 1)
+            self.assertFalse(self.permitir(self.mensaje()))  # las sintéticas ya no valen
+        finally:
+            self.parches[0].start()
+            self.parches[1].start()
+
+
 if __name__ == "__main__":
     unittest.main()

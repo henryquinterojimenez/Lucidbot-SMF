@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Fecha**: 2026-10-24 (actualizado en la ronda R-20261024-07) · **Etapa**: 1 — Preparar el cerebro · **Nivel máximo vigente**: 2 (sin escrituras externas)
+**Fecha**: 2026-10-24 (actualizado en la ronda R-20261024-08) · **Etapa**: 1 — Preparar el cerebro · **Nivel máximo vigente**: 2 (sin escrituras externas)
 
 ## Qué está operativo (con evidencia)
 | Componente | Evidencia |
@@ -23,12 +23,12 @@
 | Catálogo de herramientas externas (ADR 0014) e inventario | `conocimiento/herramientas-externas/`. Instalada: Watch (H3, solo subtítulos, carpeta aparte). Ninguna figura como «aprobada» en el catálogo: esa marca la pone Henry |
 
 ## Qué NO está operativo
-- **n8n en BotOps**: hay 6 skills de consulta instaladas (R-07), pero **ningún MCP ni instancia**: n8n-mcp, el Node portable y su versión (2.94.0 propuesta, `docs/propuestas/n8n-mcp-runtime.md`) esperan aprobación. El workflow sintético (T-59) **no está en el repositorio**: no cupo en el presupuesto de R-07 y queda para la próxima ronda. Hay fichas y una propuesta en dos etapas: sin instancia y, más adelante, solo pruebas (`docs/propuestas/n8n-conexion-futura.md`). Requiere aprobación (ADR 0014).
+- **n8n en BotOps**: hay 6 skills de consulta instaladas (R-07), pero **ningún MCP ni instancia**: n8n-mcp y el Node portable esperan aprobación. El workflow sintético (T-59) está en `conectores/n8n/workflows/`, revisado estáticamente y **no ejecutado en n8n**. La propuesta de instalación (2.99.0, versión única) espera aprobación. Hay fichas y una propuesta en dos etapas: sin instancia y, más adelante, solo pruebas (`docs/propuestas/n8n-conexion-futura.md`). Requiere aprobación (ADR 0014).
 - **Recepción de conversaciones reales**: el formato y el validador existen (`docs/formato-conversaciones.md`), pero no se reciben conversaciones reales hasta U1-U4 y U20.
 - **Pendiente de Henry**: aplicar H8 y la parte A de H5 en `settings.json` con la guía única `docs/propuestas/guia-manual-h8-h5a.md`; confirmar la parte B de H5 (cambios globales) y enviar el aviso a LucidBot (H9, borrador en `docs/propuestas/aviso-lucidbot-clave.md`).
 - **Barrera técnica para Gmail, Drive y Sheets**: preparada y no aplicada (H8). Hoy solo la impide una instrucción.
 - **Actualizaciones automáticas** de plugins de usuario (incluidos los desactivados): siguen activas. Los cambios posibles están en `conocimiento/herramientas-externas/actualizaciones.md` y los aplica la persona (H5).
-- **Aviso por correo del resumen de ronda**: H2 respondida y conector preparado, pero el proveedor (el DNS apunta a hosting cPanel, sin confirmar) y la autenticación siguen pendientes. Sin envíos: el resumen queda en local (`docs/propuestas/aviso-correo.md`).
+- **Aviso por correo del resumen de ronda**: H2 y H11 (opción B, operación `aviso_cierre_ronda` en `politica.py`) respondidas y conector preparado, pero el proveedor (el DNS apunta a hosting cPanel, sin confirmar) y la autenticación siguen pendientes. Sin envíos: el resumen queda en local (`docs/propuestas/aviso-correo.md`).
 - **Nada corre con Claude Code cerrado**: el supervisor solo actúa dentro de una sesión.
 - **Ningún sistema conectado**: LucidBot, n8n, SIESA, CRM y Meta sin credenciales ni pruebas reales.
 - **Monitoreo**: solo diseño (`docs/monitoreo.md`). Nada programado.
@@ -52,16 +52,16 @@ Nuevos requisitos R1-R13 con su cobertura en `tareas/registro.md`; entrevista en
 Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instalado el 2026-10-24** por H3 en `estudio-videos/`, fuera del repositorio. Usa solo subtítulos, sin claves de terceros, y no está registrado como plugin. Se probó con 3 videos públicos: dos con la transcripción completa y el curso hasta 60:47 de 62:10, porque después no hay subtítulos. Hay síntesis en `conocimiento/lucidbot/videos/sintesis-2026-10-24.md`, con resultado de análisis de transcripción y sin análisis visual (`conocimiento/herramientas-externas/claude-video/instalacion-2026-10-24.md`, `conocimiento/lucidbot/videos/`).
 
 ## Siguiente paso
-**Ronda R-20261024-07** (resumen en `tareas/supervisor/rondas/R-20261024-07.md`):
-- **Hecho y aprobado por el evaluador independiente**: 6 skills de n8n instaladas (T-57) y validador con huellas (T-65), lanzador probado con un proceso simulado (T-58), propuesta de versión y runtime (T-60), H5-B (T-62) y ficha de instagram-agent-skill (T-63).
-- **No hecho en R-07**: el workflow sintético (T-59), porque no cupo en el presupuesto; hay un borrador probado fuera del repositorio.
-- **Corregido sin volver a entregar**: el conector de correo (T-61). La primera evaluación encontró un posible envío duplicado; está corregido y probado (20 pruebas), pero no cupo en el presupuesto de la ronda. Se entrega y evalúa en la siguiente.
+**Ronda R-20261024-08** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar):
+- **Hecho y aprobado por el evaluador independiente** (según el historial de cada tarea en la cola): workflow sintético (T-59), correo con fallo confirmado frente a resultado incierto (T-61), operación `aviso_cierre_ronda` (T-66), incidencia del hook (T-67) y propuesta de n8n-mcp 2.99.0 (T-68). El estado de T-69 y T-70 consta en la cola.
 - **Pendiente de Henry**:
-  - aplicar H8 y H5-A a mano (guía única); no se usan los conectores afectados;
-  - H5-B (B1 a B4);
-  - aprobar la instalación de n8n-mcp y del Node portable (`docs/propuestas/n8n-mcp-runtime.md`);
-  - confirmar el proveedor del correo (H2) y añadir las 4 variables SMTP;
+  - aplicar H8 y H5-A a mano con la guía única; en H8, `send_message` ahora también va en `deny`;
+  - H5-B;
+  - aprobar n8n-mcp 2.99.0 y el Node portable 24.22.1;
+  - confirmar el proveedor del correo, añadir las 4 variables SMTP y aprobar la prueba concreta;
+  - resolver FP-1;
   - enviar H9 a mano.
+- **Opcional**: P21-b, conocimiento adaptado de instagram-agent-skill.
 
 **Primera auditoría sintética de Mi Futuro** (R-20261024-05): `clientes/mi-futuro/auditorias/2026-10-24-auditoria-sintetica.md`, sobre 28 conversaciones sintéticas. Es una **demostración**, no un diagnóstico del bot real.
 

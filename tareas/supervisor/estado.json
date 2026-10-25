@@ -4394,14 +4394,33 @@
     "conectores/n8n/workflows/",
     "pruebas/test_workflow_n8n.py"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "R-08: nueva ronda con presupuesto; Henry pidió terminarla",
+    "conectores/n8n/workflows/botops-eventos-sintetico.json",
+    "conectores/n8n/workflows/casos-eventos-sinteticos.json",
+    "conectores/n8n/workflows/README.md",
+    "pruebas/test_workflow_n8n.py",
+    "16 pruebas estaticas; mutaciones detectadas; generador reproducible en el repo; NO ejecutado en n8n",
+    "pruebas ejecutadas al entregar: Ran 261 tests in 30.042s · OK",
+    "revisión entregada: huella af9b860a1b716811",
+    "correccion: prueba de cableado CRM/aviso; README y casos aclaran salida observable en n8n (11 items); NO ejecutado en n8n",
+    "pruebas ejecutadas al entregar: Ran 275 tests in 24.159s · OK",
+    "revisión entregada: huella e217c51463b5170a"
+   ],
    "estimacion_min": 25,
-   "estado": "bloqueada_tecnica",
-   "intentos": 0,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
-   "resultado": "",
-   "motivo_bloqueo": "no cabe en el presupuesto de R-07 (estima 25 min); borrador probado en el scratchpad de la sesion; se reanuda en la proxima ronda",
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "be0a9afba734",
+     "evidencias": "75e6ead1335a",
+     "hallazgo": "aprobada por el evaluador; la huella cambio por codigo posterior de la ronda; bajas: cableado Requiere aviso/Clase->CRM sin prueba, README atribuye a strict, duplicado no observable en n8n",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "segunda evaluacion: sin altas ni medias; bajas en eval-r08-b",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -4416,6 +4435,70 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "no cabe en el presupuesto de R-07 (estima 25 min); borrador probado en el scratchpad de la sesion; se reanuda en la proxima ronda"
+    },
+    {
+     "fecha": "2026-10-24T21:55:01-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-24T21:55:13-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T21:57:05-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:22:44-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T22:23:44-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T22:25:54-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:30:10-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-08",
+   "entrega": {
+    "fecha": "2026-10-24T22:25:29-05:00",
+    "pruebas": "Ran 275 tests in 24.159s · OK",
+    "huella": "e217c51463b5170a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T22:22:44-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "aprobada por el evaluador; la huella cambio por codigo posterior de la ronda; bajas: cableado Requiere aviso/Clase->CRM sin prueba, README atribuye a strict, duplicado no observable en n8n"
+    },
+    {
+     "fecha": "2026-10-24T22:30:10-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "segunda evaluacion: sin altas ni medias; bajas en eval-r08-b"
     }
    ]
   },
@@ -4542,11 +4625,14 @@
     "docs/propuestas/aviso-correo.md",
     "15 pruebas con SMTP simulado; comprobar(): FROM/TO definidas y autorizadas, faltan 4 SMTP, interruptor apagado; nada enviado",
     "pruebas ejecutadas al entregar: Ran 236 tests in 23.873s · OK",
-    "revisión entregada: huella e1ce906f2e8b8657"
+    "revisión entregada: huella e1ce906f2e8b8657",
+    "pasa por politica.permitir(aviso_cierre_ronda); fallo confirmado frente a resultado incierto (verificar sin reintento); 23 pruebas; nada enviado",
+    "pruebas ejecutadas al entregar: Ran 272 tests in 23.910s · OK",
+    "revisión entregada: huella 3805a789eb1e806b"
    ],
    "estimacion_min": 25,
-   "estado": "bloqueada_humano",
-   "intentos": 1,
+   "estado": "completada",
+   "intentos": 2,
    "evaluaciones_fallidas": 1,
    "fallos": [
     {
@@ -4556,7 +4642,7 @@
      "evaluador": "evaluador-independiente"
     }
    ],
-   "resultado": "",
+   "resultado": "sin altas; bajas/medias anotadas en eval-r08-a",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -4590,13 +4676,43 @@
      "de": "lista",
      "a": "bloqueada_humano",
      "nota": "espera H11"
+    },
+    {
+     "fecha": "2026-10-24T21:53:54-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-10-24T21:53:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T22:00:03-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T22:06:43-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:22:27-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261024-07",
+   "ronda": "R-20261024-08",
    "entrega": {
-    "fecha": "2026-10-24T21:11:25-05:00",
-    "pruebas": "Ran 236 tests in 23.873s · OK",
-    "huella": "e1ce906f2e8b8657"
+    "fecha": "2026-10-24T22:06:18-05:00",
+    "pruebas": "Ran 272 tests in 23.910s · OK",
+    "huella": "3805a789eb1e806b"
    },
    "evaluaciones": [
     {
@@ -4605,6 +4721,13 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "alta: marca existente se trata como EnvioNoRealizado y avisar reintenta y envia (duplicado); media: interruptor no protege el transporte y cualquier proceso lo activa por entorno; media: sin excepcion registrada a politica.py; media: afirmacion de no duplicar sin prueba por avisar"
+    },
+    {
+     "fecha": "2026-10-24T22:22:27-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "sin altas; bajas/medias anotadas en eval-r08-a"
     }
    ]
   },
@@ -4959,6 +5082,505 @@
      "hallazgo": "segunda evaluacion: hallazgos previos resueltos; pendientes solo bajos o medios anotados"
     }
    ]
+  },
+  "T-20261024-66": {
+   "id": "T-20261024-66",
+   "cliente": "comun",
+   "objetivo": "Operación aviso_cierre_ronda en politica.py (H11 B) y su uso desde el hook de Gmail",
+   "criterio": "solo para el ámbito comun; remitente y destinatario fijos; campos permitidos sin copias ni adjuntos; sin secretos ni datos personales; intento declarado; pruebas de rechazo; ningún archivo reservado modificado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "H11 opción B de Henry (R-08)",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/politica.py",
+    "pruebas/test_politica.py",
+    "herramientas/hooks/proteger.py",
+    "pruebas/test_hook_y_segmentacion.py"
+   ],
+   "evidencias": [
+    "herramientas/botops/politica.py",
+    "pruebas/test_politica.py",
+    "herramientas/hooks/proteger.py",
+    "pruebas/test_hook_y_segmentacion.py",
+    "operacion aviso_cierre_ronda solo en comun; 8 pruebas de la operacion; hook de Gmail pasa por la politica y queda rechazado (sin remitente corporativo); ningun archivo reservado tocado",
+    "pruebas ejecutadas al entregar: Ran 272 tests in 24.588s · OK",
+    "revisión entregada: huella a62855f83266860b",
+    "correccion: la operacion contrasta con el registro del supervisor (resumen, asunto, estado enviando, intento); datos pegados a nombres fechados rechazados; 31 pruebas",
+    "pruebas ejecutadas al entregar: Ran 275 tests in 24.341s · OK",
+    "revisión entregada: huella bd6d57bd0e0e5ae2"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "7643278b8dff",
+     "evidencias": "eb500df9291a",
+     "hallazgo": "media: la operacion no exige que el cuerpo sea el resumen del registro ni el intento y estado persistentes; solo lo frenan los llamadores; baja: _PROTEGIDO oculta datos pegados a un nombre fechado",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "segunda evaluacion: sin altas ni medias; bajas en eval-r08-b",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T21:54:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T21:55:15-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T22:06:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:22:29-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T22:23:45-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T22:25:28-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:30:09-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-08",
+   "entrega": {
+    "fecha": "2026-10-24T22:25:03-05:00",
+    "pruebas": "Ran 275 tests in 24.341s · OK",
+    "huella": "bd6d57bd0e0e5ae2"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T22:22:29-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "media: la operacion no exige que el cuerpo sea el resumen del registro ni el intento y estado persistentes; solo lo frenan los llamadores; baja: _PROTEGIDO oculta datos pegados a un nombre fechado"
+    },
+    {
+     "fecha": "2026-10-24T22:30:09-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "segunda evaluacion: sin altas ni medias; bajas en eval-r08-b"
+    }
+   ]
+  },
+  "T-20261024-67": {
+   "id": "T-20261024-67",
+   "cliente": "comun",
+   "objetivo": "Revisar la incidencia del hook de R-07 (Edit tras bloqueo) y registrar el falso positivo",
+   "criterio": "operación concreta revisada: qué bloqueó el hook, qué hizo Edit, si la prueba accedió al archivo protegido; trabajo válido conservado o corregida solo la parte indebida; falso positivo registrado para resolverse explícitamente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "decisión de Henry en R-08 (sin aprobación general)",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "tareas/registro.md",
+    "docs/propuestas/incidencia-hook-r07.md"
+   ],
+   "evidencias": [
+    "docs/propuestas/incidencia-hook-r07.md",
+    "tareas/registro.md",
+    "operacion concreta revisada: Edit no reprodujo la accion ni toco el archivo protegido; trabajo conservado; FP-1 registrado; segundo bloqueo de R-08 detenido sin cambiar de herramienta",
+    "revisión entregada: huella 654a43aca400e2ca"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "segunda evaluacion: sin altas ni medias; bajas en eval-r08-b",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T21:54:56-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T22:07:31-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T22:08:05-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:30:11-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-08",
+   "entrega": {
+    "fecha": "2026-10-24T22:08:05-05:00",
+    "huella": "654a43aca400e2ca"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T22:30:11-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "segunda evaluacion: sin altas ni medias; bajas en eval-r08-b"
+    }
+   ]
+  },
+  "T-20261024-68": {
+   "id": "T-20261024-68",
+   "cliente": "comun",
+   "objetivo": "Propuesta de n8n-mcp con una única versión exacta y avisos con identificadores completos",
+   "criterio": "una sola versión sin sustituciones por fecha; no conservar una versión anterior por la espera de 7 días si hay corrección de seguridad relevante; avisos con id completo, fuente, versiones afectadas y aplicabilidad, distinguiendo comprobado de no accesible; nada instalado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "propuesta; instalación pendiente",
+   "responsable": "general-purpose",
+   "archivos": [
+    "docs/propuestas/n8n-mcp-runtime.md"
+   ],
+   "evidencias": [
+    "docs/propuestas/n8n-mcp-runtime.md",
+    "una sola version exacta 2.99.0 (integrity, gitHead, etiqueta y SLSA contrastados); 15 avisos publicados leidos y 5 citados no accesibles con aplicabilidad no determinada; Node 24.22.1 portable con firma de SHASUMS verificada; nada instalado",
+    "revisión entregada: huella 54bd3f80a1ea2b1b"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "sin altas; bajas/medias anotadas en eval-r08-a",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T21:54:58-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T21:55:11-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T22:07:00-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:22:28-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-08",
+   "entrega": {
+    "fecha": "2026-10-24T22:07:00-05:00",
+    "huella": "54bd3f80a1ea2b1b"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T22:22:28-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "sin altas; bajas/medias anotadas en eval-r08-a"
+    }
+   ]
+  },
+  "T-20261024-69": {
+   "id": "T-20261024-69",
+   "cliente": "comun",
+   "objetivo": "Documentación de la ronda: tarea opcional de Instagram, cambios mínimos vigentes de H8 y H5-A con su comprobación simulada, estado y registro",
+   "criterio": "Instagram como tarea opcional (solo conocimiento, atribución, sin navegador ni almacenamiento compartido); H8/H5-A con el cambio mínimo vigente y la salida del comprobador simulado; estado y registro sin afirmar nada no hecho",
+   "dependencias": [
+    "T-20261024-59",
+    "T-20261024-61",
+    "T-20261024-66",
+    "T-20261024-67",
+    "T-20261024-68"
+   ],
+   "decisiones": [],
+   "alcance": "documentación",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/estado.md",
+    "tareas/registro.md",
+    "docs/propuestas/guia-manual-h8-h5a.md"
+   ],
+   "evidencias": [
+    "docs/estado.md",
+    "tareas/registro.md",
+    "Instagram como tarea opcional P21-b; H8 vigente en la guia (T-70); estado y registro de R-08; P29 y FP-1 pendientes",
+    "revisión entregada: huella 2faf61ba1183ff09",
+    "correccion: sin 2.94.0 en estado; orden cronologico del registro; aprobaciones remitidas al historial de la cola",
+    "revisión entregada: huella 716df298f841fbc5",
+    "correccion: tabla Hechas en orden cronologico completo (T-20261023-06 y T-20261024-01 en su sitio)",
+    "revisión entregada: huella 1d9098db96e22b96"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 3,
+   "evaluaciones_fallidas": 2,
+   "fallos": [
+    {
+     "firma": "066bd5e8d419",
+     "evidencias": "2bdda1eb5ae9",
+     "hallazgo": "media: estado.md mantiene 2.94.0 junto a 2.99.0; bajas: orden de filas del registro, aprobaciones no contrastadas",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "a2cb0c99892b",
+     "evidencias": "8ebee9f31b49",
+     "hallazgo": "media: tabla Hechas de registro.md no cronologica (T-20261024-01 y T-20261023-06 fuera de orden, filas previas)",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "bajas: fila de R-07 conserva pendientes ya resueltos en R-08",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T22:30:11-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T22:31:15-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T22:31:49-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:34:36-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T22:35:42-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T22:35:43-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:38:08-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-24T22:38:24-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-24T22:38:40-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:40:39-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-08",
+   "entrega": {
+    "fecha": "2026-10-24T22:38:40-05:00",
+    "huella": "1d9098db96e22b96"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T22:34:36-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "media: estado.md mantiene 2.94.0 junto a 2.99.0; bajas: orden de filas del registro, aprobaciones no contrastadas"
+    },
+    {
+     "fecha": "2026-10-24T22:38:08-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "media: tabla Hechas de registro.md no cronologica (T-20261024-01 y T-20261023-06 fuera de orden, filas previas)"
+    },
+    {
+     "fecha": "2026-10-24T22:40:39-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "bajas: fila de R-07 conserva pendientes ya resueltos en R-08"
+    }
+   ]
+  },
+  "T-20261024-70": {
+   "id": "T-20261024-70",
+   "cliente": "comun",
+   "objetivo": "H8 vigente tras H11: negar también Gmail send_message; guía y comprobador simulado actualizados",
+   "criterio": "guía con el cambio mínimo vigente aplicable en memoria; comprobador simulado y su prueba coherentes; settings.json sin tocar",
+   "dependencias": [
+    "T-20261024-66"
+   ],
+   "decisiones": [],
+   "alcance": "consecuencia de H11 B; H8 sigue pendiente de aplicación manual",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/hooks/comprobar_h8_h5a.py",
+    "pruebas/test_comprobar_h8_h5a.py",
+    "docs/propuestas/guia-manual-h8-h5a.md"
+   ],
+   "evidencias": [
+    "herramientas/hooks/comprobar_h8_h5a.py",
+    "pruebas/test_comprobar_h8_h5a.py",
+    "docs/propuestas/guia-manual-h8-h5a.md",
+    "send_message en deny por H11 B; guia aplicable en memoria; comprobador simulado: 4 casos OK; settings.json sin tocar",
+    "pruebas ejecutadas al entregar: Ran 275 tests in 24.530s · OK",
+    "revisión entregada: huella d3e11a3758c7698b",
+    "correccion: 30 reglas deny; Gmail no es via de aviso (H11 B); T-70 listada; bloqueo-conectores.md marcado como superado",
+    "pruebas ejecutadas al entregar: Ran 275 tests in 24.924s · OK",
+    "revisión entregada: huella 7b47c0e56d176867"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "fd0eb6d2f444",
+     "evidencias": "90cd246e2db6",
+     "hallazgo": "medias: guia dice 29 reglas deny (son 30) y que el aviso pasa por Gmail, contrario a H11 B; bajas: T-70 no listada, caso Gmail simulado no ejercita H11, bloqueo-conectores.md desactualizado",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "baja: bloqueo-conectores.md conserva texto historico sin remision en dos lineas",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T22:30:09-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T22:30:12-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T22:31:14-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:34:35-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T22:35:05-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T22:35:33-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T22:38:07-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-08",
+   "entrega": {
+    "fecha": "2026-10-24T22:35:07-05:00",
+    "pruebas": "Ran 275 tests in 24.924s · OK",
+    "huella": "7b47c0e56d176867"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T22:34:35-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "medias: guia dice 29 reglas deny (son 30) y que el aviso pasa por Gmail, contrario a H11 B; bajas: T-70 no listada, caso Gmail simulado no ejercita H11, bloqueo-conectores.md desactualizado"
+    },
+    {
+     "fecha": "2026-10-24T22:38:07-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "baja: bloqueo-conectores.md conserva texto historico sin remision en dos lineas"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -5082,7 +5704,7 @@
    "id": "H8",
    "titulo": "Barrera técnica para los conectores de claude.ai que envían, comparten o borran (Gmail, Drive, Sheets)",
    "motivo": "Están conectados en tu cuenta y disponibles en este proyecto; hoy solo una instrucción impide usarlos para enviar o borrar (AGENTS.md regla 4 pide límites en código). Editar settings.json lo haces tú",
-   "recomendacion": "Aplicar los cambios 2 y 3 de docs/propuestas/guia-manual-h8-h5a.md: deny para las herramientas que envían, comparten o borran, salvo mcp__claude_ai_Gmail__send_message, y matcher del hook ampliado para que el envío de correo solo admita el aviso de ronda (hoy bloqueado por falta de H2)",
+   "recomendacion": "Aplicar los cambios 2 y 3 de docs/propuestas/guia-manual-h8-h5a.md: deny para las herramientas que envían, comparten o borran, incluida mcp__claude_ai_Gmail__send_message (el aviso sale solo por el conector SMTP propio), y matcher del hook ampliado a los tres conectores",
    "alternativas": [
     "A: añadir esas reglas deny",
     "B: negar los conectores completos en este proyecto (mcp__claude_ai_Gmail, mcp__claude_ai_Google_Drive, mcp__claude_ai_Google_Sheets)",
@@ -5115,6 +5737,13 @@
        "C: desconectarlos de la cuenta",
        "Pendiente"
       ]
+     }
+    },
+    {
+     "fecha": "2026-10-24T22:03:45-05:00",
+     "motivo": "H11 opción B (R-08): el aviso de ronda ya no sale por Gmail, así que send_message también se niega",
+     "antes": {
+      "recomendacion": "Aplicar los cambios 2 y 3 de docs/propuestas/guia-manual-h8-h5a.md: deny para las herramientas que envían, comparten o borran, salvo mcp__claude_ai_Gmail__send_message, y matcher del hook ampliado para que el envío de correo solo admita el aviso de ronda (hoy bloqueado por falta de H2)"
      }
     }
    ]
@@ -5176,9 +5805,9 @@
    "tareas": [
     "T-20261024-61"
    ],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null
+   "estado": "respondida",
+   "respuesta": "opción B",
+   "fecha_respuesta": "2026-10-24T21:53:54-05:00"
   }
  },
  "rondas": [
@@ -5355,6 +5984,28 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261024-08",
+   "inicio": "2026-10-24T21:53:52-05:00",
+   "fin": "2026-10-24T22:40:40-05:00",
+   "estado": "cerrada",
+   "resultado": "finalizacion_completa",
+   "completadas": [
+    "T-20261024-61",
+    "T-20261024-68",
+    "T-20261024-66",
+    "T-20261024-59",
+    "T-20261024-67",
+    "T-20261024-70",
+    "T-20261024-69"
+   ],
+   "autorizacion": "Henry: continúa con una ronda centrada en terminar T-59 y T-61; H11 B (operación específica en politica.py); revisar incidencia del hook; propuesta MCP con una única versión exacta; Instagram como tarea opcional; H5-B, H8 y H5-A pendientes; sin envíos ni instalaciones",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -5395,6 +6046,12 @@
    "id_mensaje": null
   },
   "R-20261024-07": {
+   "estado": "no_configurado",
+   "intentos": 0,
+   "errores": [],
+   "id_mensaje": null
+  },
+  "R-20261024-08": {
    "estado": "no_configurado",
    "intentos": 0,
    "errores": [],

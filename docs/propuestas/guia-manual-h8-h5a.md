@@ -1,10 +1,10 @@
 # Guía única de cambios manuales — H8 y H5-A
 
-**Fecha**: 2026-10-24 · **Para**: Henry (el agente no edita `.claude/settings.json`, que está protegido con `deny` y por el hook) · **Tareas**: T-20261024-38, T-20261024-51 (verificación simulada)
-**Basada en** el `.claude/settings.json` actual, con última modificación el 2026-10-24 a las 00:52 y sin `enabledPlugins`. Antes de publicar esta guía apliqué los tres cambios en memoria, sobre el texto del archivo actual y sin escribirlo. Cada bloque «Busca» aparece exactamente una vez y el JSON resultante es válido: 29 reglas `deny`, `enabledPlugins` y el `matcher` ampliado.
+**Fecha**: 2026-10-24 · **Para**: Henry (el agente no edita `.claude/settings.json`, que está protegido con `deny` y por el hook) · **Tareas**: T-20261024-38, T-20261024-51 (verificación simulada), T-20261024-70 (`send_message` en `deny` por H11)
+**Basada en** el `.claude/settings.json` actual, con última modificación el 2026-10-24 a las 00:52 y sin `enabledPlugins`. Antes de publicar esta guía apliqué los tres cambios en memoria, sobre el texto del archivo actual y sin escribirlo. Cada bloque «Busca» aparece exactamente una vez y el JSON resultante es válido: 30 reglas `deny` (revisado en R-08, con `send_message`), `enabledPlugins` y el `matcher` ampliado.
 **Única guía para aplicar H8 y H5-A**: `bloqueo-conectores.md` y `plugins-h5.md` solo explican el porqué y remiten aquí.
 **Qué consigue**:
-- **H8**: los conectores Gmail, Drive y Sheets de claude.ai solo pueden leer. Del correo solo pasa el aviso de ronda, y solo cuando se configure H2. Detalle: `bloqueo-conectores.md`.
+- **H8**: los conectores Gmail, Drive y Sheets de claude.ai solo pueden leer. Por Gmail no sale nada: desde H11 (opción B) el aviso de ronda solo sale por el conector SMTP propio con el remitente corporativo. Detalle: `bloqueo-conectores.md`.
 - **H5-A**: superpowers deja de cargarse en este proyecto, sin afectar a otros proyectos. Detalle: `plugins-h5.md`.
 
 Lo que **no** hace: no cambia nada global (H5-B queda pendiente) y no activa el correo (H2 pendiente).
@@ -47,6 +47,7 @@ Busca, al final de la lista `deny`:
 Reemplázalo por (se añade una coma tras la línea existente y las líneas nuevas):
 ```json
       "Bash(git remote add *)",
+      "mcp__claude_ai_Gmail__send_message",
       "mcp__claude_ai_Gmail__forward",
       "mcp__claude_ai_Gmail__reply",
       "mcp__claude_ai_Gmail__create_draft",
@@ -68,7 +69,7 @@ Reemplázalo por (se añade una coma tras la línea existente y las líneas nuev
       "mcp__claude_ai_Google_Sheets__copy_sheet_to_another_spreadsheet"
     ],
 ```
-`send_message` **no** se niega aquí a propósito. Si se negara, el aviso por correo no podría enviarse mientras la regla estuviera activa. Lo controla el hook del cambio 3, que hoy lo bloquea siempre porque no hay destinatario configurado (H2).
+**Cambio respecto a la versión anterior (R-08, por H11 opción B)**: `send_message` **también se niega**. El aviso de ronda solo sale por el conector SMTP propio (`herramientas/botops/aviso_correo.py`) con el remitente corporativo, y el conector de Gmail no puede declarar ese remitente: la operación `aviso_cierre_ronda` de `politica.py` lo rechaza siempre. Negarlo aquí no impide ningún uso autorizado.
 
 ### Cambio 3 — H8: que el hook vea los conectores
 Dentro de `"PreToolUse"`, busca:

@@ -54,11 +54,14 @@ class TestConectores(unittest.TestCase):
         entrada.update(cambios)
         return evaluar(ev("mcp__claude_ai_Gmail__send_message", **entrada), self.raiz)
 
-    def test_aviso_valido_permitido_una_sola_vez_por_intento(self):
-        self.assertIsNone(self.aviso())
-        self.assertIsNotNone(self.aviso())  # duplicado del mismo intento
-        self.poner_aviso("enviando", intentos=2)  # reintento registrado por el supervisor
-        self.assertIsNone(self.aviso())
+    def test_aviso_completo_por_gmail_lo_rechaza_la_politica(self):
+        # H11 B: aunque cumpla todo lo demás, Gmail no declara el remitente corporativo.
+        motivo = self.aviso()
+        self.assertIsNotNone(motivo)
+        self.assertIn("política del aviso de ronda", motivo)
+        self.assertIn("remitente no autorizado", motivo)
+        marcas = os.path.join(self.raiz, "tareas", "supervisor", "avisos")
+        self.assertFalse(os.path.isdir(marcas) and os.listdir(marcas))  # no consume la marca del intento
 
     def test_asunto_con_contenido_libre_se_bloquea(self):
         for asunto in ("[TICDS BotOps] Ronda R-20261024-02: token=sk_live_ABCDEFGHIJKLMNOP1234 Juan 3001234567",

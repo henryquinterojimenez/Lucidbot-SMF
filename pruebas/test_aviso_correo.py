@@ -11,6 +11,7 @@ from unittest import mock
 
 import test_supervisor as ts
 from botops import aviso_correo as ac
+from botops import politica
 from botops.supervisor import EnvioNoRealizado
 
 REMITENTE, DESTINO = "remitente@empresa.test", "persona@ejemplo.test"
@@ -34,8 +35,13 @@ class ServidorSimulado:
         self.login_con = (usuario, clave)
 
     def send_message(self, msg, from_addr=None, to_addrs=None):
+        self.intentos_envio = getattr(self, "intentos_envio", 0) + 1
         if self.fallo == "corte":
             raise smtplib.SMTPServerDisconnected("corte tras DATA")
+        if self.fallo == "tiempo":
+            raise TimeoutError("sin respuesta tras DATA")
+        if self.fallo == "rechazo_datos":
+            raise smtplib.SMTPDataError(554, b"rechazado")
         self.enviados.append((msg, from_addr, to_addrs))
         return {}
 
@@ -60,8 +66,8 @@ class Correo(ts.Base):
     def setUp(self):
         super().setUp()
         ServidorSimulado.instancias = []
-        self.parches = [mock.patch.object(ac, "DESTINOS_AUTORIZADOS", {ac._huella(DESTINO)}),
-                        mock.patch.object(ac, "REMITENTES_AUTORIZADOS", {ac._huella(REMITENTE)})]
+        self.parches = [mock.patch.object(politica, "AVISO_DESTINOS", {ac._huella(DESTINO)}),
+                        mock.patch.object(politica, "AVISO_REMITENTES", {ac._huella(REMITENTE)})]
         for p in self.parches:
             p.start()
         self.proveedor = {"BOTOPS_MAIL_FROM": REMITENTE, "BOTOPS_MAIL_TO": DESTINO,
@@ -199,6 +205,39 @@ class Correo(ts.Base):
         rid = self.preparar()
         self.assertEqual(self.s.avisar(rid, DESTINO, self.transporte(fallo="corte"))["estado"], "verificar")
 
+    def test_resultado_incierto_no_se_reintenta_y_queda_para_conciliar(self):
+        for fallo in ("corte", "tiempo"):
+            with self.subTest(fallo=fallo):
+                self.tearDown()
+                self.setUp()
+                self._rid = None
+                rid = self.preparar()
+                a = self.s.avisar(rid, DESTINO, self.transporte(fallo=fallo))
+                self.assertEqual((a["estado"], a["intentos"]), ("verificar", 1))
+                self.assertEqual(sum(i.intentos_envio for i in ServidorSimulado.instancias), 1)
+                # Una segunda llamada no reenvía a ciegas: sigue en «verificar».
+                self.assertEqual(self.s.avisar(rid, DESTINO, self.transporte())["estado"], "verificar")
+                self.assertEqual(len(ServidorSimulado.instancias), 1)
+
+    def test_rechazo_explicito_es_fallo_confirmado(self):
+        rid = self.preparar()
+        a = self.s.avisar(rid, DESTINO, self.transporte(fallo="rechazo_datos"))
+        self.assertEqual(a["estado"], "fallido")
+        self.assertEqual(a["intentos"], 3)  # reintentos solo tras fallos confirmados, uno por intento
+        self.assertEqual(sum(len(i.enviados) for i in ServidorSimulado.instancias), 0)
+        self.assertTrue(all(e == "EnvioNoRealizado" for e in a["errores"]))
+
+    def test_la_politica_decide_antes_de_conectar(self):
+        rid = self.preparar()
+        self.s.d["avisos"][rid] = {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None}
+        with mock.patch.object(politica, "permitir", return_value=politica.Decision(False, "prueba")) as p:
+            with self.assertRaises(ac.AvisoNoPermitido) as e:
+                self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)
+        self.assertIn("política del aviso de ronda", str(e.exception))
+        self.assertEqual(p.call_args.args[1], "aviso_cierre_ronda")
+        self.assertEqual(set(p.call_args.kwargs["mensaje"]), politica.AVISO_CAMPOS)
+        self.assertEqual(ServidorSimulado.instancias, [])
+
     # ── configuración desde el proveedor de secretos ──────────────────────
     def test_comprobar_no_muestra_valores(self):
         estado = ac.comprobar({"BOTOPS_MAIL_FROM": REMITENTE, "BOTOPS_MAIL_TO": DESTINO}, interruptor=APAGADO)
@@ -230,8 +269,8 @@ class Correo(ts.Base):
 
 class Autorizados(unittest.TestCase):
     def test_un_destino_y_un_remitente_registrados(self):
-        self.assertEqual(len(ac.DESTINOS_AUTORIZADOS), 1)
-        self.assertEqual(len(ac.REMITENTES_AUTORIZADOS), 1)
+        self.assertEqual(len(politica.AVISO_DESTINOS), 1)
+        self.assertEqual(len(politica.AVISO_REMITENTES), 1)
         self.assertTrue(issubclass(ac.AvisoNoPermitido, EnvioNoRealizado))
 
 

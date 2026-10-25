@@ -18,7 +18,7 @@ from proteger import evaluar  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 DENY_H8 = [
-    "mcp__claude_ai_Gmail__" + n for n in ("forward", "reply", "create_draft", "update_draft", "delete_draft",
+    "mcp__claude_ai_Gmail__" + n for n in ("send_message", "forward", "reply", "create_draft", "update_draft", "delete_draft",
                                             "trash_message", "trash_thread", "delete_label")
 ] + [
     "mcp__claude_ai_Google_Drive__" + n for n in ("create_file", "update_file", "copy_file", "share_file", "trash_file")
@@ -38,7 +38,6 @@ def comprobar_configuracion(settings: dict) -> dict:
     plugins = settings.get("enabledPlugins") or {}
     return {
         "H8 deny": [n for n in DENY_H8 if n not in deny] or "completo",
-        "H8 send_message fuera de deny (a propósito)": "mcp__claude_ai_Gmail__send_message" not in deny,
         "H8 matcher del hook": "completo" if matchers and all(p in matchers[0] for p in MATCHER_H8)
                                else "falta ampliar el matcher",
         "H5-A enabledPlugins": [p for p in PLUGINS_H5A if plugins.get(p) is not False] or "completo",

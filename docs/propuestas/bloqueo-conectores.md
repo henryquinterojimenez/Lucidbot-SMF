@@ -17,6 +17,7 @@ Son los nombres que esta sesión recibe, sin usar ninguna herramienta. Solo se c
 Claude Docs y Claude in Chrome quedan fuera de este cambio mínimo. Docs crea documentos privados en claude.ai, y Chrome tiene su propio control de permisos por sitio y no está conectado. Se pueden añadir después.
 
 ## Por qué no basta con `deny` para todo (compatibilidad con H2)
+> **Superado por H11 (opción B, R-08)**: el aviso de ronda ya no sale por Gmail, sino por el conector SMTP propio (`herramientas/botops/aviso_correo.py`) a través de la operación `aviso_cierre_ronda` de `politica.py`. Por eso la guía vigente niega también `send_message`, y el hook rechaza cualquier envío por Gmail. Lo que sigue se conserva como historial del razonamiento anterior.
 Según la documentación oficial de permisos (leída el 2026-10-24), una regla `allow` no puede abrir una excepción dentro de una `deny`. Si se negara `send_message`, el aviso de ronda no podría enviarse por Gmail **mientras esa regla estuviera activa**, aunque H2 eligiera esa vía. Habría que quitar la regla para habilitarlo. Por eso el cambio usa dos piezas:
 1. **`deny`** para todo lo que nunca hará falta.
 2. **El hook `proteger.py`** para `send_message`. Ya está implementado y probado (`pruebas/test_hook_y_segmentacion.py`, clase `TestConectores`). Bloquea cualquier envío salvo el aviso de ronda que cumpla **todas** estas condiciones:

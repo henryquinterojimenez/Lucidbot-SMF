@@ -111,6 +111,12 @@ def _aviso_gmail(entrada: dict, raiz: str) -> str | None:
     resumen que el supervisor genera desde el registro de esa ronda, asunto IDÉNTICO al que genera el
     supervisor, y una sola vez por intento. Cualquier error al comprobarlo bloquea el envío.
 
+    Desde H11 (opción B, R-20261024-08) el aviso pasa además por politica.permitir("aviso_cierre_ronda"),
+    que exige el remitente corporativo. El conector de Gmail envía desde la cuenta conectada y no
+    declara remitente, así que la política lo rechaza siempre: el aviso de ronda sale solo por
+    herramientas/botops/aviso_correo.py. Las comprobaciones anteriores se conservan para dar el
+    motivo exacto.
+
     Límites: compara campos y texto; no ve qué hace el conector con ellos. La redacción del resumen
     cubre claves, correos y teléfonos, no nombres propios. Solo actúa si settings.json dirige las
     herramientas de Gmail al hook (H8)."""
@@ -142,6 +148,12 @@ def _aviso_gmail(entrada: dict, raiz: str) -> str | None:
     cuerpo = (entrada.get("body") or "").replace("\r\n", "\n")
     if cuerpo.strip() != esperado.strip():
         return "el cuerpo no es el resumen generado por el supervisor para esa ronda"
+    from botops.politica import POLITICA_INTERNA, permitir
+    decision = permitir(POLITICA_INTERNA, "aviso_cierre_ronda", mensaje={
+        "remitente": entrada.get("from"), "destinatario": destino, "asunto": asunto, "cuerpo": cuerpo,
+        "ronda": ronda, "intento": aviso.get("intentos")}, registro=s)
+    if not decision:
+        return f"política del aviso de ronda (H11): {decision.motivo}"
     # Un solo envío por intento: la marca se crea de forma atómica; un segundo intento igual se bloquea.
     marca = Path(raiz) / "tareas" / "supervisor" / "avisos" / f"{ronda}-intento-{aviso.get('intentos', 0)}.marca"
     marca.parent.mkdir(parents=True, exist_ok=True)

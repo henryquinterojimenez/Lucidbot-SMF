@@ -32,7 +32,8 @@ class Comprobador(unittest.TestCase):
             self.skipTest("la guía ya está aplicada en settings.json")
         r = c.comprobar_configuracion(guia_aplicada(self.actual))
         self.assertEqual(r["H8 deny"], "completo")
-        self.assertTrue(r["H8 send_message fuera de deny (a propósito)"])
+        # H11 B (R-08): el aviso de ronda ya no sale por Gmail, así que send_message también se niega.
+        self.assertIn("mcp__claude_ai_Gmail__send_message", c.DENY_H8)
         self.assertEqual(r["H8 matcher del hook"], "completo")
         self.assertEqual(r["H5-A enabledPlugins"], "completo")
 

@@ -1,0 +1,780 @@
+{
+  "name": "BotOps sintético — evento, validación, duplicados, clasificación, CRM y aviso simulados",
+  "nodes": [
+    {
+      "id": "botops-inicio-manual",
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "botops-eventos-simulados",
+      "name": "Eventos simulados",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"eventos\": [\n    {\n      \"id_evento\": \"ev-0001\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"c-0001\",\n      \"texto\": \"¿Cuánto cuesta el arroz de 5 kg?\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0002\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"c-0002\",\n      \"texto\": \"Quiero hacer un pedido: 2 bolsas de café para mañana\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0003\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"instagram\",\n      \"contacto\": \"c-0003\",\n      \"texto\": \"Tengo un reclamo, mi pedido no ha llegado\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0001\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"c-0001\",\n      \"texto\": \"¿Cuánto cuesta el arroz de 5 kg?\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0004\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"c-0004\",\n      \"texto\": \"Ya compré ayer, gracias\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0005\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"3001234567\",\n      \"texto\": \"hola\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0006\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"c-0006\",\n      \"texto\": \"hola\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": false\n    },\n    {\n      \"id_evento\": \"ev-0007\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"sms\",\n      \"contacto\": \"c-0007\",\n      \"texto\": \"hola\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0008\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"c-0008\",\n      \"texto\": \"hola\",\n      \"fecha\": \"2026-10-24 10:00\",\n      \"sintetico\": true\n    },\n    {\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"c-0009\",\n      \"texto\": \"hola\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0010\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"whatsapp\",\n      \"contacto\": \"c-0010\",\n      \"texto\": [\n        \"lista\"\n      ],\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-0011\",\n      \"tipo\": \"mensaje_entrante\",\n      \"canal\": \"web\",\n      \"contacto\": \"c-0011\",\n      \"texto\": \"Buenas tardes\",\n      \"fecha\": \"2026-10-24T10:00:00-05:00\",\n      \"sintetico\": true\n    }\n  ]\n}",
+        "options": {}
+      },
+      "notes": "Eventos SINTÉTICOS (casos-eventos-sinteticos.json). Sustituye a un webhook: no recibe nada de fuera.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-un-evento-por-item",
+      "name": "Un evento por item",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "fieldToSplitOut": "eventos",
+        "options": {}
+      }
+    },
+    {
+      "id": "botops-evento-válido",
+      "name": "¿Evento válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ typeof $json.id_evento === 'string' && $json.id_evento.trim().length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "leftValue": "={{ /^[a-z]{1,6}-\\d{1,8}$/.test(typeof $json.contacto === 'string' ? $json.contacto : '') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "leftValue": "={{ ['whatsapp', 'instagram', 'messenger', 'web', 'telegram'].includes($json.canal) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "leftValue": "={{ $json.sintetico === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "leftValue": "={{ typeof $json.fecha === 'string' && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$/.test($json.fecha) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "leftValue": "={{ typeof $json.texto === 'string' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "botops-rechazo-validación",
+      "name": "Rechazo: validación",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        520
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Rechazo: validación-0",
+              "name": "resultado",
+              "value": "rechazado_validacion",
+              "type": "string"
+            },
+            {
+              "id": "Rechazo: validación-1",
+              "name": "motivo",
+              "value": "={{ !(typeof $json.id_evento === 'string' && $json.id_evento.trim().length > 0) ? 'id_evento' : !(/^[a-z]{1,6}-\\d{1,8}$/.test(typeof $json.contacto === 'string' ? $json.contacto : '')) ? 'contacto' : !(['whatsapp', 'instagram', 'messenger', 'web', 'telegram'].includes($json.canal)) ? 'canal' : !($json.sintetico === true) ? 'sintetico' : !(typeof $json.fecha === 'string' && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$/.test($json.fecha)) ? 'fecha' : !(typeof $json.texto === 'string') ? 'texto' : 'desconocido' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "notes": "Primer criterio incumplido. Nada continúa hacia el CRM ni el aviso.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-quitar-duplicados",
+      "name": "Quitar duplicados",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "operation": "removeDuplicateInputItems",
+        "compare": "selectedFields",
+        "fieldsToCompare": "id_evento",
+        "options": {}
+      },
+      "notes": "Dentro de la ejecución. En una instancia real: removeItemsSeenInPreviousExecutions sobre id_evento.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-clasificar",
+      "name": "Clasificar",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "reclamo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "queja",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "problema",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "no ha llegado",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "no llegó",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "reclamo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "pedido",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "quiero comprar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "ordenar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "encargar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "pedido_solicitado"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "precio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "cuánto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "cuanto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "disponible",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "catálogo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "catalogo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.texto }}",
+                    "rightValue": "tienen",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "interes"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "otro"
+        }
+      },
+      "notes": "Nunca asigna compra_verificada: solo la da un sistema transaccional (docs/modelo-comercial.md).",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-clase-reclamo",
+      "name": "Clase: reclamo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        40
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Clase: reclamo-0",
+              "name": "clase",
+              "value": "reclamo",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "botops-clase-pedido_solicitado",
+      "name": "Clase: pedido_solicitado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        180
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Clase: pedido_solicitado-0",
+              "name": "clase",
+              "value": "pedido_solicitado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "botops-clase-interes",
+      "name": "Clase: interes",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        320
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Clase: interes-0",
+              "name": "clase",
+              "value": "interes",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "botops-clase-otro",
+      "name": "Clase: otro",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        460
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Clase: otro-0",
+              "name": "clase",
+              "value": "otro",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "botops-crm-simulado",
+      "name": "CRM simulado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "CRM simulado-0",
+              "name": "crm_simulado",
+              "value": "={{ { accion: 'registrar_contacto', contacto: $json.contacto, etiqueta: $json.clase, simulado: true } }}",
+              "type": "object"
+            },
+            {
+              "id": "CRM simulado-1",
+              "name": "resultado",
+              "value": "procesado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "notes": "SIMULADO: no llama a ningún CRM. En el diseño real iría aquí un nodo del CRM de pruebas con salida de error.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-requiere-aviso",
+      "name": "¿Requiere aviso?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1760,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ ['pedido_solicitado', 'reclamo'].includes($json.clase) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "botops-aviso-simulado",
+      "name": "Aviso simulado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Aviso simulado-0",
+              "name": "aviso_simulado",
+              "value": "={{ { para: 'equipo-sintetico', texto: 'Nuevo ' + $json.clase + ' de ' + $json.contacto, simulado: true } }}",
+              "type": "object"
+            },
+            {
+              "id": "Aviso simulado-1",
+              "name": "aviso",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "notes": "SIMULADO: no envía nada. En el diseño real, aviso interno con salida de error.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-sin-aviso",
+      "name": "Sin aviso",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1980,
+        320
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Sin aviso-0",
+              "name": "aviso",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Eventos simulados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eventos simulados": {
+      "main": [
+        [
+          {
+            "node": "Un evento por item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un evento por item": {
+      "main": [
+        [
+          {
+            "node": "¿Evento válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Evento válido?": {
+      "main": [
+        [
+          {
+            "node": "Quitar duplicados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rechazo: validación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quitar duplicados": {
+      "main": [
+        [
+          {
+            "node": "Clasificar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clasificar": {
+      "main": [
+        [
+          {
+            "node": "Clase: reclamo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clase: pedido_solicitado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clase: interes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clase: otro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRM simulado": {
+      "main": [
+        [
+          {
+            "node": "¿Requiere aviso?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Requiere aviso?": {
+      "main": [
+        [
+          {
+            "node": "Aviso simulado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sin aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clase: reclamo": {
+      "main": [
+        [
+          {
+            "node": "CRM simulado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clase: pedido_solicitado": {
+      "main": [
+        [
+          {
+            "node": "CRM simulado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clase: interes": {
+      "main": [
+        [
+          {
+            "node": "CRM simulado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clase: otro": {
+      "main": [
+        [
+          {
+            "node": "CRM simulado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "botops": {
+      "tarea": "T-20261024-59",
+      "estado": "diseñado y revisado estáticamente; NO ejecutado en n8n",
+      "datos": "solo sintéticos",
+      "casos": "casos-eventos-sinteticos.json"
+    }
+  }
+}

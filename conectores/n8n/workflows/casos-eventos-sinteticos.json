@@ -1,0 +1,262 @@
+{
+  "descripcion": "Casos sintéticos del workflow botops-eventos-sintetico.json: entrada y salida esperada por evento. Salidas derivadas del diseño; no observadas en una ejecución de n8n. «descartado_duplicado» no es una salida de n8n: Remove Duplicates simplemente no deja pasar el item. En n8n se esperarían 11 items: 6 en «Rechazo: validación» y 5 procesados.",
+  "reglas": {
+    "canales": [
+      "whatsapp",
+      "instagram",
+      "messenger",
+      "web",
+      "telegram"
+    ],
+    "contacto": "^[a-z]{1,6}-\\d{1,8}$",
+    "fecha": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+    "clases": [
+      {
+        "clase": "reclamo",
+        "palabras": [
+          "reclamo",
+          "queja",
+          "problema",
+          "no ha llegado",
+          "no llegó"
+        ]
+      },
+      {
+        "clase": "pedido_solicitado",
+        "palabras": [
+          "pedido",
+          "quiero comprar",
+          "ordenar",
+          "encargar"
+        ]
+      },
+      {
+        "clase": "interes",
+        "palabras": [
+          "precio",
+          "cuánto",
+          "cuanto",
+          "disponible",
+          "catálogo",
+          "catalogo",
+          "tienen"
+        ]
+      },
+      {
+        "clase": "otro",
+        "palabras": []
+      }
+    ],
+    "avisan": [
+      "pedido_solicitado",
+      "reclamo"
+    ],
+    "orden_validacion": [
+      "id_evento",
+      "contacto",
+      "canal",
+      "sintetico",
+      "fecha",
+      "texto"
+    ]
+  },
+  "casos": [
+    {
+      "caso": "interes por precio",
+      "entrada": {
+        "id_evento": "ev-0001",
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "c-0001",
+        "texto": "¿Cuánto cuesta el arroz de 5 kg?",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "procesado",
+        "clase": "interes",
+        "aviso": false
+      }
+    },
+    {
+      "caso": "pedido concreto",
+      "entrada": {
+        "id_evento": "ev-0002",
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "c-0002",
+        "texto": "Quiero hacer un pedido: 2 bolsas de café para mañana",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "procesado",
+        "clase": "pedido_solicitado",
+        "aviso": true
+      }
+    },
+    {
+      "caso": "reclamo",
+      "entrada": {
+        "id_evento": "ev-0003",
+        "tipo": "mensaje_entrante",
+        "canal": "instagram",
+        "contacto": "c-0003",
+        "texto": "Tengo un reclamo, mi pedido no ha llegado",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "procesado",
+        "clase": "reclamo",
+        "aviso": true
+      }
+    },
+    {
+      "caso": "duplicado del evento 1",
+      "entrada": {
+        "id_evento": "ev-0001",
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "c-0001",
+        "texto": "¿Cuánto cuesta el arroz de 5 kg?",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "descartado_duplicado"
+      }
+    },
+    {
+      "caso": "dice que compró: no es compra verificada",
+      "entrada": {
+        "id_evento": "ev-0004",
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "c-0004",
+        "texto": "Ya compré ayer, gracias",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "procesado",
+        "clase": "otro",
+        "aviso": false
+      }
+    },
+    {
+      "caso": "contacto con teléfono en vez de seudónimo",
+      "entrada": {
+        "id_evento": "ev-0005",
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "3001234567",
+        "texto": "hola",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "rechazado_validacion",
+        "motivo": "contacto"
+      }
+    },
+    {
+      "caso": "datos reales (sintetico=false)",
+      "entrada": {
+        "id_evento": "ev-0006",
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "c-0006",
+        "texto": "hola",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": false
+      },
+      "esperado": {
+        "resultado": "rechazado_validacion",
+        "motivo": "sintetico"
+      }
+    },
+    {
+      "caso": "canal no admitido",
+      "entrada": {
+        "id_evento": "ev-0007",
+        "tipo": "mensaje_entrante",
+        "canal": "sms",
+        "contacto": "c-0007",
+        "texto": "hola",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "rechazado_validacion",
+        "motivo": "canal"
+      }
+    },
+    {
+      "caso": "fecha sin zona horaria",
+      "entrada": {
+        "id_evento": "ev-0008",
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "c-0008",
+        "texto": "hola",
+        "fecha": "2026-10-24 10:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "rechazado_validacion",
+        "motivo": "fecha"
+      }
+    },
+    {
+      "caso": "sin id de evento",
+      "entrada": {
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "c-0009",
+        "texto": "hola",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "rechazado_validacion",
+        "motivo": "id_evento"
+      }
+    },
+    {
+      "caso": "texto no es texto",
+      "entrada": {
+        "id_evento": "ev-0010",
+        "tipo": "mensaje_entrante",
+        "canal": "whatsapp",
+        "contacto": "c-0010",
+        "texto": [
+          "lista"
+        ],
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "rechazado_validacion",
+        "motivo": "texto"
+      }
+    },
+    {
+      "caso": "saludo sin intención",
+      "entrada": {
+        "id_evento": "ev-0011",
+        "tipo": "mensaje_entrante",
+        "canal": "web",
+        "contacto": "c-0011",
+        "texto": "Buenas tardes",
+        "fecha": "2026-10-24T10:00:00-05:00",
+        "sintetico": true
+      },
+      "esperado": {
+        "resultado": "procesado",
+        "clase": "otro",
+        "aviso": false
+      }
+    }
+  ]
+}
