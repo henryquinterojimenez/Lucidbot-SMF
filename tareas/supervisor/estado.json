@@ -7188,6 +7188,273 @@
      "hallazgo": "aprobada; medios: sobrevalora la minimizacion, formato de hora, abrir conversaciones puede cambiar no leido; bajos: exportacion de contactos si documentada, metricas por grupo. Se ajusta el documento con la correccion de T-19"
     }
    ]
+  },
+  "T-20261025-21": {
+   "id": "T-20261025-21",
+   "cliente": "comun",
+   "objetivo": "GitHub privado: revision de secretos del contenido y del historial sin mostrar valores, que versionar de tareas y registros, pasos humanos agrupados y guia para otro equipo, sin publicar",
+   "criterio": "informe de revision con solo nombres de archivo, commit y tipo; decision documentada de versionado; pasos humanos exactos en una lista; guia de instalacion; ningun remoto ni push",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/propuestas/github-publicacion.md",
+    "docs/guia-otro-equipo.md"
+   ],
+   "evidencias": [
+    "docs/propuestas/github-publicacion.md",
+    "docs/guia-otro-equipo.md",
+    "revision con script temporal: 378 blobs, ningun valor secreto en el historial",
+    "revisión entregada: huella ff6cfa5beb454b54"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion antes del cierre",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T16:19:12-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T16:19:15-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T16:23:19-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:02:33-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-04",
+   "entrega": {
+    "fecha": "2026-10-25T16:23:19-05:00",
+    "huella": "ff6cfa5beb454b54"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:02:33-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion antes del cierre"
+    }
+   ]
+  },
+  "T-20261025-22": {
+   "id": "T-20261025-22",
+   "cliente": "comun",
+   "objetivo": "Videos de @lucidbotco: inventario completo del canal contrastado con el registro y siguiente lote procesado solo con subtitulos, separando transcripcion de revision visual",
+   "criterio": "inventario con URL, titulo, fecha, duracion y estado por video; recuento de localizados, transcripcion completa o parcial, revision visual y pendientes; fichas del lote con marcas de tiempo, atribucion y pendientes visuales",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "conocimiento/lucidbot/videos/fichas",
+    "conocimiento/lucidbot/videos/README.md"
+   ],
+   "evidencias": [
+    "Henry 2026-10-25: corrigio un bloqueo de YouTube en su antivirus y autoriza una prueba acotada (1 video y, si funciona, hasta 5 en serie; parar al primer 429 o verificacion de robot)"
+   ],
+   "estimacion_min": 40,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "no cabe en el presupuesto restante de R-20261025-04 (estima 40 min). Evidencia nueva: tras el ajuste del antivirus de Henry, una descarga de subtitulos de XwQdBZ_vgNA funciono (1051 segmentos, sin 429). Siguiente ronda: lote de hasta 5 videos en serie, parar al primer 429",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T16:19:13-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T16:19:15-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T16:51:39-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "inventario del canal completo (316: 221 videos, 63 shorts, 32 directos); lote sin procesar: YouTube devolvio 429 y pidio confirmar que no es un bot a yt-dlp sin sesion; no se reintenta ni se usan cookies (no autorizadas). Reanudar en otra ronda con peticiones seriales y pausas"
+    },
+    {
+     "fecha": "2026-10-25T16:55:19-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-25T17:03:14-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "no cabe en el presupuesto restante de R-20261025-04 (estima 40 min). Evidencia nueva: tras el ajuste del antivirus de Henry, una descarga de subtitulos de XwQdBZ_vgNA funciono (1051 segmentos, sin 429). Siguiente ronda: lote de hasta 5 videos en serie, parar al primer 429"
+    }
+   ],
+   "ronda": "R-20261025-04"
+  },
+  "T-20261025-23": {
+   "id": "T-20261025-23",
+   "cliente": "comun",
+   "objetivo": "Cobertura documental de LucidBot: Skool, tienda, herramientas, centro de ayuda y Swagger con estado real leido, parcial, pendiente de acceso, archivado o inaccesible, y avance con fuentes publicas accesibles",
+   "criterio": "tabla de cobertura por fuente y coleccion con procedencia y fecha; distincion documentado frente a comprobado; nuevas lecturas registradas en fuentes.md con estado; sin cursos privados copiados",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/cobertura-2026-10-25.md",
+    "conocimiento/lucidbot/fuentes.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/cobertura-2026-10-25.md",
+    "conocimiento/lucidbot/fuentes.md",
+    "revisión entregada: huella 607fd6791a569314"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion antes del cierre",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T16:19:14-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T16:19:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T16:51:40-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:02:34-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-04",
+   "entrega": {
+    "fecha": "2026-10-25T16:51:40-05:00",
+    "huella": "607fd6791a569314"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:02:34-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion antes del cierre"
+    }
+   ]
+  },
+  "T-20261025-24": {
+   "id": "T-20261025-24",
+   "cliente": "comun",
+   "objetivo": "Aplicar en la base de conocimiento las novedades de la cobertura: ventana de 24 h de WhatsApp documentada, origen documentado del token de API y registro de la comprobacion GET /accounts/me sin datos del cliente",
+   "criterio": "capacidades.md y la sintesis corregidas con fuentes H; comprobacion registrada en comprobaciones/ sin datos del cliente; lo documentado separado de lo comprobado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/capacidades.md",
+    "conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md",
+    "conocimiento/lucidbot/comprobaciones"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/capacidades.md",
+    "conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md",
+    "conocimiento/lucidbot/comprobaciones",
+    "revisión entregada: huella 3d8109791b2923d6"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion antes del cierre",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T16:51:40-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T16:51:40-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T16:52:14-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:02:34-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-04",
+   "entrega": {
+    "fecha": "2026-10-25T16:52:14-05:00",
+    "huella": "3d8109791b2923d6"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:02:34-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion antes del cierre"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -7717,6 +7984,24 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261025-04",
+   "inicio": "2026-10-25T16:19:12-05:00",
+   "fin": "2026-10-25T17:03:32-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261025-21",
+    "T-20261025-23",
+    "T-20261025-24"
+   ],
+   "autorizacion": "Henry 2026-10-25, mensaje en la sesion: ronda acotada a tres objetivos (GitHub privado preparado sin publicar, videos del canal de LucidBot, cobertura documental publica y Skool) con los limites existentes; sin mantenimiento del supervisor ni del minimizador. Referencia escrita por el agente, no prueba independiente",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -7860,6 +8145,29 @@
     },
     {
      "fecha": "2026-10-25T16:12:54-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261025-04": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179296581268.25072.8508065592941657372@ticds.com>",
+   "huella_cuerpo": "08b1e99d76aa290219e0c28790b52ae51eb8681b9a460dc69c31ebab446a5fe0",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:03:32-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:03:35-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

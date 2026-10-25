@@ -2,7 +2,7 @@
 
 Reglas: `docs/decisiones/0012-estudio-videos-almacenamiento.md`. Aquí solo va material revisado. Los videos, audios y fotogramas completos se quedan en la caché local, fuera de Git.
 
-- `inventario.md`: una fila por video.
+- `inventario.md`: una fila por video. Estado 2026-10-25: 316 elementos del canal localizados (221 videos, 63 shorts, 32 directos); 3 procesados con subtítulos, ninguno con revisión visual; la ronda R-20261025-04 no pudo procesar más por un bloqueo anti-bot de YouTube hacia yt-dlp (detalle en el inventario).
 - `fichas/<AAAA-MM-DD>-<id-video>.md`: una ficha por video, con la plantilla de abajo.
 - `capturas/<id-video>-<mmss>.<png|jpg|webp>`: reducidas y revisadas; cada una citada en su ficha.
 

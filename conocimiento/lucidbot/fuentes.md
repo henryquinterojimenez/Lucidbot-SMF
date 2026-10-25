@@ -1,6 +1,6 @@
 # Inventario de fuentes de LucidBot
 
-Consulta: 2026-10-23; ampliado el 2026-10-24 (tienda, herramientas y variantes de Swagger). Las filas completas (título, URL, tema, fecha, versión, estado) están en la tabla «Inventario» de cada síntesis. Aquí solo van el índice y la cobertura, para no duplicar.
+Consulta: 2026-10-23; ampliado el 2026-10-24 (tienda, herramientas y variantes de Swagger) y el 2026-10-25 (cobertura del centro de ayuda, prefijo H). Las filas completas (título, URL, tema, fecha, versión, estado) están en la tabla «Inventario» de cada síntesis. Aquí solo van el índice y la cobertura, para no duplicar.
 
 | Prefijo | Archivo | Alcance | Fuentes |
 |---|---|---|---|
@@ -9,30 +9,64 @@ Consulta: 2026-10-23; ampliado el 2026-10-24 (tienda, herramientas y variantes d
 | S | `api-swagger.md` + `especificaciones/` + `swagger-variantes.md` | Swagger de plataforma y de herramientas, y variantes de marca blanca (S-06 a S-10) | 10 |
 | T | `tienda-y-herramientas.md` | Tienda de plantillas (`panel.lucidbot.co/store`) y `herramientas.lucidbot.co` | 9 |
 | V | `videos/` (fichas, inventario y síntesis) | Videos del canal analizados con Watch, solo transcripción: V-01 ss3yKhsmuqM y V-02 82yhOAu6eNQ (el curso PuAodKZy2Vk es R1-08) | 2 |
+| H | `cobertura-2026-10-25.md` | 20 índices de colección (H-IDX-01 a H-IDX-20) y 123 artículos del centro de ayuda leídos el 2026-10-25 (el detalle de cada artículo H-<id> está en la sección 2.3 de ese archivo) | 143 |
 
 ## Cobertura real
 
-| Estado | R1 | R2 | S | T | V | Total |
-|---|---|---|---|---|---|---|
-| Leída | 13 | 41 | 9 | 3 | 0 | **66** |
-| Parcialmente revisada | 8 | 2 | 0 | 2 | 2 | **14** |
-| Localizada | 5 | 20 | 1 | 1 | 0 | **27** |
-| Pendiente de acceso | 1 | 1 | 0 | 3 | 0 | **5** |
-| Capacidad comprobada | 0 | 0 | 0 | 0 | 0 | **0** |
-| **Total** | 27 | 64 | 10 | 9 | 2 | **112** |
+| Estado | R1 | R2 | S | T | V | H | Total |
+|---|---|---|---|---|---|---|---|
+| Leída | 13 | 41 | 9 | 3 | 0 | 106 | **172** |
+| Parcialmente revisada | 8 | 2 | 0 | 2 | 2 | 34 | **48** |
+| Localizada | 5 | 20 | 1 | 1 | 0 | 0 | **27** |
+| Pendiente de acceso | 1 | 1 | 0 | 3 | 0 | 3 | **8** |
+| Capacidad comprobada | 0 | 0 | 0 | 0 | 0 | 0 | **0** |
+| **Total** | 27 | 64 | 10 | 9 | 2 | 143 | **255** |
+
+Nota sobre «Capacidad comprobada»: la columna es 0 porque son fuentes de documentación. Según el encargo de la ronda R-20261025-04, lo único comprobado en una cuenta real es `GET /accounts/me` con HTTP 200 en la cuenta de un cliente; esa prueba ya está registrada en `comprobaciones/2026-10-25-identificar-cuenta.md` y en `capacidades.md` (T-20261025-24).
 
 R1: R1-08 (el curso PuAodKZy2Vk) pasa de Localizada a Parcialmente revisada el 2026-10-24, con transcripción hasta 60:47 y sin imagen. La tabla de `sintesis-plataforma-api-crm.md` conserva su estado original de 2026-10-23. V: los dos videos son «Parcialmente revisada» porque falta la imagen; uno tiene la transcripción completa en español y el otro también, tras descartar una pista en árabe.
 
 S: S-05 pasa de Localizada a Leída a través de S-06 a S-09; S-10 (documentación de Chatrace citada en S-08) queda Localizada.
 
+## Fuentes nuevas del 2026-10-25 (prefijo H)
+
+Todas son del centro de ayuda y se leyeron en **copias de Wayback Machine** (2026-03-05 a 2026-06-13) porque el dominio en vivo sigue sin responder (WebFetch y curl, 2026-10-25). Detalle de cada artículo (título, colección, fecha del artículo, estado y resumen) en `cobertura-2026-10-25.md` §2.3.
+
+| ID | Fuente | URL | Estado | Fecha consulta |
+|---|---|---|---|---|
+| H-IDX-01 | Índice de la colección «Cursos - Lucid Bot» | https://ayuda.lucidbot.co/es/collections/11210708-cursos-lucid-bot | Leída (archivo) | 2026-10-25 |
+| H-IDX-02 | Índice de la colección «Messenger» | https://ayuda.lucidbot.co/es/collections/8173843-messenger | Leída (archivo) | 2026-10-25 |
+| H-IDX-03 | Índice de la colección «Inbox» | https://ayuda.lucidbot.co/es/collections/8174741-inbox | Leída (archivo) | 2026-10-25 |
+| H-IDX-04 | Índice de la colección «Escenciales» | https://ayuda.lucidbot.co/es/collections/8174743-escenciales | Leída (archivo) | 2026-10-25 |
+| H-IDX-05 | Índice de la colección «Whatsapp» | https://ayuda.lucidbot.co/es/collections/8174808-whatsapp | Leída (archivo) | 2026-10-25 |
+| H-IDX-06 | Índice de la colección «Configuraciones» | https://ayuda.lucidbot.co/es/collections/8175455-configuraciones | Leída (archivo) | 2026-10-25 |
+| H-IDX-07 | Índice de la colección «Instagram» | https://ayuda.lucidbot.co/es/collections/8175456-instagram | Leída (archivo) | 2026-10-25 |
+| H-IDX-08 | Índice de la colección «Automatizaciones» | https://ayuda.lucidbot.co/es/collections/8175457-automatizaciones | Leída (archivo) | 2026-10-25 |
+| H-IDX-09 | Índice de la colección «Herramientas» | https://ayuda.lucidbot.co/es/collections/8175459-herramientas | Leída (archivo) | 2026-10-25 |
+| H-IDX-10 | Índice de la colección «Tips y trucos» | https://ayuda.lucidbot.co/es/collections/8175460-tips-y-trucos | Leída (archivo) | 2026-10-25 |
+| H-IDX-11 | Índice de la colección «Analitica» | https://ayuda.lucidbot.co/es/collections/8175462-analitica | Leída (archivo) | 2026-10-25 |
+| H-IDX-12 | Índice de la colección «Facebook» | https://ayuda.lucidbot.co/es/collections/8204409-facebook | Leída (archivo) | 2026-10-25 |
+| H-IDX-13 | Índice de la colección «Ayuda y errores» | https://ayuda.lucidbot.co/es/collections/8537262-ayuda-y-errores | Leída (archivo) | 2026-10-25 |
+| H-IDX-14 | Índice de la colección «Onboarding/Primeros pasos» | https://ayuda.lucidbot.co/es/collections/9709567-onboarding-primeros-pasos | Leída (archivo) | 2026-10-25 |
+| H-IDX-15 | Índice de la colección «Shopify» | https://ayuda.lucidbot.co/es/collections/10135985-shopify | Leída (archivo) | 2026-10-25 |
+| H-IDX-16 | Índice de la colección «MasterShop» | https://ayuda.lucidbot.co/es/collections/10330450-mastershop | Leída (archivo) | 2026-10-25 |
+| H-IDX-17 | Índice de la colección «Marca Blanca» | https://ayuda.lucidbot.co/es/collections/10464272-marca-blanca | Leída (archivo) | 2026-10-25 |
+| H-IDX-18 | Índice de la colección «Dropi» | https://ayuda.lucidbot.co/es/collections/10564382-dropi | Leída (archivo) | 2026-10-25 |
+| H-IDX-19 | Índice de la colección «Triidy» | https://ayuda.lucidbot.co/es/collections/10986851-triidy | Leída (archivo) | 2026-10-25 |
+| H-IDX-20 | Índice de la colección «ElevenLabs» | https://ayuda.lucidbot.co/es/collections/12159981-elevenlabs | Leída (archivo) | 2026-10-25 |
+| H-<id> (123) | Artículos de Inbox, Messenger, Whatsapp, Instagram, Analitica, Facebook, Automatizaciones, Configuraciones, Herramientas, Tips y trucos, Avanzado (7 nuevos), Onboarding, Shopify, MasterShop, Marca Blanca, Dropi, ElevenLabs y Ayuda y errores | `https://ayuda.lucidbot.co/es/articles/<id>` (lista completa en `cobertura-2026-10-25.md`) | 86 Leída (archivo); 34 Parcialmente revisada (solo los primeros 1.500 caracteres); 3 Pendiente de acceso (H-9524001 y H-9922486 con 404 en Wayback; H-9824180 sin cuerpo) | 2026-10-25 |
+| T-01, T-07, R1-09, S-02, S-04 | Reconfirmadas sin cambio de estado: tienda, `herramientas.lucidbot.co`, parte pública de Skool y huellas de Swagger (S-02 `9874c957…`, S-04 `f48d2fd6…`; sin cambios desde 2026-10-24) | ver filas anteriores | sin cambio | 2026-10-25 |
+
 ## Advertencias de calidad
-1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`).
+1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`). Reintentado el 2026-10-25 (dos intentos): sigue caído. El selector de idioma de la copia de 2026-05-13 solo ofrece español; `/en/` y `/pt-BR/` dan 404 en Wayback.
 2. **Videos: solo análisis de transcripción, sin análisis visual.** Desde el 2026-10-24 hay 3 fichas y una síntesis (`videos/sintesis-2026-10-24.md`), hechas con Watch a partir de subtítulos automáticos; nada comprobado en LucidBot. Antes, YouTube no entregaba transcripciones sin sesión. Los demás videos siguen como *Localizada* (solo título y descripción). El CRM y Lucid Voice se explican casi solo en video.
-3. **Skool es privado**: solo se revisó la parte pública.
+3. **Skool es privado**: solo se revisó la parte pública (reconfirmada el 2026-10-25: 8,9 mil miembros, 10 administradores, seis normas). Propuesta de acceso en `cobertura-2026-10-25.md` §4.3; no ejecutada.
 4. **Canal de YouTube indicado** (`@LucidBot-qg3gd`) devuelve 404; el canal vigente es `@lucidbotco` [R1-06, R1-07].
 5. **Indicio de marca blanca** (Chatrace/Appcontx) en Swagger y en Zapier («Appcontx») [S-05, R2]. Las variantes declaran los servidores `api.appcontx.com` (S-06, S-07) y `api.chatrace.com` (S-08, S-09), y el código de la tienda usa `whitelabel.id` y el dominio `tapthetable` [T-02, T-04]. No confirmado oficialmente.
 6. **Exposición de secreto en la ayuda pública**: la guía de Gemini muestra en texto plano lo que parece una clave API de Google. No se reprodujo aquí. Sugerencia: avisar a LucidBot (decisión del usuario).
 7. **La especificación S-02 cambió sin subir de versión** (sigue en 1.1): el 2026-10-24 tiene 4 operaciones nuevas de `/broadcasts`, entre ellas `resend` y `cancel`, que escriben. La copia de `especificaciones/` está desactualizada. Ver `swagger-variantes.md`.
+
+8. **Ventana de 24 h de WhatsApp** (2026-10-25): la síntesis R2 y `capacidades.md` decían que ninguna fuente leída la explicaba. Sí lo hacen H-8903349, H-9509022, H-9518727, H-9592523, H-9524576, H-9834337 y H-9816613. Corregido en `sintesis-flujos-integraciones-ia.md` §3.4 y en `capacidades.md` (T-20261025-24). R1 sí la mencionaba en parte (error 470).
 
 ## Estado de las URL iniciales del encargo
 

@@ -150,7 +150,7 @@ Otros artículos relevantes que aparecen en el índice de Wayback **pero no pert
 - **Plantillas de WhatsApp:**
   - Para confirmar pedidos (caso Funnelish) se necesita una **plantilla de WhatsApp preaprobada**. Sus variables `{{1}}…{{5}}` deben mapearse a campos personalizados, y el artículo insiste en mapear todas para evitar errores en el flujo [R2-49].
   - El artículo sobre cómo enviar una plantilla en un flujo (9834930) existe, pero está fuera de las colecciones asignadas.
-- **Ventana de 24 h:** **ninguna fuente leída explica la ventana de 24 h de WhatsApp** ni sus restricciones de difusión. *(Inferencia: el requisito de plantilla preaprobada para mensajes iniciados por la empresa [R2-49] es coherente con la política de Meta, pero la mecánica en LucidBot debe verificarse en otras colecciones o en la cuenta.)*
+- **Ventana de 24 h:** *(corregido el 2026-10-25, T-20261025-24)* **sí está documentada** en artículos que no se habían leído al escribir esta síntesis. Fuera de las 24 h solo se puede escribir con una plantilla aprobada; así lo indican difusiones, bandeja, mensajes programados, secuencias y el seguimiento de MasterShop (H-8903349, H-9509022, H-9518727, H-9592523, H-9524576, H-9834337). Las plantillas tienen categoría Utilidad o Marketing y pasan por revisión de Meta (H-9816613). Fuentes en `fuentes.md` y `cobertura-2026-10-25.md`. **Documentado, no comprobado en una cuenta.**
 
 ### 3.5 Follow-up frente a Esperar (reenganche de ventas)
 

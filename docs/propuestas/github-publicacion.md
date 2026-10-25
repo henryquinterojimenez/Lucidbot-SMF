@@ -1,0 +1,59 @@
+# Publicación en GitHub privado: revisión previa y pasos humanos (H12)
+
+**Fecha**: 2026-10-25 · **Tarea**: T-20261025-21 (ronda R-20261025-04) · **Destino previsto**: `TIC-Digital-Services/TICDS-BotOps`, **privado**
+**Estado**: preparado, **no publicado**. No hay ningún remoto configurado (`git remote -v` vacío). Rama `main`, 13 commits locales, 267 archivos versionados, paquete de 1,25 MiB.
+
+## 1. Revisión de secretos (contenido actual e historial completo)
+Script de un solo uso en el directorio temporal de la sesión, fuera del repositorio. Solo imprimió rutas, commits, tipos y recuentos. Revisó **378 blobs**: todas las versiones de todos los archivos, en todas las ramas.
+
+| Comprobación | Resultado |
+|---|---|
+| Rutas con nombre sensible versionadas alguna vez: archivo de variables, carpetas `privado`, `secretos`, `conversaciones`, `exportaciones` o `respaldos`, `credenciales*.json`, claves `.pem`/`.key` | **Ninguna**, ni en el árbol actual ni en el historial |
+| **Valores reales** de las 10 variables secretas del archivo local, leídos en memoria con el proveedor autorizado y buscados en cada blob | **Ningún secreto** en el historial: ni la clave SMTP, ni el token de LucidBot, ni las claves de n8n |
+| Valores **no secretos** de la configuración de correo que sí aparecen | nombre visible «TIC Digital Services» y servidor SMTP (documentos y código); **las dos direcciones de correo de Henry** (remitente y destinatario) en `tareas/supervisor/estado.json` |
+| Patrones de credenciales (cabecera o asignación) | valores ficticios de pruebas (`pruebas/`) y ejemplos de terceros (`.claude/skills/n8n-*`, documentos de n8n-mcp) |
+| Límites del método | Solo se revisaron blobs (contenido), no los mensajes de commit ni los metadatos de autor. La búsqueda por valor exacto no detecta un secreto codificado (base64 o URL) ni partido |
+| Cadenas largas de alta entropía | 7 casos, todos benignos: hashes de integridad de npm (`sha512-…`) de n8n-mcp, un nombre de clase de JavaScript y el ID público del canal de YouTube |
+
+`.gitignore` excluye el archivo de variables y sus variantes (menos `.env.example`), `clientes/*/privado/`, conversaciones, exportaciones y respaldos, la caché de videos y multimedia, la configuración local de motores y las marcas de envío del supervisor.
+
+## 2. Qué se versiona (decisión propuesta)
+| Contenido | Propuesta | Motivo |
+|---|---|---|
+| Código, pruebas, `docs/`, `conocimiento/`, `.claude/` (agentes, skills, `settings.json` del proyecto) | Versionar | Es el sistema reutilizable |
+| `tareas/registro.md`, `tareas/traspasos/` y `tareas/supervisor/` (estado y resúmenes de ronda) | Versionar | El traspaso entre equipos (ADR 0011) depende de ellos. Ya pasan por `redactar()` y no contienen secretos |
+| `clientes/mi-futuro/` sin `privado/` (perfil, propuestas, auditoría **sintética**, catálogo de variables sin valores) | Versionar en el repositorio privado | No hay conversaciones reales. Sí hay información comercial de un cliente (nombre de la cuenta), así que el repositorio **nunca** debe hacerse público |
+| Identificadores del cliente en el historial: `name` y `page_id` de la cuenta de LucidBot (commit 4e63759, `tareas/registro.md`; ya retirados del archivo actual el 2026-10-25) y host y ruta de la instancia n8n de producción del cliente (propuesta de credenciales, `variables-esperadas.json`, registro y mensaje del commit d532f26) | **Decide Henry antes del primer push** | No son secretos, pero identifican al cliente y su endpoint de producción. Quitarlos del historial exige reescribirlo antes de publicar; si se publica así, el repositorio no debe abrirse nunca a terceros |
+| Correo de Henry como autor de los 13 commits (metadatos, no blobs) | Decide Henry | Un cambio en `estado.json` no lo quita del historial. Si su cuenta de GitHub bloquea pushes que exponen su correo, el push falla con GH007: o se permite, o se reescribe el autor con la dirección `noreply` de GitHub antes del primer push |
+| Direcciones de correo de Henry en `tareas/supervisor/estado.json` | **Decide Henry** | Son datos personales propios, en un repositorio privado. Para quitarlas del historial habría que reescribirlo, una operación destructiva que **no** se propone sin decisión expresa |
+| `clientes/*/privado/`, el archivo de variables y `estudio-videos/` (fuera del repositorio) | No se versionan | Datos reales y secretos (ADR 0009, 0012). Su copia va por P24 (cifrado), no por GitHub |
+
+## 3. Pasos humanos, una sola vez (manteniendo las protecciones)
+Las protecciones siguen vigentes: los `deny` de `git push` y `git remote add` en `.claude/settings.json` y la regla del hook. Los pasos los hace **Henry en su propia terminal de PowerShell**, no desde una sesión de Claude Code.
+
+1. **Crear el repositorio** en https://github.com/organizations/TIC-Digital-Services/repositories/new:
+   - nombre `TICDS-BotOps`;
+   - visibilidad **Private**;
+   - **sin** README, `.gitignore` ni licencia, para no crear un historial que choque con el local.
+2. **Comprobación previa**, en la carpeta del repositorio:
+   ```powershell
+   git status --short          # debe salir vacío
+   git log --oneline -1        # anota el commit
+   ```
+3. **Remoto y primer push.** La primera vez, Git Credential Manager (ya configurado: `credential.helper=manager`) abre el navegador para autenticarte en GitHub. No hace falta token ni contraseña en la terminal ni en el chat:
+   ```powershell
+   git remote add origin https://github.com/TIC-Digital-Services/TICDS-BotOps.git
+   git push -u origin main
+   ```
+4. **Verificación**:
+   ```powershell
+   git ls-remote origin main   # debe coincidir con:
+   git rev-parse HEAD
+   ```
+   Comprueba en la web que el repositorio dice **Private**.
+5. Avísame. Compruebo de nuevo el remoto y el commit publicado con lecturas (`git remote -v`, `git ls-remote`) y solo entonces lo registro como publicado.
+
+**Pushes siguientes**: los hace Henry de la misma forma. Una autorización acotada para que lo haga el agente exigiría cambiar los `deny`, porque prevalecen sobre cualquier `allow`. Eso se decidiría aparte (H12).
+
+## 4. Lo que no se hace
+No se crea el repositorio, no se añade el remoto, no se hace push, no se cambia la visibilidad y no se retiran protecciones. Hasta comprobar el remoto y el commit, el proyecto **no** está en GitHub.

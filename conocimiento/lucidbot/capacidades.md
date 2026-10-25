@@ -1,6 +1,6 @@
 # Matriz de capacidades de LucidBot
 
-Actualizada: 2026-10-23. **Ninguna capacidad está «comprobada»**: no hay credenciales ni cuenta autorizada todavía.
+Actualizada: 2026-10-25. **Una sola operación comprobada en una cuenta real**: `GET /accounts/me` (ver `comprobaciones/2026-10-25-identificar-cuenta.md`). El resto sigue «Documentada» o «Ambigua». Cobertura de fuentes: `cobertura-2026-10-25.md`.
 Detalle y evidencia: API → `api-swagger.md` [S-xx]; centro de ayuda y sitio → `sintesis-plataforma-api-crm.md` [R1-xx], `sintesis-flujos-integraciones-ia.md` [R2-xx]. Inventario: `fuentes.md`.
 
 **Reglas de lectura**
@@ -10,12 +10,12 @@ Detalle y evidencia: API → `api-swagger.md` [S-xx]; centro de ayuda y sitio �
 
 | # | Capacidad | API plataforma | Panel (ayuda) | Estado API | Uso en BotOps | Comprobar en cuenta |
 |---|---|---|---|---|---|---|
-| 1 | Identificar cuenta/bot | `GET /accounts/me`, `/admins`, `/teams`, `/integrations` | — | Documentada | Registro de bots | ¿Token por cuenta o por bot? ¿cómo se listan varios bots? |
+| 1 | Identificar cuenta/bot | `GET /accounts/me`, `/admins`, `/teams`, `/integrations` | — | **`GET /accounts/me`: Capacidad comprobada (2026-10-25)**; el resto, Documentada. El token se genera en Ajustes > Integraciones (H-9816559, documentado) | Registro de bots | ¿Token por cuenta o por bot? ¿cómo se listan varios bots? |
 | 2 | Contactos | `GET /contacts/{id}`, `GET /contacts/find_by_custom_field` (máx. 100, sin paginación) | Sí | Documentada (sin listado masivo) | Auditoría puntual | ¿Existe listado completo? |
 | 3 | Campos personalizados | `GET/POST /accounts/custom_fields…`, campos por contacto, `bot_fields` | Sí | Documentada | Inventario, segmentación | — |
 | 4 | Etiquetas | `GET/POST/DELETE /accounts/tags…`, etiquetas por contacto | Sí | Documentada | Segmentación | ¿Poner etiqueta dispara automatizaciones? |
 | 5 | Mensajes e historial | **Ninguno de lectura**; solo `POST …/ai/save_messages` (escritura) | Historial en la bandeja; variable `chat_history_details` (hasta 200 mensajes) en flujos [R1] | **No encontrada** | Captura vía flujo → solicitud externa → n8n (diseño) | Confirmar ausencia; probar variable en flujo de prueba |
-| 6 | Enviar mensajes/flujos | `POST /contacts/{id}/send/{flow_id}`, `/send/text`, `/send/file`, `/send_content`, `/send/products` | Sí | Documentada | **Bloqueado** (nivel 3) | Ventana 24 h / plantillas |
+| 6 | Enviar mensajes/flujos | `POST /contacts/{id}/send/{flow_id}`, `/send/text`, `/send/file`, `/send_content`, `/send/products` | Sí | Documentada | **Bloqueado** (nivel 3) | Ventana 24 h / plantillas: **documentada** (fuera de 24 h solo plantilla aprobada por Meta; H-8903349, H-9509022, H-9518727, H-9592523, H-9524576, H-9834337, H-9816613; ver `cobertura-2026-10-25.md`), no comprobada |
 | 7 | Gestionar flujos | `GET /accounts/flows` (solo id y nombre) | Editor; «Duplicar»; carpetas; **«Versiones del Flujo»**: cada publicación crea versión con fecha y se puede «Restaurar» (sin autor, comparación ni exportación) [R2-17] | Ambigua (solo listado) | Inventario; cambios y **reversión de flujos manuales** desde el panel | ¿Restaurar crea versión nueva? ¿quién puede publicar/restaurar? |
 | 8 | Disparadores | Ninguno | «Disparadores y acciones» (> 20 eventos) [R1] | No encontrada / Solo panel | Diseño de captura por eventos | Lista vigente de disparadores |
 | 9 | CRM (embudos/oportunidades) | 13 endpoints `/pipelines/…` (no crea embudos ni etapas) | Sí (detalle solo en videos) | Documentada | CRM (frente 7) | Estructura, campos, permisos |

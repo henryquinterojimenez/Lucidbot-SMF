@@ -170,7 +170,7 @@ Se crean en *Flujos > Etiquetas* y también se pueden organizar en carpetas [R1-
 - **Autenticación:** según R1-21, las solicitudes llevan el token en la cabecera **`X-ACCESS-TOKEN`**.
   - Con un token de cuenta, se envía ese token.
   - Con la *Whitelabel Master API Key* (WMAK), se pone la WMAK en `X-ACCESS-TOKEN` y se añade el parámetro `account_id` a la URL. Según el artículo, la WMAK puede acceder a todos los endpoints a los que accede un "page token" [R1-21].
-- **Dónde se obtiene el token:** las fuentes leídas no lo dicen. Solo consta que la clave API de la cuenta existe como campo del sistema `{{api_key}}` [R1-11].
+- **Dónde se obtiene el token:** *(actualizado el 2026-10-25)* según la ayuda, en *Ajustes > Integraciones > «Lucid Bot Token de acceso a la API» > Generar* (H-9816559, H-9722085; `cobertura-2026-10-25.md`). Documentado, no comprobado. Además, la clave API de la cuenta existe como campo del sistema `{{api_key}}` [R1-11].
 - **URL base, límites de tasa, paginación y versionado:** no aparecen en las fuentes leídas. Corresponde verificarlo en Swagger, que cubre otro investigador.
 
 ### 2.4 Solicitudes externas y contenido dinámico
