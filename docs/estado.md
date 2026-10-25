@@ -16,10 +16,12 @@
 | Router en lenguaje natural (ADR 0013) y playbooks por tipo (`docs/playbooks.md`) | Pedidos sintéticos y pruebas de coherencia |
 | Supervisor por rondas (ADR 0015) | Pruebas sintéticas en `pruebas/test_supervisor.py`. Ronda 1: el evaluador independiente lo aprobó en la tercera evaluación. Ronda 2: inicio real, «lote completado» frente a «proyecto terminado», autoría y evaluación por tarea. Rondas reales R-20261024-01 y R-20261024-02 |
 | Modelos por agente (P9, H4) | `model` y `effort` en los 10 agentes; `validar_config` y `claude -p` en una sesión nueva. No comprobado: el modelo efectivo en ejecución |
-| Hook para conectores de claude.ai (H8) | Código y pruebas en `proteger.py`. **Inactivo** hasta que la persona aplique el cambio en `settings.json` (`docs/propuestas/bloqueo-conectores.md`) |
+| Hook para conectores de claude.ai (H8) | Código y pruebas en `proteger.py`. **Inactivo** hasta que la persona aplique el cambio en `settings.json` con la guía única `docs/propuestas/guia-manual-h8-h5a.md`. La comprobación es simulada (`herramientas/hooks/comprobar_h8_h5a.py`) |
 | Catálogo de herramientas externas (ADR 0014) e inventario | `conocimiento/herramientas-externas/`. Instalada: Watch (H3, solo subtítulos, carpeta aparte). Ninguna figura como «aprobada» en el catálogo: esa marca la pone Henry |
 
 ## Qué NO está operativo
+- **n8n en BotOps**: no hay skills ni MCP de n8n instalados ni conectados en este equipo. Hay fichas y una propuesta en dos etapas: sin instancia y, más adelante, solo pruebas (`docs/propuestas/n8n-conexion-futura.md`). Requiere aprobación (ADR 0014).
+- **Recepción de conversaciones reales**: el formato y el validador existen (`docs/formato-conversaciones.md`), pero no se reciben conversaciones reales hasta U1-U4 y U20.
 - **Pendiente de Henry**: aplicar H8 y la parte A de H5 en `settings.json` con la guía única `docs/propuestas/guia-manual-h8-h5a.md`; confirmar la parte B de H5 (cambios globales) y enviar el aviso a LucidBot (H9, borrador en `docs/propuestas/aviso-lucidbot-clave.md`).
 - **Barrera técnica para Gmail, Drive y Sheets**: preparada y no aplicada (H8). Hoy solo la impide una instrucción.
 - **Actualizaciones automáticas** de plugins de usuario (incluidos los desactivados): siguen activas. Los cambios posibles están en `conocimiento/herramientas-externas/actualizaciones.md` y los aplica la persona (H5).

@@ -34,56 +34,10 @@ Según la documentación oficial de permisos (leída el 2026-10-24), una regla `
 
 Si H2 elige un buzón por SMTP (opción A) o solo el resumen local (opción C), `send_message` también pasa a `deny` y el hook queda como segunda barrera.
 
-## Instrucciones de aplicación manual (para Henry)
-1. Cierra las sesiones de Claude Code de este proyecto.
-2. Haz un respaldo, igual que en la configuración anterior: copia `.claude\settings.json` a `C:\Users\h.quintero\respaldos-ticds\settings.json.AAAA-MM-DD-h8.bak`.
-3. Abre `.claude\settings.json` en VS Code y aplica los dos cambios de la sección siguiente, sin tocar nada más.
-4. Comprueba que el JSON es válido: `python -m json.tool .claude/settings.json`. Sirve igual en PowerShell: si imprime el JSON, es válido; si hay un error, indica la línea.
-5. Abre una sesión nueva y pídeme la «Comprobación tras aplicarlo». Yo no edito `settings.json`.
-6. Para deshacerlo, restaura el respaldo.
-
-## Cambio exacto en `.claude/settings.json` (lo aplica la persona)
-**1. En `permissions.deny`**, añadir al final de la lista actual, sin quitar nada:
-```json
-"mcp__claude_ai_Gmail__forward",
-"mcp__claude_ai_Gmail__reply",
-"mcp__claude_ai_Gmail__create_draft",
-"mcp__claude_ai_Gmail__update_draft",
-"mcp__claude_ai_Gmail__delete_draft",
-"mcp__claude_ai_Gmail__trash_message",
-"mcp__claude_ai_Gmail__trash_thread",
-"mcp__claude_ai_Gmail__delete_label",
-"mcp__claude_ai_Google_Drive__create_file",
-"mcp__claude_ai_Google_Drive__update_file",
-"mcp__claude_ai_Google_Drive__copy_file",
-"mcp__claude_ai_Google_Drive__share_file",
-"mcp__claude_ai_Google_Drive__trash_file",
-"mcp__claude_ai_Google_Sheets__append_values",
-"mcp__claude_ai_Google_Sheets__update_values",
-"mcp__claude_ai_Google_Sheets__batch_clear_values",
-"mcp__claude_ai_Google_Sheets__update_formulas",
-"mcp__claude_ai_Google_Sheets__update_spreadsheet",
-"mcp__claude_ai_Google_Sheets__copy_sheet_to_another_spreadsheet"
-```
-Las herramientas de etiquetas y spam de Gmail y `insert_dimension` de Sheets no están en `deny`, para que la lista sea corta. Las bloquea el hook del paso 2.
-
-**2. En `hooks.PreToolUse`**, en el `matcher` del hook de `proteger.py`, cambiar:
-```json
-"matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell"
-```
-por:
-```json
-"matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__claude_ai_Gmail__.*|mcp__claude_ai_Google_Drive__.*|mcp__claude_ai_Google_Sheets__.*"
-```
-Nota: con `.*`, el `matcher` pasa a ser una expresión regular sin anclar, así que `Write` también coincide con `TodoWrite`. No tiene efecto, porque el hook ignora las herramientas que no conoce (documentación oficial de hooks, revisada por el evaluador el 2026-10-24).
-
-## Comprobación tras aplicarlo
-Sin usar realmente ningún conector:
-1. `python -m json.tool .claude/settings.json` y `python herramientas/validar_config.py`.
-2. En una sesión nueva, pedir que se ejecute una herramienta bloqueada, por ejemplo `mcp__claude_ai_Google_Drive__trash_file` sobre un id inventado. Debe ser rechazada por `deny`, sin llegar a Google.
-3. Pedir `mcp__claude_ai_Gmail__send_message` hacia una dirección inventada. Debe aparecer «envío por Gmail bloqueado» (hook).
-
-El formato de los nombres en `deny` y el patrón del `matcher` con `.*` se confirman en esa comprobación. Si alguno no funcionara, el plan B es negar el conector completo, por ejemplo `"mcp__claude_ai_Google_Drive"`, y dejar Gmail solo en el hook.
+## Cómo aplicarlo y comprobarlo
+**Una sola guía**: `docs/propuestas/guia-manual-h8-h5a.md`. Contiene el respaldo, los bloques exactos sobre el `settings.json` actual, las comprobaciones y la restauración.
+- La comprobación es **simulada** (`herramientas/hooks/comprobar_h8_h5a.py`): se lee la configuración y se pasan eventos inventados al hook. A eso se suma la comprobación de carga en una sesión nueva (`/permissions`).
+- **No se prueban los bloqueos invocando herramientas reales** de Gmail, Drive o Sheets, ni siquiera con identificadores o direcciones inventados. Si la configuración no hubiera cargado, la llamada sería real.
 
 ## Límites reales del hook (no es aislamiento absoluto)
 - **Depende de `settings.json`**: si el `matcher` no incluye los conectores, el hook no se ejecuta, y quien edite la configuración puede quitarlo.

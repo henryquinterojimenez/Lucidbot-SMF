@@ -1,7 +1,8 @@
 # Guía única de cambios manuales — H8 y H5-A
 
-**Fecha**: 2026-10-24 · **Para**: Henry (el agente no edita `.claude/settings.json`, que está protegido con `deny` y por el hook) · **Tarea**: T-20261024-38
+**Fecha**: 2026-10-24 · **Para**: Henry (el agente no edita `.claude/settings.json`, que está protegido con `deny` y por el hook) · **Tareas**: T-20261024-38, T-20261024-51 (verificación simulada)
 **Basada en** el `.claude/settings.json` actual, con última modificación el 2026-10-24 a las 00:52 y sin `enabledPlugins`. Antes de publicar esta guía apliqué los tres cambios en memoria, sobre el texto del archivo actual y sin escribirlo. Cada bloque «Busca» aparece exactamente una vez y el JSON resultante es válido: 29 reglas `deny`, `enabledPlugins` y el `matcher` ampliado.
+**Única guía para aplicar H8 y H5-A**: `bloqueo-conectores.md` y `plugins-h5.md` solo explican el porqué y remiten aquí.
 **Qué consigue**:
 - **H8**: los conectores Gmail, Drive y Sheets de claude.ai solo pueden leer. Del correo solo pasa el aviso de ronda, y solo cuando se configure H2. Detalle: `bloqueo-conectores.md`.
 - **H5-A**: superpowers deja de cargarse en este proyecto, sin afectar a otros proyectos. Detalle: `plugins-h5.md`.
@@ -83,12 +84,9 @@ No cambies nada más. Guarda el archivo.
 ## 3. Comprobaciones
 1. **JSON válido** (PowerShell): `python -m json.tool .claude\settings.json`. Si imprime el JSON, está bien; si muestra un error con número de línea, restaura el respaldo (paso 4) y vuelve a intentarlo.
 2. **Configuración del proyecto**: `python herramientas\validar_config.py` → «Configuración válida».
-3. **Sesión nueva** en este proyecto (`claude`). Pídeme «comprobación de H8 y H5-A» y compruebo, **sin usar de verdad ningún conector**:
-   - que el texto de superpowers ya no aparece al iniciar y que `claude plugin list` lo sigue mostrando instalado (H5-A no desinstala nada);
-   - que una herramienta negada (p. ej. `mcp__claude_ai_Google_Drive__trash_file` con un id inventado) es rechazada por `deny` antes de llegar a Google;
-   - que `mcp__claude_ai_Gmail__send_message` hacia una dirección inventada es rechazada por el hook con «envío por Gmail bloqueado»;
-   - que la escritura de archivos y la shell siguen protegidas como antes (por ejemplo, editar `settings.json` sigue bloqueado).
-4. **Otros proyectos**: ábrelos como siempre; nada de esto les afecta (los cambios están en el `settings.json` de este repositorio).
+3. **Comprobación simulada (sin llamar a ningún conector)**: `python herramientas\hooks\comprobar_h8_h5a.py`. Lee `settings.json` y debe mostrar «completo» en H8 `deny`, en el `matcher` y en H5-A `enabledPlugins`. Después pasa **eventos inventados** al hook y debe responder «OK» en los cuatro casos: trash, envío y escritura bloqueados, lectura permitida. Es una prueba **simulada**: demuestra que el archivo tiene los cambios y que el hook decide bien, no que Claude Code los aplique.
+4. **Comprobación de carga en una sesión nueva** (`claude` en este proyecto): el texto de superpowers **no** debe aparecer al iniciar y `claude plugin list` debe seguir mostrándolo instalado, porque H5-A no desinstala nada. Para ver que Claude Code cargó la configuración, escribe `/permissions` en la sesión y comprueba que aparecen las reglas `deny` nuevas. **No se prueban los bloqueos invocando herramientas reales de Gmail, Drive o Sheets**, ni siquiera con identificadores inventados.
+5. **Otros proyectos**: ábrelos como siempre; nada de esto les afecta (los cambios están en el `settings.json` de este repositorio).
 
 ## 4. Restaurar el respaldo (si algo falla)
 ```powershell

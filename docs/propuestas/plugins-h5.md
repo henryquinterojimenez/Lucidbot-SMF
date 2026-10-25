@@ -13,20 +13,13 @@ Lo que dice la documentación:
 - Desactivarla no cambia nada de lo instalado: **se conservan las versiones actuales**.
 
 ## Parte A — Solo este proyecto (no afecta a otros proyectos)
-Archivo reservado a la persona: `.claude/settings.json`. Guarda antes un respaldo en `C:\Users\h.quintero\respaldos-ticds\`.
+Archivo reservado a la persona: `.claude/settings.json`. **Para aplicarlo, usa la guía única** `docs/propuestas/guia-manual-h8-h5a.md` (cambio 1: `enabledPlugins` con las dos entradas de superpowers en `false`). Aquí solo se explica el efecto.
 
-**Cambio exacto**: añadir esta clave al nivel superior del JSON, junto a `permissions` y `hooks`, sin tocar nada más:
-```json
-"enabledPlugins": {
-  "superpowers@claude-plugins-official": false,
-  "superpowers@superpowers-marketplace": false
-}
-```
-La segunda línea cubre la copia duplicada 6.2.0 de otro marketplace, que hoy está desactivada. Efecto: superpowers deja de cargarse y de inyectar instrucciones en las sesiones de **este** repositorio. Sigue instalado, en la misma versión, y activo en tus demás proyectos. Como el archivo se versiona, el cambio también se aplica a quien trabaje en el repositorio.
+Efecto: superpowers deja de cargarse y de inyectar instrucciones en las sesiones de **este** repositorio. Sigue instalado, en la misma versión, y activo en tus demás proyectos. La segunda entrada cubre la copia duplicada 6.2.0 de otro marketplace, que hoy está desactivada. Como el archivo se versiona, el cambio también se aplica a quien trabaje en el repositorio.
 
 Alternativa: el mismo bloque en `.claude/settings.local.json`, que solo se aplica a ti y no se versiona. Si quieres esta, la creo yo, porque no está reservada.
 
-**Comprobación**: abre una sesión nueva en este proyecto. El texto de superpowers no debe aparecer al iniciar, y `claude plugin list` lo seguirá mostrando como instalado.
+**Comprobación**: la de la guía única. Primero la simulada y después la de carga en una sesión nueva.
 
 ## Parte B — Cambios globales (afectan a todos tus proyectos; se presentan por separado y **no se aplican sin tu confirmación**)
 | # | Cambio | Cómo | Efecto global | Versiones |

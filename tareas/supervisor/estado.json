@@ -3266,6 +3266,906 @@
      "hallazgo": "aprobada en la segunda evaluacion; riesgo residual aceptado: moneda falsa pegada al numero; falso positivo seguro con numeros contiguos"
     }
    ]
+  },
+  "T-20261024-47": {
+   "id": "T-20261024-47",
+   "cliente": "comun",
+   "objetivo": "Inventario de skills y MCP de n8n en este equipo y usuario",
+   "criterio": "documento con lo encontrado (skills, plugins, MCP por usuario y proyecto, rastros de ejecuciones previas, conflictos) con evidencia y sin valores de secretos; contraste con lo que afirma docs/nuevos/prompt-conectar-proyecto-a-n8n.md",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "solo lectura",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/herramientas-externas/n8n/inventario-2026-10-24.md"
+   ],
+   "evidencias": [
+    "conocimiento/herramientas-externas/n8n/inventario-2026-10-24.md",
+    "comprobado con claude plugin list, claude mcp list, installed_plugins.json, ~/.claude/skills, ~/.agents/.skill-lock.json, ~/.claude.json (solo nombres de claves) y ~/.n8n-mcp/telemetry.json (solo claves y versión)",
+    "revisión entregada: huella b013df5405e3b138"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; bajas: mcpServers vacio en el proyecto, referencia a la ficha de T-48",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:05:53-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:05:58-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:07:00-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:20:10-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:07:00-05:00",
+    "huella": "b013df5405e3b138"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:20:10-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; bajas: mcpServers vacio en el proyecto, referencia a la ficha de T-48"
+    }
+   ]
+  },
+  "T-20261024-48": {
+   "id": "T-20261024-48",
+   "cliente": "comun",
+   "objetivo": "Ficha ADR 0014 de n8n-mcp en una version concreta",
+   "criterio": "ficha con repositorio, licencia, version exacta e integridad npm, dependencias y compatibilidad Windows, telemetria y destinos, actualizadores, herramientas clasificadas por lectura/escritura/ejecucion y cuales funcionan sin URL ni API key, permisos que impone n8n a las API keys, configuracion limitada al proyecto, pruebas y reversion; sin instalar ni ejecutar",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "lectura publica",
+   "responsable": "general-purpose",
+   "archivos": [
+    "conocimiento/herramientas-externas/n8n-mcp/"
+   ],
+   "evidencias": [
+    "conocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md",
+    "28 herramientas clasificadas; modo A sin instancia con DISABLED_TOOLS de las 21 n8n_*; telemetría y comprobación de versión desactivables por variable (verificado en código); dotenv carga el archivo de variables del directorio de trabajo; Node 24.15 no cumple el requisito de 2.96.2+",
+    "revisión entregada: huella 0a819a3e2e8b9f7e",
+    "corrección 1: §0 que prevalece: lanzador propio con directorio vacío y entorno mínimo también en modo A; versión fijada al instalar con 7 días de espera (2.99.0 o 2.96.2); se descarta npx; permisos del proceso, instrucciones del servidor, telemetry.json como cambio global; §3 corregido",
+    "revisión entregada: huella ec0dc1d88ca0ff39",
+    "corrección 2 (última): §7 y §9 reescritos con el lanzador, carpeta vacía y entorno mínimo sin CLAUDE_PROJECT_DIR; .mcp.json llama al lanzador; versión elegida al instalar con criterio de avisos que afecten al modo A; sin npx; telemetry.json no se toca; §3 sin recomendación fija y gitHead verificado; historial actualizado",
+    "revisión entregada: huella 692d82824d54bd4d"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 3,
+   "evaluaciones_fallidas": 2,
+   "fallos": [
+    {
+     "firma": "2664b79b804f",
+     "evidencias": "c69f417a0363",
+     "hallazgo": "alta: la configuracion recomendada no fija el directorio de trabajo y dotenv cargaria el archivo de variables de BotOps; medias: afirmacion falsa de que nada cambia entre 2.96.2 y 2.99.0, version de horas sin periodo de espera",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "c5bbacee7f02",
+     "evidencias": "a19bd4a9c713",
+     "hallazgo": "alta: el paragrafo 9 y el 7 siguen con la configuracion que lanza node sin lanzador; medias: version, npx y telemetry.json siguen en 9 y 7",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la tercera evaluacion; media: dato falso sobre los 7 dias de 2.96.2 (corregido al cierre); bajas: restos en 0, 3, 5.1 y 8",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:05:53-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:05:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:18:00-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:31:41-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T20:31:42-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T20:32:21-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:35:26-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-24T20:35:27-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-24T20:36:22-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:38:00-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:36:22-05:00",
+    "huella": "692d82824d54bd4d"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:31:41-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: la configuracion recomendada no fija el directorio de trabajo y dotenv cargaria el archivo de variables de BotOps; medias: afirmacion falsa de que nada cambia entre 2.96.2 y 2.99.0, version de horas sin periodo de espera"
+    },
+    {
+     "fecha": "2026-10-24T20:35:26-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: el paragrafo 9 y el 7 siguen con la configuracion que lanza node sin lanzador; medias: version, npx y telemetry.json siguen en 9 y 7"
+    },
+    {
+     "fecha": "2026-10-24T20:38:00-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la tercera evaluacion; media: dato falso sobre los 7 dias de 2.96.2 (corregido al cierre); bajas: restos en 0, 3, 5.1 y 8"
+    }
+   ]
+  },
+  "T-20261024-49": {
+   "id": "T-20261024-49",
+   "cliente": "comun",
+   "objetivo": "Ficha ADR 0014 de n8n-skills y conjunto minimo recomendado",
+   "criterio": "ficha con repositorio, licencia, version o commit, lista de skills, hooks y lo que hacen, dependencias y actualizaciones; conjunto minimo para los seis usos pedidos; sin instalar ni ejecutar",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "lectura publica",
+   "responsable": "general-purpose",
+   "archivos": [
+    "conocimiento/herramientas-externas/n8n-skills/"
+   ],
+   "evidencias": [
+    "conocimiento/herramientas-externas/n8n-skills/ficha-2026-10-24.md",
+    "v1.37.1 commit e037563e…; 15 skills; 9 hooks en 3 eventos; lista mínima de 6; credenciales y separación de clientes no cubiertas por ninguna skill",
+    "revisión entregada: huella 89bc5ffb77796812"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; media: sha256 calculados con CRLF (autocrlf)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:05:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:05:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:11:10-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:20:11-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:11:10-05:00",
+    "huella": "89bc5ffb77796812"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:20:11-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; media: sha256 calculados con CRLF (autocrlf)"
+    }
+   ]
+  },
+  "T-20261024-50": {
+   "id": "T-20261024-50",
+   "cliente": "mi-futuro",
+   "objetivo": "Plantilla de exportacion de conversaciones (P6) con ejemplo sintetico y validador",
+   "criterio": "formato documentado con campos obligatorios y opcionales, ids, fecha con zona, canal, emisor, texto, adjuntos por referencia, interes/pedido/compra verificada, faltantes, duplicados, orden y procedencia; ejemplo sintetico valido; validador stdlib con pruebas; sin datos reales",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local, datos sinteticos",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/formato-conversaciones.md",
+    "herramientas/botops/formato_conversaciones.py",
+    "pruebas/test_formato_conversaciones.py",
+    "pruebas/datos-sinteticos/exportacion-ejemplo.json"
+   ],
+   "evidencias": [
+    "docs/formato-conversaciones.md",
+    "herramientas/botops/formato_conversaciones.py",
+    "pruebas/test_formato_conversaciones.py",
+    "pruebas/datos-sinteticos/exportacion-ejemplo.json",
+    "7 pruebas: ejemplo válido y normalizado, zona horaria, compra_verificada con evidencia, seudónimo, duplicados y orden, medios por referencia",
+    "pruebas ejecutadas al entregar: Ran 198 tests in 19.932s · OK",
+    "revisión entregada: huella 477ffe4183851351",
+    "corrección 1: datos reales bloqueados en código (permitir_reales), seudónimo con forma fija, adjuntos solo por referencia, mensajes vacíos o mal formados como error, periodo y evidencia validados, tipo otro, normalizar conserva cliente, oportunidad, origen_respuesta y el texto de plantillas",
+    "docs/formato-conversaciones.md actualizado; 10 pruebas",
+    "pruebas ejecutadas al entregar: Ran 204 tests in 22.156s · OK",
+    "revisión entregada: huella dd4098852222ca6a"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "288349d867d4",
+     "evidencias": "e69575f20931",
+     "hallazgo": "veredicto favorable pero huella invalidada por T-52; medias a corregir: normalizar pierde oportunidad y origen_respuesta, plantillas pierden texto, mensajes vacios o null y adjuntos con contenido aceptados, entradas mal formadas lanzan excepciones, contacto con nombre aceptado y seudonimos largos rechazados, datos reales no bloqueados en codigo",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; medias pendientes: valores no hashables lanzan excepcion, el seudonimo admite telefonos con prefijo y nombres con guion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:05:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:07:01-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:09:26-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:20:29-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T20:20:30-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T20:22:24-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:26:53-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:22:02-05:00",
+    "pruebas": "Ran 204 tests in 22.156s · OK",
+    "huella": "dd4098852222ca6a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:20:29-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "veredicto favorable pero huella invalidada por T-52; medias a corregir: normalizar pierde oportunidad y origen_respuesta, plantillas pierden texto, mensajes vacios o null y adjuntos con contenido aceptados, entradas mal formadas lanzan excepciones, contacto con nombre aceptado y seudonimos largos rechazados, datos reales no bloqueados en codigo"
+    },
+    {
+     "fecha": "2026-10-24T20:26:53-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; medias pendientes: valores no hashables lanzan excepcion, el seudonimo admite telefonos con prefijo y nombres con guion"
+    }
+   ]
+  },
+  "T-20261024-51": {
+   "id": "T-20261024-51",
+   "cliente": "comun",
+   "objetivo": "Actualizar la guia manual H8/H5-A con verificacion solo simulada",
+   "criterio": "guia unica basada en el settings.json actual; comprobaciones por eventos simulados contra el hook y de configuracion, sin invocar herramientas reales; distingue prueba simulada de comprobacion de carga en sesion nueva; settings.json sin tocar",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/propuestas/guia-manual-h8-h5a.md"
+   ],
+   "evidencias": [
+    "guia-manual-h8-h5a.md: comprobación simulada con comprobar_h8_h5a.py y comprobación de carga en sesión nueva con /permissions; eliminada la propuesta de invocar herramientas reales con ids inventados; bloques sin cambios y validados por test_comprobar_h8_h5a",
+    "settings.json sin modificar (00:52)",
+    "revisión entregada: huella d58b89a610684746",
+    "corrección 1: única guía (las otras propuestas remiten aquí, T-55), cabecera actualizada, comprobación simulada y de carga sin herramientas reales",
+    "revisión entregada: huella a529bc10ee8b196e"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "9ab539c91cba",
+     "evidencias": "d94087d5d0b7",
+     "hallazgo": "alta: bloqueo-conectores.md conserva instrucciones propias y pide invocar trash_file y send_message reales; estado.md apunta a ese documento",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; guia unica",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:05:56-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:10:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:11:23-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:20:13-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T20:23:36-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T20:23:37-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:26:53-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:23:37-05:00",
+    "huella": "a529bc10ee8b196e"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:20:13-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: bloqueo-conectores.md conserva instrucciones propias y pide invocar trash_file y send_message reales; estado.md apunta a ese documento"
+    },
+    {
+     "fecha": "2026-10-24T20:26:53-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; guia unica"
+    }
+   ]
+  },
+  "T-20261024-52": {
+   "id": "T-20261024-52",
+   "cliente": "comun",
+   "objetivo": "Comprobador simulado de H8 y H5-A sin invocar herramientas reales",
+   "criterio": "script de solo lectura que comprueba la configuracion de settings.json (deny, matcher, enabledPlugins) y pasa eventos simulados al hook proteger.evaluar; no llama a ningun conector; informa por separado lo simulado y lo que solo comprueba una sesion nueva; pruebas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/hooks/comprobar_h8_h5a.py",
+    "pruebas/test_comprobar_h8_h5a.py"
+   ],
+   "evidencias": [
+    "herramientas/hooks/comprobar_h8_h5a.py",
+    "pruebas/test_comprobar_h8_h5a.py",
+    "salida actual: deny, matcher y enabledPlugins pendientes; hook simulado OK en 4 eventos; la guía aplicada en memoria queda completa",
+    "pruebas ejecutadas al entregar: Ran 201 tests in 19.998s · OK",
+    "revisión entregada: huella 8fb56f6093297030"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; bajas: el matcher se comprueba como subcadena",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:09:27-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:09:27-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:10:56-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:20:12-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:10:36-05:00",
+    "pruebas": "Ran 201 tests in 19.998s · OK",
+    "huella": "8fb56f6093297030"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:20:12-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; bajas: el matcher se comprueba como subcadena"
+    }
+   ]
+  },
+  "T-20261024-53": {
+   "id": "T-20261024-53",
+   "cliente": "comun",
+   "objetivo": "Propuesta de conexion futura a n8n: credenciales por proyecto y entorno con el proveedor de secretos de BotOps",
+   "criterio": "propuesta con nombres inequivocos por proyecto y entorno, sin reutilizar credenciales de otros proyectos, sin variables globales ni claves literales, integrada con secretos.py, entregando al proceso solo lo necesario, con diagnostico si falla la expansion, permisos reales de la API key segun la ficha y vocabulario de estados; nada implementado ni configurado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/propuestas/n8n-conexion-futura.md"
+   ],
+   "evidencias": [
+    "docs/propuestas/n8n-conexion-futura.md",
+    "etapa 1 sin instancia; etapa 2 solo pruebas con lanzador integrado a secretos.py; permisos reales según la documentación de n8n; estados separados",
+    "revisión entregada: huella b99b1a25895a75d6",
+    "corrección 1: lanzador propio desde la etapa 1; credencial con aislamiento.credencial y decisión común o por cliente; etapa 2 solo con scopes Enterprise o conector propio con politica.py; autenticación con lectura autenticada (200/401) y no con n8n_health_check; identidad con workflow marcador; telemetry.json como cambio global aparte; no se cambian otros proyectos",
+    "revisión entregada: huella 9e9e35f35cde7f20"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "53b3f91452c6",
+     "evidencias": "9074401f0548",
+     "hallazgo": "alta: n8n_health_check no envia la API key y no prueba autenticacion; medias: etapa 1 sin lanzador, credencial fuera de aislamiento.credencial y sin decision por cliente, etapa 2 incoherente con la condicion del modo B",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; bajas: pasos de credenciales solo para la opcion (a), excluir CLAUDE_PROJECT_DIR",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:18:47-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:18:48-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:18:52-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:31:41-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T20:31:43-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T20:33:14-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:35:25-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:33:14-05:00",
+    "huella": "9e9e35f35cde7f20"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:31:41-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: n8n_health_check no envia la API key y no prueba autenticacion; medias: etapa 1 sin lanzador, credencial fuera de aislamiento.credencial y sin decision por cliente, etapa 2 incoherente con la condicion del modo B"
+    },
+    {
+     "fecha": "2026-10-24T20:35:25-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; bajas: pasos de credenciales solo para la opcion (a), excluir CLAUDE_PROJECT_DIR"
+    }
+   ]
+  },
+  "T-20261024-54": {
+   "id": "T-20261024-54",
+   "cliente": "comun",
+   "objetivo": "Registrar la ronda 6 en catalogo, estado y registro",
+   "criterio": "filas de n8n-mcp y n8n-skills en el catalogo con su estado; docs/estado.md y tareas/registro.md (P6, P15, R8) coherentes con la cola; nada presentado como instalado o conectado; validador valido",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/herramientas-externas/README.md",
+    "docs/estado.md",
+    "tareas/registro.md"
+   ],
+   "evidencias": [
+    "catálogo con n8n-mcp y n8n-skills en revisión",
+    "registro.md: P6 hecho, P15 con la propuesta n8n, fila de la ronda 6",
+    "estado.md: n8n y recepción de conversaciones como no operativos; H8 remite a la guía única y al comprobador simulado",
+    "revisión entregada: huella 517876a72504a476"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; media: P6 marcado hecho antes de aprobarse T-50 (ya aprobada); bajas de cabecera",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:19:20-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:19:21-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:23:03-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:26:55-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:23:03-05:00",
+    "huella": "517876a72504a476"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:26:55-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; media: P6 marcado hecho antes de aprobarse T-50 (ya aprobada); bajas de cabecera"
+    }
+   ]
+  },
+  "T-20261024-55": {
+   "id": "T-20261024-55",
+   "cliente": "comun",
+   "objetivo": "Dejar una sola guia de cambios manuales: retirar instrucciones y comprobaciones duplicadas",
+   "criterio": "bloqueo-conectores.md y plugins-h5.md remiten a guia-manual-h8-h5a.md para aplicar y comprobar; ninguna parte del repositorio propone invocar herramientas reales para probar bloqueos; docs/estado.md apunta a la guia unica",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/propuestas/bloqueo-conectores.md",
+    "docs/propuestas/plugins-h5.md",
+    "docs/estado.md"
+   ],
+   "evidencias": [
+    "bloqueo-conectores.md: sustituidas sus instrucciones, el cambio exacto y la comprobación con llamadas reales por una remisión a la guía única",
+    "plugins-h5.md: parte A remite a la guía única",
+    "estado.md ya apunta a la guía (hecho en T-54)",
+    "revisión entregada: huella 8010c8955babcc31"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:22:44-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:23:04-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:23:35-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:26:54-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:23:35-05:00",
+    "huella": "8010c8955babcc31"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:26:54-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada"
+    }
+   ]
+  },
+  "T-20261024-56": {
+   "id": "T-20261024-56",
+   "cliente": "comun",
+   "objetivo": "Endurecer el validador de conversaciones: seudonimos sin telefonos ni nombres y valores no textuales sin excepciones",
+   "criterio": "seudonimo con al menos un digito y sin tramos de 10 o mas digitos (rechaza wa-573001234567, c-3001234567, ana-gomez; acepta c-0001, c-20261024-0001, lb-12345678); listas u objetos en campos de texto dan error y no excepcion; pruebas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/formato_conversaciones.py",
+    "pruebas/test_formato_conversaciones.py",
+    "docs/formato-conversaciones.md"
+   ],
+   "evidencias": [
+    "formato_conversaciones.py: _es_seudonimo (dígito obligatorio, sin tramos de 10 dígitos) y _en para pertenencia segura",
+    "pruebas: teléfonos con prefijo, nombres con guion y listas u objetos en campos de texto dan error; 205 OK",
+    "docs/formato-conversaciones.md actualizado",
+    "pruebas ejecutadas al entregar: Ran 205 tests in 18.400s · OK",
+    "revisión entregada: huella 20aeb674ae590b66",
+    "corrección 1: seudónimo estricto ^[a-z]{1,6}-[0-9]{1,8}$ (teléfonos con guiones y nombres rechazados); zona_horaria, procedencia y adjunto.tipo/referencia deben ser texto",
+    "pruebas ampliadas; 205 OK; doc actualizada",
+    "pruebas ejecutadas al entregar: Ran 205 tests in 18.146s · OK",
+    "revisión entregada: huella 950c15bfc060eab0"
+   ],
+   "estimacion_min": 12,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "165d7ea7c6b7",
+     "evidencias": "eca2b3940f58",
+     "hallazgo": "alta: zona_horaria, procedencia, adjunto.tipo y adjunto.referencia aceptan listas u objetos; media: telefonos con guiones y nombres con digito pasan como seudonimo",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion. CAMBIO DE CRITERIO registrado: c-20261024-0001 se rechaza (seudonimo estricto prefijo-1 a 8 digitos, mas seguro); bajas: salto de linea final y digitos unicode en el regex",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T20:27:07-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T20:27:08-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T20:28:25-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:30:22-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T20:30:23-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T20:31:12-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T20:32:29-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-06",
+   "entrega": {
+    "fecha": "2026-10-24T20:30:53-05:00",
+    "pruebas": "Ran 205 tests in 18.146s · OK",
+    "huella": "950c15bfc060eab0"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T20:30:22-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: zona_horaria, procedencia, adjunto.tipo y adjunto.referencia aceptan listas u objetos; media: telefonos con guiones y nombres con digito pasan como seudonimo"
+    },
+    {
+     "fecha": "2026-10-24T20:32:29-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion. CAMBIO DE CRITERIO registrado: c-20261024-0001 se rechaza (seudonimo estricto prefijo-1 a 8 digitos, mas seguro); bajas: salto de linea final y digitos unicode en el regex"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -3597,6 +4497,32 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261024-06",
+   "inicio": "2026-10-24T20:04:05-05:00",
+   "fin": "2026-10-24T20:38:41-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [
+    "T-20261024-47",
+    "T-20261024-49",
+    "T-20261024-52",
+    "T-20261024-50",
+    "T-20261024-51",
+    "T-20261024-55",
+    "T-20261024-54",
+    "T-20261024-56",
+    "T-20261024-53",
+    "T-20261024-48"
+   ],
+   "autorizacion": "Henry: «Continúa con una nueva ronda de TICDS BotOps» (skills de n8n, MCP, recepción de conversaciones) 2026-10-24; ronda abierta antes de planificar",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0,
+   "limite_excedido": false
   }
  ],
  "avisos": {
@@ -3625,6 +4551,12 @@
    "id_mensaje": null
   },
   "R-20261024-05": {
+   "estado": "no_configurado",
+   "intentos": 0,
+   "errores": [],
+   "id_mensaje": null
+  },
+  "R-20261024-06": {
    "estado": "no_configurado",
    "intentos": 0,
    "errores": [],

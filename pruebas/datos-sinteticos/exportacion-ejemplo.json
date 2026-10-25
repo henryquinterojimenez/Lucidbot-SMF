@@ -1,0 +1,53 @@
+{
+  "formato": "botops-conversaciones-v1",
+  "exportacion": {
+    "cliente": "mi-futuro",
+    "origen": "sintetico",
+    "generado": "2026-10-24T20:00:00-05:00",
+    "zona_horaria": "America/Bogota",
+    "periodo": {"desde": "2026-10-20", "hasta": "2026-10-23"},
+    "sintetico": true,
+    "procedencia": "Ejemplo inventado para T-20261024-50; no proviene de ningún bot ni exportación real",
+    "limitaciones": ["audios sin transcripción", "sin mensajes de plantillas de reactivación"],
+    "seudonimizacion": "seudónimos c-NNNN asignados al exportar; la correspondencia no se incluye"
+  },
+  "conversaciones": [
+    {
+      "id_conversacion": "conv-0001",
+      "canal": "whatsapp",
+      "contacto": "c-0001",
+      "etiquetas": ["minorista"],
+      "oportunidad": "pedido_solicitado",
+      "mensajes": [
+        {"id_mensaje": "m1", "fecha": "2026-10-20T09:00:05-05:00", "emisor": "contacto", "tipo": "texto", "texto": "Hola, quiero 2 arroces de 5 kg y 1 aceite de 3 L para hoy"},
+        {"id_mensaje": "m2", "fecha": "2026-10-20T09:00:20-05:00", "emisor": "bot", "tipo": "texto", "texto": "Con gusto. ¿Confirmas la dirección de entrega registrada?", "origen_respuesta": "flujo"},
+        {"id_mensaje": "m3", "fecha": "2026-10-20T09:01:10-05:00", "emisor": "contacto", "tipo": "texto", "texto": "Sí, la misma"},
+        {"id_mensaje": "m4", "fecha": "2026-10-20T09:01:15-05:00", "emisor": "bot", "tipo": "texto", "texto": "Listo, tu pedido quedó registrado. Total $64.000.", "origen_respuesta": "flujo"}
+      ]
+    },
+    {
+      "id_conversacion": "conv-0002",
+      "canal": "whatsapp",
+      "contacto": "c-0002",
+      "oportunidad": "interes",
+      "mensajes": [
+        {"id_mensaje": "m1", "fecha": "2026-10-21T15:30:00-05:00", "emisor": "contacto", "tipo": "audio", "texto": null, "adjunto": {"tipo": "audio/ogg", "referencia": "adj-0002-1", "tamano_bytes": 48211}},
+        {"id_mensaje": "m2", "fecha": "2026-10-21T15:30:09-05:00", "emisor": "bot", "tipo": "texto", "texto": "No pude escuchar tu audio. ¿Me lo escribes, por favor?", "origen_respuesta": "ia"},
+        {"id_mensaje": "m3", "fecha": "2026-10-21T15:32:40-05:00", "emisor": "contacto", "tipo": "texto", "texto": "¿Tienen descuento por bulto de azúcar?"},
+        {"id_mensaje": "m4", "fecha": "2026-10-21T15:33:02-05:00", "emisor": "humano", "tipo": "texto", "texto": "Sí, desde 10 bultos te paso el precio mayorista."}
+      ]
+    },
+    {
+      "id_conversacion": "conv-0003",
+      "canal": "whatsapp",
+      "contacto": "c-0003",
+      "etiquetas": ["mayorista"],
+      "oportunidad": "compra_verificada",
+      "evidencia_compra": "sintetico:pedido=0003",
+      "mensajes": [
+        {"id_mensaje": "m1", "fecha": "2026-10-22T08:10:00-05:00", "emisor": "contacto", "tipo": "texto", "texto": "Confirmo el pedido de ayer, ya pagué"},
+        {"id_mensaje": "m2", "fecha": "2026-10-22T08:10:04-05:00", "emisor": "bot", "tipo": "texto", "texto": "Gracias, el pago aparece confirmado.", "origen_respuesta": "flujo"}
+      ]
+    }
+  ]
+}
