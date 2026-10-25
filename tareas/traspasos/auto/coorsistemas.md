@@ -1,180 +1,147 @@
-# Traspaso automático · T-20261024-56 · comun
+# Traspaso automático · T-20261024-69 · comun
 
-**Fecha**: 2026-10-24T21:32:43-05:00 · **Equipo**: coorsistemas · **Origen**: auto:session_end · **Estado**: hecha
+**Fecha**: 2026-10-25T10:43:34-05:00 · **Equipo**: coorsistemas · **Origen**: auto:registro · **Estado**: hecha
 
-**Objetivo**: Ronda R-[TEL…06]: n8n y recepcion de conversaciones
+**Objetivo**: Ronda R-[TEL…08]: terminar T-59 y T-61, H11 B en politica.py, incidencia del hook, version unica de n8n-mcp
 
-> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-10-24T203911-coorsistemas-T-20261024-56.md) y actualiza el estado de Git.
+> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-10-24T224056-coorsistemas-T-20261024-69.md) y actualiza el estado de Git.
 
 ## Terminado
-- Lote de 10 tareas
-- Commit local sin push
+- T-59: workflow sintetico y casos en conectores/n8n/workflows/ con generador reproducible; revisado estaticamente, NO ejecutado en n8n
+- T-66: operacion aviso_cierre_ronda en politica.py contrastada con el registro del supervisor; hook de Gmail pasa por ella y queda rechazado
+- T-61: conector SMTP por la politica; fallo confirmado frente a resultado incierto (verificar sin reintento); nada enviado
+- T-67: incidencia del hook revisada; trabajo conservado; FP-1 registrado
+- T-68: propuesta con version unica n8n-mcp 2.99.0 y Node portable [TEL…21]
+- T-70: H8 vigente con send_message en deny; comprobacion simulada 4/4 OK
+- T-69: estado, registro, Instagram opcional P21-b
 
 ## Propuesto
-- Etapa 1 de n8n (aprobacion ADR 0014)
-- Guia manual H8/H5-A
+- Instalacion de n8n-mcp 2.99.0 y Node [TEL…21] portable (docs/propuestas/n8n-mcp-runtime.md)
+- Resolucion de FP-1 con cambio del hook y pruebas
+- P29: via autorizada para conciliar avisos en verificar y mejoras de clasificacion
 
 ## Pendiente
-- Lanzador lanzar_mcp_n8n.py tras aprobar la etapa 1
-- U1-U4, U20
+- H8 y H5-A: aplicacion manual de la guia (Henry)
+- H5-B (Henry)
+- Proveedor SMTP, 4 variables y aprobacion de la prueba concreta (Henry)
+- Aprobar n8n-mcp 2.99.0 (Henry)
+- FP-1 y P29 (Henry aprueba, Claude implementa)
+- H9 envio manual (Henry)
+- P21-b opcional
 
 ## Decisiones
-- Etapa 1 n8n propuesta: n8n-mcp modo A con lanzador propio y 6 skills copiadas; requiere aprobacion
-- Etapa 2 solo pruebas con conector propio
+- H11: opcion B registrada; operacion especifica en politica.py
+- Sin aprobacion general para cambiar de herramienta tras un bloqueo del hook
 
 ## Evidencias
-- conocimiento/herramientas-externas/n8n/inventario-2026-10-24.md
-- conocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md
-- conocimiento/herramientas-externas/n8n-skills/ficha-2026-10-24.md
-- docs/propuestas/n8n-conexion-futura.md
-- docs/formato-conversaciones.md
-- tareas/supervisor/rondas/R-[TEL…06].md
+- `tareas/supervisor/rondas/R-[TEL…08].md`
+- `docs/propuestas/aviso-correo.md`
+- `docs/propuestas/incidencia-hook-r07.md`
+- `docs/propuestas/n8n-mcp-runtime.md`
+- `docs/propuestas/guia-manual-h8-h5a.md`
+- `conectores/n8n/workflows/README.md`
 
 ## Pruebas
-- 205 pruebas OK
-- validar_config valida
-- 10 tareas aprobadas por evaluador-independiente
+- python -m unittest discover -s pruebas: Ran 275 tests OK
+- python herramientas/hooks/comprobar_h8_h5a.py: hook simulado 4/4 OK; configuracion pendiente de aplicar
 
 ## Bloqueos
-- Aprobacion etapa 1 n8n, H8/H5-A manual, U1-U4, U20
+- H8 y H5-A pendientes de aplicacion manual
+- Proveedor SMTP sin confirmar
+- U1-U4 y U20 para datos reales
 
 ## Siguiente acción
-Esperar a Henry
+Esperar a Henry: H8/H5-A aplicados, H5-B, aprobacion de n8n-mcp 2.99.0, proveedor SMTP, FP-1/P29, o «continúa»
 
 ## Estado de Git (local)
-- Rama: main · HEAD: e8974a1
-- Sincronización: sin remoto configurado: nada está sincronizado con GitHub; 76 archivo(s) con cambios sin commit
-- Cambios sin commit: `.claude/skills/n8n-code-javascript/BUILTIN_FUNCTIONS.md`, `.claude/skills/n8n-code-javascript/COMMON_PATTERNS.md`, `.claude/skills/n8n-code-javascript/DATA_ACCESS.md`, `.claude/skills/n8n-code-javascript/ERROR_PATTERNS.md`, `.claude/skills/n8n-code-javascript/LICENSE`, `.claude/skills/n8n-code-javascript/NOTICES`, `.claude/skills/n8n-code-javascript/NOTICES-APACHE-2.0.txt`, `.claude/skills/n8n-code-javascript/README.md`, `.claude/skills/n8n-code-javascript/SKILL.md`, `.claude/skills/n8n-error-handling/API_WORKFLOWS.md`, `.claude/skills/n8n-error-handling/ERROR_WORKFLOWS.md`, `.claude/skills/n8n-error-handling/LICENSE`, `.claude/skills/n8n-error-handling/NODE_ERROR_OUTPUTS.md`, `.claude/skills/n8n-error-handling/NOTICES`, `.claude/skills/n8n-error-handling/NOTICES-APACHE-2.0.txt`, `.claude/skills/n8n-error-handling/README.md`, `.claude/skills/n8n-error-handling/RESPONSE_SHAPES.md`, `.claude/skills/n8n-error-handling/SKILL.md`, `.claude/skills/n8n-expression-syntax/COMMON_MISTAKES.md`, `.claude/skills/n8n-expression-syntax/EXAMPLES.md`
+- Rama: main · HEAD: dc9a6f6
+- Sincronización: sin remoto configurado: nada está sincronizado con GitHub; 19 archivo(s) con cambios sin commit
+- Cambios sin commit: `docs/decisiones/0015-supervisor-de-ejecucion.md`, `docs/propuestas/aviso-correo.md`, `docs/propuestas/incidencia-hook-r07.md`, `docs/propuestas/n8n-conexion-futura.md`, `docs/propuestas/n8n-mcp-runtime.md`, `herramientas/botops/aviso_correo.py`, `herramientas/botops/cli.py`, `herramientas/botops/politica.py`, `herramientas/botops/supervisor.py`, `herramientas/hooks/proteger.py`, `onocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md`, `pruebas/test_aviso_correo.py`, `pruebas/test_conciliacion_aviso.py`, `pruebas/test_politica.py`, `pruebas/test_proteger_fp1.py`, `pruebas/test_supervisor.py`, `tareas/registro.md`, `tareas/supervisor/estado.json`, `tareas/traspasos/auto/coorsistemas.md`
 - Guardar este archivo **no** significa que esté en GitHub.
 
 <!-- traspaso-json
 {
- "tarea_id": "T-20261024-56",
- "objetivo": "Ronda R-[TEL…06]: n8n y recepcion de conversaciones",
+ "tarea_id": "T-20261024-69",
+ "objetivo": "Ronda R-[TEL…08]: terminar T-59 y T-61, H11 B en politica.py, incidencia del hook, version unica de n8n-mcp",
  "cliente": "comun",
  "estado": "hecha",
- "siguiente_accion": "Esperar a Henry",
+ "siguiente_accion": "Esperar a Henry: H8/H5-A aplicados, H5-B, aprobacion de n8n-mcp 2.99.0, proveedor SMTP, FP-1/P29, o «continúa»",
  "terminado": [
-  "Lote de 10 tareas",
-  "Commit local sin push"
+  "T-59: workflow sintetico y casos en conectores/n8n/workflows/ con generador reproducible; revisado estaticamente, NO ejecutado en n8n",
+  "T-66: operacion aviso_cierre_ronda en politica.py contrastada con el registro del supervisor; hook de Gmail pasa por ella y queda rechazado",
+  "T-61: conector SMTP por la politica; fallo confirmado frente a resultado incierto (verificar sin reintento); nada enviado",
+  "T-67: incidencia del hook revisada; trabajo conservado; FP-1 registrado",
+  "T-68: propuesta con version unica n8n-mcp 2.99.0 y Node portable [TEL…21]",
+  "T-70: H8 vigente con send_message en deny; comprobacion simulada 4/4 OK",
+  "T-69: estado, registro, Instagram opcional P21-b"
  ],
  "propuesto": [
-  "Etapa 1 de n8n (aprobacion ADR 0014)",
-  "Guia manual H8/H5-A"
+  "Instalacion de n8n-mcp 2.99.0 y Node [TEL…21] portable (docs/propuestas/n8n-mcp-runtime.md)",
+  "Resolucion de FP-1 con cambio del hook y pruebas",
+  "P29: via autorizada para conciliar avisos en verificar y mejoras de clasificacion"
  ],
  "pendiente": [
-  "Lanzador lanzar_mcp_n8n.py tras aprobar la etapa 1",
-  "U1-U4, U20"
+  "H8 y H5-A: aplicacion manual de la guia (Henry)",
+  "H5-B (Henry)",
+  "Proveedor SMTP, 4 variables y aprobacion de la prueba concreta (Henry)",
+  "Aprobar n8n-mcp 2.99.0 (Henry)",
+  "FP-1 y P29 (Henry aprueba, Claude implementa)",
+  "H9 envio manual (Henry)",
+  "P21-b opcional"
  ],
  "decisiones": [
-  "Etapa 1 n8n propuesta: n8n-mcp modo A con lanzador propio y 6 skills copiadas; requiere aprobacion",
-  "Etapa 2 solo pruebas con conector propio"
+  "H11: opcion B registrada; operacion especifica en politica.py",
+  "Sin aprobacion general para cambiar de herramienta tras un bloqueo del hook"
  ],
  "evidencias": [
-  "conocimiento/herramientas-externas/n8n/inventario-2026-10-24.md",
-  "conocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md",
-  "conocimiento/herramientas-externas/n8n-skills/ficha-2026-10-24.md",
-  "docs/propuestas/n8n-conexion-futura.md",
-  "docs/formato-conversaciones.md",
-  "tareas/supervisor/rondas/R-[TEL…06].md"
+  "`tareas/supervisor/rondas/R-[TEL…08].md`",
+  "`docs/propuestas/aviso-correo.md`",
+  "`docs/propuestas/incidencia-hook-r07.md`",
+  "`docs/propuestas/n8n-mcp-runtime.md`",
+  "`docs/propuestas/guia-manual-h8-h5a.md`",
+  "`conectores/n8n/workflows/README.md`"
  ],
  "pruebas": [
-  "205 pruebas OK",
-  "validar_config valida",
-  "10 tareas aprobadas por evaluador-independiente"
+  "python -m unittest discover -s pruebas: Ran 275 tests OK",
+  "python herramientas/hooks/comprobar_h8_h5a.py: hook simulado 4/4 OK; configuracion pendiente de aplicar"
  ],
  "bloqueos": [
-  "Aprobacion etapa 1 n8n, H8/H5-A manual, U1-U4, U20"
+  "H8 y H5-A pendientes de aplicacion manual",
+  "Proveedor SMTP sin confirmar",
+  "U1-U4 y U20 para datos reales"
  ],
- "fecha": "2026-10-24T21:32:43-05:00",
+ "fecha": "2026-10-25T10:43:34-05:00",
  "equipo": "coorsistemas",
- "origen": "auto:session_end",
+ "origen": "auto:registro",
  "git": {
   "rama": "main",
-  "head": "e8974a1",
+  "head": "dc9a6f6",
   "upstream": null,
   "cambios": [
-   ".claude/skills/n8n-code-javascript/BUILTIN_FUNCTIONS.md",
-   ".claude/skills/n8n-code-javascript/COMMON_PATTERNS.md",
-   ".claude/skills/n8n-code-javascript/DATA_ACCESS.md",
-   ".claude/skills/n8n-code-javascript/ERROR_PATTERNS.md",
-   ".claude/skills/n8n-code-javascript/LICENSE",
-   ".claude/skills/n8n-code-javascript/NOTICES",
-   ".claude/skills/n8n-code-javascript/NOTICES-APACHE-2.0.txt",
-   ".claude/skills/n8n-code-javascript/README.md",
-   ".claude/skills/n8n-code-javascript/SKILL.md",
-   ".claude/skills/n8n-error-handling/API_WORKFLOWS.md",
-   ".claude/skills/n8n-error-handling/ERROR_WORKFLOWS.md",
-   ".claude/skills/n8n-error-handling/LICENSE",
-   ".claude/skills/n8n-error-handling/NODE_ERROR_OUTPUTS.md",
-   ".claude/skills/n8n-error-handling/NOTICES",
-   ".claude/skills/n8n-error-handling/NOTICES-APACHE-2.0.txt",
-   ".claude/skills/n8n-error-handling/README.md",
-   ".claude/skills/n8n-error-handling/RESPONSE_SHAPES.md",
-   ".claude/skills/n8n-error-handling/SKILL.md",
-   ".claude/skills/n8n-expression-syntax/COMMON_MISTAKES.md",
-   ".claude/skills/n8n-expression-syntax/EXAMPLES.md",
-   ".claude/skills/n8n-expression-syntax/LICENSE",
-   ".claude/skills/n8n-expression-syntax/NOTICES",
-   ".claude/skills/n8n-expression-syntax/NOTICES-APACHE-2.0.txt",
-   ".claude/skills/n8n-expression-syntax/README.md",
-   ".claude/skills/n8n-expression-syntax/SKILL.md",
-   ".claude/skills/n8n-node-configuration/DEPENDENCIES.md",
-   ".claude/skills/n8n-node-configuration/LICENSE",
-   ".claude/skills/n8n-node-configuration/NATIVE_NODES.md",
-   ".claude/skills/n8n-node-configuration/NODE_FAMILY_GOTCHAS.md",
-   ".claude/skills/n8n-node-configuration/NOTICES",
-   ".claude/skills/n8n-node-configuration/NOTICES-APACHE-2.0.txt",
-   ".claude/skills/n8n-node-configuration/OPERATION_PATTERNS.md",
-   ".claude/skills/n8n-node-configuration/README.md",
-   ".claude/skills/n8n-node-configuration/SKILL.md",
-   ".claude/skills/n8n-validation-expert/ERROR_CATALOG.md",
-   ".claude/skills/n8n-validation-expert/FALSE_POSITIVES.md",
-   ".claude/skills/n8n-validation-expert/LICENSE",
-   ".claude/skills/n8n-validation-expert/NOTICES",
-   ".claude/skills/n8n-validation-expert/NOTICES-APACHE-2.0.txt",
-   ".claude/skills/n8n-validation-expert/README.md",
-   ".claude/skills/n8n-validation-expert/REVIEW_CHECKLIST.md",
-   ".claude/skills/n8n-validation-expert/SKILL.md",
-   ".claude/skills/n8n-workflow-patterns/LICENSE",
-   ".claude/skills/n8n-workflow-patterns/NOTICES",
-   ".claude/skills/n8n-workflow-patterns/NOTICES-APACHE-2.0.txt",
-   ".claude/skills/n8n-workflow-patterns/README.md",
-   ".claude/skills/n8n-workflow-patterns/SKILL.md",
-   ".claude/skills/n8n-workflow-patterns/ai_agent_workflow.md",
-   ".claude/skills/n8n-workflow-patterns/database_operations.md",
-   ".claude/skills/n8n-workflow-patterns/http_api_integration.md",
-   ".claude/skills/n8n-workflow-patterns/scheduled_tasks.md",
-   ".claude/skills/n8n-workflow-patterns/webhook_processing.md",
-   "claude/agents/integrador-n8n.md",
-   "conocimiento/herramientas-externas/README.md",
-   "conocimiento/herramientas-externas/instagram-agent-skill/ficha-2026-10-24.md",
-   "conocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md",
-   "conocimiento/herramientas-externas/n8n-skills/instalacion-2026-10-24.md",
-   "conocimiento/herramientas-externas/skills-terceros.json",
    "docs/decisiones/0015-supervisor-de-ejecucion.md",
-   "docs/estado.md",
-   "docs/nuevos/README.md",
-   "docs/nuevos/prompt-conectar-proyecto-a-n8n.md",
    "docs/propuestas/aviso-correo.md",
+   "docs/propuestas/incidencia-hook-r07.md",
    "docs/propuestas/n8n-conexion-futura.md",
    "docs/propuestas/n8n-mcp-runtime.md",
-   "docs/propuestas/plugins-h5.md",
    "herramientas/botops/aviso_correo.py",
-   "herramientas/botops/lanzar_mcp_n8n.py",
-   "herramientas/validar_config.py",
+   "herramientas/botops/cli.py",
+   "herramientas/botops/politica.py",
+   "herramientas/botops/supervisor.py",
+   "herramientas/hooks/proteger.py",
+   "onocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md",
    "pruebas/test_aviso_correo.py",
-   "pruebas/test_lanzar_mcp_n8n.py",
-   "pruebas/test_validar_config.py",
+   "pruebas/test_conciliacion_aviso.py",
+   "pruebas/test_politica.py",
+   "pruebas/test_proteger_fp1.py",
+   "pruebas/test_supervisor.py",
    "tareas/registro.md",
    "tareas/supervisor/estado.json",
-   "tareas/traspasos/2026-10-24T203911-coorsistemas-T-20261024-56.md",
    "tareas/traspasos/auto/coorsistemas.md"
   ],
-  "sincronizacion": "sin remoto configurado: nada está sincronizado con GitHub; 76 archivo(s) con cambios sin commit",
+  "sincronizacion": "sin remoto configurado: nada está sincronizado con GitHub; 19 archivo(s) con cambios sin commit",
   "sincronizado": false
  },
- "heredado_de": "tareas/traspasos/2026-10-24T203911-coorsistemas-T-20261024-56.md",
- "huella": "4992631ccd6bc1d5"
+ "heredado_de": "tareas/traspasos/2026-10-24T224056-coorsistemas-T-20261024-69.md",
+ "huella": "73a991e14e469230"
 }
 -->

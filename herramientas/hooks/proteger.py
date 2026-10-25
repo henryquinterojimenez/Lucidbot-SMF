@@ -12,7 +12,9 @@ Bloquea (exit 2, motivo en stderr):
      Gmail con condiciones estrictas (ADR 0015, H2). Actúa únicamente si
      .claude/settings.json dirige estas herramientas al hook (propuesta H8).
   4. Comandos de shell que mencionan archivos de secretos (.env y variantes,
-     secretos/, privado/). Solo se permite la plantilla exacta .env.example.
+     secretos/, privado/). Solo se permite la plantilla exacta .env.example y,
+     por FP-1, un grep simple que nombra un secreto solo en su patrón y lee
+     archivos explícitos que no lo son (_grep_solo_patron).
 
 "git push" dentro de texto citado o de un heredoc que escribe a un archivo no
 bloquea, salvo que el comando invoque un intérprete que podría ejecutarlo.
@@ -25,6 +27,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -81,6 +84,81 @@ def _menciona_secretos(cmd: str) -> bool:
     if _CARPETAS_SECRETAS.search(cmd):
         return True
     return any(m.group(1).lower() != ".example" for m in _ENV.finditer(cmd))
+
+
+# FP-1 (R-20261025-01): un grep simple cuyo único contacto con los secretos es el TEXTO de su patrón.
+# No es una excepción para intérpretes ni scripts: solo grep, solo en Bash, sin tubería, redirección,
+# encadenado, comentario, variable ni sustitución; sin lectura recursiva ni patrones desde archivo; y
+# cada archivo que lee es una ruta explícita, sin comodines, que no menciona secretos.
+_GREP_LETRAS = set("nisEFGwxclLHhovqTZ")
+_GREP_NUMERICAS = re.compile(r"^-[ABCm]\d+$")
+_GREP_PROHIBIDO_EN_COMANDO = re.compile(r"[\n\r#$`]")
+_COMODINES = re.compile(r"[*?\[\]{}~]")
+
+
+def _expande_fuera_de_comillas(cmd: str) -> bool:
+    """True si bash podría expandir algo (comodines, llaves, ~) en una palabra sin comillas. Sigue las
+    reglas de comillas de bash: dentro de '…' nada se interpreta; dentro de "…" y fuera de comillas, la
+    barra invertida protege el carácter siguiente."""
+    comilla, i = None, 0
+    while i < len(cmd):
+        c = cmd[i]
+        if comilla == "'":
+            comilla = None if c == "'" else comilla
+        elif c == "\\":
+            i += 1  # el carácter siguiente queda protegido
+        elif comilla == '"':
+            comilla = None if c == '"' else comilla
+        elif c in "'\"":
+            comilla = c
+        elif _COMODINES.match(c):
+            return True
+        i += 1
+    return comilla is not None  # comillas sin cerrar: no se analiza
+
+
+def _grep_solo_patron(cmd: str) -> bool:
+    if _GREP_PROHIBIDO_EN_COMANDO.search(cmd) or _expande_fuera_de_comillas(cmd):
+        return False
+    lexer = shlex.shlex(cmd, posix=True, punctuation_chars=True)
+    lexer.whitespace_split, lexer.commenters = True, ""
+    try:
+        partes = list(lexer)
+    except ValueError:  # comillas sin cerrar
+        return False
+    if not partes or partes[0] != "grep" or any(p and set(p) <= set("();<>|&") for p in partes):
+        return False
+    patrones, operandos, i, solo_operandos = [], [], 1, False
+    while i < len(partes):
+        p = partes[i]
+        if solo_operandos or not p.startswith("-") or p == "-":
+            operandos.append(p)
+        elif p == "--":
+            solo_operandos = True
+        elif p in ("-e", "-A", "-B", "-C", "-m"):
+            if i + 1 >= len(partes):
+                return False
+            valor = partes[i + 1]
+            if p == "-e":
+                patrones.append(valor)
+            elif not valor.isdigit():
+                return False
+            i += 1
+        elif _GREP_NUMERICAS.match(p) or (not p.startswith("--") and set(p[1:]) <= _GREP_LETRAS):
+            pass
+        else:
+            return False  # cualquier otra opción (-r, -R, -d, -f, --include…) no entra en FP-1
+        i += 1
+    if not patrones:
+        if not operandos:
+            return False
+        patrones.append(operandos.pop(0))
+    if not operandos:
+        return False  # sin archivos, grep leería la entrada estándar: no hay nada que buscar
+    for archivo in operandos:
+        if archivo == "-" or _COMODINES.search(archivo) or _menciona_secretos(" " + archivo):
+            return False
+    return any(_menciona_secretos(" " + p) for p in patrones)
 
 
 def _norm(ruta: str) -> str:
@@ -200,7 +278,7 @@ def evaluar(evento: dict, raiz: str) -> str | None:
             return "publicar en servicios externos (git push) no está autorizado en esta etapa"
         if _LUCIDBOT.search(cmd) and _HTTP_ESCRITURA.search(cmd):
             return "peticiones de escritura a LucidBot deben pasar por el conector con política"
-        if _menciona_secretos(cmd):
+        if _menciona_secretos(cmd) and not (herramienta == "Bash" and _grep_solo_patron(cmd)):
             return "los archivos de secretos no se leen ni manipulan desde la shell"
     return None
 

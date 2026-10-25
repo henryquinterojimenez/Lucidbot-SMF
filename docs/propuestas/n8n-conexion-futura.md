@@ -5,7 +5,7 @@
 - `conocimiento/herramientas-externas/n8n/inventario-2026-10-24.md`: en este equipo no hay ni skills ni MCP de n8n.
 - `n8n-mcp/ficha-2026-10-24.md` y `n8n-skills/ficha-2026-10-24.md`.
 - ADR 0009 (secretos), ADR 0010 (tres entornos), ADR 0014 (herramientas externas).
-- **Versión y runtime: `docs/propuestas/n8n-mcp-runtime.md` (R-07) prevalece** sobre lo que aquí dice «2.99.0 o 2.96.2» y «actualizar Node»: propone 2.94.0 (2.94.3 desde el 2026-10-26) con un Node portable 24.22.1 que no cambia el global.
+- **Versión y runtime: `docs/propuestas/n8n-mcp-runtime.md` (revisión R-08) prevalece** sobre lo que aquí dice «2.99.0 o 2.96.2» y «actualizar Node»: propone **una sola versión exacta, 2.99.0**, con un Node portable 24.22.1 que no cambia el global. Pendiente de aprobación; no es una garantía de seguridad.
 - E4: el n8n de TICDS está en un VPS, tiene automatizaciones de producción y no hay instalación de pruebas.
 
 La referencia `docs/nuevos/prompt-conectar-proyecto-a-n8n.md` propone una variable distinta por proyecto. **Se conserva esa idea, pero no es aislamiento de seguridad**: evita que un proyecto use por error la instancia de otro, nada más. Cualquier proceso del usuario puede leer cualquier variable. Esta propuesta corrige lo demás:

@@ -168,6 +168,15 @@ class AvisoCierreRonda(unittest.TestCase):
         return permitir(politica or self.pol.POLITICA_INTERNA, "aviso_cierre_ronda", mensaje=m,
                         registro=registro)
 
+    def test_nombre_visible_solo_el_autorizado(self):
+        self.assertTrue(self.permitir(self.mensaje(nombre_remitente="TIC Digital Services")))
+        self.assertTrue(self.permitir(self.mensaje(nombre_remitente="")))
+        for nombre in ("Soporte TICDS", "TIC Digital Services\nBcc: otra@ejemplo.test", "tic digital services", 7):
+            d = self.permitir(self.mensaje(nombre_remitente=nombre))
+            self.assertFalse(d, nombre)
+        self.assertIn("nombre_remitente", self.pol.AVISO_OPCIONALES)
+        self.assertEqual(self.pol.AVISO_NOMBRES_VISIBLES, {"TIC Digital Services"})
+
     def test_tiene_que_coincidir_con_el_registro_persistente(self):
         m = self.mensaje()
         self.assertFalse(self.permitir(m, registro=None))

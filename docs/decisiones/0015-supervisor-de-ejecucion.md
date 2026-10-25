@@ -35,7 +35,7 @@
 | Decisiones: id estable; solo una respuesta registrada desbloquea, y solo las tareas ligadas; «pendiente…» no desbloquea; el silencio no cambia nada | `nueva_decision`, `responder` |
 | Dependencia cancelada → bloqueo técnico con motivo | `_refrescar` |
 | Reanudación: lo que estaba en ejecución pasa a lista con «comprobar efectos» y conserva sus intentos; lo completado no se repite | `reanudar`, `verificar_efectos` |
-| Aviso: uno por ronda cerrada; 1 envío + 2 reintentos solo si el transporte confirma que no salió; un error ambiguo o un corte quedan en «verificar»; el destinatario no se guarda; sin mecanismo queda «no_configurado» y el resumen se conserva en local | `avisar`, `confirmar_aviso` |
+| Aviso: uno por ronda cerrada; como máximo 1 intento inicial + 2 reintentos, solo si el transporte confirma que no salió por un fallo transitorio; un error que exige corrección (credenciales, configuración, política, rechazo 5xx) queda en «requiere_correccion» sin reintento; un error ambiguo o un corte quedan en «verificar»; una persona concilia con quién, cuándo y evidencia (enviado, no enviado o todavía incierto) sin que eso reenvíe nada, y otro intento exige su decisión explícita (P29, R-20261025-01); el destinatario no se guarda; sin mecanismo queda «no_configurado» y el resumen se conserva en local | `avisar`, `conciliar_aviso`, `reenviar_aviso` |
 | Los textos libres del resumen pasan por `redactar()` completos; solo se protegen los ids de ronda y los nombres fechados `AAAA-MM-DD-tema` | `resumen`, `_redactar` |
 | Cerrojo entre procesos sobre el estado | `Supervisor.abrir` |
 | El hook impide editar el estado con las herramientas de archivos | `proteger.py` |
@@ -66,6 +66,7 @@ Límites:
 - **Usar el supervisor**: nada obliga a registrar una tarea antes de trabajar en ella.
 - **Honestidad de la evaluación**: el código exige que el nombre del evaluador sea distinto del responsable, pero no puede comprobar quién evaluó de verdad.
 - **Respuestas de Henry**: el agente las registra con `responder` cuando Henry escribe en la sesión. El código no puede distinguir si el texto lo escribió Henry, así que un agente podría registrar una respuesta falsa. Mientras no exista P14, esto es un registro, no una aprobación verificable, y nunca autoriza acciones sensibles (ADR 0007).
+- **Conciliar y reenviar avisos** (`conciliar-aviso`, `reenviar-aviso`; P29). `--quien` es declarativo: el código rechaza nombres de agente evidentes, pero no puede comprobar que quien decide sea Henry. Un agente solo ejecuta estos comandos cuando Henry ha dado esa decisión en la sesión, igual que con `responder`.
 - **El reloj y las estimaciones** las pone el agente. El límite de 60 minutos se mide desde el inicio registrado. La ronda se abre antes de planificar o se corrige con `--inicio`, pero que ese inicio sea el real depende de quien lo registra.
 - **La shell puede escribir el estado**, porque el hook solo cubre las herramientas de archivos. También se pueden crear sucesoras reformulando el objetivo.
 - **Máximo 3 especialistas**: el código cuenta las tareas en ejecución, no los subagentes reales que se lancen.

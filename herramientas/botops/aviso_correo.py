@@ -9,21 +9,32 @@ Se integra con Supervisor.avisar() como `transporte(asunto, cuerpo, destinatario
   - ni la clave ni el usuario SMTP pueden aparecer en el asunto o el cuerpo;
   - una marca atómica por ronda e intento (tareas/supervisor/avisos/), la misma que usa el hook.
 
-Resultado de cada intento (no se promete entrega exactamente una vez; SMTP no lo garantiza):
-  - FALLO CONFIRMADO, el mensaje no fue aceptado: no se pudo conectar o autenticar, el servidor
-    rechazó remitente o destinatario, o respondió con un error a los datos (SMTPDataError). Lanza
-    EnvioNoRealizado y avisar() puede reintentar con un intento nuevo;
+Resultado de cada intento (no se promete entrega exactamente una vez; SMTP no lo garantiza). Hay como
+máximo 3 intentos por ronda: 1 intento inicial y, como mucho, 2 reintentos automáticos.
+  - FALLO CONFIRMADO QUE EXIGE CORRECCIÓN, el mensaje no salió y reintentar no lo arregla:
+    credenciales rechazadas, TLS o certificado, servidor que no se resuelve, AUTH no admitido, una
+    restricción del aviso o de la política (AvisoNoPermitido), un mensaje que no se puede construir,
+    o un rechazo permanente (código 5xx) en el saludo, EHLO, AUTH, remitente, destinatario o datos. Lanza
+    EnvioRequiereCorreccion: avisar() lo deja en «requiere_correccion» y NO reintenta; otro
+    intento exige que la persona lo corrija y lo autorice (supervisor reenviar-aviso);
+  - FALLO CONFIRMADO TRANSITORIO, el mensaje no salió: no se pudo conectar, o el servidor respondió
+    con un rechazo temporal (4xx). Lanza EnvioNoRealizado y avisar() reintenta dentro del límite;
   - RESULTADO INCIERTO, el servidor pudo aceptarlo sin que llegara la confirmación (corte, tiempo
     agotado o error de red durante o después de enviar los datos): lanza ResultadoIncierto y avisar()
-    deja el aviso en «verificar» para conciliación manual, sin reintentar;
+    deja el aviso en «verificar» para conciliación manual (supervisor conciliar-aviso), sin reintentar;
   - ACEPTADO: el servidor respondió 250; se devuelve el Message-ID. Aceptado no es entregado.
 Como mucho sale un envío automático por intento; con un resultado incierto puede haber llegado uno
-que no consta, y por eso se concilia a mano antes de cualquier otro.
+que no consta, y por eso se concilia a mano y solo una decisión explícita permite otro intento.
 
 Variables (proveedor de secretos, ADR 0009; aquí solo se leen sus NOMBRES en los mensajes):
   - BOTOPS_MAIL_FROM y BOTOPS_MAIL_TO: remitente y destinatario (H2);
-  - BOTOPS_MAIL_SMTP_HOST, BOTOPS_MAIL_SMTP_PUERTO, BOTOPS_MAIL_USUARIO, BOTOPS_MAIL_CLAVE: dependen
-    del proveedor, pendiente de confirmar (docs/propuestas/aviso-correo.md);
+  - BOTOPS_MAIL_SMTP_HOST, BOTOPS_MAIL_SMTP_PUERTO, BOTOPS_MAIL_USUARIO, BOTOPS_MAIL_CLAVE: servidor,
+    puerto, usuario y contraseña (confirmados por Henry el 2026-10-25: mail.ticds.com, 465);
+  - BOTOPS_MAIL_NOMBRE (opcional): nombre visible del remitente; solo uno de
+    politica.AVISO_NOMBRES_VISIBLES («TIC Digital Services»). Si no está, el From lleva solo la dirección.
+  No hay variable de modo TLS: el conector solo usa TLS implícito (SMTP_SSL, el del puerto 465) con
+  certificado y nombre del servidor verificados y TLS 1.2 o superior. No admite STARTTLS ni conexiones
+  sin cifrar, y ninguna variable lo cambia;
   - BOTOPS_MAIL_ENVIO=activo: interruptor que pone la persona en el archivo local de variables
     cuando apruebe el primer envío real. Se lee solo de ese archivo, no del entorno del proceso, y se
     comprueba en cada envío. Sin él, transporte_configurado() devuelve None y el aviso queda
@@ -33,29 +44,36 @@ Las direcciones autorizadas están en politica.py como SHA-256 (AVISO_REMITENTES
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import smtplib
+import socket
 import ssl
 from email.message import EmailMessage
-from email.utils import formatdate, make_msgid
+from email.utils import formataddr, formatdate, make_msgid
 from pathlib import Path
 
 from . import politica
 from .aislamiento import RAIZ
 from .secretos import leer_archivo_env, proveedor_por_defecto
-from .supervisor import EnvioNoRealizado, ErrorSupervisor
+from .supervisor import EnvioNoRealizado, EnvioRequiereCorreccion, ErrorSupervisor
 
 DIRECCIONES = ("BOTOPS_MAIL_FROM", "BOTOPS_MAIL_TO")
 SMTP = ("BOTOPS_MAIL_SMTP_HOST", "BOTOPS_MAIL_SMTP_PUERTO", "BOTOPS_MAIL_USUARIO", "BOTOPS_MAIL_CLAVE")
+NOMBRE_VISIBLE = "BOTOPS_MAIL_NOMBRE"
 INTERRUPTOR = "BOTOPS_MAIL_ENVIO"
 DESTINO_HOOK = "BOTOPS_AVISO_DESTINO"
 _ASUNTO = re.compile(r"^\[TICDS BotOps\] Ronda (R-\d{8}-\d{2}):")
 _CORREO = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[a-z]{2,}$")
+# Al conectar o autenticar: errores de credenciales o configuración que reintentar no arregla.
+_CORREGIR_AL_CONECTAR = (smtplib.SMTPAuthenticationError, smtplib.SMTPNotSupportedError, ssl.SSLError,
+                         socket.gaierror, UnicodeError, ValueError)
 
 
-class AvisoNoPermitido(EnvioNoRealizado):
-    """Una restricción no se cumple; se detecta antes de conectar, así que el mensaje no salió."""
+class AvisoNoPermitido(EnvioRequiereCorreccion):
+    """Una restricción no se cumple; se detecta antes de conectar, así que el mensaje no salió. No se
+    reintenta: hay que corregir la causa."""
 
 
 class AvisoYaIntentado(Exception):
@@ -70,6 +88,26 @@ class ResultadoIncierto(Exception):
 
 def _huella(direccion: str) -> str:
     return politica._huella(direccion)
+
+
+def _corregir_al_conectar(e: Exception) -> bool:
+    """Al conectar o autenticar, lo que reintentar no arregla: los tipos de _CORREGIR_AL_CONECTAR,
+    cualquier respuesta 5xx del servidor (saludo, EHLO, AUTH) y el SMTPException genérico de smtplib
+    («No suitable authentication method found»: ningún mecanismo AUTH compatible)."""
+    if isinstance(e, _CORREGIR_AL_CONECTAR):
+        return True
+    if isinstance(e, smtplib.SMTPResponseException) and isinstance(e.smtp_code, int) and e.smtp_code >= 500:
+        return True
+    return type(e) is smtplib.SMTPException
+
+
+def _rechazo_permanente(e: smtplib.SMTPException) -> bool:
+    """Respuesta 5xx del servidor: el rechazo es definitivo y reintentar no lo cambia."""
+    if isinstance(e, smtplib.SMTPRecipientsRefused):
+        codigos = [codigo for codigo, _ in e.recipients.values()]
+    else:
+        codigos = [getattr(e, "smtp_code", 0)]
+    return bool(codigos) and all(isinstance(c, int) and c >= 500 for c in codigos)
 
 
 def interruptor_activo(raiz: Path = RAIZ) -> bool:
@@ -93,22 +131,60 @@ def comprobar(proveedor=None, interruptor=interruptor_activo) -> dict:
         "destino_autorizado": bool(destino) and _huella(destino) in politica.AVISO_DESTINOS,
         # El hook de Gmail usa su propia variable; si existe, tiene que ser el mismo destinatario.
         "destino_coincide_con_hook": not hook or hook == destino.strip().lower(),
+        # Opcional; si está, tiene que ser uno de los autorizados en la política.
+        "nombre_visible_autorizado": (not proveedor.get(NOMBRE_VISIBLE)
+                                      or proveedor.get(NOMBRE_VISIBLE) in politica.AVISO_NOMBRES_VISIBLES),
         "envio_activo": interruptor(),
     }
 
 
+def contexto_tls() -> ssl.SSLContext:
+    """TLS verificado desde el inicio de la conexión (implícito, puerto 465): certificado validado con
+    los certificados raíz del sistema, nombre del servidor comprobado y TLS 1.2 o superior. Nunca se
+    relaja: si el contexto no verifica, se detiene antes de conectar."""
+    contexto = ssl.create_default_context()
+    contexto.minimum_version = ssl.TLSVersion.TLSv1_2
+    if contexto.verify_mode != ssl.CERT_REQUIRED or not contexto.check_hostname:
+        raise EnvioRequiereCorreccion("el contexto TLS no verifica certificado y nombre; no se conecta")
+    return contexto
+
+
 class TransporteSMTP:
     """transporte(asunto, cuerpo, destinatario) para Supervisor.avisar(). smtp_ssl es inyectable
-    (en las pruebas, un servidor simulado); por defecto smtplib.SMTP_SSL con verificación TLS."""
+    (en las pruebas, un servidor simulado); por defecto smtplib.SMTP_SSL, que cifra desde el primer
+    byte y comprueba el certificado contra `host` (server_hostname)."""
 
     def __init__(self, supervisor, remitente: str, destino: str, host: str, puerto: int, usuario: str,
-                 clave: str, smtp_ssl=None, timeout: int = 30, interruptor=interruptor_activo):
+                 clave: str, smtp_ssl=None, timeout: int = 30, interruptor=interruptor_activo,
+                 nombre: str = ""):
         self.s = supervisor
         self.interruptor = interruptor
         self.remitente, self.destino = remitente.strip(), destino.strip()
+        self.nombre = (nombre or "").strip()
         self.host, self.puerto, self.usuario, self._clave = host, puerto, usuario, clave
         self.smtp_ssl = smtp_ssl or smtplib.SMTP_SSL
         self.timeout = timeout
+
+    def conectar(self):
+        """Conexión TLS implícita y autenticación, sin enviar nada. Lanza EnvioRequiereCorreccion o
+        EnvioNoRealizado con solo el tipo de error (nunca la respuesta del servidor ni las credenciales)."""
+        conexion = None
+        try:
+            conexion = self.smtp_ssl(self.host, self.puerto, timeout=self.timeout, context=contexto_tls())
+            conexion.login(self.usuario, self._clave)
+            return conexion
+        except Exception as e:  # noqa: BLE001 - antes de enviar nada ha salido
+            if conexion is not None:
+                try:
+                    conexion.close()
+                except Exception:  # noqa: BLE001
+                    pass
+            if isinstance(e, EnvioNoRealizado):
+                raise
+            if _corregir_al_conectar(e):
+                raise EnvioRequiereCorreccion(f"no salió: credenciales o configuración ({type(e).__name__}); "
+                                              "corregir antes de otro intento") from None
+            raise EnvioNoRealizado(f"no se pudo conectar ({type(e).__name__})") from None
 
     def _comprobar(self, asunto: str, cuerpo: str, destinatario: str) -> str:
         # El interruptor se comprueba en cada envío, también si el transporte se construye a mano.
@@ -136,8 +212,9 @@ class TransporteSMTP:
                 raise AvisoNoPermitido("el aviso contiene un dato de acceso; no se envía")
         # Control central (H11 B): la política decide sobre el mensaje completo que saldría.
         decision = politica.permitir(politica.POLITICA_INTERNA, "aviso_cierre_ronda", mensaje={
-            "remitente": self.remitente, "destinatario": self.destino, "asunto": asunto,
-            "cuerpo": cuerpo, "ronda": ronda, "intento": aviso.get("intentos")}, registro=self.s)
+            "remitente": self.remitente, "nombre_remitente": self.nombre, "destinatario": self.destino,
+            "asunto": asunto, "cuerpo": cuerpo, "ronda": ronda, "intento": aviso.get("intentos")},
+            registro=self.s)
         if not decision:
             raise AvisoNoPermitido(f"política del aviso de ronda: {decision.motivo}")
         # Misma marca que el hook: un solo envío por ronda e intento, venga de donde venga.
@@ -151,32 +228,30 @@ class TransporteSMTP:
 
     def mensaje(self, asunto: str, cuerpo: str) -> EmailMessage:
         msg = EmailMessage()
-        msg["From"], msg["To"], msg["Subject"] = self.remitente, self.destino, asunto
+        de = formataddr((self.nombre, self.remitente)) if self.nombre else self.remitente
+        msg["From"], msg["To"], msg["Subject"] = de, self.destino, asunto
         msg["Date"] = formatdate(localtime=True)
         msg["Message-ID"] = make_msgid(domain=self.remitente.rsplit("@", 1)[-1])
         msg.set_content(cuerpo)  # solo texto plano: sin HTML ni adjuntos
         return msg
 
     def __call__(self, asunto: str, cuerpo: str, destinatario: str) -> str:
-        self._comprobar(asunto, cuerpo, destinatario)
-        msg = self.mensaje(asunto, cuerpo)
-        conexion = None
+        # El mensaje se construye ANTES de crear la marca del intento: si falla, nada salió y el
+        # intento no queda dudoso.
         try:
-            conexion = self.smtp_ssl(self.host, self.puerto, timeout=self.timeout,
-                                     context=ssl.create_default_context())
-            conexion.login(self.usuario, self._clave)
-        except Exception as e:  # noqa: BLE001 - antes de send_message nada ha salido
-            if conexion is not None:
-                try:
-                    conexion.close()
-                except Exception:  # noqa: BLE001
-                    pass
-            raise EnvioNoRealizado(f"no se pudo conectar o autenticar ({type(e).__name__})") from None
+            msg = self.mensaje(asunto, cuerpo)
+        except Exception as e:  # noqa: BLE001 - configuración o datos del aviso inválidos
+            raise EnvioRequiereCorreccion(f"no se pudo construir el mensaje ({type(e).__name__})") from None
+        self._comprobar(asunto, cuerpo, destinatario)
+        conexion = self.conectar()
         try:
             rechazados = conexion.send_message(msg, from_addr=self.remitente, to_addrs=[self.destino])
         except (smtplib.SMTPRecipientsRefused, smtplib.SMTPSenderRefused, smtplib.SMTPDataError) as e:
             # Respuesta negativa explícita del servidor: el mensaje no fue aceptado.
-            raise EnvioNoRealizado(f"el servidor rechazó el mensaje ({type(e).__name__})") from None
+            if _rechazo_permanente(e):
+                raise EnvioRequiereCorreccion(f"el servidor rechazó el mensaje de forma permanente "
+                                              f"({type(e).__name__}); corregir antes de otro intento") from None
+            raise EnvioNoRealizado(f"el servidor rechazó el mensaje de forma temporal ({type(e).__name__})") from None
         except Exception as e:  # noqa: BLE001 - corte, tiempo agotado o red: pudo aceptarse
             raise ResultadoIncierto(f"sin confirmación del servidor ({type(e).__name__}); conciliar") from None
         finally:
@@ -199,7 +274,12 @@ def transporte_configurado(supervisor, proveedor=None, smtp_ssl=None,
     estado = comprobar(proveedor, interruptor)
     if estado["faltan"] or not estado["envio_activo"]:
         return None
-    if not (estado["remitente_autorizado"] and estado["destino_autorizado"] and estado["destino_coincide_con_hook"]):
+    return _transporte(supervisor, proveedor, estado, smtp_ssl, interruptor)
+
+
+def _transporte(supervisor, proveedor, estado, smtp_ssl, interruptor) -> TransporteSMTP | None:
+    if not (estado["remitente_autorizado"] and estado["destino_autorizado"] and estado["destino_coincide_con_hook"]
+            and estado["nombre_visible_autorizado"]):
         return None
     try:
         puerto = int(proveedor.get("BOTOPS_MAIL_SMTP_PUERTO"))
@@ -207,4 +287,85 @@ def transporte_configurado(supervisor, proveedor=None, smtp_ssl=None,
         return None
     return TransporteSMTP(supervisor, proveedor.get("BOTOPS_MAIL_FROM"), proveedor.get("BOTOPS_MAIL_TO"),
                           proveedor.get("BOTOPS_MAIL_SMTP_HOST"), puerto, proveedor.get("BOTOPS_MAIL_USUARIO"),
-                          proveedor.get("BOTOPS_MAIL_CLAVE"), smtp_ssl=smtp_ssl, interruptor=interruptor)
+                          proveedor.get("BOTOPS_MAIL_CLAVE"), smtp_ssl=smtp_ssl, interruptor=interruptor,
+                          nombre=proveedor.get(NOMBRE_VISIBLE) or "")
+
+
+# ── Prueba autorizada (R-20261025-01): se prepara aquí y SOLO se ejecuta con la autorización de Henry ──
+
+def huella_cuerpo(cuerpo: str) -> str:
+    return hashlib.sha256(cuerpo.replace("\r\n", "\n").strip().encode("utf-8")).hexdigest()
+
+
+class _RegistroSimulado:
+    """El registro de la ronda tal como estaría al enviar el primer intento, sin tocar el real."""
+
+    def __init__(self, s, ronda: str):
+        self._s, self.d = s, {"avisos": {ronda: {"estado": "enviando", "intentos": 1}}}
+
+    def asunto_aviso(self, ronda):
+        return self._s.asunto_aviso(ronda)
+
+    def resumen(self, ronda):
+        return self._s.resumen(ronda)
+
+
+def vista_previa(supervisor, ronda: str, remitente: str, destino: str, nombre: str = "") -> dict:
+    """Asunto y cuerpo EXACTOS del aviso de prueba, su huella y la decisión de la política sobre el
+    primer intento. No lee secretos, no conecta y no cambia el estado: las direcciones se pasan aquí."""
+    asunto, cuerpo = supervisor.asunto_aviso(ronda), supervisor.resumen(ronda)
+    decision = politica.permitir(politica.POLITICA_INTERNA, "aviso_cierre_ronda", mensaje={
+        "remitente": remitente, "nombre_remitente": nombre, "destinatario": destino, "asunto": asunto,
+        "cuerpo": cuerpo, "ronda": ronda, "intento": 1}, registro=_RegistroSimulado(supervisor, ronda))
+    return {"asunto": asunto, "cuerpo": cuerpo, "huella_cuerpo": huella_cuerpo(cuerpo),
+            "politica": bool(decision), "motivo": decision.motivo}
+
+
+def probar_conexion(proveedor=None, smtp_ssl=None, interruptor=interruptor_activo) -> dict:
+    """Conexión TLS implícita y autenticación SIN enviar nada. Solo devuelve si cada paso funcionó y,
+    si no, el tipo de error: nunca valores, respuestas del servidor ni registros de autenticación.
+    Control en el código: exige el mismo interruptor que pone la persona (BOTOPS_MAIL_ENVIO=activo en
+    el archivo local de variables); sin él no conecta."""
+    if not interruptor():
+        return {"conexion_tls": False, "autenticacion": False,
+                "error": "interruptor apagado: la persona no ha autorizado conectar"}
+    if proveedor is None:
+        proveedor = proveedor_por_defecto()
+    estado = comprobar(proveedor, interruptor=interruptor)
+    if estado["faltan"]:
+        return {"conexion_tls": False, "autenticacion": False, "error": "faltan variables", "faltan": estado["faltan"]}
+    t = _transporte(None, proveedor, estado, smtp_ssl, lambda: False)
+    if t is None:
+        return {"conexion_tls": False, "autenticacion": False, "error": "configuración no autorizada"}
+    conexion = None
+    try:
+        conexion = t.smtp_ssl(t.host, t.puerto, timeout=t.timeout, context=contexto_tls())
+    except Exception as e:  # noqa: BLE001
+        return {"conexion_tls": False, "autenticacion": False, "error": type(e).__name__}
+    try:
+        conexion.login(t.usuario, t._clave)
+        return {"conexion_tls": True, "autenticacion": True, "error": None}
+    except Exception as e:  # noqa: BLE001
+        return {"conexion_tls": True, "autenticacion": False, "error": type(e).__name__}
+    finally:
+        try:
+            conexion.quit()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def enviar_prueba_unica(supervisor, ronda: str, huella_aprobada: str, proveedor=None, smtp_ssl=None,
+                        interruptor=interruptor_activo) -> dict:
+    """El único aviso de prueba: un solo intento, solo si el cuerpo que se generaría ahora es el que
+    Henry aprobó (misma huella), y por avisar() -> TransporteSMTP -> politica (aviso_cierre_ronda)."""
+    aviso = supervisor.d["avisos"].get(ronda) or {"estado": "pendiente", "intentos": 0}
+    if aviso.get("estado") not in ("pendiente", "no_configurado") or aviso.get("intentos", 0) != 0:
+        raise ErrorSupervisor(f"la prueba única exige un aviso sin intentos previos (está «{aviso.get('estado')}»)")
+    if huella_cuerpo(supervisor.resumen(ronda)) != huella_aprobada:
+        raise ErrorSupervisor("el cuerpo ya no es el aprobado (cambió la cola); hay que mostrarlo y aprobarlo otra vez")
+    if proveedor is None:
+        proveedor = proveedor_por_defecto()
+    t = transporte_configurado(supervisor, proveedor, smtp_ssl=smtp_ssl, interruptor=interruptor)
+    if t is None:
+        raise ErrorSupervisor("transporte no configurado (variables, direcciones o interruptor); no se envía")
+    return supervisor.avisar(ronda, t.destino, t, max_intentos=1)

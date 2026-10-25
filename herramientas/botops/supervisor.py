@@ -15,8 +15,12 @@ Controles que hace cumplir el código:
     estimación no cabe; una ronda nueva exige registrar quién la autorizó;
   - decisiones humanas: solo una respuesta registrada desbloquea, y solo las
     tareas ligadas a esa decisión; el silencio no cambia nada;
-  - avisos: uno por ronda, 1 envío + 2 reintentos, y si un envío quedó a
-    medias se marca «verificar» en lugar de reenviarlo.
+  - avisos: uno por ronda; como máximo 1 intento inicial + 2 reintentos, y solo
+    se reintenta un fallo confirmado y transitorio. Un error que exige corrección
+    (credenciales, configuración, política) no se reintenta. Si un envío quedó a
+    medias se marca «verificar»: una persona lo concilia con evidencia
+    (conciliar_aviso) y solo una decisión explícita (reenviar_aviso) permite otro
+    intento.
 
 Lo que depende del comportamiento del agente está en ADR 0015.
 """
@@ -69,6 +73,19 @@ class ErrorSupervisor(Exception):
 class EnvioNoRealizado(Exception):
     """El transporte la lanza cuando sabe que el mensaje NO salió; se puede reintentar.
     Cualquier otra excepción es ambigua (pudo llegar) y deja el aviso en «verificar»."""
+
+
+class EnvioRequiereCorreccion(EnvioNoRealizado):
+    """El mensaje NO salió, pero reintentar no lo arregla: credenciales, configuración, política o un
+    rechazo permanente. avisar() no reintenta: queda «requiere_correccion» hasta que la persona lo
+    corrija y autorice otro intento con reenviar_aviso()."""
+
+
+# Conciliación manual de un aviso en «verificar» (P29): la decide una persona, queda quién, cuándo y con
+# qué evidencia, y nunca envía ni reintenta nada por sí misma.
+RESULTADOS_CONCILIACION = {"enviado": "envío confirmado", "no_enviado": "no enviado, confirmado",
+                           "incierto": "resultado todavía incierto"}
+_NO_PERSONAS = {"claude", "sesion principal", "agente", "supervisor", EVALUADOR_INDEPENDIENTE}
 
 
 def _norm(texto: str) -> str:
@@ -481,7 +498,7 @@ class Supervisor:
             tocadas.append(t["id"])
         for a in self.d["avisos"].values():
             if a["estado"] == "enviando":
-                a["estado"] = "verificar"
+                self._estado_aviso(a, "verificar", "reanudación: envío interrumpido sin resultado confirmado")
         self._refrescar()
         return tocadas
 
@@ -716,7 +733,8 @@ class Supervisor:
             raise ErrorSupervisor(f"ronda inexistente: {ronda_id}")
         return f"[TICDS BotOps] Ronda {ronda_id}: {r['resultado'] or r['estado']}"
 
-    def avisar(self, ronda_id: str, destinatario: str | None = None, transporte=None) -> dict:
+    def avisar(self, ronda_id: str, destinatario: str | None = None, transporte=None,
+               max_intentos: int | None = None) -> dict:
         """Un aviso por ronda. transporte(asunto, cuerpo, destinatario) -> id de mensaje.
         El destinatario no se guarda en el estado."""
         r = next((x for x in self.d["rondas"] if x["id"] == ronda_id), None)
@@ -726,38 +744,98 @@ class Supervisor:
             raise ErrorSupervisor("el aviso se envía al cerrar la ronda")
         a = self.d["avisos"].setdefault(ronda_id, {"estado": "pendiente", "intentos": 0, "errores": [],
                                                    "id_mensaje": None})
-        if a["estado"] in ("enviado", "fallido"):
-            return a
+        if a["estado"] in ("enviado", "fallido", "no_enviado", "requiere_correccion"):
+            return a  # otro intento solo con una decisión explícita (reenviar_aviso)
         if a["estado"] in ("enviando", "verificar"):
-            a["estado"] = "verificar"
-            return a  # no se reenvía a ciegas: se comprueba primero si llegó
+            if a["estado"] == "enviando":
+                self._estado_aviso(a, "verificar", "envío interrumpido sin resultado confirmado")
+            return a  # no se reenvía a ciegas: se concilia primero (conciliar_aviso)
         if transporte is None or not destinatario:
-            a["estado"] = "no_configurado"
+            self._estado_aviso(a, "no_configurado", "sin transporte autorizado")
             return a
         asunto = self.asunto_aviso(ronda_id)
         cuerpo = self.resumen(ronda_id)
-        while a["intentos"] < 1 + LIMITES["reintentos_aviso"]:
+        limite = 1 + LIMITES["reintentos_aviso"]
+        if max_intentos is not None:  # p. ej. la prueba única: un solo intento en esta llamada
+            limite = min(limite, a["intentos"] + max(int(max_intentos), 1))
+        while a["intentos"] < limite:
             a["intentos"] += 1
-            a["estado"] = "enviando"
+            self._estado_aviso(a, "enviando")
             self.guardar()  # punto seguro: si se corta aquí, la próxima vez queda «verificar»
             try:
                 a["id_mensaje"] = str(transporte(asunto, cuerpo, destinatario))
-                a["estado"] = "enviado"
+                self._estado_aviso(a, "enviado", "aceptado por el servidor (aceptado no es entregado)")
+                return a
+            except EnvioRequiereCorreccion as e:
+                a["errores"].append(type(e).__name__)
+                self._estado_aviso(a, "requiere_correccion", f"no salió; requiere corrección: {e}")
                 return a
             except EnvioNoRealizado as e:
                 a["errores"].append(type(e).__name__)
+                self._estado_aviso(a, "pendiente", f"no salió (fallo confirmado): {e}")
             except Exception as e:  # noqa: BLE001 - ambiguo: pudo llegar; no se reenvía a ciegas
                 a["errores"].append(type(e).__name__)
-                a["estado"] = "verificar"
+                self._estado_aviso(a, "verificar", f"resultado incierto ({type(e).__name__})")
                 return a
-        a["estado"] = "fallido"
+        if a["intentos"] < 1 + LIMITES["reintentos_aviso"]:
+            # Límite de esta llamada, no el de la ronda: no salió y otro intento exige decisión explícita.
+            self._estado_aviso(a, "no_enviado", f"no salió en los {max_intentos} intento(s) permitidos en esta llamada")
+            return a
+        self._estado_aviso(a, "fallido", "agotados 1 intento inicial + 2 reintentos")
         return a
 
-    def confirmar_aviso(self, ronda_id: str, llego: bool) -> dict:
+    def _estado_aviso(self, a: dict, nuevo: str, nota: str = "") -> None:
+        """Cambia el estado de un aviso y lo anota en su historial, que nunca se borra."""
+        a.setdefault("historial", []).append({
+            "fecha": self.reloj().isoformat(timespec="seconds"), "de": a.get("estado"), "a": nuevo,
+            "intento": a.get("intentos", 0), "nota": _redactar(nota)})
+        a["estado"] = nuevo
+
+    def _persona(self, quien: str) -> str:
+        quien = (quien or "").strip()
+        if not quien or _norm(quien) in _NO_PERSONAS:
+            raise ErrorSupervisor("lo decide una persona: indica quién (--quien)")
+        return quien
+
+    def conciliar_aviso(self, ronda_id: str, resultado: str, quien: str, evidencia: str) -> dict:
+        """Registra lo que una persona comprobó sobre un aviso en «verificar». No envía ni reintenta:
+        «enviado» lo cierra, «no_enviado» lo deja parado (otro intento exige reenviar_aviso) e
+        «incierto» lo mantiene en «verificar»."""
         a = self.d["avisos"].get(ronda_id)
         if not a or a["estado"] != "verificar":
             raise ErrorSupervisor("ese aviso no está pendiente de verificación")
-        a["estado"] = "enviado" if llego else "pendiente"
+        if resultado not in RESULTADOS_CONCILIACION:
+            raise ErrorSupervisor("resultado inválido; usa: " + ", ".join(RESULTADOS_CONCILIACION))
+        quien, evidencia = self._persona(quien), (evidencia or "").strip()
+        if len(evidencia) < 10:
+            raise ErrorSupervisor("indica la evidencia comprobada (--evidencia): dónde y cómo se buscó el mensaje")
+        a.setdefault("conciliaciones", []).append({
+            "fecha": self.reloj().isoformat(timespec="seconds"), "quien": _redactar(quien),
+            "resultado": resultado, "evidencia": _redactar(evidencia), "intento": a["intentos"]})
+        nuevo = {"enviado": "enviado", "no_enviado": "no_enviado", "incierto": "verificar"}[resultado]
+        self._estado_aviso(a, nuevo, f"conciliación: {RESULTADOS_CONCILIACION[resultado]}")
+        return a
+
+    def reenviar_aviso(self, ronda_id: str, quien: str, motivo: str, acepta_duplicado: bool = False) -> dict:
+        """Decisión explícita de una persona para otro intento. Solo deja el aviso en «pendiente»; el
+        envío lo hace avisar() con un intento nuevo, dentro de 1 intento inicial + 2 reintentos."""
+        a = self.d["avisos"].get(ronda_id)
+        admitidos = ("verificar", "no_enviado", "requiere_correccion")
+        if not a or a["estado"] not in admitidos:
+            raise ErrorSupervisor("solo se autoriza otro intento de un aviso en: " + ", ".join(admitidos))
+        quien, motivo = self._persona(quien), (motivo or "").strip()
+        if len(motivo) < 10:
+            raise ErrorSupervisor("indica el motivo de la decisión (--motivo)")
+        if a["estado"] == "verificar" and not acepta_duplicado:
+            raise ErrorSupervisor("el resultado es incierto y el aviso pudo llegar: reenviarlo exige aceptar "
+                                  "expresamente un posible duplicado (--acepto-duplicado)")
+        if a["intentos"] >= 1 + LIMITES["reintentos_aviso"]:
+            raise ErrorSupervisor("límite agotado: 1 intento inicial + 2 reintentos")
+        a.setdefault("reenvios", []).append({
+            "fecha": self.reloj().isoformat(timespec="seconds"), "quien": _redactar(quien),
+            "motivo": _redactar(motivo), "desde": a["estado"], "intento": a["intentos"],
+            "acepta_duplicado": bool(acepta_duplicado)})
+        self._estado_aviso(a, "pendiente", "otro intento autorizado expresamente")
         return a
 
     # ── informes ─────────────────────────────────────────────────────────

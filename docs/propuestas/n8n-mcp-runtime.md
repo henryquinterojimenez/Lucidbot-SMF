@@ -20,6 +20,8 @@ Leyenda: **[C]** comprobado sobre el tarball o un archivo descargado · **[D]** 
 | Controles del modo A frente a 2.94.0 | Idénticos byte a byte: `tool-policy`, `config-manager` de telemetría, `stdio-wrapper`, `config/n8n-api`, `database-adapter`, `logger`, `tools.js` y `tools-n8n-manager.js` [C] |
 | Novedad que hay que aceptar | Desde 2.97.0 el servidor envía un texto `instructions` al iniciar, que Claude Code añade al contexto (§1.4) |
 
+**Alcance de la evidencia (R-20261025-01)**: que la integridad, `gitHead`, la etiqueta y la atestación coincidan demuestra que el paquete es el que publicó el repositorio desde ese commit, **no** que esté libre de vulnerabilidades. Las referencias de seguridad no accesibles (§2.2) tienen **aplicabilidad no determinada**. Nada de esta propuesta es una garantía de seguridad; es la versión con más correcciones conocidas, evaluada para el modo A.
+
 ## 1. Versión propuesta: 2.99.0
 
 ### 1.1 Integridad y procedencia
@@ -108,7 +110,7 @@ Fuente única: `https://raw.githubusercontent.com/czlonkowski/n8n-mcp/v2.99.0/CH
 | GHSA-xvxq-x6hr-xc2c | «Fix denial of service in shared HTTP deployments through crafted tool input or n8n responses» | 2.99.0 | No determinada (sin aviso). El CHANGELOG lo limita a despliegues HTTP compartidos |
 | GHSA-7mg3-m9wx-m555 | «The legacy HTTP server (`USE_FIXED_HTTP=true`) now refuses to start in production with the placeholder `AUTH_TOKEN`» | 2.99.0 | No determinada (sin aviso). El CHANGELOG lo limita al servidor HTTP heredado |
 
-**Conclusión**: ningún aviso publicado y leído afecta a 2.99.0. 2.99.0 incluye además las cinco correcciones del §2.2, cuyo texto no se pudo leer. Antes de instalar se repiten estas consultas. Si alguno de esos avisos se publica con un rango que incluya 2.99.0, o aparece uno nuevo que afecte al modo A, no se instala.
+**Conclusión**: 2.99.0 queda fuera del rango de versiones afectadas de los 15 avisos publicados y leídos. Las cinco referencias del §2.2 no son accesibles: el CHANGELOG dice que están corregidas en 2.98.1 o 2.99.0, pero sin el aviso no hay rango oficial, así que su **aplicabilidad queda no determinada**. Esto **no demuestra que 2.99.0 no tenga vulnerabilidades**: solo que no consta ninguna publicada que la incluya. Antes de instalar se repiten estas consultas. Si alguno de esos avisos se publica con un rango que incluya 2.99.0, o aparece uno nuevo que afecte al modo A, no se instala.
 
 ## 3. Runtime de Node
 

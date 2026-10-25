@@ -12,7 +12,7 @@ from unittest import mock
 import test_supervisor as ts
 from botops import aviso_correo as ac
 from botops import politica
-from botops.supervisor import EnvioNoRealizado
+from botops.supervisor import EnvioNoRealizado, EnvioRequiereCorreccion
 
 REMITENTE, DESTINO = "remitente@empresa.test", "persona@ejemplo.test"
 CLAVE = "clave-ficticia-0000"
@@ -42,6 +42,10 @@ class ServidorSimulado:
             raise TimeoutError("sin respuesta tras DATA")
         if self.fallo == "rechazo_datos":
             raise smtplib.SMTPDataError(554, b"rechazado")
+        if self.fallo == "rechazo_temporal":
+            raise smtplib.SMTPDataError(451, b"pruebe mas tarde")
+        if self.fallo == "destino_temporal":
+            raise smtplib.SMTPRecipientsRefused({to_addrs[0]: (450, b"buzon ocupado")})
         self.enviados.append((msg, from_addr, to_addrs))
         return {}
 
@@ -53,7 +57,7 @@ def fabrica(fallo=None):
     return lambda *a, **k: ServidorSimulado(*a, fallo=fallo, **k)
 
 
-class Correo(ts.Base):
+class CorreoBase(ts.Base):
     def preparar(self):
         """Ronda cerrada con una tarea; una sola vez por prueba."""
         if not getattr(self, "_rid", None):
@@ -86,6 +90,8 @@ class Correo(ts.Base):
         return ac.TransporteSMTP(self.s, REMITENTE, DESTINO, "smtp.empresa.test", 465, REMITENTE, CLAVE,
                                  **cambios)
 
+
+class Correo(CorreoBase):
     # ── integración con Supervisor.avisar ─────────────────────────────────
     def test_envio_simulado_con_resumen_y_asunto_del_supervisor(self):
         rid = self.preparar()
@@ -131,7 +137,7 @@ class Correo(ts.Base):
     def test_interruptor_apagado_bloquea_transporte_hecho_a_mano(self):
         rid = self.preparar()
         a = self.s.avisar(rid, DESTINO, self.transporte(interruptor=APAGADO))
-        self.assertEqual(a["estado"], "fallido")
+        self.assertEqual((a["estado"], a["intentos"]), ("requiere_correccion", 1))  # configuración: sin reintento
         self.assertEqual(ServidorSimulado.instancias, [])
 
     def test_interruptor_solo_desde_el_archivo_local(self):
@@ -152,8 +158,38 @@ class Correo(ts.Base):
         rid = self.preparar()
         rara = mock.Mock(login=mock.Mock(side_effect=UnicodeEncodeError("ascii", "ñ", 0, 1, "x")))
         a = self.s.avisar(rid, DESTINO, self.transporte(smtp_ssl=lambda *x, **k: rara))
-        self.assertEqual(a["estado"], "fallido")
+        self.assertEqual((a["estado"], a["intentos"]), ("requiere_correccion", 1))
         rara.close.assert_called()
+
+    def test_conexion_fallida_es_transitoria_y_se_reintenta(self):
+        rid = self.preparar()
+        caida = mock.Mock(side_effect=ConnectionRefusedError())
+        a = self.s.avisar(rid, DESTINO, self.transporte(smtp_ssl=caida))
+        self.assertEqual((a["estado"], a["intentos"], caida.call_count), ("fallido", 3, 3))  # 1 inicial + 2
+
+    def test_errores_de_configuracion_al_conectar_no_se_reintentan(self):
+        import socket
+        import ssl
+        for error in (ssl.SSLCertVerificationError("certificado"), socket.gaierror("host"),
+                      smtplib.SMTPNotSupportedError("AUTH")):
+            with self.subTest(error=type(error).__name__):
+                self.tearDown()
+                self.setUp()
+                self._rid = None
+                rid = self.preparar()
+                fabrica_rota = mock.Mock(side_effect=error)
+                a = self.s.avisar(rid, DESTINO, self.transporte(smtp_ssl=fabrica_rota))
+                self.assertEqual((a["estado"], fabrica_rota.call_count), ("requiere_correccion", 1))
+
+    def test_mensaje_imposible_no_gasta_el_intento(self):
+        rid = self.preparar()
+        self.s.d["avisos"][rid] = {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None}
+        t = self.transporte()
+        with mock.patch.object(ac.TransporteSMTP, "mensaje", side_effect=ValueError("cabecera")):
+            with self.assertRaises(EnvioRequiereCorreccion):
+                t(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)
+        self.assertFalse((self.s.carpeta / "avisos" / f"{rid}-intento-1.marca").exists())
+        self.assertEqual(ServidorSimulado.instancias, [])
 
     # ── restricciones (todas antes de conectar) ───────────────────────────
     def _rechazo(self, asunto=None, cuerpo=None, destinatario=DESTINO, transporte=None):
@@ -198,8 +234,12 @@ class Correo(ts.Base):
     def test_autenticacion_fallida_no_salio(self):
         rid = self.preparar()
         a = self.s.avisar(rid, DESTINO, self.transporte(fallo="auth"))
-        self.assertEqual(a["estado"], "fallido")
+        # Credenciales: confirmado que no salió, pero no se reintenta hasta que la persona lo corrija.
+        self.assertEqual((a["estado"], a["intentos"]), ("requiere_correccion", 1))
+        self.assertEqual(len(ServidorSimulado.instancias), 1)
         self.assertNotIn(CLAVE, str(a))
+        self.s.avisar(rid, DESTINO, self.transporte())
+        self.assertEqual(len(ServidorSimulado.instancias), 1)
 
     def test_corte_tras_enviar_queda_en_verificar(self):
         rid = self.preparar()
@@ -219,13 +259,23 @@ class Correo(ts.Base):
                 self.assertEqual(self.s.avisar(rid, DESTINO, self.transporte())["estado"], "verificar")
                 self.assertEqual(len(ServidorSimulado.instancias), 1)
 
-    def test_rechazo_explicito_es_fallo_confirmado(self):
+    def test_rechazo_permanente_es_fallo_confirmado_sin_reintento(self):
         rid = self.preparar()
         a = self.s.avisar(rid, DESTINO, self.transporte(fallo="rechazo_datos"))
-        self.assertEqual(a["estado"], "fallido")
-        self.assertEqual(a["intentos"], 3)  # reintentos solo tras fallos confirmados, uno por intento
+        self.assertEqual((a["estado"], a["intentos"]), ("requiere_correccion", 1))
         self.assertEqual(sum(len(i.enviados) for i in ServidorSimulado.instancias), 0)
-        self.assertTrue(all(e == "EnvioNoRealizado" for e in a["errores"]))
+        self.assertEqual(a["errores"], ["EnvioRequiereCorreccion"])
+
+    def test_rechazo_temporal_es_fallo_confirmado_y_se_reintenta(self):
+        for fallo in ("rechazo_temporal", "destino_temporal"):
+            with self.subTest(fallo=fallo):
+                self.tearDown()
+                self.setUp()
+                self._rid = None
+                rid = self.preparar()
+                a = self.s.avisar(rid, DESTINO, self.transporte(fallo=fallo))
+                self.assertEqual((a["estado"], a["intentos"]), ("fallido", 3))  # 1 inicial + 2 reintentos
+                self.assertTrue(all(e == "EnvioNoRealizado" for e in a["errores"]))
 
     def test_la_politica_decide_antes_de_conectar(self):
         rid = self.preparar()
@@ -235,7 +285,7 @@ class Correo(ts.Base):
                 self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)
         self.assertIn("política del aviso de ronda", str(e.exception))
         self.assertEqual(p.call_args.args[1], "aviso_cierre_ronda")
-        self.assertEqual(set(p.call_args.kwargs["mensaje"]), politica.AVISO_CAMPOS)
+        self.assertEqual(set(p.call_args.kwargs["mensaje"]), politica.AVISO_CAMPOS | politica.AVISO_OPCIONALES)
         self.assertEqual(ServidorSimulado.instancias, [])
 
     # ── configuración desde el proveedor de secretos ──────────────────────
@@ -267,11 +317,136 @@ class Correo(ts.Base):
         self.assertEqual(self.s.avisar(rid, DESTINO, t)["estado"], "enviado")
 
 
+class ConfiguracionConfirmada(CorreoBase):
+    """R-20261025-01: TLS implícito verificado, nombre visible autorizado y prueba única preparada."""
+
+    def test_tls_implicito_con_certificado_y_nombre_verificados(self):
+        rid = self.preparar()
+        self.s.avisar(rid, DESTINO, self.transporte())
+        srv = ServidorSimulado.instancias[0]
+        self.assertEqual((srv.host, srv.puerto), ("smtp.empresa.test", 465))  # el nombre con el que se valida
+        self.assertEqual(srv.context.verify_mode, __import__("ssl").CERT_REQUIRED)
+        self.assertTrue(srv.context.check_hostname)
+        self.assertGreaterEqual(srv.context.minimum_version, __import__("ssl").TLSVersion.TLSv1_2)
+
+    def test_contexto_que_no_verifica_no_conecta(self):
+        import ssl
+        relajado = ssl.create_default_context()
+        relajado.check_hostname = False
+        relajado.verify_mode = ssl.CERT_NONE
+        with mock.patch.object(ac.ssl, "create_default_context", return_value=relajado):
+            rid = self.preparar()
+            a = self.s.avisar(rid, DESTINO, self.transporte())
+        self.assertEqual((a["estado"], ServidorSimulado.instancias), ("requiere_correccion", []))
+
+    def test_por_defecto_smtp_ssl_no_starttls(self):
+        t = ac.TransporteSMTP(self.s, REMITENTE, DESTINO, "h", 465, "u", CLAVE)
+        self.assertIs(t.smtp_ssl, smtplib.SMTP_SSL)
+
+    def test_nombre_visible(self):
+        rid = self.preparar()
+        self.s.avisar(rid, DESTINO, self.transporte(nombre="TIC Digital Services"))
+        (msg, de, _), = ServidorSimulado.instancias[0].enviados
+        self.assertEqual(msg["From"], f"TIC Digital Services <{REMITENTE}>")
+        self.assertEqual(de, REMITENTE)
+
+    def test_nombre_visible_no_autorizado(self):
+        rid = self.preparar()
+        a = self.s.avisar(rid, DESTINO, self.transporte(nombre="Soporte"))
+        self.assertEqual((a["estado"], ServidorSimulado.instancias), ("requiere_correccion", []))
+        otro = {**self.proveedor, ac.NOMBRE_VISIBLE: "Soporte"}
+        self.assertIsNone(ac.transporte_configurado(self.s, otro, smtp_ssl=fabrica(), interruptor=ENCENDIDO))
+        bueno = {**self.proveedor, ac.NOMBRE_VISIBLE: "TIC Digital Services"}
+        self.assertEqual(ac.transporte_configurado(self.s, bueno, smtp_ssl=fabrica(), interruptor=ENCENDIDO).nombre,
+                         "TIC Digital Services")
+
+    def test_probar_conexion_no_envia_ni_muestra_valores(self):
+        r = ac.probar_conexion(self.proveedor, smtp_ssl=fabrica(), interruptor=ENCENDIDO)
+        self.assertEqual(r, {"conexion_tls": True, "autenticacion": True, "error": None})
+        self.assertEqual(ServidorSimulado.instancias[0].enviados, [])
+        r = ac.probar_conexion(self.proveedor, smtp_ssl=fabrica("auth"), interruptor=ENCENDIDO)
+        self.assertEqual(r, {"conexion_tls": True, "autenticacion": False, "error": "SMTPAuthenticationError"})
+        import ssl
+        r = ac.probar_conexion(self.proveedor, smtp_ssl=mock.Mock(side_effect=ssl.SSLCertVerificationError("x")),
+                               interruptor=ENCENDIDO)
+        self.assertEqual((r["conexion_tls"], r["error"]), (False, "SSLCertVerificationError"))
+        for valor in (CLAVE, REMITENTE, DESTINO):
+            self.assertNotIn(valor, str(r))
+        sin = {k: v for k, v in self.proveedor.items() if k != "BOTOPS_MAIL_CLAVE"}
+        self.assertEqual(ac.probar_conexion(sin, smtp_ssl=fabrica(), interruptor=ENCENDIDO)["faltan"], ["BOTOPS_MAIL_CLAVE"])
+
+    def test_probar_conexion_exige_el_interruptor_de_la_persona(self):
+        conexion = mock.Mock()
+        r = ac.probar_conexion(self.proveedor, smtp_ssl=conexion, interruptor=APAGADO)
+        self.assertEqual((r["conexion_tls"], r["autenticacion"]), (False, False))
+        conexion.assert_not_called()
+
+    def test_respuestas_permanentes_al_conectar_no_se_reintentan(self):
+        for error in (smtplib.SMTPConnectError(554, b"no"), smtplib.SMTPHeloError(501, b"no"),
+                      smtplib.SMTPAuthenticationError(535, b"no"),
+                      smtplib.SMTPException("No suitable authentication method found.")):
+            with self.subTest(error=type(error).__name__):
+                self.tearDown()
+                self.setUp()
+                self._rid = None
+                rid = self.preparar()
+                fallo = mock.Mock(side_effect=error)
+                a = self.s.avisar(rid, DESTINO, self.transporte(smtp_ssl=fallo))
+                self.assertEqual((a["estado"], fallo.call_count), ("requiere_correccion", 1))
+
+    def test_respuestas_temporales_al_conectar_si_se_reintentan(self):
+        for error in (smtplib.SMTPConnectError(421, b"ocupado"), smtplib.SMTPServerDisconnected("corte")):
+            with self.subTest(error=type(error).__name__):
+                self.tearDown()
+                self.setUp()
+                self._rid = None
+                rid = self.preparar()
+                fallo = mock.Mock(side_effect=error)
+                a = self.s.avisar(rid, DESTINO, self.transporte(smtp_ssl=fallo))
+                self.assertEqual((a["estado"], fallo.call_count), ("fallido", 3))
+
+    def test_vista_previa_no_cambia_el_estado(self):
+        rid = self.preparar()
+        antes = repr(self.s.d)
+        v = ac.vista_previa(self.s, rid, REMITENTE, DESTINO, "TIC Digital Services")
+        self.assertEqual(repr(self.s.d), antes)
+        self.assertTrue(v["politica"], v["motivo"])
+        self.assertEqual((v["asunto"], v["cuerpo"]), (self.s.asunto_aviso(rid), self.s.resumen(rid)))
+        self.assertEqual(v["huella_cuerpo"], ac.huella_cuerpo(self.s.resumen(rid)))
+        self.assertFalse(ac.vista_previa(self.s, rid, REMITENTE, "otra@ejemplo.test")["politica"])
+
+    def test_prueba_unica(self):
+        rid = self.preparar()
+        huella = ac.huella_cuerpo(self.s.resumen(rid))
+        with self.assertRaises(ac.ErrorSupervisor):  # cuerpo distinto del aprobado
+            ac.enviar_prueba_unica(self.s, rid, "0" * 64, self.proveedor, fabrica(), ENCENDIDO)
+        a = ac.enviar_prueba_unica(self.s, rid, huella, self.proveedor, fabrica(), ENCENDIDO)
+        self.assertEqual((a["estado"], a["intentos"]), ("enviado", 1))
+        self.assertEqual(sum(len(i.enviados) for i in ServidorSimulado.instancias), 1)
+        with self.assertRaises(ac.ErrorSupervisor):  # no hay una segunda prueba
+            ac.enviar_prueba_unica(self.s, rid, huella, self.proveedor, fabrica(), ENCENDIDO)
+
+    def test_prueba_unica_es_un_solo_intento(self):
+        rid = self.preparar()
+        caida = mock.Mock(side_effect=ConnectionRefusedError())
+        a = ac.enviar_prueba_unica(self.s, rid, ac.huella_cuerpo(self.s.resumen(rid)), self.proveedor, caida, ENCENDIDO)
+        self.assertEqual((a["estado"], a["intentos"], caida.call_count), ("no_enviado", 1, 1))
+        self.s.avisar(rid, DESTINO, self.transporte())  # sin decisión explícita no hay otro intento
+        self.assertEqual(ServidorSimulado.instancias, [])
+
+    def test_prueba_unica_sin_interruptor_no_envia(self):
+        rid = self.preparar()
+        with self.assertRaises(ac.ErrorSupervisor):
+            ac.enviar_prueba_unica(self.s, rid, ac.huella_cuerpo(self.s.resumen(rid)), self.proveedor, fabrica(), APAGADO)
+        self.assertEqual(ServidorSimulado.instancias, [])
+
+
 class Autorizados(unittest.TestCase):
     def test_un_destino_y_un_remitente_registrados(self):
         self.assertEqual(len(politica.AVISO_DESTINOS), 1)
         self.assertEqual(len(politica.AVISO_REMITENTES), 1)
-        self.assertTrue(issubclass(ac.AvisoNoPermitido, EnvioNoRealizado))
+        self.assertTrue(issubclass(ac.AvisoNoPermitido, EnvioRequiereCorreccion))
+        self.assertTrue(issubclass(EnvioRequiereCorreccion, EnvioNoRealizado))
 
 
 if __name__ == "__main__":

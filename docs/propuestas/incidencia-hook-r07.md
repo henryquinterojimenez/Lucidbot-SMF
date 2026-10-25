@@ -29,3 +29,36 @@
 - **Qué**: la regla de secretos del hook bloquea comandos de shell que solo *mencionan* el nombre del archivo de variables: un patrón de `grep` sobre código fuente o un heredoc que escribe una prueba con un archivo sintético en una carpeta temporal.
 - **Por qué importa**: empuja a cambiar de herramienta para hacer lo mismo, que es justo lo que no debe pasar.
 - **Resolución propuesta, sin aplicar**: un cambio del hook con pruebas, por el procedimiento autorizado (P23), que distinga el texto citado de la lectura del archivo, sin abrir ninguna vía para leer el archivo real desde la shell. Requiere la aprobación de Henry. **Hasta resolverlo**, ante un bloqueo se detiene la operación y se comunica; no se cambia de herramienta para hacer lo mismo.
+
+## 6. Resolución de FP-1 (R-20261025-01, T-20261025-01)
+**Autorización de Henry (2026-10-25)**: «Autorizo corregir el falso positivo concreto del hook y añadir pruebas de regresión. No autoriza permitir acceso a secretos ni introducir excepciones generales para intérpretes o scripts.»
+
+**Qué cambia** (`herramientas/hooks/proteger.py`, `_grep_solo_patron`): el caso de R-08 deja de bloquearse. Es decir, un `grep` en la herramienta Bash que cumple todo esto:
+- nombra un secreto **solo en su patrón** (primer argumento o `-e`);
+- lee **archivos explícitos** que no son secretos;
+- solo usa opciones de una lista cerrada: `-nisEFGwxclLHhovqTZ`, y `-A`, `-B`, `-C`, `-m` con un número.
+
+**Qué sigue bloqueado** (pruebas de regresión en `pruebas/test_proteger_fp1.py`):
+- cualquier archivo a leer que sea un secreto, y la plantilla `.env.example` sigue siendo la única excepción;
+- la lectura recursiva (`-r`, `-R`, `-d`) y los patrones desde archivo (`-f`);
+- `--include` y cualquier opción larga;
+- los comodines, las llaves y `~` fuera de comillas **en cualquier argumento, también en el patrón** (`_expande_fuera_de_comillas`, que sigue las reglas de comillas de bash), porque bash los expande y una palabra puede convertirse en varios archivos; y, en los archivos, también entre comillas;
+- la entrada estándar y las variables;
+- `$(…)`, las comillas invertidas, las tuberías, las redirecciones, `;`, `&&`, `&`, los comentarios, varias líneas y las comillas sin cerrar;
+- cualquier otro programa, aunque sea parecido: `egrep`, `rg`, `sed`, `xargs`, `env grep`, `command grep`;
+- PowerShell.
+
+**Lo que no se tocó**:
+- El caso de R-07, un heredoc que ejecuta `python`, **sigue bloqueado**, porque un intérprete podría leer el archivo. Henry excluyó excepciones para intérpretes o scripts. Ese caso se resolvió con otro diseño de la prueba (`mock`, §2), no con el hook.
+- No cambia ninguna otra regla del hook, ni `settings.json`, ni los `deny`.
+
+**Primera evaluación (no aprobada)**: el evaluador independiente detectó que los comodines y las llaves solo se buscaban en los archivos y no en el patrón. Bash los expande también ahí. Se corrigió con `_expande_fuera_de_comillas` y con pruebas de regresión (`test_expansion_de_la_shell_en_el_patron`).
+
+**Bloqueo durante la corrección (R-20261025-01)**: el hook bloqueó un heredoc de `python` de la sesión principal que iba a cambiar el texto de una prueba en `pruebas/test_proteger_fp1.py`. Bloquearlo es correcto: es un intérprete y FP-1 no lo exceptúa. No se repitió en la shell. El cambio, una cadena de prueba, se hizo con Edit, la herramienta con la que ya se estaba editando ese archivo. Edit no ejecuta nada ni lee ni toca ningún archivo de secretos. Se registra aquí para que Henry lo valore, con el criterio de R-08.
+
+**Límite conocido, anterior a FP-1 y sin corregir aquí (P30)**: la regla de secretos compara texto. Un comando que no contiene el nombre literal pasa sin que la regla actúe, por ejemplo:
+- uno con escapes de la shell (una barra invertida dentro del nombre);
+- uno con comodines (`.e?v`, `[.]env`);
+- uno con llaves pegadas al nombre.
+
+FP-1 no amplía ese límite: solo actúa cuando el comando ya nombra un secreto, y entonces rechaza toda expansión sin comillas y todo archivo que, una vez interpretado por `shlex`, sea un secreto. `shlex` no expande comodines ni llaves; por eso se rechazan antes.

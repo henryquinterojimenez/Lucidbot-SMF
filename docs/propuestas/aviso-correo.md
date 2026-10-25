@@ -1,6 +1,6 @@
 # Propuesta — aviso de fin de ronda por correo corporativo (H2, H11)
 
-**Fecha**: 2026-10-24 (revisada en R-20261024-08) · **Tarea**: T-20261024-61 · **Estado**: conector preparado y probado con un servidor simulado. **No se ha enviado nada.** Faltan: confirmar el proveedor, configurar las credenciales y que Henry apruebe la prueba concreta (§4).
+**Fecha**: 2026-10-24 (revisada en R-20261024-08 y R-20261025-01) · **Tareas**: T-20261024-61, T-20261025-03 · **Estado**: conector preparado y probado con un servidor simulado. Henry confirmó la configuración el 2026-10-25 (§3). **No se ha conectado ni enviado nada.** Faltan las variables que pone Henry y su autorización de la comprobación de conexión y del asunto y el cuerpo exactos (§4).
 **Decisiones de Henry**: H2, destinatario personal autorizado y remitente corporativo de ticds.com. H11, opción B: el aviso pasa por una operación propia de `politica.py`. Las direcciones no se copian en este documento; `politica.py` guarda su SHA-256.
 
 ## 1. Qué hay hecho
@@ -18,11 +18,21 @@
   
   Todas las comprobaciones ocurren **antes** de conectar.
 - **Interruptor**: `BOTOPS_MAIL_ENVIO=activo`, leído **solo del archivo local de variables** (una variable de entorno del proceso no lo activa) y comprobado en **cada envío**, también si el transporte se construye a mano. Sin él, `transporte_configurado()` devuelve `None` y el aviso queda «no_configurado». Es una puerta de procedimiento: un proceso con el mismo usuario podría editar ese archivo. `cli.py supervisor ronda-cerrar` **no usa todavía** este transporte: conectarlo es el último paso, tras la prueba del §4.
-- Pruebas: `pruebas/test_aviso_correo.py` (23 casos con servidor simulado, direcciones `.test` y una clave ficticia) y `pruebas/test_politica.py` (8 casos de la operación).
+- Pruebas: `pruebas/test_aviso_correo.py` (servidor simulado, direcciones `.test` y una clave ficticia; incluye TLS verificado, nombre visible, comprobación de conexión y prueba única), `pruebas/test_conciliacion_aviso.py` y `pruebas/test_politica.py` (operación `aviso_cierre_ronda`).
 - **Gmail ya no es vía de aviso**: el hook pasa el aviso de Gmail por la misma operación, y como el conector de Gmail envía desde la cuenta conectada sin declarar remitente, la política lo rechaza siempre. Por eso H8 propone ahora negar también `send_message` (`docs/propuestas/guia-manual-h8-h5a.md`).
 - **Qué garantiza y qué no** (no se promete entrega exactamente una vez; SMTP no lo permite):
-  - **fallo confirmado** (no conecta o no autentica, o el servidor rechaza remitente, destinatario o datos): el mensaje no fue aceptado; `avisar()` puede reintentar con un intento nuevo, hasta 3;
-  - **resultado incierto** (corte, tiempo agotado o error de red durante o después de enviar los datos): el servidor pudo aceptarlo. El aviso queda en «verificar» en el estado persistente del supervisor, **no se reintenta** y Henry concilia a mano (`confirmar_aviso`);
+  - **límite**: como máximo **3 intentos por ronda = 1 intento inicial + 2 reintentos**, y solo tras un fallo confirmado y transitorio. «Hasta 3 veces» en documentos anteriores significa esto, nunca 3 reintentos (R-20261025-01);
+  - **fallo confirmado que exige corrección**: el mensaje no salió y reintentar no lo arregla. Ocurre con:
+    - credenciales rechazadas;
+    - un fallo de TLS o de certificado;
+    - un servidor que no se resuelve o que no admite AUTH;
+    - una restricción del aviso o de la política;
+    - un mensaje que no se puede construir;
+    - un rechazo permanente (5xx).
+
+    El aviso queda en «requiere_correccion» y **no se reintenta automáticamente**. Otro intento exige que Henry corrija la causa y lo autorice (`supervisor reenviar-aviso`);
+  - **fallo confirmado transitorio** (no conecta, o el servidor responde con un rechazo temporal 4xx): el mensaje no fue aceptado, y `avisar()` reintenta dentro del límite;
+  - **resultado incierto** (corte, tiempo agotado o error de red durante o después de enviar los datos): el servidor pudo aceptarlo. El aviso queda en «verificar» en el estado persistente del supervisor y **no se reintenta**. Henry lo concilia a mano (`supervisor conciliar-aviso`, §4);
   - **aceptado** (respuesta 250): se guarda el Message-ID. Aceptado por el servidor no es lo mismo que entregado en la bandeja;
   - como mucho sale **un envío automático por intento**; tras un resultado incierto puede haber llegado uno que no consta.
 - **Integración con el proveedor de secretos comprobada** (2026-10-24, `aviso_correo.comprobar()` ejecutado por la sesión principal en R-07; solo devuelve nombres y booleanos, y esa salida es la evidencia):
@@ -32,23 +42,36 @@
   
   No se leyó ni mostró ningún valor en el chat ni en los registros.
 
-## 2. Proveedor del correo de ticds.com (inferencia, por confirmar)
+## 2. Proveedor del correo de ticds.com (inferencia del DNS; datos confirmados por Henry en el §3)
 DNS público, consultado el 2026-10-24:
 - `MX ticds.com` → `mail.ticds.com` → `199.79.62.121`, cuyo nombre inverso es `cp-34.webhostbox.net`;
 - SPF: `v=spf1 a mx include:websitewelcome.com ~all`.
 
-Eso apunta a **correo del hosting compartido con cPanel** (Webhostbox / PublicDomainRegistry; el SPF incluye HostGator), no a Google Workspace ni a Microsoft 365. **No está confirmado**: Henry debe confirmarlo en el panel del hosting.
+Eso apunta a **correo del hosting compartido con cPanel** (Webhostbox / PublicDomainRegistry; el SPF incluye HostGator), no a Google Workspace ni a Microsoft 365. Henry confirmó el servidor, el puerto y la seguridad el 2026-10-25 (§3).
 
-## 3. Qué configurar cuando se confirme
-Si es cPanel, como apunta el DNS:
+## 3. Configuración confirmada por Henry (2026-10-25)
+Datos: servidor `mail.ticds.com`, puerto 465, **SSL/TLS implícito**, usuario y remitente el buzón corporativo de H11, nombre visible «TIC Digital Services» y destinatario el de H11. Nada se ha conectado ni enviado.
 
-| Variable | Valor habitual en cPanel | Dónde se obtiene |
+| Variable (nombre exacto que lee el código) | Valor | Notas |
 |---|---|---|
-| `BOTOPS_MAIL_SMTP_HOST` | `mail.ticds.com`, o el servidor que indique cPanel («Configurar cliente de correo») | cPanel → Cuentas de correo → *Connect Devices* |
-| `BOTOPS_MAIL_SMTP_PUERTO` | `465` (SSL/TLS) | Mismo sitio. El conector usa TLS implícito; 587 con STARTTLS no está implementado |
-| `BOTOPS_MAIL_USUARIO` | La dirección completa del buzón | Mismo sitio |
-| `BOTOPS_MAIL_CLAVE` | La contraseña del buzón | La pone Henry. Recomendado: un **buzón propio para avisos** (p. ej. `botops@`), con su contraseña, en vez de la del buzón personal |
-| `BOTOPS_MAIL_ENVIO` | `activo` | Solo cuando Henry apruebe el primer envío real |
+| `BOTOPS_MAIL_FROM` | buzón corporativo (H11) | Ya definida (R-07) |
+| `BOTOPS_MAIL_TO` | destinatario (H11) | Ya definida (R-07) |
+| `BOTOPS_MAIL_SMTP_HOST` | `mail.ticds.com` | Es también el nombre con el que se valida el certificado |
+| `BOTOPS_MAIL_SMTP_PUERTO` | `465` | TLS implícito: cifrado desde el primer byte |
+| `BOTOPS_MAIL_USUARIO` | el mismo buzón corporativo | |
+| `BOTOPS_MAIL_CLAVE` | la contraseña del buzón | Solo la escribe Henry en el archivo local de variables. Nunca se muestra |
+| `BOTOPS_MAIL_NOMBRE` | `TIC Digital Services` | **Nueva** (R-20261025-01). Opcional: solo vale un nombre de `politica.AVISO_NOMBRES_VISIBLES` |
+| `BOTOPS_MAIL_ENVIO` | `activo` | Solo cuando Henry autorice conectar. Hace falta **también para la comprobación de conexión**, y desde ese momento el transporte queda habilitado para enviar. El envío de prueba sigue exigiendo la huella aprobada (§4). Para apagarlo, se quita la línea |
+
+**TLS**: no hay variable de modo TLS, y no hace falta una. El conector solo usa `smtplib.SMTP_SSL`, que es TLS implícito, con `contexto_tls()`. Ese contexto:
+- valida el certificado con los certificados raíz del sistema;
+- comprueba el nombre del servidor;
+- exige TLS 1.2 o superior;
+- se detiene antes de conectar si no verifica.
+
+No admite STARTTLS ni conexiones sin cifrar. Variables como `SMTP_SSL` o `SMTP_SENDER` **no las lee el código**.
+
+**Formato de las variables**: una línea `NOMBRE=valor` por variable. Las comillas externas se quitan y los espacios de los extremos también. Una contraseña que empiece o termine con espacios no se leería igual.
 
 - Las escribe **Henry** en el archivo local de variables de BotOps (ADR 0009, excluido de Git), nunca en el chat, en `settings.json` ni en variables globales de Windows.
 - Usar otro remitente (por ejemplo, un buzón propio para avisos) **cambiaría lo que Henry fijó en H11** y necesita una decisión suya antes. Después, su huella se añadiría a `politica.AVISO_REMITENTES`, con prueba.
@@ -56,12 +79,36 @@ Si es cPanel, como apunta el DNS:
 - Comprobar sin enviar ni mostrar valores (desde `herramientas/`):
   `python -c "from botops import aviso_correo as ac; e = ac.comprobar(); print(e)"`
 
-## 4. Prueba concreta (no ejecutada; requiere la aprobación de Henry)
-1. Henry añade las 4 variables SMTP. `comprobar()` debe devolver `faltan: []` con las dos direcciones autorizadas.
-2. Henry pone `BOTOPS_MAIL_ENVIO=activo` y aprueba **un** envío real, que sea el aviso de una ronda **ya cerrada**: el resumen de esa ronda generado por el supervisor, sin texto adicional.
-3. El agente conecta `transporte_configurado()` en `ronda-cerrar` (cambio de código con prueba) o lanza `avisar()` sobre esa ronda una sola vez.
-4. Resultado esperado: estado «enviado» con un `Message-ID`; **un** correo en la bandeja del destinatario, con remitente corporativo, asunto `[TICDS BotOps] Ronda R-…: …` y el resumen en texto plano.
-5. Si queda en «verificar», Henry comprueba la bandeja y se registra con `confirmar_aviso`. **No se reenvía.**
+## 4. Prueba concreta (preparada y no ejecutada; cada paso con red requiere la autorización de Henry)
+1. Henry añade `BOTOPS_MAIL_SMTP_HOST`, `BOTOPS_MAIL_SMTP_PUERTO`, `BOTOPS_MAIL_USUARIO`, `BOTOPS_MAIL_CLAVE` y `BOTOPS_MAIL_NOMBRE`. `comprobar()` debe devolver `faltan: []` y todos los booleanos en `true`; no conecta.
+2. **Comprobación de conexión y autenticación** (red; requiere autorización): `aviso_correo.probar_conexion()`.
+   - Control en el código: sin `BOTOPS_MAIL_ENVIO=activo`, que pone Henry, no conecta. El envío sigue exigiendo además la huella aprobada (paso 4).
+   - Abre TLS implícito verificado, se autentica y cierra **sin enviar nada**.
+   - Solo devuelve `conexion_tls`, `autenticacion` y el tipo de error. Nunca devuelve valores, respuestas del servidor ni registros de autenticación (el modo de depuración de `smtplib` no se activa).
+3. **Vista previa** (sin red y sin secretos): `aviso_correo.vista_previa(s, ronda, remitente, destino, "TIC Digital Services")`.
+   - Devuelve el asunto y el cuerpo **exactos**, la huella SHA-256 del cuerpo y la decisión de `aviso_cierre_ronda` sobre el primer intento.
+   - Henry autoriza el envío de esa huella concreta. El cuerpo incluye los pendientes de toda la cola: cualquier cambio en la cola cambia la huella, y entonces hay que mostrar y aprobar el cuerpo otra vez. Por eso la vista previa se muestra justo antes del envío.
+4. **Envío único** (red; requiere autorización y `BOTOPS_MAIL_ENVIO=activo`): `aviso_correo.enviar_prueba_unica(s, ronda, huella)`.
+   - Se ejecuta dentro de `with Supervisor.abrir() as s:`, para tener el cerrojo y guardar el resultado.
+   - Pasa por `avisar()`, el transporte y la política, como cualquier aviso, y hace **un solo intento**.
+   - Se niega en tres casos: si el cuerpo que se generaría ya no tiene la huella aprobada (por ejemplo, porque cambió la cola), si el aviso ya tuvo intentos o si falta configuración.
+   - Si el intento falla de forma confirmada, el aviso queda en «no_enviado» o «requiere_correccion», sin reintento automático.
+   - Resultado esperado: estado «enviado» con un `Message-ID` y **un** correo de «TIC Digital Services» desde el buzón corporativo, con el asunto y el cuerpo aprobados en texto plano.
+5. Si queda en «verificar», Henry comprueba la bandeja de entrada y, si puede, la de enviados del servidor. Después registra lo que encontró, solo con su decisión:
+   ```
+   python herramientas/botops/cli.py supervisor conciliar-aviso R-… enviado|no_enviado|incierto --quien "Henry" --evidencia "dónde y cómo se buscó"
+   ```
+   - Queda registrado quién lo decidió, cuándo, con qué evidencia y en qué intento, y se conserva el historial del aviso.
+   - **Conciliar no reenvía nada**:
+     - «enviado» lo cierra;
+     - «no_enviado» lo deja parado;
+     - «incierto» lo mantiene en «verificar».
+   - Solo hay otro intento con una decisión explícita, dentro del límite de 1 intento inicial + 2 reintentos:
+     ```
+     supervisor reenviar-aviso R-… --quien "Henry" --motivo "…"
+     ```
+     Si el resultado sigue incierto, además hay que aceptar expresamente un posible duplicado con `--acepto-duplicado`.
+   - El estado se puede consultar con `supervisor aviso R-…`.
 6. Repetir `avisar()` sobre la misma ronda no debe enviar un segundo correo.
 7. Para desactivar: quitar `BOTOPS_MAIL_ENVIO`, o borrar las variables SMTP.
 

@@ -34,7 +34,9 @@ _SUPERVISOR_AYUDA = """Acciones (estado en tareas/supervisor/estado.json):
   iniciar ID | entregar ID EVIDENCIA... | aprobar ID --evaluador X [--hallazgo T]
   fallar ID --evaluador X --hallazgo T | bloquear-tecnico ID MOTIVO | bloquear-humano ID H
   desbloquear ID EVIDENCIA_NUEVA | cancelar ID MOTIVO | verificar ID NOTA
-  responder "H1: opción A; H2: pendiente" | reanudar"""
+  responder "H1: opción A; H2: pendiente" | reanudar
+  aviso RONDA | conciliar-aviso RONDA enviado|no_enviado|incierto --quien X --evidencia T
+  reenviar-aviso RONDA --quien X --motivo T [--acepto-duplicado]   (P29: solo con la decisión de la persona)"""
 
 _SUPERVISOR = {
     "iniciar": lambda s, a, o: s.iniciar(*a),
@@ -59,6 +61,9 @@ _SUPERVISOR = {
                                                 "decisiones", "siguiente_accion")} for t in s.d["tareas"].values()],
     "estado": lambda s, a, o: s.informe_inicio(),
     "resumen": lambda s, a, o: s.resumen(a[0] if a else None),
+    "aviso": lambda s, a, o: s.d["avisos"].get(a[0]) or f"sin aviso registrado para {a[0]}",
+    "conciliar-aviso": lambda s, a, o: s.conciliar_aviso(a[0], a[1], o.quien, o.evidencia),
+    "reenviar-aviso": lambda s, a, o: s.reenviar_aviso(a[0], o.quien, o.motivo, o.acepto_duplicado),
 }
 
 
@@ -76,7 +81,7 @@ def _supervisor(args) -> int:
     except (supervisor.ErrorSupervisor, TypeError, ValueError, IndexError, json.JSONDecodeError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
-    if isinstance(res, dict) and "historial" in res and "intentos" in res:  # una tarea: solo lo esencial
+    if isinstance(res, dict) and "id" in res and "historial" in res and "intentos" in res:  # una tarea: solo lo esencial
         res = {k: res[k] for k in ("id", "estado", "intentos", "evaluaciones_fallidas", "motivo_bloqueo")}
     print(res if isinstance(res, str) else json.dumps(res, ensure_ascii=False, indent=1))
     return 0
@@ -109,6 +114,10 @@ def main(argv=None) -> int:
     su.add_argument("--evaluador", default="")
     su.add_argument("--hallazgo", default="")
     su.add_argument("--inicio", default=None)
+    su.add_argument("--quien", default="")
+    su.add_argument("--evidencia", default="")
+    su.add_argument("--motivo", default="")
+    su.add_argument("--acepto-duplicado", action="store_true")
     args = p.parse_args(argv)
 
     if args.cmd == "supervisor":

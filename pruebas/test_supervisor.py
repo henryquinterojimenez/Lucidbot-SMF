@@ -624,7 +624,8 @@ class Avisos(Base):
         llamadas = []
         a = self.s.avisar(rid, "persona@ejemplo.test", lambda *_: llamadas.append(1) or "m")
         self.assertEqual((a["estado"], llamadas), ("verificar", []))
-        self.assertEqual(self.s.confirmar_aviso(rid, True)["estado"], "enviado")
+        a = self.s.conciliar_aviso(rid, "enviado", "Henry", "visto en la bandeja de entrada del destinatario")
+        self.assertEqual(a["estado"], "enviado")
 
 
 class Integracion(Base):

@@ -5581,6 +5581,658 @@
      "hallazgo": "baja: bloqueo-conectores.md conserva texto historico sin remision en dos lineas"
     }
    ]
+  },
+  "T-20261025-01": {
+   "id": "T-20261025-01",
+   "cliente": "comun",
+   "objetivo": "FP-1: corregir el falso positivo concreto del hook (grep cuyo patron menciona el archivo de variables) con pruebas de regresion, sin abrir acceso a secretos ni excepciones para interpretes o scripts",
+   "criterio": "Un grep simple sobre archivos explicitos con el nombre solo en el patron pasa; siguen bloqueados lectura del archivo, recursivos, -f, globs, tuberias, interpretes y heredocs con interprete; pruebas de regresion OK",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/hooks/proteger.py",
+    "pruebas/test_proteger_fp1.py",
+    "docs/propuestas/incidencia-hook-r07.md"
+   ],
+   "evidencias": [
+    "herramientas/hooks/proteger.py",
+    "pruebas/test_proteger_fp1.py",
+    "docs/propuestas/incidencia-hook-r07.md",
+    "python -m unittest discover -s pruebas: 284 OK",
+    "pruebas ejecutadas al entregar: Ran 284 tests in 27.429s · OK",
+    "revisión entregada: huella 339ef49c04e1cb0d",
+    "python -m unittest discover -s pruebas: 286 OK",
+    "pruebas ejecutadas al entregar: Ran 286 tests in 30.162s · OK",
+    "revisión entregada: huella 5493464361f3417e"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "e4140da700e7",
+     "evidencias": "63515a343988",
+     "hallazgo": "comodines y llaves sin comillas en el patron no se revisan; bash los expande a archivos; seccion 6 inexacta; falta prueba",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "segunda evaluacion aprobada; media de proceso: cambio a Edit tras bloqueo del heredoc, lo valora Henry; baja: P30 -e pegado",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T10:13:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T10:14:07-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T10:17:50-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:22:59-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-25T10:24:55-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-25T10:25:27-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:28:46-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-01",
+   "entrega": {
+    "fecha": "2026-10-25T10:24:56-05:00",
+    "pruebas": "Ran 286 tests in 30.162s · OK",
+    "huella": "5493464361f3417e"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T10:22:59-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "comodines y llaves sin comillas en el patron no se revisan; bash los expande a archivos; seccion 6 inexacta; falta prueba"
+    },
+    {
+     "fecha": "2026-10-25T10:28:46-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "segunda evaluacion aprobada; media de proceso: cambio a Edit tras bloqueo del heredoc, lo valora Henry; baja: P30 -e pegado"
+    }
+   ]
+  },
+  "T-20261025-02": {
+   "id": "T-20261025-02",
+   "cliente": "comun",
+   "objetivo": "P29: conciliacion manual de avisos en verificar con quien, cuando y evidencia, historial y tres resultados; reenvio solo con decision explicita",
+   "criterio": "conciliar-aviso registra quien/cuando/evidencia y conserva historial; enviado, no enviado e incierto distinguidos; avisar() no reenvia tras conciliar; reenvio solo con reenviar-aviso explicito y dentro de 1+2 intentos; pruebas OK",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/supervisor.py",
+    "herramientas/botops/cli.py",
+    "pruebas/test_conciliacion_aviso.py"
+   ],
+   "evidencias": [
+    "herramientas/botops/supervisor.py",
+    "herramientas/botops/cli.py",
+    "pruebas/test_conciliacion_aviso.py",
+    "docs/decisiones/0015-supervisor-de-ejecucion.md",
+    "python -m unittest discover -s pruebas: 298 OK",
+    "pruebas ejecutadas al entregar: Ran 298 tests in 28.634s · OK",
+    "revisión entregada: huella 3d65f0b7a2c54c34"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobado; medias: reanudar sin historial, --quien declarativo no documentado en ADR; 6 bajas",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T10:13:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T10:14:08-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T10:30:13-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:37:05-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-01",
+   "entrega": {
+    "fecha": "2026-10-25T10:29:44-05:00",
+    "pruebas": "Ran 298 tests in 28.634s · OK",
+    "huella": "3d65f0b7a2c54c34"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T10:37:05-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobado; medias: reanudar sin historial, --quien declarativo no documentado en ADR; 6 bajas"
+    }
+   ]
+  },
+  "T-20261025-03": {
+   "id": "T-20261025-03",
+   "cliente": "comun",
+   "objetivo": "Correo: no reintentar automaticamente errores de credenciales o configuracion; mensaje antes de la marca; aclarar 1 intento inicial + 2 reintentos",
+   "criterio": "Autenticacion, TLS, host, politica y rechazos permanentes dejan requiere_correccion sin reintento; fallos transitorios confirmados se reintentan; documentacion dice 1+2; pruebas OK; nada se conecta ni envia",
+   "dependencias": [
+    "T-20261025-02"
+   ],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/aviso_correo.py",
+    "pruebas/test_aviso_correo.py",
+    "docs/propuestas/aviso-correo.md"
+   ],
+   "evidencias": [
+    "herramientas/botops/aviso_correo.py",
+    "pruebas/test_aviso_correo.py",
+    "docs/propuestas/aviso-correo.md",
+    "315 OK",
+    "pruebas ejecutadas al entregar: Ran 315 tests in 28.687s · OK",
+    "revisión entregada: huella e202b7b1069c2976",
+    "318 OK",
+    "pruebas ejecutadas al entregar: Ran 318 tests in 30.616s · OK",
+    "revisión entregada: huella 15514d50df1adf99"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "fa84d7dae5df",
+     "evidencias": "1db058e35be7",
+     "hallazgo": "M1: 5xx en saludo/EHLO y AUTH sin mecanismo se reintentan; M2: probar_conexion sin control en codigo; bajas de documentacion",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "baja: tabla del par.3 contradice que probar_conexion exige BOTOPS_MAIL_ENVIO; baja: mismo interruptor para conectar y enviar",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T10:37:05-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T10:37:07-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T10:45:36-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:53:07-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-25T10:53:08-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-25T10:55:41-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:57:36-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-01",
+   "entrega": {
+    "fecha": "2026-10-25T10:55:09-05:00",
+    "pruebas": "Ran 318 tests in 30.616s · OK",
+    "huella": "15514d50df1adf99"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T10:53:07-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "M1: 5xx en saludo/EHLO y AUTH sin mecanismo se reintentan; M2: probar_conexion sin control en codigo; bajas de documentacion"
+    },
+    {
+     "fecha": "2026-10-25T10:57:36-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "baja: tabla del par.3 contradice que probar_conexion exige BOTOPS_MAIL_ENVIO; baja: mismo interruptor para conectar y enviar"
+    }
+   ]
+  },
+  "T-20261025-04": {
+   "id": "T-20261025-04",
+   "cliente": "comun",
+   "objetivo": "MCP y Node: quitar afirmaciones de seguridad absoluta en la propuesta de n8n-mcp 2.99.0 sin cambiar version ni repetir la investigacion",
+   "criterio": "Los documentos dicen que las referencias no accesibles tienen aplicabilidad no determinada y que integridad y procedencia no demuestran ausencia de vulnerabilidades; version 2.99.0 y Node 24.22.1 intactas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/propuestas/n8n-mcp-runtime.md",
+    "conocimiento/n8n"
+   ],
+   "evidencias": [
+    "docs/propuestas/n8n-mcp-runtime.md",
+    "conocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md",
+    "docs/propuestas/n8n-conexion-futura.md",
+    "revisión entregada: huella 3a1fdb36fcdc87c4"
+   ],
+   "estimacion_min": 5,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "38121afe4cc8",
+     "evidencias": "8e90c0a6f100",
+     "hallazgo": "ficha:59 afirma que dos GHSA sin aviso solo afectan a HTTP; ficha:61 juicio de aplicabilidad no marcado; ficha:242 reversion a 2.96.2 vigente",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "segunda evaluacion: 3 hallazgos corregidos, sin afirmaciones absolutas vigentes",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T10:13:56-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T10:14:09-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T10:15:00-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:20:32-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-25T10:20:49-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-25T10:20:51-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:22:58-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-01",
+   "entrega": {
+    "fecha": "2026-10-25T10:20:51-05:00",
+    "huella": "3a1fdb36fcdc87c4"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T10:20:32-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ficha:59 afirma que dos GHSA sin aviso solo afectan a HTTP; ficha:61 juicio de aplicabilidad no marcado; ficha:242 reversion a 2.96.2 vigente"
+    },
+    {
+     "fecha": "2026-10-25T10:22:58-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "segunda evaluacion: 3 hallazgos corregidos, sin afirmaciones absolutas vigentes"
+    }
+   ]
+  },
+  "T-20261025-05": {
+   "id": "T-20261025-05",
+   "cliente": "comun",
+   "objetivo": "Documentar la ronda: estado y registro",
+   "criterio": "docs/estado.md y tareas/registro.md reflejan FP-1, P29, correo, MCP y H8/H5-A pendientes de comprobacion",
+   "dependencias": [
+    "T-20261025-01",
+    "T-20261025-02",
+    "T-20261025-03",
+    "T-20261025-04"
+   ],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/estado.md",
+    "tareas/registro.md"
+   ],
+   "evidencias": [
+    "docs/estado.md",
+    "tareas/registro.md",
+    "revisión entregada: huella 4d6f758ed1698f12"
+   ],
+   "estimacion_min": 5,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "media: registro U15 desfasado; 6 bajas de documentacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T10:57:36-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T10:57:47-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T10:57:48-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T11:01:36-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-01",
+   "entrega": {
+    "fecha": "2026-10-25T10:57:48-05:00",
+    "huella": "4d6f758ed1698f12"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T11:01:36-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "media: registro U15 desfasado; 6 bajas de documentacion"
+    }
+   ]
+  },
+  "T-20261025-06": {
+   "id": "T-20261025-06",
+   "cliente": "comun",
+   "objetivo": "Adaptar la prueba existente de envio interrumpido a conciliar_aviso, que sustituye a confirmar_aviso (P29)",
+   "criterio": "test_supervisor usa conciliar_aviso con persona y evidencia; suite OK",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "pruebas/test_supervisor.py"
+   ],
+   "evidencias": [
+    "pruebas/test_supervisor.py",
+    "298 OK",
+    "pruebas ejecutadas al entregar: Ran 298 tests in 27.697s · OK",
+    "revisión entregada: huella 3d65f0b7a2c54c34"
+   ],
+   "estimacion_min": 3,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "criterio cumplido",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T10:29:43-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T10:30:15-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T10:30:45-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:37:05-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-01",
+   "entrega": {
+    "fecha": "2026-10-25T10:30:16-05:00",
+    "pruebas": "Ran 298 tests in 27.697s · OK",
+    "huella": "3d65f0b7a2c54c34"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T10:37:05-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": ""
+    }
+   ]
+  },
+  "T-20261025-07": {
+   "id": "T-20261025-07",
+   "cliente": "comun",
+   "objetivo": "Correo con la configuracion confirmada por Henry: TLS implicito con certificado y nombre verificados, nombre visible bajo la politica, comprobacion de conexion y autenticacion y una unica prueba preparadas sin ejecutar; observaciones medias de P29",
+   "criterio": "SMTP_SSL con contexto verificado y TLS>=1.2 probado; nombre visible solo el autorizado por politica.py; comprobacion de conexion sin envio y prueba unica ligada a la huella del cuerpo aprobado, ninguna ejecutada; reanudar deja historial; ADR aclara --quien; pruebas OK",
+   "dependencias": [
+    "T-20261025-03"
+   ],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/politica.py",
+    "pruebas/test_politica.py",
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_conciliacion_aviso.py",
+    "herramientas/botops/aviso_correo.py",
+    "pruebas/test_aviso_correo.py",
+    "docs/propuestas/aviso-correo.md",
+    "docs/decisiones/0015-supervisor-de-ejecucion.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 15,
+   "estado": "cancelada",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T10:44:34-05:00",
+     "de": "pendiente",
+     "a": "cancelada",
+     "nota": "sustituida por T-20261025-08: la dependencia de T-03 la dejaba pendiente y sus archivos coincidian con los de T-03"
+    }
+   ]
+  },
+  "T-20261025-08": {
+   "id": "T-20261025-08",
+   "cliente": "comun",
+   "objetivo": "Politica y supervisor para la configuracion de correo confirmada: nombre visible autorizado en aviso_cierre_ronda, intento unico para la prueba, historial en reanudar y ADR sobre --quien",
+   "criterio": "politica solo admite el nombre visible autorizado; avisar con max_intentos=1 deja no_enviado sin reintento; reanudar deja historial; ADR documenta que --quien es declarativo; pruebas OK",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/politica.py",
+    "pruebas/test_politica.py",
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_conciliacion_aviso.py",
+    "docs/decisiones/0015-supervisor-de-ejecucion.md"
+   ],
+   "evidencias": [
+    "herramientas/botops/politica.py",
+    "pruebas/test_politica.py",
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_conciliacion_aviso.py",
+    "docs/decisiones/0015-supervisor-de-ejecucion.md",
+    "315 OK",
+    "pruebas ejecutadas al entregar: Ran 315 tests in 28.768s · OK",
+    "revisión entregada: huella 2936e551f89c7a06"
+   ],
+   "estimacion_min": 5,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "solo bajas: max_intentos<=0; ADR sin max_intentos",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T10:44:34-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T10:44:35-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T10:45:06-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T10:53:06-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-01",
+   "entrega": {
+    "fecha": "2026-10-25T10:44:36-05:00",
+    "pruebas": "Ran 315 tests in 28.768s · OK",
+    "huella": "2936e551f89c7a06"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T10:53:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "solo bajas: max_intentos<=0; ADR sin max_intentos"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -6006,6 +6658,28 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261025-01",
+   "inicio": "2026-10-25T10:13:53-05:00",
+   "fin": "2026-10-25T11:02:28-05:00",
+   "estado": "cerrada",
+   "resultado": "finalizacion_completa",
+   "completadas": [
+    "T-20261025-04",
+    "T-20261025-01",
+    "T-20261025-02",
+    "T-20261025-06",
+    "T-20261025-08",
+    "T-20261025-03",
+    "T-20261025-05"
+   ],
+   "autorizacion": "Henry 2026-10-25: cerrar pendientes concretos sin ampliar la arquitectura; autoriza FP-1 (falso positivo concreto con pruebas) y P29 (conciliacion manual de avisos); settings.json lo edita Henry",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -6056,6 +6730,21 @@
    "intentos": 0,
    "errores": [],
    "id_mensaje": null
+  },
+  "R-20261025-01": {
+   "estado": "no_configurado",
+   "intentos": 0,
+   "errores": [],
+   "id_mensaje": null,
+   "historial": [
+    {
+     "fecha": "2026-10-25T11:02:28-05:00",
+     "de": "pendiente",
+     "a": "no_configurado",
+     "intento": 0,
+     "nota": "sin transporte autorizado"
+    }
+   ]
   }
  }
 }

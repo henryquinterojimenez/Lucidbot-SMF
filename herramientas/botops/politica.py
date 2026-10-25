@@ -38,6 +38,10 @@ AVISO_REMITENTES = {"4a6ce39a8a47ef92b6673196476f9becd93363274d32c5c72b39e79e351
 AVISO_DESTINOS = {"2161c00284111bbebecbece7db1128e543dc5d03c719d26dea12df150139978b"}
 # Ningún otro campo: ni copias, ni adjuntos, ni HTML, ni hilos.
 AVISO_CAMPOS = {"remitente", "destinatario", "asunto", "cuerpo", "ronda", "intento"}
+# Único campo opcional: el nombre visible del remitente, solo uno de la lista que fijó Henry
+# (R-20261025-01: «TIC Digital Services»). Vacío o ausente: sin nombre visible.
+AVISO_OPCIONALES = {"nombre_remitente"}
+AVISO_NOMBRES_VISIBLES = {"TIC Digital Services"}
 # Igual que el supervisor: un intento más sus reintentos (LIMITES["reintentos_aviso"] = 2).
 AVISO_MAX_INTENTOS = 3
 _RONDA = re.compile(r"^R-\d{8}-\d{2}$")
@@ -155,9 +159,10 @@ def _validar_aviso(m) -> str | None:
     comprueba después que coincide con el registro persistente del supervisor."""
     if not isinstance(m, dict):
         return "el aviso de ronda necesita el mensaje completo"
-    sobran = sorted(set(m) - AVISO_CAMPOS)
+    sobran = sorted(set(m) - AVISO_CAMPOS - AVISO_OPCIONALES)
     if sobran:
-        return "el aviso solo admite remitente, destinatario, asunto, cuerpo, ronda e intento (sobra: " + ", ".join(sobran) + ")"
+        return ("el aviso solo admite remitente, nombre visible, destinatario, asunto, cuerpo, ronda e intento "
+                "(sobra: " + ", ".join(sobran) + ")")
     faltan = sorted(AVISO_CAMPOS - set(m))
     if faltan:
         return "al aviso le falta: " + ", ".join(faltan)
@@ -166,6 +171,9 @@ def _validar_aviso(m) -> str | None:
         return "remitente no autorizado para el aviso de ronda (solo el corporativo de H2/H11)"
     if not isinstance(destinatario, str) or not _DIRECCION.match(destinatario.strip()) or _huella(destinatario) not in AVISO_DESTINOS:
         return "destinatario no autorizado para el aviso de ronda (uno solo, el de H2/H11)"
+    nombre_visible = m.get("nombre_remitente") or ""
+    if nombre_visible and (not isinstance(nombre_visible, str) or nombre_visible not in AVISO_NOMBRES_VISIBLES):
+        return "nombre visible del remitente no autorizado (solo el fijado por Henry)"
     ronda = m["ronda"]
     if not isinstance(ronda, str) or not _RONDA.match(ronda):
         return "ronda inválida"
