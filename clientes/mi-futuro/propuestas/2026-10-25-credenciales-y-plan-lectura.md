@@ -52,7 +52,19 @@ No muestra valores. Solo mira las variables con el prefijo del cliente: el corre
 **Resultado del 2026-10-25** (solo nombres y formato):
 - **n8n**: `MIFUTURO_N8N_API_URL`, `MIFUTURO_N8N_API_KEY`, `MIFUTURO_N8N_MCP_SERVER_URL` y `MIFUTURO_N8N_MCP_ACCESS_TOKEN` están presentes y con formato válido. Las URL usan https, el host es `smfautomatic.com` y la ruta MCP es `/mcp-server/http`. Ningún secreto se repite.
 - **Sobrantes**: `MIFUTURO_MCP_MODE` y `MIFUTURO_DISABLE_CONSOLE_OUTPUT` están presentes; `MIFUTURO_LOG_LEVEL` no.
-- **LucidBot**: el proveedor **no ve ninguna** de sus cinco variables (`TOKEN`, `ACCOUNT_ID`, `USER_ID`, `PANEL_URL` y `KEY`). Causas posibles, que no se pueden comprobar sin abrir el archivo: el archivo no se guardó, los nombres difieren, las líneas están comentadas o vacías, o están en otro archivo. El proveedor solo lee el archivo de variables de la raíz del repositorio y las variables del proceso.
+- **LucidBot**: el proveedor **no ve ninguna** de sus cinco variables (`TOKEN`, `ACCOUNT_ID`, `USER_ID`, `PANEL_URL` y `KEY`).
+- **Causa** (diagnóstico local del 2026-10-25, solo con nombres): el proveedor lee el archivo de la raíz del repositorio, con `BOTOPS_SECRETOS` sin definir (por defecto «env») y sin ninguna variable del proceso con esos nombres. Las 20 claves que lee de ese archivo incluyen las de LucidBot, pero **con otros nombres**:
+
+  | En el archivo | Nombre que espera BotOps |
+  |---|---|
+  | `MIFUTURO_Lucid_Bot_Token_API` | `MIFUTURO_LUCIDBOT_TOKEN` |
+  | `MIFUTURO_AccountID` | `MIFUTURO_LUCIDBOT_ACCOUNT_ID` |
+  | `MIFUTURO_UserID` | `MIFUTURO_LUCIDBOT_USER_ID` |
+  | `MIFUTURO_URL_Lucid_Bot_` | `MIFUTURO_LUCIDBOT_PANEL_URL` |
+  | `MIFUTURO_Key` | `MIFUTURO_LUCIDBOT_KEY` |
+
+  Los nombres distinguen mayúsculas, y BotOps no hace mapeos implícitos. `MIFUTURO_LOG_LEVEL` no está entre las claves leídas, pero sobra de todos modos.
+- **Resuelto el 2026-10-25**: Henry renombró las claves. Las 5 de LucidBot están presentes y con formato válido. `ACCOUNT_ID` y `USER_ID` coinciden con los valores no secretos que dio Henry, la URL del panel lleva el mismo `acc` y la Key no repite el token. No se conectó con nada.
 
 ## 4. Plan mínimo de comprobación real (solo lectura; NADA autorizado todavía)
 
@@ -66,7 +78,7 @@ No muestra valores. Solo mira las variables con el prefijo del cliente: el corre
 Ninguna de estas pruebas lee conversaciones ni ejecuta workflows. La 3 y la 4 son alternativas: basta **una**, y se recomienda la 3, porque la clave de la API no ejecuta por sí sola.
 
 ## 5. Decisiones indispensables
-1. **¿Qué es `smfautomatic.com`?** ¿La instalación de producción de TICDS ya mencionada o una instancia exclusiva de Mi Futuro? Hasta saberlo se trata como **producción**, nunca como entorno de pruebas (P22). Si es compartida, sus datos no son solo de Mi Futuro, y el aislamiento por cliente exige otra política.
+1. **`smfautomatic.com`: resuelto (Henry, 2026-10-25).** Es una instancia de n8n **exclusiva de Supermercado Mi Futuro** y no ejecuta automatizaciones de otros clientes de TICDS. Sus credenciales y su configuración quedan en el ámbito `mi-futuro` (prefijo `MIFUTURO_`). Que sea exclusiva no la convierte en entorno de pruebas: se trata como **producción** hasta confirmar su uso (P22). Esta aclaración **no autoriza** ejecutar, modificar, activar ni desactivar workflows.
 2. **U20** (tratamiento de datos de Mi Futuro): bloquea cualquier lectura con datos de clientes.
 3. **U2**: autorizar lecturas GET en LucidBot, si se quiere hacer la prueba 2.
 4. **Una sola vía para n8n**: API REST (recomendada para leer) o MCP HTTP. Además, qué hacer con el token MCP mientras tanto.

@@ -7609,8 +7609,20 @@
      "a": "enviado",
      "intento": 1,
      "nota": "aceptado por el servidor (aceptado no es entregado)"
+    },
+    {
+     "fecha": "2026-10-25T15:04:52-05:00",
+     "de": "enviado",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "recepción confirmada por Henry"
     }
-   ]
+   ],
+   "recepcion": {
+    "fecha": "2026-10-25T15:04:52-05:00",
+    "quien": "Henry",
+    "evidencia": "Recepción confirmada personalmente por Henry"
+   }
   }
  }
 }
