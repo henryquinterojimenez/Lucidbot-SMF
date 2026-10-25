@@ -30,7 +30,7 @@ _SUPERVISOR_AYUDA = """Acciones (estado en tareas/supervisor/estado.json):
   estado | cola | presupuesto | resumen [RONDA]
   ronda-iniciar "<autorización de la persona>" [--inicio ISO] | ronda-cerrar
   corregir-inicio RONDA ISO MOTIVO | reabrir ID MOTIVO
-  crear < tarea.json | decision < decision.json
+  crear < tarea.json | decision < decision.json | corregir-decision H < cambios.json
   iniciar ID | entregar ID EVIDENCIA... | aprobar ID --evaluador X [--hallazgo T]
   fallar ID --evaluador X --hallazgo T | bloquear-tecnico ID MOTIVO | bloquear-humano ID H
   desbloquear ID EVIDENCIA_NUEVA | cancelar ID MOTIVO | verificar ID NOTA
@@ -48,6 +48,7 @@ _SUPERVISOR = {
     "verificar": lambda s, a, o: s.verificar_efectos(a[0], " ".join(a[1:])),
     "crear": lambda s, a, o: s.crear(**json.loads(sys.stdin.read())),
     "decision": lambda s, a, o: s.nueva_decision(**json.loads(sys.stdin.read())),
+    "corregir-decision": lambda s, a, o: s.corregir_decision(a[0], **json.loads(sys.stdin.read())),
     "responder": lambda s, a, o: s.responder(" ".join(a)),
     "reanudar": lambda s, a, o: s.reanudar(),
     "ronda-iniciar": lambda s, a, o: s.iniciar_ronda(" ".join(a), o.inicio),
@@ -75,7 +76,7 @@ def _supervisor(args) -> int:
     except (supervisor.ErrorSupervisor, TypeError, ValueError, IndexError, json.JSONDecodeError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
-    if isinstance(res, dict) and "historial" in res:
+    if isinstance(res, dict) and "historial" in res and "intentos" in res:  # una tarea: solo lo esencial
         res = {k: res[k] for k in ("id", "estado", "intentos", "evaluaciones_fallidas", "motivo_bloqueo")}
     print(res if isinstance(res, str) else json.dumps(res, ensure_ascii=False, indent=1))
     return 0
@@ -84,6 +85,8 @@ def _supervisor(args) -> int:
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # consola de Windows (cp1252)
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8")  # los JSON de entrada vienen en UTF-8, no en cp1252
     p = argparse.ArgumentParser(prog="botops")
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("permitir")

@@ -65,7 +65,7 @@ Si H2 elige un buzón por SMTP (opción A) o solo el resumen local (opción C), 
 "mcp__claude_ai_Google_Sheets__update_spreadsheet",
 "mcp__claude_ai_Google_Sheets__copy_sheet_to_another_spreadsheet"
 ```
-Las herramientas de etiquetas y spam de Gmail y `insert_dimension` de Sheets no están en `deny`, para que la lista sea corta. Las bloquea el hook del paso 2. Nota: con `.*`, el `matcher` pasa a ser una expresión regular sin anclar, así que `Write` también coincide con `TodoWrite`. No tiene efecto, porque el hook ignora las herramientas que no conoce (documentación oficial de hooks, revisada por el evaluador el 2026-10-24).
+Las herramientas de etiquetas y spam de Gmail y `insert_dimension` de Sheets no están en `deny`, para que la lista sea corta. Las bloquea el hook del paso 2.
 
 **2. En `hooks.PreToolUse`**, en el `matcher` del hook de `proteger.py`, cambiar:
 ```json
@@ -75,7 +75,7 @@ por:
 ```json
 "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__claude_ai_Gmail__.*|mcp__claude_ai_Google_Drive__.*|mcp__claude_ai_Google_Sheets__.*"
 ```
-
+Nota: con `.*`, el `matcher` pasa a ser una expresión regular sin anclar, así que `Write` también coincide con `TodoWrite`. No tiene efecto, porque el hook ignora las herramientas que no conoce (documentación oficial de hooks, revisada por el evaluador el 2026-10-24).
 
 ## Comprobación tras aplicarlo
 Sin usar realmente ningún conector:
@@ -92,6 +92,5 @@ El formato de los nombres en `deny` y el patrón del `matcher` con `.*` se confi
 - **La redacción no detecta nombres propios ni datos de clientes** que no tengan forma de clave, correo o teléfono. Por eso el cuerpo debe ser el resumen del supervisor, que solo contiene ids, objetivos y decisiones, y no un texto libre. Aun así, si un objetivo de tarea contuviera un nombre de persona, saldría en el correo.
 - **Duplicados**: el hook permite un solo envío por intento registrado en el supervisor, con una marca en `tareas/supervisor/avisos/`. Si se borra la marca o el supervisor registra otro intento, se permite otro envío.
 - **Otras vías**: el hook no controla otras formas de enviar correo, como un script con SMTP o el navegador. Esas vías dependen de las reglas `deny`, de `proteger.py` para la shell y de la política.
-
 - **Sin sesión no hay aviso**: con el conector de Gmail, el aviso solo sale con Claude Code abierto.
 - **Entrada que no es JSON**: si Claude Code entregara al hook un evento ilegible, el hook no bloquea (sale con 0). Es el comportamiento heredado del hook general.

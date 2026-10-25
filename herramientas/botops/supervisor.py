@@ -288,16 +288,31 @@ class Supervisor:
             h.update(p.relative_to(self.raiz).as_posix().encode() + b"\0" + p.read_bytes() + b"\0")
         return h.hexdigest()[:16]
 
-    def _no_declarados(self, t: dict) -> list:
-        """Archivos de código modificados respecto al último commit que no declara ninguna tarea de la cola
-        (en curso o ya completada desde ese commit). Detecta cambios hechos fuera de cualquier tarea."""
-        r = subprocess.run(["git", "-C", str(self.raiz), "status", "--porcelain", "-uall"],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r.returncode != 0:
-            return []
-        declarados = [a for x in self.d["tareas"].values()
-                      if x["estado"] != "cancelada" for a in x["archivos"]]
-        cambiados = [l[3:].strip().strip('"') for l in r.stdout.splitlines() if l.strip()]
+    def _git(self, *args: str) -> str | None:
+        try:
+            r = subprocess.run(["git", "-C", str(self.raiz), *args], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+        except OSError:
+            return None
+        return r.stdout if r.returncode == 0 else None
+
+    def _no_declarados(self, t: dict) -> list | None:
+        """Archivos de código modificados respecto al último commit que no declara ninguna tarea activa
+        desde ese commit (con movimiento en su historial posterior). None si Git no está disponible."""
+        estado = self._git("status", "--porcelain", "-uall")
+        if estado is None:
+            return None
+        ultimo = (self._git("log", "-1", "--format=%cI") or "").strip()
+        desde = datetime.fromisoformat(ultimo) if ultimo else None
+
+        def activa(x: dict) -> bool:
+            if x is t:
+                return True
+            if x["estado"] == "cancelada":
+                return False
+            return desde is None or any(datetime.fromisoformat(h["fecha"]) >= desde for h in x["historial"])
+        declarados = [a for x in self.d["tareas"].values() if activa(x) for a in x["archivos"]]
+        cambiados = [l[3:].strip().strip('"') for l in estado.splitlines() if l.strip()]
         return sorted(c for c in cambiados if c.split("/")[0] in self.CODIGO
                       and not any(_solapan(c, a) for a in declarados))
 
@@ -323,14 +338,20 @@ class Supervisor:
         if sobran:
             raise ErrorSupervisor("hay cambios de código que no declara ninguna tarea: "
                                   + ", ".join(sobran[:10]))
+        if sobran is None:
+            evidencias.append("aviso: Git no disponible; no se comprobaron cambios sin dueño")
         entrega = {"fecha": self._ahora().isoformat(timespec="seconds")}
+        antes = self._huella(t)  # también en tareas de documentación
         if self._es_codigo(t):
             ok, resumen = (pruebas or self._ejecutar_pruebas)()
             if not ok:
                 raise ErrorSupervisor(f"las pruebas fallan; no se entrega: {resumen}")
+            if self._huella(t) != antes:
+                raise ErrorSupervisor("los archivos cambiaron mientras se ejecutaban las pruebas: "
+                                      "esa evidencia no vale; vuelve a entregar")
             entrega["pruebas"] = resumen
             evidencias.append(f"pruebas ejecutadas al entregar: {resumen}")
-        entrega["huella"] = self._huella(t)  # también en tareas de documentación
+        entrega["huella"] = antes
         t["entrega"] = entrega
         evidencias.append(f"revisión entregada: huella {entrega['huella']}")
         t["evidencias"] += [e for e in evidencias if e not in t["evidencias"]]
@@ -583,6 +604,24 @@ class Supervisor:
         for tid in tareas:
             self.bloquear_humano(tid, h)
         return h
+
+    def corregir_decision(self, h: str, motivo_cambio: str, **campos) -> dict:
+        """Corrige el texto de una decisión aún pendiente (p. ej. caracteres dañados o una recomendación
+        superada). No cambia su estado ni sus tareas; el texto anterior queda en su historial."""
+        if h not in self.d["decisiones"]:
+            raise ErrorSupervisor(f"decisión inexistente: {h}")
+        d = self.d["decisiones"][h]
+        if d["estado"] == "respondida":
+            raise ErrorSupervisor(f"{h} ya está respondida: su texto no se cambia")
+        if not motivo_cambio.strip():
+            raise ErrorSupervisor("indica por qué se corrige")
+        permitidos = {"titulo", "motivo", "recomendacion", "alternativas"}
+        if not campos or set(campos) - permitidos:
+            raise ErrorSupervisor(f"solo se corrigen: {', '.join(sorted(permitidos))}")
+        d.setdefault("historial", []).append({"fecha": self._ahora().isoformat(timespec="seconds"),
+                                              "motivo": motivo_cambio, "antes": {k: d[k] for k in campos}})
+        d.update({k: (list(v) if k == "alternativas" else str(v)) for k, v in campos.items()})
+        return d
 
     def responder(self, texto: str) -> dict:
         """«H1: opción A; H2: pendiente; H3: este es el dato». Lo no mencionado no cambia."""

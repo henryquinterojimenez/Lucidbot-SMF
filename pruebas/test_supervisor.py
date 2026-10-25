@@ -111,6 +111,17 @@ class BloqueoHumano(Base):
         self.assertEqual(self.s.d["tareas"]["T-20261024-01"]["estado"], "lista")
         self.assertEqual(self.s.d["tareas"]["T-20261024-02"]["estado"], "bloqueada_humano")
 
+    def test_corregir_texto_de_decision_pendiente(self):
+        h = self.s.nueva_decision("Barrera t\ufffdcnica", "m", "r", ["a"])
+        d = self.s.corregir_decision(h, "caracteres dañados", titulo="Barrera técnica")
+        self.assertEqual((d["titulo"], d["estado"]), ("Barrera técnica", "pendiente"))
+        self.assertEqual(d["historial"][0]["antes"]["titulo"], "Barrera t\ufffdcnica")
+        with self.assertRaises(ErrorSupervisor):
+            self.s.corregir_decision(h, "x", estado="respondida")
+        self.s.responder(f"{h}: A")
+        with self.assertRaises(ErrorSupervisor):
+            self.s.corregir_decision(h, "x", titulo="otro")
+
     def test_tarea_nueva_ligada_a_decision_pendiente_nace_bloqueada(self):
         self.s.nueva_decision("Aprobar modelos", "m", "r", ["a"])
         self.tarea(1, decisiones=["H1"])
@@ -415,6 +426,21 @@ class EntregaConPruebas(Base):
         (self.raiz / "docs" / "x.md").write_text("dos", encoding="utf-8")
         with self.assertRaises(ErrorSupervisor):
             self.s.evaluar("T-20261024-01", True, "evaluador-independiente")
+
+    def test_cambio_durante_las_pruebas_invalida_la_evidencia(self):
+        self.preparar()
+
+        def pruebas_mientras_otro_edita():
+            (self.raiz / "herramientas" / "x.py").write_text("A = 3\n", encoding="utf-8")
+            return True, "OK"
+        with self.assertRaises(ErrorSupervisor):
+            self.s.entregar("T-20261024-01", ["x"], pruebas=pruebas_mientras_otro_edita)
+        self.assertEqual(self.s.d["tareas"]["T-20261024-01"]["estado"], "en_ejecucion")
+
+    def test_sin_git_se_avisa(self):
+        self.preparar()
+        t = self.s.entregar("T-20261024-01", ["x"], pruebas=lambda: (True, "OK"))
+        self.assertTrue(any("Git no disponible" in e for e in t["evidencias"]))
 
     def test_cambios_no_declarados_impiden_entregar(self):
         self.preparar()

@@ -2129,13 +2129,18 @@
     "herramientas/botops/supervisor.py",
     "pruebas/test_supervisor.py"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "supervisor.py: huella antes y después de las pruebas; cambios sin dueño solo con tareas activas desde el último commit; aviso si Git no está disponible",
+    "pruebas/test_supervisor.py: 2 casos nuevos",
+    "pruebas ejecutadas al entregar: Ran 187 tests in 19.590s · OK",
+    "revisión entregada: huella 94f5437cc9c99aee"
+   ],
    "estimacion_min": 20,
-   "estado": "lista",
-   "intentos": 0,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "aprobada; media: falta prueba del filtro desde el ultimo commit (simulado por el evaluador); bajas: prueba sin git depende del TMP, git log fallido sin aviso",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -2145,6 +2150,39 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:55:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:57:44-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:02:05-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-04",
+   "entrega": {
+    "fecha": "2026-10-24T18:57:23-05:00",
+    "pruebas": "Ran 187 tests in 19.590s · OK",
+    "huella": "94f5437cc9c99aee"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:02:05-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; media: falta prueba del filtro desde el ultimo commit (simulado por el evaluador); bajas: prueba sin git depende del TMP, git log fallido sin aviso"
     }
    ]
   },
@@ -2163,13 +2201,20 @@
     "pruebas/test_supervisor.py",
     "pruebas/test_contenido_y_redaccion.py"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "supervisor.py: corregir_decision (solo pendientes, con historial)",
+    "redaccion.py: nombres mcp__ conservados solo con palabras de letras; tokens aleatorios con ese prefijo se redactan",
+    "pruebas en test_supervisor y test_contenido_y_redaccion",
+    "H8: título y recomendación corregidos; el resumen muestra los nombres de herramientas",
+    "pruebas ejecutadas al entregar: Ran 190 tests in 17.089s · OK",
+    "revisión entregada: huella 16d56d3d38df8d5a"
+   ],
    "estimacion_min": 20,
-   "estado": "lista",
-   "intentos": 0,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "aprobada; bajas: prefijo mcp__ con palabras de letras pasa sin redactar, validaciones minimas de corregir_decision, H8 cambia tambien la recomendacion",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -2179,6 +2224,39 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:57:44-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:08:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:14:40-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-04",
+   "entrega": {
+    "fecha": "2026-10-24T19:07:51-05:00",
+    "pruebas": "Ran 190 tests in 17.089s · OK",
+    "huella": "16d56d3d38df8d5a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:14:40-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; bajas: prefijo mcp__ con palabras de letras pasa sin redactar, validaciones minimas de corregir_decision, H8 cambia tambien la recomendacion"
     }
    ]
   },
@@ -2196,8 +2274,494 @@
     "conocimiento/herramientas-externas/claude-video/plan-procesamiento.md",
     "docs/propuestas/bloqueo-conectores.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "api-swagger.md §4.1: frase corregida",
+    "plan-procesamiento.md: estado instalado y condiciones de uso",
+    "bloqueo-conectores.md: nota del matcher junto al cambio 2 y lista de límites sin cortes",
+    "revisión entregada: huella f20554537272d406",
+    "corrección 1: plan-procesamiento con el estado real de cada condición, pendiente de decidir actualizado y reversión de la instalación real (borrar estudio-videos/)",
+    "bloqueo-conectores.md: líneas en blanco",
+    "revisión entregada: huella 0637cc3ea3fa2312"
+   ],
    "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "195d00e2d52b",
+     "evidencias": "f81184d8001c",
+     "hallazgo": "alta: plan-procesamiento sigue describiendo instalacion pendiente y una reversion de plugin que no corresponde a lo instalado",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion; bajas de redaccion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T18:49:48-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:55:47-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:58:49-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:12:15-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T19:12:17-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T19:13:05-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:17:15-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-04",
+   "entrega": {
+    "fecha": "2026-10-24T19:13:05-05:00",
+    "huella": "0637cc3ea3fa2312"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:12:15-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: plan-procesamiento sigue describiendo instalacion pendiente y una reversion de plugin que no corresponde a lo instalado"
+    },
+    {
+     "fecha": "2026-10-24T19:17:15-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion; bajas de redaccion"
+    }
+   ]
+  },
+  "T-20261024-36": {
+   "id": "T-20261024-36",
+   "cliente": "comun",
+   "objetivo": "Completar el analisis de transcripcion del curso PuAodKZy2Vk desde el minuto 38",
+   "criterio": "ficha de PuAodKZy2Vk cubre 38:00-62:10 con marcas de tiempo, o registra el intervalo pendiente y la causa; no se marca como Analizado si falta algo; revision de datos sensibles del tramo",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "lectura de la cache local; documentacion",
+   "responsable": "investigador-lucidbot",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-24-PuAodKZy2Vk.md",
+    "conocimiento/lucidbot/videos/inventario.md"
+   ],
+   "evidencias": [
+    "ficha PuAodKZy2Vk cubre 00:14-60:47; 60:47-62:10 sin subtítulos (registrado); sigue Procesado parcialmente por falta de imagen",
+    "inventario.md actualizado",
+    "revisión entregada: huella e15054fbc7580c1f",
+    "corrección 1 (sesión principal): interpretación anonimizada, sin nombre ni perfil de cliente en conocimiento común; lista de procedimientos arreglada",
+    "revisión entregada: huella bdba21e905820875"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "c80888491d80",
+     "evidencias": "0d81198de36c",
+     "hallazgo": "alta: la ficha de conocimiento comun nombra a Mi Futuro y su perfil (rompe AGENTS regla 1); baja: lista de procedimientos partida",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la segunda evaluacion: anonimizada; bajas: 250 es limite de envios de plantilla, menciones previas de Mi Futuro en el catalogo",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T18:55:44-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:55:48-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:58:00-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:02:06-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-24T19:02:07-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-24T19:02:44-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:12:12-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-04",
+   "entrega": {
+    "fecha": "2026-10-24T19:02:44-05:00",
+    "huella": "bdba21e905820875"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:02:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "alta: la ficha de conocimiento comun nombra a Mi Futuro y su perfil (rompe AGENTS regla 1); baja: lista de procedimientos partida"
+    },
+    {
+     "fecha": "2026-10-24T19:12:12-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la segunda evaluacion: anonimizada; bajas: 250 es limite de envios de plantilla, menciones previas de Mi Futuro en el catalogo"
+    }
+   ]
+  },
+  "T-20261024-37": {
+   "id": "T-20261024-37",
+   "cliente": "comun",
+   "objetivo": "Sintesis de los tres videos aplicada a Mi Futuro",
+   "criterio": "documento con funciones y procedimientos, aplicacion a Mi Futuro, evidencia con enlace y marca de tiempo, lo que depende de informacion visual y separacion entre documentado y comprobado en cuenta real; nada marcado como comprobado",
+   "dependencias": [
+    "T-20261024-36"
+   ],
+   "decisiones": [],
+   "alcance": "documentacion; sin datos reales del cliente",
+   "responsable": "investigador-lucidbot",
+   "archivos": [
+    "conocimiento/lucidbot/videos/sintesis-2026-10-24.md",
+    "clientes/mi-futuro/propuestas/2026-10-24-aplicacion-videos.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/sintesis-2026-10-24.md",
+    "clientes/mi-futuro/propuestas/2026-10-24-aplicacion-videos.md",
+    "9 puntos de auditoría de solo lectura con evidencia; nada comprobado",
+    "revisión entregada: huella 471758196e62d8cf"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; 77+34 enlaces correctos y mas de 30 citas verificadas; bajas: algunas marcas al inicio del tramo, 4o mini en vez de 4.1 mini, V2 y V3 fuera de fuentes.md",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:12:12-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:12:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:15:33-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:19:11-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-04",
+   "entrega": {
+    "fecha": "2026-10-24T19:15:33-05:00",
+    "huella": "471758196e62d8cf"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:19:11-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; 77+34 enlaces correctos y mas de 30 citas verificadas; bajas: algunas marcas al inicio del tramo, 4o mini en vez de 4.1 mini, V2 y V3 fuera de fuentes.md"
+    }
+   ]
+  },
+  "T-20261024-38": {
+   "id": "T-20261024-38",
+   "cliente": "comun",
+   "objetivo": "Guia unica para los cambios manuales de H8 y H5-A sobre el settings.json actual",
+   "criterio": "guia con respaldo, bloques exactos a reemplazar o anadir tomados del settings.json actual, comprobaciones posteriores y restauracion; settings.json sin modificar",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/propuestas/guia-manual-h8-h5a.md"
+   ],
+   "evidencias": [
+    "docs/propuestas/guia-manual-h8-h5a.md",
+    "bloques Busca/Reemplaza verificados sobre el texto actual: cada uno aparece una vez y el JSON resultante es válido",
+    "settings.json sin modificar (00:52)",
+    "revisión entregada: huella 2dbd9d95d84098cc"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada: bloques verificados en memoria, JSON valido; baja: otras propuestas repiten instrucciones",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T18:55:45-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T18:58:58-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T18:59:57-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:12:13-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-04",
+   "entrega": {
+    "fecha": "2026-10-24T18:59:57-05:00",
+    "huella": "2dbd9d95d84098cc"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:12:13-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada: bloques verificados en memoria, JSON valido; baja: otras propuestas repiten instrucciones"
+    }
+   ]
+  },
+  "T-20261024-39": {
+   "id": "T-20261024-39",
+   "cliente": "comun",
+   "objetivo": "CLI del supervisor: leer JSON de stdin en UTF-8, accion corregir-decision y salida de decisiones",
+   "criterio": "stdin leido como UTF-8 en Windows; corregir-decision imprime la decision sin error; textos de H8 y H9 reparados con el CLI; prueba de ida y vuelta con acentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/cli.py",
+    "pruebas/test_cli_supervisor.py"
+   ],
+   "evidencias": [
+    "cli.py: stdin en UTF-8; salida de corregir-decision",
+    "pruebas/test_cli_supervisor.py: ida y vuelta con acentos simulando cp1252 (la mutación sin reconfigure falla)",
+    "H8 reparada con el CLI; H9 ya respondida, su texto no se cambia",
+    "pruebas ejecutadas al entregar: Ran 190 tests in 17.198s · OK",
+    "revisión entregada: huella 16d56d3d38df8d5a"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medias: H10 es un artefacto de una version anterior de la prueba escrito en el estado real; H9 no se repara por estar respondida (excepcion al criterio)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:04:17-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:04:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:07:50-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:14:41-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-04",
+   "entrega": {
+    "fecha": "2026-10-24T19:07:33-05:00",
+    "pruebas": "Ran 190 tests in 17.198s · OK",
+    "huella": "16d56d3d38df8d5a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:14:41-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medias: H10 es un artefacto de una version anterior de la prueba escrito en el estado real; H9 no se repara por estar respondida (excepcion al criterio)"
+    }
+   ]
+  },
+  "T-20261024-40": {
+   "id": "T-20261024-40",
+   "cliente": "comun",
+   "objetivo": "Registrar los resultados de la ronda 4 en estado, registro y fuentes",
+   "criterio": "docs/estado.md, tareas/registro.md y conocimiento/lucidbot/fuentes.md coherentes con la cola (videos con transcripcion completa de dos y parcial de uno, sintesis, guia manual, H10 artefacto, excepcion de H9); validador valido",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "documentacion",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/estado.md",
+    "tareas/registro.md",
+    "conocimiento/lucidbot/fuentes.md"
+   ],
+   "evidencias": [
+    "docs/estado.md: siguiente paso hacia la primera auditoría y guía única",
+    "tareas/registro.md: P19 y fila de la ronda 4 (H10 y H9 explicados)",
+    "fuentes.md: curso completo hasta 60:47 y síntesis",
+    "revisión entregada: huella fd7be455c8770195"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medias de redaccion (cabecera de ronda, recuento de pruebas, decisiones abiertas) corregidas al cierre",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:15:53-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-24T19:15:53-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-24T19:16:22-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-24T19:19:33-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261024-04",
+   "entrega": {
+    "fecha": "2026-10-24T19:16:22-05:00",
+    "huella": "fd7be455c8770195"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-24T19:19:33-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medias de redaccion (cabecera de ronda, recuento de pruebas, decisiones abiertas) corregidas al cierre"
+    }
+   ]
+  },
+  "T-20261024-41": {
+   "id": "T-20261024-41",
+   "cliente": "mi-futuro",
+   "objetivo": "Preparar la primera auditoria de Mi Futuro con datos sinteticos",
+   "criterio": "lista de comprobacion de solo lectura (de la aplicacion de los videos y la matriz de capacidades) con la operacion de politica de cada paso; conversaciones sinteticas de supermercado con los casos de auditoria; ejecucion de la skill auditar-conversaciones sobre ellas con informe redactado; nada real ni comprobado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "local, datos sinteticos",
+   "responsable": "auditor-conversacional",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/",
+    "pruebas/datos-sinteticos/"
+   ],
+   "evidencias": [],
+   "estimacion_min": 40,
    "estado": "lista",
    "intentos": 0,
    "evaluaciones_fallidas": 0,
@@ -2208,7 +2772,7 @@
    "siguiente_accion": "",
    "historial": [
     {
-     "fecha": "2026-10-24T18:49:48-05:00",
+     "fecha": "2026-10-24T19:19:51-05:00",
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
@@ -2335,11 +2899,11 @@
   },
   "H8": {
    "id": "H8",
-   "titulo": "Barrera tÃ©cnica para los conectores de claude.ai que envÃ­an, comparten o borran (Gmail, Drive, Sheets)",
-   "motivo": "EstÃ¡n conectados en tu cuenta y disponibles en este proyecto; hoy solo una instrucciÃ³n impide usarlos para enviar o borrar (AGENTS.md regla 4 pide lÃ­mites en cÃ³digo). Editar settings.json lo haces tÃº",
-   "recomendacion": "AÃ±adir en permissions.deny de .claude/settings.json: \"mcp__claude_ai_Gmail__send_message\", \"mcp__claude_ai_Gmail__forward\", \"mcp__claude_ai_Gmail__reply\", \"mcp__claude_ai_Gmail__trash_message\", \"mcp__claude_ai_Gmail__trash_thread\", \"mcp__claude_ai_Google_Drive__share_file\", \"mcp__claude_ai_Google_Drive__trash_file\" (si H2 elige Gmail, se reabre solo el envÃ­o con un hook que limite el destinatario)",
+   "titulo": "Barrera técnica para los conectores de claude.ai que envían, comparten o borran (Gmail, Drive, Sheets)",
+   "motivo": "Están conectados en tu cuenta y disponibles en este proyecto; hoy solo una instrucción impide usarlos para enviar o borrar (AGENTS.md regla 4 pide límites en código). Editar settings.json lo haces tú",
+   "recomendacion": "Aplicar los cambios 2 y 3 de docs/propuestas/guia-manual-h8-h5a.md: deny para las herramientas que envían, comparten o borran, salvo mcp__claude_ai_Gmail__send_message, y matcher del hook ampliado para que el envío de correo solo admita el aviso de ronda (hoy bloqueado por falta de H2)",
    "alternativas": [
-    "A: aÃ±adir esas reglas deny",
+    "A: añadir esas reglas deny",
     "B: negar los conectores completos en este proyecto (mcp__claude_ai_Gmail, mcp__claude_ai_Google_Drive, mcp__claude_ai_Google_Sheets)",
     "C: desconectarlos de la cuenta",
     "Pendiente"
@@ -2347,7 +2911,32 @@
    "tareas": [],
    "estado": "pendiente",
    "respuesta": null,
-   "fecha_respuesta": null
+   "fecha_respuesta": null,
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:03:57-05:00",
+     "motivo": "T-20261024-34: el tÃ­tulo tenÃ­a caracteres daÃ±ados y la recomendaciÃ³n original (negar send_message) quedÃ³ superada en la ronda 2",
+     "antes": {
+      "titulo": "Barrera tÃ©cnica para los conectores de claude.ai que envÃ­an, comparten o borran (Gmail, Drive, Sheets)",
+      "recomendacion": "AÃ±adir en permissions.deny de .claude/settings.json: \"mcp__claude_ai_Gmail__send_message\", \"mcp__claude_ai_Gmail__forward\", \"mcp__claude_ai_Gmail__reply\", \"mcp__claude_ai_Gmail__trash_message\", \"mcp__claude_ai_Gmail__trash_thread\", \"mcp__claude_ai_Google_Drive__share_file\", \"mcp__claude_ai_Google_Drive__trash_file\" (si H2 elige Gmail, se reabre solo el envÃ­o con un hook que limite el destinatario)"
+     }
+    },
+    {
+     "fecha": "2026-10-24T19:05:28-05:00",
+     "motivo": "T-20261024-39: texto guardado con codificación cp1252 por el CLI; reparado",
+     "antes": {
+      "titulo": "Barrera tÃ©cnica para los conectores de claude.ai que envÃ­an, comparten o borran (Gmail, Drive, Sheets)",
+      "motivo": "EstÃ¡n conectados en tu cuenta y disponibles en este proyecto; hoy solo una instrucciÃ³n impide usarlos para enviar o borrar (AGENTS.md regla 4 pide lÃ­mites en cÃ³digo). Editar settings.json lo haces tÃº",
+      "recomendacion": "Aplicar los cambios 2 y 3 de docs/propuestas/guia-manual-h8-h5a.md: deny para las herramientas que envÃ­an, comparten o borran, salvo mcp__claude_ai_Gmail__send_message, y matcher del hook ampliado para que el envÃ­o de correo solo admita el aviso de ronda (hoy bloqueado por falta de H2)",
+      "alternativas": [
+       "A: aÃ±adir esas reglas deny",
+       "B: negar los conectores completos en este proyecto (mcp__claude_ai_Gmail, mcp__claude_ai_Google_Drive, mcp__claude_ai_Google_Sheets)",
+       "C: desconectarlos de la cuenta",
+       "Pendiente"
+      ]
+     }
+    }
+   ]
   },
   "H9": {
    "id": "H9",
@@ -2365,6 +2954,33 @@
    "estado": "respondida",
    "respuesta": "preparar el borrador del aviso a LucidBot para que Henry lo revise y envíe, sin incluir ni probar la posible clave",
    "fecha_respuesta": "2026-10-24T18:13:07-05:00"
+  },
+  "H10": {
+   "id": "H10",
+   "titulo": "ARTEFACTO DE PRUEBA, no es una decisión: responde «H10: retirar»",
+   "motivo": "Lo creó por error una prueba de la sesión el 2026-10-24; el supervisor no permite borrar decisiones sin una respuesta registrada",
+   "recomendacion": "Responder «H10: retirar» para cerrarla",
+   "alternativas": [
+    "retirar"
+   ],
+   "tareas": [],
+   "estado": "pendiente",
+   "respuesta": null,
+   "fecha_respuesta": null,
+   "historial": [
+    {
+     "fecha": "2026-10-24T19:14:41-05:00",
+     "motivo": "Artefacto: una versión anterior de pruebas/test_cli_supervisor.py escribió esta decisión en el estado real (T-20261024-39). No es una decisión humana.",
+     "antes": {
+      "titulo": "Barrera técnica: envían, compañía",
+      "motivo": "Están",
+      "recomendacion": "Añadir",
+      "alternativas": [
+       "sí"
+      ]
+     }
+    }
+   ]
   }
  },
  "rondas": [
@@ -2449,6 +3065,29 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261024-04",
+   "inicio": "2026-10-24T18:55:43-05:00",
+   "fin": "2026-10-24T19:19:34-05:00",
+   "estado": "cerrada",
+   "resultado": "finalizacion_completa",
+   "completadas": [
+    "T-20261024-33",
+    "T-20261024-36",
+    "T-20261024-38",
+    "T-20261024-34",
+    "T-20261024-39",
+    "T-20261024-35",
+    "T-20261024-37",
+    "T-20261024-40"
+   ],
+   "autorizacion": "Henry: «Continúa con la ronda 4 dentro del alcance autorizado» (2026-10-24); ronda abierta antes de planificar",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -2465,6 +3104,12 @@
    "id_mensaje": null
   },
   "R-20261024-03": {
+   "estado": "no_configurado",
+   "intentos": 0,
+   "errores": [],
+   "id_mensaje": null
+  },
+  "R-20261024-04": {
    "estado": "no_configurado",
    "intentos": 0,
    "errores": [],

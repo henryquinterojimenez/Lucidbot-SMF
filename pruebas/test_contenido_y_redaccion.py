@@ -55,6 +55,15 @@ class TestRedaccion(unittest.TestCase):
         finally:
             redaccion._plugins_instalados = original
 
+    def test_nombres_de_herramientas_mcp_se_conservan(self):
+        for texto in ("mcp__claude_ai_Gmail__send_message", "mcp__claude_ai_Google_Drive__trash_file",
+                      "mcp__claude_ai_Google_Drive",
+                      '"mcp__claude_ai_Google_Sheets__copy_sheet_to_another_spreadsheet"'):
+            self.assertEqual(redactar(texto), texto)
+        for falso in ("mcp__x__ABCDEFGHIJKLMNOPQRSTUVWX1234", "mcp__a1b2c3d4e5f6g7h8i9j0k1l2m3",
+                      "mcp__x__correct_horse_battery_staple_ABC123"):
+            self.assertIn("[SECRETO]", redactar(falso), falso)
+
     def test_identificadores_no_abren_huecos(self):
         for texto in ("clave:correct-horse-battery-staple-orbit", "clave: correct-horse-battery-staple-orbit",
                       "token:correct-horse-battery-staple-orbit", "agente correct-horse-battery-staple-orbit",

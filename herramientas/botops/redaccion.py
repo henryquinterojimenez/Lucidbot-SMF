@@ -6,6 +6,10 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+# Nombres de herramientas MCP (mcp__servidor__herramienta): identificadores públicos de la sesión.
+# Servidor y herramienta: palabras solo de letras separadas por un guion bajo (sin dígitos ni «__» internos),
+# para que un token aleatorio con prefijo «mcp__» no pase por nombre de herramienta.
+_HERRAMIENTA_MCP = re.compile(r"mcp__[A-Za-z]{1,20}(?:_[A-Za-z]{1,20}){0,5}(?:__[a-z]{1,20}(?:_[a-z]{1,20}){0,8})?")
 _PARTE_PALABRA = re.compile(r"[a-z]{1,20}")
 _PARTE_NUMERO = re.compile(r"\d{1,8}")
 
@@ -51,6 +55,8 @@ def _es_nombre_de_archivo(m: re.Match) -> bool:
     antes = texto[m.start() - 1] if m.start() > 0 else ""
     despues = texto[m.end():]
     espacio = re.search(r"(?:^|[\s(`])([a-z][a-z0-9-]*):$", texto[:m.start()]) if antes == ":" else None
+    if _HERRAMIENTA_MCP.fullmatch(token):
+        return True
     contexto = (antes in ("/", "\\") or token.startswith("test_")
                 or re.match(r"\.[A-Za-z0-9]{1,5}\b", despues)
                 or (espacio and espacio.group(1) in _plugins_instalados())

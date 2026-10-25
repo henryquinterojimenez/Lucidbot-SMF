@@ -155,7 +155,7 @@ Etiquetas usadas en las operaciones: Accounts, Contacts, Pipelines, AI Agents, T
 | POST | /broadcasts/{broadcast_id}/cancel | Cancelar una difusión | Sin cuerpo; devuelve `{"success": true}`. **Escritura de nivel 3** (`escritura_externa`): altera campañas en curso. Bloqueada en la etapa actual |
 | POST | /broadcasts/{broadcast_id}/resend | Reenviar una difusión | Sin cuerpo; devuelve `{"success": true}`. **Envío masivo, escritura de nivel 3** (`envio_mensaje`). Bloqueada en la etapa actual |
 
-El esquema `Broadcast` se referencia pero **no está definido** en `definitions` (`$ref` colgante); la variante Chatrace S-08 sí lo define (id, name, status, sent_at…), sin valor como referencia de LucidBot. Esta corrección §5 ya está actualizado: ahora hay `resend`, pero no hay endpoint documentado para crear o programar difusiones.
+El esquema `Broadcast` se referencia pero **no está definido** en `definitions` (`$ref` colgante); la variante Chatrace S-08 sí lo define (id, name, status, sent_at…), sin valor como referencia de LucidBot. La fila correspondiente de §5 ya está actualizada: ahora hay `resend`, pero no hay endpoint documentado para crear o programar difusiones.
 
 Esquemas en `definitions`: Cart, Order, ProductCart, Custom_field (tipos 0-7), Admin, Team, Tag, Pipeline, PipelineStage, OpportunityComment, Opportunity, Product, Calendar, Agent, Appointment, Contact, Account.
 
