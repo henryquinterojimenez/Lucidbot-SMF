@@ -53,6 +53,18 @@ Las protecciones siguen vigentes: los `deny` de `git push` y `git remote add` en
    Comprueba en la web que el repositorio dice **Private**.
 5. Avísame. Compruebo de nuevo el remoto y el commit publicado con lecturas (`git remote -v`, `git ls-remote`) y solo entonces lo registro como publicado.
 
+**Decisión de Henry (H12, 2026-10-25)**: se conserva el historial actual, con los identificadores del cliente y los correos aceptados, y se publica **solo** en el repositorio privado. No se hace público ni se comparte con clientes, y el historial no se reescribe.
+
+**GitHub CLI**
+- Instalada el 2026-10-25 a petición de Henry: `gh` 2.103.2, mediante winget (paquete `GitHub.cli`, MSI oficial, hash verificado), en `C:\Program Files\GitHub CLI\`. **Sin autenticar.**
+- Es opcional:
+  - `gh auth login` (con el navegador) es una alternativa a Git Credential Manager;
+  - después de publicar, `gh repo view TIC-Digital-Services/TICDS-BotOps --json visibility` confirma que el repositorio es privado.
+- **Límites de la protección.** Henry añadió `Bash(gh *)` a `permissions.deny`. Eso impide que un agente ejecute `gh` desde la herramienta Bash de Claude Code, pero **no es un aislamiento absoluto**:
+  - no cubre `gh` lanzado desde la herramienta PowerShell ni a través de otro programa o script;
+  - si `gh` queda autenticado, su credencial está en el equipo, y cualquier proceso del mismo usuario podría usarla.
+  - Por eso los pasos de publicación los hace Henry, y el agente solo comprueba con lecturas.
+
 **Pushes siguientes**: los hace Henry de la misma forma. Una autorización acotada para que lo haga el agente exigiría cambiar los `deny`, porque prevalecen sobre cualquier `allow`. Eso se decidiría aparte (H12).
 
 ## 4. Lo que no se hace

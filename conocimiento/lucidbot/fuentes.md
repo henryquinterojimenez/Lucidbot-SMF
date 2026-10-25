@@ -13,11 +13,13 @@ Consulta: 2026-10-23; ampliado el 2026-10-24 (tienda, herramientas y variantes d
 
 ## Cobertura real
 
+Cifras vigentes tras T-20261025-30 (2026-10-25). Antes de T-30: Leída 172 · Parcialmente revisada 48 · Localizada 27 · Pendiente de acceso 8 · Capacidad comprobada 0 (total 255).
+
 | Estado | R1 | R2 | S | T | V | H | Total |
 |---|---|---|---|---|---|---|---|
-| Leída | 13 | 41 | 9 | 3 | 0 | 106 | **172** |
-| Parcialmente revisada | 8 | 2 | 0 | 2 | 2 | 34 | **48** |
-| Localizada | 5 | 20 | 1 | 1 | 0 | 0 | **27** |
+| Leída | 13 | 44 | 9 | 3 | 0 | 123 | **192** |
+| Parcialmente revisada | 8 | 4 | 0 | 2 | 2 | 17 | **33** |
+| Localizada | 5 | 15 | 1 | 1 | 0 | 0 | **22** |
 | Pendiente de acceso | 1 | 1 | 0 | 3 | 0 | 3 | **8** |
 | Capacidad comprobada | 0 | 0 | 0 | 0 | 0 | 0 | **0** |
 | **Total** | 27 | 64 | 10 | 9 | 2 | 143 | **255** |
@@ -25,6 +27,8 @@ Consulta: 2026-10-23; ampliado el 2026-10-24 (tienda, herramientas y variantes d
 Nota sobre «Capacidad comprobada»: la columna es 0 porque son fuentes de documentación. Según el encargo de la ronda R-20261025-04, lo único comprobado en una cuenta real es `GET /accounts/me` con HTTP 200 en la cuenta de un cliente; esa prueba ya está registrada en `comprobaciones/2026-10-25-identificar-cuenta.md` y en `capacidades.md` (T-20261025-24).
 
 R1: R1-08 (el curso PuAodKZy2Vk) pasa de Localizada a Parcialmente revisada el 2026-10-24, con transcripción hasta 60:47 y sin imagen. La tabla de `sintesis-plataforma-api-crm.md` conserva su estado original de 2026-10-23. V: los dos videos son «Parcialmente revisada» porque falta la imagen; uno tiene la transcripción completa en español y el otro también, tras descartar una pista en árabe.
+
+T-30 (2026-10-25, copias archivadas de Wayback): 17 artículos H pasan de Parcialmente revisada a Leída (texto completo; capturas sin ver) y 5 artículos R2 de la colección Flujos e Integraciones se leyeron: R2-09, R2-36 y R2-56 pasan de Localizada a Leída; R2-22 y R2-34 pasan de Localizada a Parcialmente revisada (casi sin texto). Las tablas de `sintesis-flujos-integraciones-ia.md` conservan su estado original del 2026-10-23; el estado vigente está aquí y en `cobertura-2026-10-25.md` §2.4.
 
 S: S-05 pasa de Localizada a Leída a través de S-06 a S-09; S-10 (documentación de Chatrace citada en S-08) queda Localizada.
 
@@ -54,11 +58,13 @@ Todas son del centro de ayuda y se leyeron en **copias de Wayback Machine** (202
 | H-IDX-18 | Índice de la colección «Dropi» | https://ayuda.lucidbot.co/es/collections/10564382-dropi | Leída (archivo) | 2026-10-25 |
 | H-IDX-19 | Índice de la colección «Triidy» | https://ayuda.lucidbot.co/es/collections/10986851-triidy | Leída (archivo) | 2026-10-25 |
 | H-IDX-20 | Índice de la colección «ElevenLabs» | https://ayuda.lucidbot.co/es/collections/12159981-elevenlabs | Leída (archivo) | 2026-10-25 |
-| H-<id> (123) | Artículos de Inbox, Messenger, Whatsapp, Instagram, Analitica, Facebook, Automatizaciones, Configuraciones, Herramientas, Tips y trucos, Avanzado (7 nuevos), Onboarding, Shopify, MasterShop, Marca Blanca, Dropi, ElevenLabs y Ayuda y errores | `https://ayuda.lucidbot.co/es/articles/<id>` (lista completa en `cobertura-2026-10-25.md`) | 86 Leída (archivo); 34 Parcialmente revisada (solo los primeros 1.500 caracteres); 3 Pendiente de acceso (H-9524001 y H-9922486 con 404 en Wayback; H-9824180 sin cuerpo) | 2026-10-25 |
+| H-<id> (123) | Artículos de Inbox, Messenger, Whatsapp, Instagram, Analitica, Facebook, Automatizaciones, Configuraciones, Herramientas, Tips y trucos, Avanzado (7 nuevos), Onboarding, Shopify, MasterShop, Marca Blanca, Dropi, ElevenLabs y Ayuda y errores | `https://ayuda.lucidbot.co/es/articles/<id>` (lista completa en `cobertura-2026-10-25.md`) | Estado vigente tras T-30: 103 Leída (archivo); 17 Parcialmente revisada (solo los primeros 1.500 caracteres); 3 Pendiente de acceso (en T-23: 86 / 34 / 3). Los 17 ampliados en T-30 llevan «T-30» en `cobertura-2026-10-25.md` §2.3 (H-9524001 y H-9922486 con 404 en Wayback; H-9824180 sin cuerpo) | 2026-10-25 |
+| H-8909493, H-9508935, H-9816613, H-9000099, H-8895667, H-8893035, H-9509022, H-9524628, H-9834930, H-9524673, H-8902967, H-8903089, H-10908252, H-9811152, H-9811159, H-9814431, H-9834337 | Ampliación T-30: lectura completa del texto (antes solo los primeros 1.500 caracteres); capturas sin ver. Capturas Wayback: H-9834337 y H-9834930 2026-03-05; H-9524673 2026-04-11; H-10908252 y H-9508935 2026-06-13; H-8902967 y H-8903089 captura exacta no registrada (colección 2026-05-13); el resto 2026-05-13 | `https://ayuda.lucidbot.co/es/articles/<id>` | Leída (archivo) | 2026-10-25 |
+| R2-09 (8900844), R2-36 (9541465), R2-56 (9736501) | Leídas en T-30 (antes Localizada); R2-22 (9524969) y R2-34 (9528255) pasan a Parcialmente revisada (casi sin texto). Wayback 2026-05-13 | `https://ayuda.lucidbot.co/es/articles/<id>` | Leída (archivo) las tres primeras; Parcialmente revisada (archivo) las dos últimas | 2026-10-25 |
 | T-01, T-07, R1-09, S-02, S-04 | Reconfirmadas sin cambio de estado: tienda, `herramientas.lucidbot.co`, parte pública de Skool y huellas de Swagger (S-02 `9874c957…`, S-04 `f48d2fd6…`; sin cambios desde 2026-10-24) | ver filas anteriores | sin cambio | 2026-10-25 |
 
 ## Advertencias de calidad
-1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`). Reintentado el 2026-10-25 (dos intentos): sigue caído. El selector de idioma de la copia de 2026-05-13 solo ofrece español; `/en/` y `/pt-BR/` dan 404 en Wayback.
+1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`). Reintentado el 2026-10-25 (dos intentos; un tercero en T-30 con curl, mismo error `SEC_E_ILLEGAL_MESSAGE`): sigue caído. El selector de idioma de la copia de 2026-05-13 solo ofrece español; `/en/` y `/pt-BR/` dan 404 en Wayback.
 2. **Videos: solo análisis de transcripción, sin análisis visual.** Desde el 2026-10-24 hay 3 fichas y una síntesis (`videos/sintesis-2026-10-24.md`), hechas con Watch a partir de subtítulos automáticos; nada comprobado en LucidBot. Antes, YouTube no entregaba transcripciones sin sesión. Los demás videos siguen como *Localizada* (solo título y descripción). El CRM y Lucid Voice se explican casi solo en video.
 3. **Skool es privado**: solo se revisó la parte pública (reconfirmada el 2026-10-25: 8,9 mil miembros, 10 administradores, seis normas). Propuesta de acceso en `cobertura-2026-10-25.md` §4.3; no ejecutada.
 4. **Canal de YouTube indicado** (`@LucidBot-qg3gd`) devuelve 404; el canal vigente es `@lucidbotco` [R1-06, R1-07].

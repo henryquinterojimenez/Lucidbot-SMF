@@ -2,22 +2,25 @@
 
 Estados: Localizado · Procesado parcialmente · Analizado · Comprobado en LucidBot (ADR 0012). Inventario del canal hecho el 2026-10-25 (T-20261025-22, ronda R-20261025-04) con yt-dlp 2026.10.21 del entorno de `estudio-videos/`, **solo metadatos** (listas `--flat-playlist` de /videos, /shorts y /streams; fecha y duración de cada video con `--skip-download`). No se descargó video ni audio.
 
-## Recuentos (2026-10-25)
+## Recuentos (actualizados tras cada lote)
 | Concepto | Cantidad |
 |---|---|
-| Localizados (total del canal) | 316 (221 videos, 63 shorts, 32 directos) |
-| Con transcripción completa | 2 (ss3yKhsmuqM, 82yhOAu6eNQ) |
-| Con transcripción parcial | 1 (PuAodKZy2Vk, leída hasta 60:47 de 62:10) |
+| Localizados (total del canal) | 316 |
+| Transcripción analizada (completa) | 22 |
+| Procesado parcialmente (transcripción leída en parte) | 1 |
+| Transcripción obtenida y sin leer | 0 |
 | Con revisión visual | 0 (no se ha visto ninguna imagen) |
-| Pendientes de procesar | 313 (no se ha comprobado si tienen subtítulos en español; ninguno marcado «sin subtítulos») |
-| Sin fecha de publicación en este inventario | 98 (ver bloqueo) |
+| Bloqueados (sin subtítulos u otro motivo, ver fila) | 0 |
+| No aplicables (con justificación) | 0 |
+| Pendientes | 293 |
 
-## Bloqueo técnico de esta ronda (2026-10-25)
+## Bloqueo técnico de la ronda R-20261025-04 (histórico)
 Tras listar el canal y consultar los metadatos de 217 de los 316 elementos con 6 peticiones en paralelo, YouTube devolvió HTTP 429 y después «Sign in to confirm you're not a bot» a yt-dlp. Un segundo intento más lento (una petición cada 5 s) y una prueba posterior con un solo video (XwQdBZ_vgNA) fallaron igual. Cualquier extracción de subtítulos necesita la misma consulta, así que **no se procesó ningún video nuevo ni se creó ninguna ficha**: no hay transcripción real que citar y no se inventó contenido. Para salir del bloqueo habría que usar cookies del navegador, que no están autorizadas (implican una sesión), o esperar a que expire el límite desde esta IP. Se detuvo según la regla de «dos fallos». Los 98 elementos sin fecha son los que no llegaron a consultarse (46 videos, 21 shorts y 31 directos; en los directos el listado plano no trae fecha). Duración y título sí están, tomados del listado plano en español.
 
 Observaciones: el listado de /videos no incluye los directos; los directos viven en /streams, donde están los 8 capítulos del Curso Básico (el capítulo 1 es PuAodKZy2Vk). Los títulos de algunos shorts incluyen la palabra «LuciBot» (así en el canal). Tema = clasificación por palabras del título (heurística, sin ver el contenido).
 
-## Lote propuesto para la próxima ronda (sin procesar)
+## Procesamiento posterior (R-20261025-05, autorización de Henry P38)
+Lotes de 5 videos en serie con Watch, solo subtítulos. Lote 1: XwQdBZ_vgNA, druHoS6jJaY, LGwaZCXByN0, TNzomMSxARY y bWDa9oYqL3Y. Lote 2: SV-xnXA6qNU, J9KE6FLc748, xcUd6HAyz28, lUqvigZpq78 y OkB0a9NJOdg. Lote 3: capítulos 2 a 6 del Curso Básico (fichas corregidas tras la evaluación; pendiente de reevaluar, T-20261025-32). Lote 4: capítulos 7 y 8 del Curso Básico, I5yEgCuYJiU, p1NkqWFaBCE y JyBCaqv4gS4. Las duraciones del inventario salen del listado del canal y pueden diferir en 1 s de las de los subtítulos. El estado de cada video está en su fila: «Localizado» significa que todavía no se ha procesado.
 **Prueba del 2026-10-25, tras el ajuste del antivirus que hizo Henry** (T-20261025-22). El video se abrió en Chrome sin verificación pendiente. Luego, una sola descarga de subtítulos con Watch (`--engine local --detail transcript --no-whisper --sub-lang es`), sin cookies, proxies ni reintentos: **funcionó** (código 0, 1051 segmentos, sin 429 ni verificación de robot). Esto no prueba que el límite no vuelva con más peticiones: el lote debe seguir en serie y con pausas.
 
 Orden sugerido para auditoría de bots de atención y venta: Curso Básico capítulos 2 a 8 (9MhYFoERYWc, 2GXEkvGrmfY, xzBXKSGKGK4, stHD9yO6cgA, uU8OKmZTniY, Eyov0r-NJdY, EMP9L_6Ygs4); CRM (XwQdBZ_vgNA, druHoS6jJaY, LGwaZCXByN0); flujos (SV-xnXA6qNU, J9KE6FLc748, I5yEgCuYJiU); asistente de IA (xcUd6HAyz28, TNzomMSxARY); bandeja (lUqvigZpq78, OkB0a9NJOdg); inactividad (bWDa9oYqL3Y). Condición previa: que YouTube vuelva a atender a yt-dlp sin sesión, y comprobar con `--sub-lang es` que cada video tenga subtítulos en español.
@@ -30,9 +33,9 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | W8RWI1ZtMQY | Cómo crear un WebChat | video | 2024-06-11 | 1:35 | https://www.youtube.com/watch?v=W8RWI1ZtMQY | Canales y plantillas de mensaje | Localizado | sin revisar | — |
 | POJzC0SVTlg | Conecta tu FanPage de Facebook | video | 2024-06-11 | 1:27 | https://www.youtube.com/watch?v=POJzC0SVTlg | Integraciones | Localizado | sin revisar | — |
 | 6Y8_3ATBuMs | Crear contacto nuevo | video | 2024-06-17 | 32 | https://www.youtube.com/watch?v=6Y8_3ATBuMs | Bandeja y contactos | Localizado | sin revisar | — |
-| lUqvigZpq78 | Recorrido inicial por la bandeja de entrada | video | 2024-06-17 | 1:03 | https://www.youtube.com/watch?v=lUqvigZpq78 | Bandeja y contactos | Localizado | sin revisar | — |
+| lUqvigZpq78 | Recorrido inicial por la bandeja de entrada | video | 2024-06-17 | 1:03 | https://www.youtube.com/watch?v=lUqvigZpq78 | Bandeja y contactos | Analizado (transcripción) | transcripción leída completa salvo los ~4 s finales (53 segmentos, se corta en 00:59); sin revisión visual | fichas/2026-10-25-lUqvigZpq78.md |
 | --iRjPdPFeg | Integracion con MAKE | video | 2024-06-17 | 41 | https://www.youtube.com/watch?v=--iRjPdPFeg | Integraciones | Localizado | sin revisar | — |
-| p1NkqWFaBCE | Cómo consultar el registro de errores en tu Bot | video | 2024-06-17 | 35 | https://www.youtube.com/watch?v=p1NkqWFaBCE | Bandeja y contactos | Localizado | sin revisar | — |
+| p1NkqWFaBCE | Cómo consultar el registro de errores en tu Bot | video | 2024-06-17 | 35 | https://www.youtube.com/watch?v=p1NkqWFaBCE | Bandeja y contactos | Analizado (transcripción) | transcripción completa leída; sin revisión visual | fichas/2026-10-25-p1NkqWFaBCE.md |
 | kS1p4cRcZgc | Cómo enviar mensajes masivos en Lucid Bot | video | 2024-06-17 | 1:35 | https://www.youtube.com/watch?v=kS1p4cRcZgc | Bandeja y contactos | Localizado | sin revisar | — |
 | HApBrW04HbU | Cómo agregar administradores | video | 2024-06-17 | 1:17 | https://www.youtube.com/watch?v=HApBrW04HbU | Bandeja y contactos | Localizado | sin revisar | — |
 | zOEZBa9J3_s | Cómo ocultar comentarios en Facebook | video | 2024-06-17 | 1:14 | https://www.youtube.com/watch?v=zOEZBa9J3_s | Canales y plantillas de mensaje | Localizado | sin revisar | — |
@@ -46,8 +49,8 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | I-J38OAna8I | Enviar foto, video, pdf o cualquier archivo | video | 2024-06-18 | 25 | https://www.youtube.com/watch?v=I-J38OAna8I | Bandeja y contactos | Localizado | sin revisar | — |
 | u06Eu3wxAoM | Guardar y enviar una respuesta rapida | video | 2024-06-18 | 36 | https://www.youtube.com/watch?v=u06Eu3wxAoM | Integraciones | Localizado | sin revisar | — |
 | Jamvd_XXr0U | Envió de plantillas | video | 2024-06-18 | 57 | https://www.youtube.com/watch?v=Jamvd_XXr0U | Canales y plantillas de mensaje | Localizado | sin revisar | — |
-| OkB0a9NJOdg | Filtros avanzados en bandeja de entrada | video | 2024-06-18 | 1:25 | https://www.youtube.com/watch?v=OkB0a9NJOdg | Bandeja y contactos | Localizado | sin revisar | — |
-| JyBCaqv4gS4 | Consultar Analiticas | video | 2024-06-18 | 51 | https://www.youtube.com/watch?v=JyBCaqv4gS4 | Bandeja y contactos | Localizado | sin revisar | — |
+| OkB0a9NJOdg | Filtros avanzados en bandeja de entrada | video | 2024-06-18 | 1:25 | https://www.youtube.com/watch?v=OkB0a9NJOdg | Bandeja y contactos | Analizado (transcripción) | transcripción completa leída (75 segmentos); sin revisión visual | fichas/2026-10-25-OkB0a9NJOdg.md |
+| JyBCaqv4gS4 | Consultar Analiticas | video | 2024-06-18 | 51 | https://www.youtube.com/watch?v=JyBCaqv4gS4 | Bandeja y contactos | Analizado (transcripción) | transcripción completa leída; sin revisión visual | fichas/2026-10-25-JyBCaqv4gS4.md |
 | 5O_bnaAvLfU | Cómo asignar una conversación a un administrador | video | 2024-06-19 | 29 | https://www.youtube.com/watch?v=5O_bnaAvLfU | Bandeja y contactos | Localizado | sin revisar | — |
 | aGDNjT_XSkk | Cómo marcar seguimiento a un contacto conversación | video | 2024-06-19 | 53 | https://www.youtube.com/watch?v=aGDNjT_XSkk | Bandeja y contactos | Localizado | sin revisar | — |
 | ku8gujrpGtY | Cómo eliminar un contacto desde la bandeja de entrada | video | 2024-06-19 | 35 | https://www.youtube.com/watch?v=ku8gujrpGtY | Bandeja y contactos | Localizado | sin revisar | — |
@@ -135,17 +138,17 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | 7JBgzlC3nJ8 | Configuración para vender múltiples productos | video | 2024-12-09 | 3:32 | https://www.youtube.com/watch?v=7JBgzlC3nJ8 | Lucid Sales / ecommerce | Localizado | sin revisar | — |
 | 2MNajfGrQ9w | Cómo funciona el flujo del Asistente principal 2 | video | 2024-12-09 | 2:40 | https://www.youtube.com/watch?v=2MNajfGrQ9w | IA y agentes | Localizado | sin revisar | — |
 | IyiwmqE98uc | Funcionalidades y demo de Ecommerce | video | 2025-01-08 | 12:12 | https://www.youtube.com/watch?v=IyiwmqE98uc | Lucid Sales / ecommerce | Localizado | sin revisar | — |
-| LGwaZCXByN0 | 3. Utilizas disparadores y acciones en el CRM | video | 2025-03-04 | 8:43 | https://www.youtube.com/watch?v=LGwaZCXByN0 | CRM y pipelines | Localizado | sin revisar | — |
-| druHoS6jJaY | 2. Funcionalidades del CRM en flujos de trabajo | video | 2025-03-04 | 17:14 | https://www.youtube.com/watch?v=druHoS6jJaY | CRM y pipelines | Localizado | sin revisar | — |
-| xcUd6HAyz28 | CONSTRUYE UN ASISTENTE DE IA EN MENOS DE 20 MINUTOS CON LUCID BOT | video | 2025-03-07 | 24:49 | https://www.youtube.com/watch?v=xcUd6HAyz28 | IA y agentes | Localizado | sin revisar | — |
-| XwQdBZ_vgNA | 1. Introducción al CRM de Lucid Bot | video | 2025-03-07 | 22:41 | https://www.youtube.com/watch?v=XwQdBZ_vgNA | CRM y pipelines | Localizado | **transcripción obtenida el 2026-10-25** (subtítulos automáticos en español, 1051 segmentos, en `estudio-videos/cache/`); **sin leer ni analizar**; sin revisión visual | — |
+| LGwaZCXByN0 | 3. Utilizas disparadores y acciones en el CRM | video | 2025-03-04 | 8:43 | https://www.youtube.com/watch?v=LGwaZCXByN0 | CRM y pipelines | Analizado (transcripción) | transcripción completa leída (367 segmentos); sin revisión visual | fichas/2026-10-25-LGwaZCXByN0.md |
+| druHoS6jJaY | 2. Funcionalidades del CRM en flujos de trabajo | video | 2025-03-04 | 17:14 | https://www.youtube.com/watch?v=druHoS6jJaY | CRM y pipelines | Analizado (transcripción) | transcripción completa leída (621 segmentos); sin revisión visual | fichas/2026-10-25-druHoS6jJaY.md |
+| xcUd6HAyz28 | CONSTRUYE UN ASISTENTE DE IA EN MENOS DE 20 MINUTOS CON LUCID BOT | video | 2025-03-07 | 24:49 | https://www.youtube.com/watch?v=xcUd6HAyz28 | IA y agentes | Analizado (transcripción) | transcripción completa leída (1046 segmentos); sin revisión visual | fichas/2026-10-25-xcUd6HAyz28.md |
+| XwQdBZ_vgNA | 1. Introducción al CRM de Lucid Bot | video | 2025-03-07 | 22:41 | https://www.youtube.com/watch?v=XwQdBZ_vgNA | CRM y pipelines | Analizado (transcripción) | transcripción completa leída (1051 segmentos, subtítulos automáticos es); sin revisión visual | fichas/2026-10-25-XwQdBZ_vgNA.md |
 | Y-Szwy19Xt0 | Clases de capacitación Plantilla nueva y lanzamiento de CRM   2025 03 04 | video | 2025-03-13 | 1:07:31 | https://www.youtube.com/watch?v=Y-Szwy19Xt0 | Clase/Q&A en vivo | Localizado | sin revisar | — |
 | nkRN_MPBXHE | Resolviendo dudas plantilla V2 CRM y ejercicio practico para hacer remark 2025 03 11 | video | 2025-03-19 | 1:27:35 | https://www.youtube.com/watch?v=nkRN_MPBXHE | Clase/Q&A en vivo | Localizado | sin revisar | — |
 | enudtAyao6I | Ejercicio practico para crear vendedores uni-producto 2025 03 13 | video | 2025-03-19 | 2:17:59 | https://www.youtube.com/watch?v=enudtAyao6I | Clase/Q&A en vivo | Localizado | sin revisar | — |
 | pnNIr8s834o | Resolviendo dudas sobre la plantilla Ecommerce V2 Y el CRM 2025 03 06 | video | 2025-03-19 | 2:07:37 | https://www.youtube.com/watch?v=pnNIr8s834o | Clase/Q&A en vivo | Localizado | sin revisar | — |
 | AelKBfGrrfw | Clase de capacitación Lucid Bot  2025 03 18 | video | 2025-03-20 | 1:20:02 | https://www.youtube.com/watch?v=AelKBfGrrfw | Clase/Q&A en vivo | Localizado | sin revisar | — |
-| J9KE6FLc748 | 4. Funcionalidades al dar doble clic en el flujo | video | 2025-03-25 | 7:50 | https://www.youtube.com/watch?v=J9KE6FLc748 | Flujos, etiquetas y campos | Localizado | sin revisar | — |
-| SV-xnXA6qNU | 3. Funcionalidades externas en flujos | video | 2025-03-25 | 1:31 | https://www.youtube.com/watch?v=SV-xnXA6qNU | Flujos, etiquetas y campos | Localizado | sin revisar | — |
+| J9KE6FLc748 | 4. Funcionalidades al dar doble clic en el flujo | video | 2025-03-25 | 7:50 | https://www.youtube.com/watch?v=J9KE6FLc748 | Flujos, etiquetas y campos | Analizado (transcripción) | transcripción completa leída (385 segmentos); sin revisión visual | fichas/2026-10-25-J9KE6FLc748.md |
+| SV-xnXA6qNU | 3. Funcionalidades externas en flujos | video | 2025-03-25 | 1:31 | https://www.youtube.com/watch?v=SV-xnXA6qNU | Flujos, etiquetas y campos | Analizado (transcripción) | transcripción completa leída (77 segmentos); sin revisión visual | fichas/2026-10-25-SV-xnXA6qNU.md |
 | QAyXTqn9gDA | 1. Intro Curso Flujos | video | 2025-03-25 | 17 | https://www.youtube.com/watch?v=QAyXTqn9gDA | Flujos, etiquetas y campos | Localizado | sin revisar | — |
 | yNe8EAIjXIA | Conecta el número de WhatsApp a tu Fanpage para hacer campañas en Meta | video | 2025-03-25 | 2:37 | https://www.youtube.com/watch?v=yNe8EAIjXIA | Integraciones | Localizado | sin revisar | — |
 | KMytcFEVA50 | Desactivar la verificación en dos pasos del número de WhatsApp | video | 2025-03-25 | 1:55 | https://www.youtube.com/watch?v=KMytcFEVA50 | Canales y plantillas de mensaje | Localizado | sin revisar | — |
@@ -159,9 +162,9 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | gy8sWbq5N4E | 3. Conecta tu App WhatsApp Business Existente | video | 2025-03-25 | 4:49 | https://www.youtube.com/watch?v=gy8sWbq5N4E | Integraciones | Localizado | sin revisar | — |
 | CV2LBACl60I | 2. Cómo Evitar que tu Cuenta de WhatsApp sea Inhabilitada al Integrar WhatsApp API | video | 2025-03-25 | 4:28 | https://www.youtube.com/watch?v=CV2LBACl60I | Casos, testimonios y marketing | Localizado | sin revisar | — |
 | dNUkNTZ0UVw | Sesión de Dudas y Sistema de Bundless 2025 03 20 | video | 2025-03-26 | 1:33:59 | https://www.youtube.com/watch?v=dNUkNTZ0UVw | Clase/Q&A en vivo | Localizado | sin revisar | — |
-| TNzomMSxARY | 6. Asistente OpenIA | video | 2025-03-26 | 22:36 | https://www.youtube.com/watch?v=TNzomMSxARY | IA y agentes | Localizado | sin revisar | — |
+| TNzomMSxARY | 6. Asistente OpenIA | video | 2025-03-26 | 22:36 | https://www.youtube.com/watch?v=TNzomMSxARY | IA y agentes | Analizado (transcripción) | transcripción completa leída (1073 segmentos); prompt visto solo en pantalla, pendiente | fichas/2026-10-25-TNzomMSxARY.md |
 | rokW3Vds9Xc | 2. Etiquetas y campos personalizados | video | 2025-03-26 | 5:20 | https://www.youtube.com/watch?v=rokW3Vds9Xc | Flujos, etiquetas y campos | Localizado | sin revisar | — |
-| I5yEgCuYJiU | 5. Funcionalidades y acciones en flujos | video | 2025-03-27 | 59:44 | https://www.youtube.com/watch?v=I5yEgCuYJiU | Flujos, etiquetas y campos | Localizado | sin revisar | — |
+| I5yEgCuYJiU | 5. Funcionalidades y acciones en flujos | video | 2025-03-27 | 59:44 | https://www.youtube.com/watch?v=I5yEgCuYJiU | Flujos, etiquetas y campos | Analizado (transcripción) | transcripción completa leída (00:05-58:24); sin revisión visual | fichas/2026-10-25-I5yEgCuYJiU.md |
 | iFmqf66Qtqs | Así Ricardo escaló su negocio sin contratar a nadie más (solo con IA) | video | 2025-04-21 | 7:11 | https://www.youtube.com/watch?v=iFmqf66Qtqs | Casos, testimonios y marketing | Localizado | sin revisar | — |
 | iO5wT1RbH3I | Así Andrés paso de 50 clientes al día a facturar $30.000 al mes con un solo bot | video | 2025-04-21 | 5:30 | https://www.youtube.com/watch?v=iO5wT1RbH3I | Casos, testimonios y marketing | Localizado | sin revisar | — |
 | wli0McR6f5Y | ¿Puede un BOT reemplazar a 15 empleados? ¡Así Juan Bustamante multiplico sus ventas con IA! | video | 2025-04-21 | 3:54 | https://www.youtube.com/watch?v=wli0McR6f5Y | Casos, testimonios y marketing | Localizado | sin revisar | — |
@@ -170,7 +173,7 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | N0cxumxNuP4 | 2.  Creación de productos en Lucid Sales | video | 2025-05-13 | 13:06 | https://www.youtube.com/watch?v=N0cxumxNuP4 | Lucid Sales / ecommerce | Localizado | sin revisar | — |
 | SiP9tw_9abg | 1. Nueva herramienta de creación de landing pages con IA | video | 2025-05-13 | 59 | https://www.youtube.com/watch?v=SiP9tw_9abg | Lucid Sales / ecommerce | Localizado | sin revisar | — |
 | jMzwbzo2lZc | Prelanzamiento Lucid Sales | video | 2025-05-16 | 21:47 | https://www.youtube.com/watch?v=jMzwbzo2lZc | Lucid Sales / ecommerce | Localizado | sin revisar | — |
-| bWDa9oYqL3Y | Mensajes de inactividad | video | 2025-05-20 | 14:08 | https://www.youtube.com/watch?v=bWDa9oYqL3Y | Flujos, etiquetas y campos | Localizado | sin revisar | — |
+| bWDa9oYqL3Y | Mensajes de inactividad | video | 2025-05-20 | 14:08 | https://www.youtube.com/watch?v=bWDa9oYqL3Y | Flujos, etiquetas y campos | Analizado (transcripción) | transcripción completa leída (871 segmentos); empieza a mitad de explicación; sin revisión visual | fichas/2026-10-25-bWDa9oYqL3Y.md |
 | mgAYA5xG8no | Master class Lucid Bot 2025-05-15 | video | 2025-05-20 | 1:33:57 | https://www.youtube.com/watch?v=mgAYA5xG8no | Clase/Q&A en vivo | Localizado | sin revisar | — |
 | xnuIKcjbWAc | Master class Lucid Bot 2025-05-22 | video | 2025-05-23 | 1:51:54 | https://www.youtube.com/watch?v=xnuIKcjbWAc | Clase/Q&A en vivo | Localizado | sin revisar | — |
 | IW6SmiNBWrE | Afiliados Lucid Bot | video | 2025-05-27 | 2:42 | https://www.youtube.com/watch?v=IW6SmiNBWrE | Otros / por clasificar | Localizado | sin revisar | — |
@@ -214,7 +217,7 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | 5MSjo1fT0bE | ¿Tu bot es seguro? 🤔 Lucidbot es Meta Partner oficial, 😊✅ automatiza sin miedo. 🔒 #Lucidbot #IA | short | 2026-03-23 | 26 | https://www.youtube.com/watch?v=5MSjo1fT0bE | IA y agentes | Localizado | sin revisar | — |
 | CjIAUtZ5K5Y | Rankeamos 3 plataformas de IA y una arrasó: 🔥👀 Manychat, n8n y Lucidbot ¿adivinas cuál? 🏆 #IA | short | 2026-03-25 | 41 | https://www.youtube.com/watch?v=CjIAUtZ5K5Y | IA y agentes | Localizado | sin revisar | — |
 | 2nD96EKYkCI | ¡Las IAs que TODO el mundo usará en 2026! 🤯👌🏼🚀¿Ya conocías alguna? 👇 comenta cuál ✌️ #IA | short | 2026-03-27 | 1:06 | https://www.youtube.com/watch?v=2nD96EKYkCI | IA y agentes | Localizado | sin revisar | — |
-| ss3yKhsmuqM | 🤖 Cómo Configurar Lucid Bot para eCommerce en 2026 / Guía Completa Paso a Paso | video | 2026-03-30 | 5:12 | https://www.youtube.com/watch?v=ss3yKhsmuqM | Lucid Sales / ecommerce | Procesado parcialmente | transcripción completa (05:12), sin imagen | fichas/2026-10-24-ss3yKhsmuqM.md |
+| ss3yKhsmuqM | 🤖 Cómo Configurar Lucid Bot para eCommerce en 2026 / Guía Completa Paso a Paso | video | 2026-03-30 | 5:12 | https://www.youtube.com/watch?v=ss3yKhsmuqM | Lucid Sales / ecommerce | Analizado (transcripción) | transcripción completa leída (05:12); sin revisión visual | fichas/2026-10-24-ss3yKhsmuqM.md |
 | TRoJnaUJUXo | ¿Cómo automatizar y escalar tus ventas con IA? / Cofounder de Lucid Bot Juan silva en Aliclik Perú 🚀 | video | 2026-04-01 | 41:43 | https://www.youtube.com/watch?v=TRoJnaUJUXo | Casos, testimonios y marketing | Localizado | sin revisar | — |
 | 6F_54qxKZlM | ¿Responder comentarios a mano? ❌ LucidBot lo hace con IA. 🤩🫰🏼¡Comenta FUTURO y pruébalo! 🚀 | short | 2026-04-02 | 38 | https://www.youtube.com/watch?v=6F_54qxKZlM | Canales y plantillas de mensaje | Localizado | sin revisar | — |
 | i6TvI6M40RU | ¡Clona tu voz GRATIS! 🎙🤖 Crea contenido fácil en lucidvoice.co👇 | short | 2026-04-03 | 1:17 | https://www.youtube.com/watch?v=i6TvI6M40RU | Casos, testimonios y marketing | Localizado | sin revisar | — |
@@ -244,7 +247,7 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | OrSGgt89t7o | Un calendario y una pregunta duplicaron sus ventas. Míralo en YouTube 👉 skool.com/lucidbot 🫰🏼 | short | 2026-06-23 | 1:18 | https://www.youtube.com/watch?v=OrSGgt89t7o | Otros / por clasificar | Localizado | sin revisar | — |
 | -gZv_PJVWBg | ¿Perdiendo ventas por carritos abandonados? Esto lo resuelve solo 👉 Comenta BOT 🔥 | short | 2026-06-24 | 39 | https://www.youtube.com/watch?v=-gZv_PJVWBg | Otros / por clasificar | Localizado | sin revisar | — |
 | SJU98I6zKys | ¿Haces dropshipping? Únete a +6.000 emprendedores y escala con IA. Comenta “CLASE” 🔥 | short | 2026-06-26 | 25 | https://www.youtube.com/watch?v=SJU98I6zKys | IA y agentes | Localizado | sin revisar | — |
-| 82yhOAu6eNQ | 🔥 Llegó Lucid Voice Renovado : Más rápido, potente y fácil de usar | video | 2026-08-26 | 13:42 | https://www.youtube.com/watch?v=82yhOAu6eNQ | Lucid Voice / llamadas | Procesado parcialmente | transcripción completa en español (13:42), sin imagen | fichas/2026-10-24-82yhOAu6eNQ.md |
+| 82yhOAu6eNQ | 🔥 Llegó Lucid Voice Renovado : Más rápido, potente y fácil de usar | video | 2026-08-26 | 13:42 | https://www.youtube.com/watch?v=82yhOAu6eNQ | Lucid Voice / llamadas | Analizado (transcripción) | transcripción completa leída en español (13:42); sin revisión visual | fichas/2026-10-24-82yhOAu6eNQ.md |
 | tuCGJVZYz_g | PASO 8 - Automatización de Comentarios | video | sin dato | 2:53 | https://www.youtube.com/watch?v=tuCGJVZYz_g | Canales y plantillas de mensaje | Localizado | sin revisar | — |
 | pLRhzY_WRuc | INTRO - Plantilla Estándar V3 | video | sin dato | 1:10 | https://www.youtube.com/watch?v=pLRhzY_WRuc | Canales y plantillas de mensaje | Localizado | sin revisar | — |
 | iZdd6K_kjSA | PASO 10 - Cambia Plantillas de WhatsApp | video | sin dato | 4:55 | https://www.youtube.com/watch?v=iZdd6K_kjSA | Canales y plantillas de mensaje | Localizado | sin revisar | — |
@@ -328,13 +331,13 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | x-yglYD1wGM | Live Preguntas & Respuestas ¡sigamos creciendo! | directo | sin dato | 2:03:21 | https://www.youtube.com/watch?v=x-yglYD1wGM | Clase/Q&A en vivo | Localizado | sin revisar | — |
 | X09zm4AF2Qg | Tu hotel ahora vende solo: Lobby PMS + Lucid Bot en vivo | directo | sin dato | 1:26:46 | https://www.youtube.com/watch?v=X09zm4AF2Qg | Integraciones | Localizado | sin revisar | — |
 | DCVDVzsXXec | Onboarding y Actualizaciones LucidBot #5 | directo | sin dato | 1:37:28 | https://www.youtube.com/watch?v=DCVDVzsXXec | Clase/Q&A en vivo | Localizado | sin revisar | — |
-| EMP9L_6Ygs4 | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 8 🤖 | directo | sin dato | 1:04:20 | https://www.youtube.com/watch?v=EMP9L_6Ygs4 | Curso básico (clase en vivo) | Localizado | sin revisar | — |
-| Eyov0r-NJdY | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 7 🤖 | directo | sin dato | 1:00:51 | https://www.youtube.com/watch?v=Eyov0r-NJdY | Curso básico (clase en vivo) | Localizado | sin revisar | — |
-| uU8OKmZTniY | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 6 🤖 | directo | sin dato | 1:01:51 | https://www.youtube.com/watch?v=uU8OKmZTniY | Curso básico (clase en vivo) | Localizado | sin revisar | — |
-| stHD9yO6cgA | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 5 🤖 | directo | sin dato | 1:04:46 | https://www.youtube.com/watch?v=stHD9yO6cgA | Curso básico (clase en vivo) | Localizado | sin revisar | — |
-| xzBXKSGKGK4 | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 4 🤖 | directo | sin dato | 1:04:41 | https://www.youtube.com/watch?v=xzBXKSGKGK4 | Curso básico (clase en vivo) | Localizado | sin revisar | — |
-| 2GXEkvGrmfY | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 3🤖 | directo | sin dato | 1:07:21 | https://www.youtube.com/watch?v=2GXEkvGrmfY | Curso básico (clase en vivo) | Localizado | sin revisar | — |
-| 9MhYFoERYWc | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 2 🤖 | directo | sin dato | 1:06:21 | https://www.youtube.com/watch?v=9MhYFoERYWc | Curso básico (clase en vivo) | Localizado | sin revisar | — |
+| EMP9L_6Ygs4 | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 8 🤖 | directo | sin dato | 1:04:20 | https://www.youtube.com/watch?v=EMP9L_6Ygs4 | Curso básico (clase en vivo) | Analizado (transcripción) | transcripción completa leída (03:15-62:05); sin revisión visual | fichas/2026-10-25-EMP9L_6Ygs4.md |
+| Eyov0r-NJdY | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 7 🤖 | directo | sin dato | 1:00:51 | https://www.youtube.com/watch?v=Eyov0r-NJdY | Curso básico (clase en vivo) | Analizado (transcripción) | transcripción completa leída (01:37-59:23); sin revisión visual | fichas/2026-10-25-Eyov0r-NJdY.md |
+| uU8OKmZTniY | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 6 🤖 | directo | sin dato | 1:01:51 | https://www.youtube.com/watch?v=uU8OKmZTniY | Curso básico (clase en vivo) | Analizado (transcripción) | transcripción completa leída (02:23-58:55); sin revisión visual | fichas/2026-10-25-uU8OKmZTniY.md |
+| stHD9yO6cgA | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 5 🤖 | directo | sin dato | 1:04:46 | https://www.youtube.com/watch?v=stHD9yO6cgA | Curso básico (clase en vivo) | Analizado (transcripción) | transcripción completa leída (02:32-61:59; tramo 14:35-17:00 casi sin habla); sin revisión visual | fichas/2026-10-25-stHD9yO6cgA.md |
+| xzBXKSGKGK4 | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 4 🤖 | directo | sin dato | 1:04:41 | https://www.youtube.com/watch?v=xzBXKSGKGK4 | Curso básico (clase en vivo) | Analizado (transcripción) | transcripción completa leída (03:47-61:18); sin revisión visual | fichas/2026-10-25-xzBXKSGKGK4.md |
+| 2GXEkvGrmfY | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 3🤖 | directo | sin dato | 1:07:21 | https://www.youtube.com/watch?v=2GXEkvGrmfY | Curso básico (clase en vivo) | Analizado (transcripción) | transcripción completa leída (00:12-64:46); sin revisión visual | fichas/2026-10-25-2GXEkvGrmfY.md |
+| 9MhYFoERYWc | 🎓 Curso Básico de LucidBot con Luis Molina / Capitulo 2 🤖 | directo | sin dato | 1:06:21 | https://www.youtube.com/watch?v=9MhYFoERYWc | Curso básico (clase en vivo) | Analizado (transcripción) | transcripción completa leída (03:42-64:20; los subtítulos terminan en la despedida); sin revisión visual | fichas/2026-10-25-9MhYFoERYWc.md |
 | a4ya3UbN9-A | Lanzamiento Plantilla E-commerce V3 pro con Lucid Sales | directo | sin dato | 2:06:30 | https://www.youtube.com/watch?v=a4ya3UbN9-A | Lucid Sales / ecommerce | Localizado | sin revisar | — |
 | rryUW1rK8FU | Lanzamiento de Lucid Voice | directo | sin dato | 43:16 | https://www.youtube.com/watch?v=rryUW1rK8FU | Lucid Voice / llamadas | Localizado | sin revisar | — |
 | q627QELzPSQ | Día 5 - Bootcamp Entrenamiento completo para crear asistentes de IA con Lucid Bot | directo | sin dato | 2:21:45 | https://www.youtube.com/watch?v=q627QELzPSQ | Bootcamp (asistentes de IA) | Localizado | sin revisar | — |

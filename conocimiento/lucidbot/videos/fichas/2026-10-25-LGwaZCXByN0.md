@@ -1,0 +1,29 @@
+# 3. Utilizas disparadores y acciones en el CRM
+
+| Campo | Valor |
+|---|---|
+| URL | https://www.youtube.com/watch?v=LGwaZCXByN0 |
+| Canal / fecha | Lucid Bot (@lucidbotco) · 2025-03-04 · 8:43 |
+| Tarea | T-20261025-27 (ronda R-20261025-05) |
+| Cobertura | **Transcripción completa leída** (subtítulos automáticos en español, 367 segmentos, fusionados). **Revisión visual: ninguna.** |
+| Limitaciones | Subtítulos automáticos. La ruta del menú y los formularios de los disparadores se muestran en pantalla: **pendientes de revisión visual** |
+
+## Qué explica (según el audio)
+- **[00:03] Desencadenadores y acciones de la plataforma**, distintos de los disparadores de IA. Están en *Herramientas > Desencadenadores y acciones*, según el audio. Funcionan en dos sentidos:
+  - **algo pasa en el pipeline y se hace algo en LucidBot** ([03:07-05:08]). Los eventos que se mencionan son: nueva oportunidad, cambio de etapa, cambio de valor y cambio de estado. Las acciones mencionadas: iniciar un flujo, iniciar un paso externo, añadir o quitar etiqueta, fijar o quitar campo personalizado, notificar a los administradores y transferir la conversación a una persona;
+  - **algo pasa en LucidBot y se hace algo en el pipeline** ([05:08-07:11]). Eventos mencionados: etiqueta añadida, cambio de campo personalizado, disparadores por fecha y hora, nuevo contacto, «y muchas más». Acciones: crear la oportunidad, cambiar prioridad, etapa o estado.
+- **Ejemplos del audio**:
+  - [00:03-01:06]: cuando se pone la etiqueta «compra realizada», la oportunidad pasa a estado **ganado**;
+  - [02:07-03:07]: cuando el estado cambia a **perdido**, se lanza un flujo que pone la etiqueta «perdido»;
+  - [04:08-06:10]: al moverla a la etapa «contactado», se fija un campo personalizado;
+  - [05:08]: crear una oportunidad por cada contacto nuevo. Según el presentador, es más fácil que hacerlo con un flujo (como en el video 2).
+- **[07:11] Caso logístico**: pedido confirmado; después, el estado de la guía de la transportadora («en camino», «entregado») cambia la etapa. Al entregarse, el estado pasa a ganado; una devolución, a perdido. Así se mide lo entregado frente a lo devuelto. Lo extiende a tickets, clínicas y ventas de alto valor.
+- **[08:11] Conclusión del curso**: la creación manual es básica, usarlo en flujos es esencial, y la combinación de flujos y disparadores da «todo el potencial».
+
+## Pendiente de revisión visual
+Menú exacto, lista completa de eventos y acciones (el audio la resume con «etcétera») y la forma de activar cada disparador.
+
+## Aplicación a la auditoría de bots (hipótesis, no comprobadas)
+- Si el estado «ganado» depende de una etiqueta («compra realizada») o del estado de la guía, la auditoría tiene que saber **quién o qué pone esa etiqueta**: un asesor, el bot o una integración. Sin eso, «ganado» no es una compra verificada (`docs/modelo-comercial.md`).
+- Los disparadores que transfieren a una persona o notifican a los administradores son puntos a revisar en la atención (escalados).
+- Lo ideal sería contrastar con SIESA las ventas marcadas como «ganado» por etiqueta.

@@ -7276,7 +7276,7 @@
     "Henry 2026-10-25: corrigio un bloqueo de YouTube en su antivirus y autoriza una prueba acotada (1 video y, si funciona, hasta 5 en serie; parar al primer 429 o verificacion de robot)"
    ],
    "estimacion_min": 40,
-   "estado": "bloqueada_tecnica",
+   "estado": "cancelada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
@@ -7314,6 +7314,12 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "no cabe en el presupuesto restante de R-20261025-04 (estima 40 min). Evidencia nueva: tras el ajuste del antivirus de Henry, una descarga de subtitulos de XwQdBZ_vgNA funciono (1051 segmentos, sin 429). Siguiente ronda: lote de hasta 5 videos en serie, parar al primer 429"
+    },
+    {
+     "fecha": "2026-10-25T17:08:50-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "cancelada",
+     "nota": "sustituida por tareas por video T-25 a T-29 (instruccion de Henry: dividir por video); el inventario de T-22 ya consta en el commit 2f2fed2"
     }
    ],
    "ronda": "R-20261025-04"
@@ -7453,6 +7459,672 @@
      "aprobado": true,
      "independiente": true,
      "hallazgo": "aprobada; medios y bajos corregidos en la documentacion antes del cierre"
+    }
+   ]
+  },
+  "T-20261025-25": {
+   "id": "T-20261025-25",
+   "cliente": "comun",
+   "objetivo": "Video XwQdBZ_vgNA (1. Introduccion al CRM): transcripcion en espanol con Watch y ficha con procedimientos, capacidades, limitaciones y aplicaciones con marcas de tiempo; lo visual marcado como pendiente",
+   "criterio": "ficha con cobertura real leida y limitaciones; sin pasos visuales inventados; parar al primer 429 o verificacion de robot",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-XwQdBZ_vgNA.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-XwQdBZ_vgNA.md",
+    "revisión entregada: huella 766be8f588371508"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:08:50-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:09:05-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:09:57-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:21:23-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:09:57-05:00",
+    "huella": "766be8f588371508"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:21:23-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion"
+    }
+   ]
+  },
+  "T-20261025-26": {
+   "id": "T-20261025-26",
+   "cliente": "comun",
+   "objetivo": "Video druHoS6jJaY (2. Funcionalidades del CRM en flujos): transcripcion en espanol con Watch y ficha con procedimientos, capacidades, limitaciones y aplicaciones con marcas de tiempo; lo visual marcado como pendiente",
+   "criterio": "ficha con cobertura real leida y limitaciones; sin pasos visuales inventados; parar al primer 429 o verificacion de robot",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-druHoS6jJaY.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-druHoS6jJaY.md",
+    "revisión entregada: huella a357f7efe3132cf9"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:08:51-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:09:58-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:11:45-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:21:23-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:11:45-05:00",
+    "huella": "a357f7efe3132cf9"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:21:23-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion"
+    }
+   ]
+  },
+  "T-20261025-27": {
+   "id": "T-20261025-27",
+   "cliente": "comun",
+   "objetivo": "Video LGwaZCXByN0 (3. Disparadores y acciones en el CRM): transcripcion en espanol con Watch y ficha con procedimientos, capacidades, limitaciones y aplicaciones con marcas de tiempo; lo visual marcado como pendiente",
+   "criterio": "ficha con cobertura real leida y limitaciones; sin pasos visuales inventados; parar al primer 429 o verificacion de robot",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-LGwaZCXByN0.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-LGwaZCXByN0.md",
+    "revisión entregada: huella 8436458caaecdbc8"
+   ],
+   "estimacion_min": 8,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:08:51-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:11:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:12:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:21:23-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:12:09-05:00",
+    "huella": "8436458caaecdbc8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:21:23-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion"
+    }
+   ]
+  },
+  "T-20261025-28": {
+   "id": "T-20261025-28",
+   "cliente": "comun",
+   "objetivo": "Video TNzomMSxARY (6. Asistente OpenIA): transcripcion en espanol con Watch y ficha con procedimientos, capacidades, limitaciones y aplicaciones con marcas de tiempo; lo visual marcado como pendiente",
+   "criterio": "ficha con cobertura real leida y limitaciones; sin pasos visuales inventados; parar al primer 429 o verificacion de robot",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-TNzomMSxARY.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-TNzomMSxARY.md",
+    "revisión entregada: huella 84a4138bdb7eddf9"
+   ],
+   "estimacion_min": 12,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:08:52-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:12:09-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:12:41-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:21:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:12:41-05:00",
+    "huella": "84a4138bdb7eddf9"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:21:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion"
+    }
+   ]
+  },
+  "T-20261025-29": {
+   "id": "T-20261025-29",
+   "cliente": "comun",
+   "objetivo": "Video bWDa9oYqL3Y (Mensajes de inactividad): transcripcion en espanol con Watch y ficha con procedimientos, capacidades, limitaciones y aplicaciones con marcas de tiempo; lo visual marcado como pendiente",
+   "criterio": "ficha con cobertura real leida y limitaciones; sin pasos visuales inventados; parar al primer 429 o verificacion de robot",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-bWDa9oYqL3Y.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-bWDa9oYqL3Y.md",
+    "revisión entregada: huella b21a00091f3d0397"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:08:52-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:12:41-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:13:10-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:21:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:13:10-05:00",
+    "huella": "b21a00091f3d0397"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:21:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion"
+    }
+   ]
+  },
+  "T-20261025-30": {
+   "id": "T-20261025-30",
+   "cliente": "comun",
+   "objetivo": "Articulos del centro de ayuda parciales o solo localizados: lectura en grupo pequeno priorizado para auditar atencion y ventas, marcando la copia archivada",
+   "criterio": "cada articulo con estado actualizado, fuente (viva o Wayback con fecha) y resumen breve; sin copiar articulos completos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/cobertura-2026-10-25.md",
+    "conocimiento/lucidbot/fuentes.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/cobertura-2026-10-25.md",
+    "conocimiento/lucidbot/fuentes.md",
+    "revisión entregada: huella ff5adaa48f6a4b18"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:08:52-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:09:05-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:14:23-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:21:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:14:23-05:00",
+    "huella": "ff5adaa48f6a4b18"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:21:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; medios y bajos corregidos en la documentacion tras la evaluacion"
+    }
+   ]
+  },
+  "T-20261025-31": {
+   "id": "T-20261025-31",
+   "cliente": "comun",
+   "objetivo": "Lote 2 de videos de LucidBot: SV-xnXA6qNU, J9KE6FLc748, xcUd6HAyz28, lUqvigZpq78 y OkB0a9NJOdg; subtitulos en espanol con Watch en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, marcas de tiempo, limitaciones y pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-SV-xnXA6qNU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-J9KE6FLc748.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-xcUd6HAyz28.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-lUqvigZpq78.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-OkB0a9NJOdg.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-SV-xnXA6qNU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-J9KE6FLc748.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-xcUd6HAyz28.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-lUqvigZpq78.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-OkB0a9NJOdg.md",
+    "revisión entregada: huella bd9e599aeb839510"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; 3 bajas (marcas de un solo bloque, citas con variacion minima, interpretacion de J9KE)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:13:41-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:13:41-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:16:37-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:28:50-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:16:37-05:00",
+    "huella": "bd9e599aeb839510"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:28:50-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; 3 bajas (marcas de un solo bloque, citas con variacion minima, interpretacion de J9KE)"
+    }
+   ]
+  },
+  "T-20261025-32": {
+   "id": "T-20261025-32",
+   "cliente": "comun",
+   "objetivo": "Lote 3 de videos de LucidBot: Curso Basico capitulos 2 a 6 (9MhYFoERYWc, 2GXEkvGrmfY, xzBXKSGKGK4, stHD9yO6cgA, uU8OKmZTniY); subtitulos en espanol con Watch en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, marcas de tiempo, limitaciones y pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-9MhYFoERYWc.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-2GXEkvGrmfY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-xzBXKSGKGK4.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-stHD9yO6cgA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-uU8OKmZTniY.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-9MhYFoERYWc.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-2GXEkvGrmfY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-xzBXKSGKGK4.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-stHD9yO6cgA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-uU8OKmZTniY.md",
+    "revisión entregada: huella adca8f352330cdec"
+   ],
+   "estimacion_min": 40,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "1844639d2cbc",
+     "evidencias": "40b32519138b",
+     "hallazgo": "ALTA: uU8OKmZTniY reproduce nombres de dos asistentes del directo. MEDIA: citas entre comillas no literales (prompt reconstruido de pantalla en stHD y uU8; parafrasis en 2GX, xzB). BAJA: nombre de un companero en xzB; cobertura 65:xx en 2GX",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "correcciones de la evaluacion ya aplicadas (nombres de asistentes y de un companero retirados, citas en parafrasis); no cabe reentregar y reevaluar en el presupuesto de R-20261025-05; siguiente ronda de videos: reentregar y evaluar",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:17:05-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:17:05-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:22:41-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:28:50-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-25T17:39:34-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "correcciones de la evaluacion ya aplicadas (nombres de asistentes y de un companero retirados, citas en parafrasis); no cabe reentregar y reevaluar en el presupuesto de R-20261025-05; siguiente ronda de videos: reentregar y evaluar"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:22:41-05:00",
+    "huella": "adca8f352330cdec"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:28:50-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: uU8OKmZTniY reproduce nombres de dos asistentes del directo. MEDIA: citas entre comillas no literales (prompt reconstruido de pantalla en stHD y uU8; parafrasis en 2GX, xzB). BAJA: nombre de un companero en xzB; cobertura 65:xx en 2GX"
+    }
+   ]
+  },
+  "T-20261025-33": {
+   "id": "T-20261025-33",
+   "cliente": "comun",
+   "objetivo": "Lote 4 de videos de LucidBot: Curso Basico capitulos 7 y 8 (Eyov0r-NJdY, EMP9L_6Ygs4), I5yEgCuYJiU (acciones en flujos), p1NkqWFaBCE (registro de errores) y JyBCaqv4gS4 (analiticas); subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, marcas de tiempo, limitaciones y pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Eyov0r-NJdY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-EMP9L_6Ygs4.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-I5yEgCuYJiU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-p1NkqWFaBCE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-JyBCaqv4gS4.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Eyov0r-NJdY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-EMP9L_6Ygs4.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-I5yEgCuYJiU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-p1NkqWFaBCE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-JyBCaqv4gS4.md",
+    "revisión entregada: huella b9078485ce96c528",
+    "revisión entregada: huella 586a46e05e65e0c5"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "3b19fb412f85",
+     "evidencias": "73327cc9c7c4",
+     "hallazgo": "ALTA: Eyov0r-NJdY reproduce el nombre de pila de una asistente del directo. MEDIA: citas no literales en I5yE (pedido cerrado, mas poderoso para su costo) y EMP9L (estado actualizado con exito). BAJAS: otras citas o rotulos entre comillas, final de cobertura de EMP9L, fechas inferidas que ya estan en el inventario",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "aprobada en la primera correccion; baja: Eyov0r-NJdY menciona un correo y un numero que el subtitulo no contiene",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:23:23-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:23:23-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:28:38-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:37:14-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-25T17:37:26-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-25T17:37:44-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:39:34-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-05",
+   "entrega": {
+    "fecha": "2026-10-25T17:37:44-05:00",
+    "huella": "586a46e05e65e0c5"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:37:14-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: Eyov0r-NJdY reproduce el nombre de pila de una asistente del directo. MEDIA: citas no literales en I5yE (pedido cerrado, mas poderoso para su costo) y EMP9L (estado actualizado con exito). BAJAS: otras citas o rotulos entre comillas, final de cobertura de EMP9L, fechas inferidas que ya estan en el inventario"
+    },
+    {
+     "fecha": "2026-10-25T17:39:34-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la primera correccion; baja: Eyov0r-NJdY menciona un correo y un numero que el subtitulo no contiene"
     }
    ]
   }
@@ -7693,9 +8365,9 @@
     "B: pendiente"
    ],
    "tareas": [],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null
+   "estado": "respondida",
+   "respuesta": "Henry 2026-10-25 autoriza conservar el historial actual y publicarlo solo en el repositorio PRIVADO TIC-Digital-Services/TICDS-BotOps, aceptando los identificadores del cliente y sus correos enumerados en la revision. No autoriza hacerlo publico ni compartirlo con clientes. No se reescribe el historial. Remote add y primer push los ejecuta Henry",
+   "fecha_respuesta": "2026-10-25T17:08:29-05:00"
   },
   "H13": {
    "id": "H13",
@@ -8002,6 +8674,29 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261025-05",
+   "inicio": "2026-10-25T17:08:49-05:00",
+   "fin": "2026-10-25T17:39:35-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261025-25",
+    "T-20261025-26",
+    "T-20261025-27",
+    "T-20261025-28",
+    "T-20261025-29",
+    "T-20261025-30",
+    "T-20261025-31",
+    "T-20261025-33"
+   ],
+   "autorizacion": "Henry 2026-10-25, mensaje en la sesion: ronda para conocimiento de LucidBot: lote de hasta 5 videos en serie empezando por XwQdBZ_vgNA, parar al primer 429, y articulos parciales o localizados; sin mantenimiento de infraestructura. Referencia escrita por el agente, no prueba independiente",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -8168,6 +8863,29 @@
     },
     {
      "fecha": "2026-10-25T17:03:35-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261025-05": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179296797534.14072.14709465090947728838@ticds.com>",
+   "huella_cuerpo": "4b7144cee85a6bad3a86131dcaa959e0ac408f01f5b911fdf2bd65dced7a1872",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:39:35-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:39:37-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
