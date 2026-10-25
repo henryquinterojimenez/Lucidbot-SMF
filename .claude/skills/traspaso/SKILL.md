@@ -22,5 +22,6 @@ Formato y reglas: `docs/decisiones/0011-traspaso-persistente.md`.
    - En `evidencias`, pon cada ruta entre backticks.
    - En `pruebas`, pon el comando y su resultado real. No pongas un resultado que no viste.
 4. **Nunca** incluyas secretos, tokens, datos personales ni contenido de conversaciones de clientes. El guardado aplica `redactar()`, pero no dependas de eso.
+   - Opcionales, solo con su formato exacto: `ronda` (`R-AAAAMMDD-NN`) y `huellas` (`{"aprobacion_aviso"|"cuerpo_aviso"|"settings"|"entrega": "<sha256 en minúsculas>"}`). Se conservan sin redactar; en el texto libre una huella o un identificador de ronda se siguen redactando.
 5. Guarda con `python herramientas/botops/cli.py traspaso guardar`, pasando el JSON por la entrada estándar. Cada guardado crea un archivo nuevo en `tareas/traspasos/` y nunca sobrescribe otro.
 6. Informa al usuario de la ruta y del estado de sincronización que devuelve el comando. Guardar **no** sube nada a GitHub. No hagas commit ni push sin que te lo pidan.

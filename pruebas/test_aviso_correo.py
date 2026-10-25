@@ -84,6 +84,11 @@ class CorreoBase(ts.Base):
             p.stop()
         super().tearDown()
 
+    def enviando(self, rid):
+        """Aviso como lo deja avisar() justo antes del primer intento, con la huella del cuerpo preparado."""
+        return {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None,
+                "huella_cuerpo": ac.huella_cuerpo(self.s.resumen(rid))}
+
     def transporte(self, fallo=None, **cambios):
         cambios.setdefault("interruptor", ENCENDIDO)
         cambios.setdefault("smtp_ssl", fabrica(fallo))
@@ -116,7 +121,7 @@ class Correo(CorreoBase):
 
     def test_marca_compartida_impide_duplicar_en_el_mismo_intento(self):
         rid = self.preparar()
-        self.s.d["avisos"][rid] = {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None}
+        self.s.d["avisos"][rid] = self.enviando(rid)
         t = self.transporte()
         t(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)
         with self.assertRaises(ac.AvisoYaIntentado):
@@ -183,7 +188,7 @@ class Correo(CorreoBase):
 
     def test_mensaje_imposible_no_gasta_el_intento(self):
         rid = self.preparar()
-        self.s.d["avisos"][rid] = {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None}
+        self.s.d["avisos"][rid] = self.enviando(rid)
         t = self.transporte()
         with mock.patch.object(ac.TransporteSMTP, "mensaje", side_effect=ValueError("cabecera")):
             with self.assertRaises(EnvioRequiereCorreccion):
@@ -194,7 +199,7 @@ class Correo(CorreoBase):
     # ── restricciones (todas antes de conectar) ───────────────────────────
     def _rechazo(self, asunto=None, cuerpo=None, destinatario=DESTINO, transporte=None):
         rid = self.preparar()
-        self.s.d["avisos"][rid] = {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None}
+        self.s.d["avisos"][rid] = self.enviando(rid)
         t = transporte or self.transporte()
         with self.assertRaises(ac.AvisoNoPermitido) as e:
             t(asunto or self.s.asunto_aviso(rid), cuerpo if cuerpo is not None else self.s.resumen(rid),
@@ -218,7 +223,7 @@ class Correo(CorreoBase):
 
     def test_cuerpo_con_dato_de_acceso(self):
         rid = self.preparar()
-        self.s.d["avisos"][rid] = {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None}
+        self.s.d["avisos"][rid] = self.enviando(rid)
         with mock.patch.object(self.s, "resumen", lambda r=None: f"resumen con {CLAVE}"):
             with self.assertRaises(ac.AvisoNoPermitido) as e:
                 self.transporte()(self.s.asunto_aviso(rid), f"resumen con {CLAVE}", DESTINO)
@@ -279,7 +284,7 @@ class Correo(CorreoBase):
 
     def test_la_politica_decide_antes_de_conectar(self):
         rid = self.preparar()
-        self.s.d["avisos"][rid] = {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None}
+        self.s.d["avisos"][rid] = self.enviando(rid)
         with mock.patch.object(politica, "permitir", return_value=politica.Decision(False, "prueba")) as p:
             with self.assertRaises(ac.AvisoNoPermitido) as e:
                 self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)

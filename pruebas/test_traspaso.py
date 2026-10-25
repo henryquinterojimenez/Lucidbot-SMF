@@ -105,6 +105,85 @@ class Guardar(Base):
         self.assertEqual(t.leer(a)["objetivo"], "Implementar el traspaso")
 
 
+# Datos ficticios: una huella SHA-256 de un texto inventado y una «clave» hexadecimal de 64 caracteres.
+HUELLA = "9f2c" + "1a" * 30
+CLAVE_HEX = "ab12" * 16
+
+
+class CamposDefinidos(Base):
+    """Ronda y huellas se conservan solo en sus campos y con su formato; el texto libre se sigue redactando."""
+
+    def test_conserva_ronda_y_huellas_en_sus_campos(self):
+        ruta = t.guardar(datos(ronda="R-20991231-07", huellas={"aprobacion_aviso": HUELLA, "settings": HUELLA}),
+                         self.raiz, AHORA, "equipo-a")
+        texto = ruta.read_text(encoding="utf-8")
+        d = t.leer(ruta)
+        self.assertEqual(d["ronda"], "R-20991231-07")
+        self.assertEqual(d["huellas"], {"aprobacion_aviso": HUELLA, "settings": HUELLA})
+        self.assertIn("**Ronda**: R-20991231-07", texto)
+        self.assertIn(f"`{HUELLA}`", texto)
+        self.assertNotIn("[TEL", texto)
+        inicio = t.informe_inicio(self.raiz, "equipo-a")
+        self.assertIn("Ronda: R-20991231-07", inicio)
+        self.assertIn(f"Huella aprobacion_aviso: {HUELLA}", inicio)
+
+    def test_el_traspaso_automatico_los_hereda(self):
+        t.guardar(datos(ronda="R-20991231-07", huellas={"cuerpo_aviso": HUELLA}), self.raiz, AHORA, "equipo-a")
+        d = t.leer(t.auto(self.raiz, AHORA, "equipo-a", "pre_compact"))
+        self.assertEqual((d["ronda"], d["huellas"]), ("R-20991231-07", {"cuerpo_aviso": HUELLA}))
+
+    def test_texto_libre_sigue_redactando_hexadecimales_y_credenciales(self):
+        ruta = t.guardar(datos(objetivo=f"clave {CLAVE_HEX} y huella {HUELLA}",
+                               terminado=[f"password={CLAVE_HEX}"], huellas={"entrega": HUELLA}),
+                         self.raiz, AHORA, "equipo-a")
+        d = t.leer(ruta)
+        self.assertNotIn(CLAVE_HEX, ruta.read_text(encoding="utf-8"))
+        self.assertNotIn(HUELLA, d["objetivo"])  # fuera de su campo, una huella también se redacta
+        self.assertEqual(d["huellas"]["entrega"], HUELLA)
+
+    def test_rechaza_formatos_y_etiquetas_no_admitidos(self):
+        malos = [
+            {"ronda": "R-2099-07"}, {"ronda": "R-20991231-07 y más"}, {"ronda": 7},
+            {"huellas": {"clave_api": HUELLA}},             # etiqueta fuera de la lista cerrada
+            {"huellas": {"settings": HUELLA[:40]}},         # no es un SHA-256 completo
+            {"huellas": {"settings": HUELLA.upper()}},      # solo minúsculas
+            {"huellas": {"settings": "sk-" + "A1b2" * 15}}, # credencial con prefijo
+            {"huellas": {"settings": HUELLA + "00"}},
+            {"huellas": [HUELLA]},
+        ]
+        for extra in malos:
+            with self.assertRaises(t.ErrorTraspaso, msg=extra) as e:
+                t.guardar(datos(**extra), self.raiz, AHORA, "equipo-a")
+            self.assertNotIn("A1b2", str(e.exception))  # el valor rechazado no se repite
+        self.assertEqual(list((self.raiz / "tareas" / "traspasos").glob("*.md")) if
+                         (self.raiz / "tareas" / "traspasos").exists() else [], [])
+
+    def test_editado_a_mano_con_formato_invalido_no_se_muestra(self):
+        ruta = t.guardar(datos(huellas={"settings": HUELLA}), self.raiz, AHORA, "equipo-a")
+        ruta.write_text(ruta.read_text(encoding="utf-8").replace(HUELLA, "secreto-" + CLAVE_HEX[:20]),
+                        encoding="utf-8")
+        inicio = t.informe_inicio(self.raiz, "equipo-a")
+        self.assertNotIn(CLAVE_HEX[:20], inicio)
+        self.assertNotIn("Huella settings", inicio)
+
+    def test_salto_de_linea_final_no_pasa(self):
+        for extra in ({"ronda": "R-20991231-07\n"}, {"huellas": {"settings": HUELLA + "\n"}}):
+            with self.assertRaises(t.ErrorTraspaso):
+                t.guardar(datos(**extra), self.raiz, AHORA, "equipo-a")
+
+    def test_auto_redacta_lo_editado_a_mano_en_el_manual(self):
+        ruta = t.guardar(datos(), self.raiz, AHORA, "equipo-a")
+        ruta.write_text(ruta.read_text(encoding="utf-8").replace(
+            '"objetivo": "Implementar el traspaso"', f'"objetivo": "password={CLAVE_HEX}"'), encoding="utf-8")
+        auto = t.auto(self.raiz, AHORA, "equipo-a", "pre_compact")
+        self.assertNotIn(CLAVE_HEX, auto.read_text(encoding="utf-8"))
+
+    def test_sin_campos_definidos_no_cambia_nada(self):
+        d = t.leer(t.guardar(datos(), self.raiz, AHORA, "equipo-a"))
+        self.assertNotIn("ronda", d)
+        self.assertNotIn("huellas", d)
+
+
 class EstadoGit(Base):
     def test_sin_commits(self):
         e = t.estado_git(self.raiz)

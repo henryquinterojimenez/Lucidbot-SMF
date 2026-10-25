@@ -1,4 +1,7 @@
-"""Aviso de fin de ronda por correo corporativo (H2, H11, T-20261024-61). Preparado; NO envía todavía.
+"""Aviso de fin de ronda por correo corporativo (H2, H11, T-20261024-61).
+
+Autorización continua de Henry (2026-10-25): al cerrar cada ronda que él autorizó iniciar sale un aviso
+(avisar_cierre), solo con el interruptor activo y por estos mismos controles. No autoriza otros correos.
 
 Se integra con Supervisor.avisar() como `transporte(asunto, cuerpo, destinatario)`. Antes de conectar:
   - politica.permitir(POLITICA_INTERNA, "aviso_cierre_ronda", mensaje=…) (H11, opción B): remitente
@@ -44,7 +47,6 @@ Las direcciones autorizadas están en politica.py como SHA-256 (AVISO_REMITENTES
 """
 from __future__ import annotations
 
-import hashlib
 import os
 import re
 import smtplib
@@ -57,7 +59,7 @@ from pathlib import Path
 from . import politica
 from .aislamiento import RAIZ
 from .secretos import leer_archivo_env, proveedor_por_defecto
-from .supervisor import EnvioNoRealizado, EnvioRequiereCorreccion, ErrorSupervisor
+from .supervisor import EnvioNoRealizado, EnvioRequiereCorreccion, ErrorSupervisor, huella_cuerpo
 
 DIRECCIONES = ("BOTOPS_MAIL_FROM", "BOTOPS_MAIL_TO")
 SMTP = ("BOTOPS_MAIL_SMTP_HOST", "BOTOPS_MAIL_SMTP_PUERTO", "BOTOPS_MAIL_USUARIO", "BOTOPS_MAIL_CLAVE")
@@ -217,6 +219,9 @@ class TransporteSMTP:
             registro=self.s)
         if not decision:
             raise AvisoNoPermitido(f"política del aviso de ronda: {decision.motivo}")
+        # Integridad: lo que sale es exactamente lo que avisar() preparó para este intento.
+        if not aviso.get("huella_cuerpo") or huella_cuerpo(cuerpo) != aviso["huella_cuerpo"]:
+            raise AvisoNoPermitido("el cuerpo no coincide con la huella del resumen preparado")
         # Misma marca que el hook: un solo envío por ronda e intento, venga de donde venga.
         marca = self.s.carpeta / "avisos" / f"{ronda}-intento-{aviso.get('intentos', 0)}.marca"
         marca.parent.mkdir(parents=True, exist_ok=True)
@@ -293,10 +298,6 @@ def _transporte(supervisor, proveedor, estado, smtp_ssl, interruptor) -> Transpo
 
 # ── Prueba autorizada (R-20261025-01): se prepara aquí y SOLO se ejecuta con la autorización de Henry ──
 
-def huella_cuerpo(cuerpo: str) -> str:
-    return hashlib.sha256(cuerpo.replace("\r\n", "\n").strip().encode("utf-8")).hexdigest()
-
-
 class _RegistroSimulado:
     """El registro de la ronda tal como estaría al enviar el primer intento, sin tocar el real."""
 
@@ -352,6 +353,25 @@ def probar_conexion(proveedor=None, smtp_ssl=None, interruptor=interruptor_activ
             conexion.quit()
         except Exception:  # noqa: BLE001
             pass
+
+
+def avisar_cierre(supervisor, ronda: str, proveedor=None, smtp_ssl=None, interruptor=interruptor_activo) -> dict:
+    """Aviso de cierre con la autorización continua de Henry (2026-10-25): una ronda cerrada que él
+    autorizó iniciar, un resumen generado desde su registro y por avisar() -> TransporteSMTP -> política.
+    Sin transporte (interruptor apagado, variables o direcciones) queda «no_configurado» y local.
+    Los límites de intentos, la conciliación de lo incierto y el no reenvío son los de avisar()."""
+    r = next((x for x in supervisor.d["rondas"] if x["id"] == ronda), None)
+    if not r or r["estado"] != "cerrada":
+        raise ErrorSupervisor("el aviso de cierre solo sale de una ronda cerrada")
+    if not str(r.get("autorizacion") or "").strip():
+        raise ErrorSupervisor("la ronda no consta como autorizada por la persona: no se envía el aviso")
+    try:
+        t = transporte_configurado(supervisor, proveedor, smtp_ssl=smtp_ssl, interruptor=interruptor)
+    except Exception:  # noqa: BLE001 - sin configuración legible no sale nada; el resumen queda local
+        t = None
+    if t is None:
+        return supervisor.avisar(ronda)
+    return supervisor.avisar(ronda, t.destino, t)
 
 
 def enviar_prueba_unica(supervisor, ronda: str, huella_aprobada: str, proveedor=None, smtp_ssl=None,

@@ -20,7 +20,9 @@ Controles que hace cumplir el código:
     (credenciales, configuración, política) no se reintenta. Si un envío quedó a
     medias se marca «verificar»: una persona lo concilia con evidencia
     (conciliar_aviso) y solo una decisión explícita (reenviar_aviso) permite otro
-    intento.
+    intento. El cuerpo preparado queda con su huella (huella_cuerpo) y el
+    transporte solo envía un cuerpo con esa misma huella. La recepción la
+    registra una persona (confirmar_recepcion), sin cambiar el estado.
 
 Lo que depende del comportamiento del agente está en ADR 0015.
 """
@@ -104,6 +106,11 @@ def _redactar(texto: str) -> str:
     salida = redactar(_PROTEGIDO.sub(guardar, str(texto).replace("\x00", "")))
     return re.sub("\x00(\\d+)\x00",
                   lambda m: protegidos[int(m.group(1))] if int(m.group(1)) < len(protegidos) else "", salida)
+
+
+def huella_cuerpo(cuerpo: str) -> str:
+    """SHA-256 del cuerpo del aviso (saltos de línea normalizados): integridad entre lo preparado y lo enviado."""
+    return hashlib.sha256(cuerpo.replace("\r\n", "\n").strip().encode("utf-8")).hexdigest()
 
 
 def _solapan(a: str, b: str) -> bool:
@@ -755,6 +762,7 @@ class Supervisor:
             return a
         asunto = self.asunto_aviso(ronda_id)
         cuerpo = self.resumen(ronda_id)
+        a["huella_cuerpo"] = huella_cuerpo(cuerpo)  # el transporte solo envía un cuerpo con esta huella
         limite = 1 + LIMITES["reintentos_aviso"]
         if max_intentos is not None:  # p. ej. la prueba única: un solo intento en esta llamada
             limite = min(limite, a["intentos"] + max(int(max_intentos), 1))
@@ -836,6 +844,21 @@ class Supervisor:
             "motivo": _redactar(motivo), "desde": a["estado"], "intento": a["intentos"],
             "acepta_duplicado": bool(acepta_duplicado)})
         self._estado_aviso(a, "pendiente", "otro intento autorizado expresamente")
+        return a
+
+    def confirmar_recepcion(self, ronda_id: str, quien: str, evidencia: str) -> dict:
+        """Una persona confirma que el aviso aceptado llegó. Solo lo anota: no envía ni cambia el estado."""
+        a = self.d["avisos"].get(ronda_id)
+        if not a or a["estado"] != "enviado":
+            raise ErrorSupervisor("solo se confirma la recepción de un aviso aceptado por el servidor («enviado»)")
+        if a.get("recepcion"):
+            raise ErrorSupervisor("la recepción de ese aviso ya está registrada")
+        quien, evidencia = self._persona(quien), (evidencia or "").strip()
+        if len(evidencia) < 10:
+            raise ErrorSupervisor("indica la evidencia (--evidencia): dónde se vio el mensaje")
+        a["recepcion"] = {"fecha": self.reloj().isoformat(timespec="seconds"), "quien": _redactar(quien),
+                          "evidencia": _redactar(evidencia)}
+        self._estado_aviso(a, "enviado", f"recepción confirmada por {quien}")
         return a
 
     # ── informes ─────────────────────────────────────────────────────────

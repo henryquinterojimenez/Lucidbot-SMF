@@ -23,7 +23,7 @@ from botops.aislamiento import cargar_politica  # noqa: E402
 from botops.conector_lucidbot import ConectorLucidBot  # noqa: E402
 from botops.politica import permitir  # noqa: E402
 from botops.redaccion import redactar  # noqa: E402
-from botops import router, supervisor, traspaso  # noqa: E402
+from botops import aviso_correo, router, supervisor, traspaso  # noqa: E402
 
 
 _SUPERVISOR_AYUDA = """Acciones (estado en tareas/supervisor/estado.json):
@@ -36,7 +36,8 @@ _SUPERVISOR_AYUDA = """Acciones (estado en tareas/supervisor/estado.json):
   desbloquear ID EVIDENCIA_NUEVA | cancelar ID MOTIVO | verificar ID NOTA
   responder "H1: opción A; H2: pendiente" | reanudar
   aviso RONDA | conciliar-aviso RONDA enviado|no_enviado|incierto --quien X --evidencia T
-  reenviar-aviso RONDA --quien X --motivo T [--acepto-duplicado]   (P29: solo con la decisión de la persona)"""
+  reenviar-aviso RONDA --quien X --motivo T [--acepto-duplicado]   (P29: solo con la decisión de la persona)
+  confirmar-recepcion RONDA --quien X --evidencia T   (la persona vio el aviso en su bandeja)"""
 
 _SUPERVISOR = {
     "iniciar": lambda s, a, o: s.iniciar(*a),
@@ -64,6 +65,14 @@ _SUPERVISOR = {
     "aviso": lambda s, a, o: s.d["avisos"].get(a[0]) or f"sin aviso registrado para {a[0]}",
     "conciliar-aviso": lambda s, a, o: s.conciliar_aviso(a[0], a[1], o.quien, o.evidencia),
     "reenviar-aviso": lambda s, a, o: s.reenviar_aviso(a[0], o.quien, o.motivo, o.acepto_duplicado),
+    "confirmar-recepcion": lambda s, a, o: s.confirmar_recepcion(a[0], o.quien, o.evidencia),
+}
+
+# Qué se informa en la terminal tras el aviso de cierre; el resumen ya está guardado en local.
+_TEXTO_AVISO = {
+    "enviado": "aceptado por el servidor (aceptado no es entregado; la recepción la confirma la persona)",
+    "no_configurado": "no sale: correo no configurado o interruptor apagado; el resumen queda solo en local",
+    "verificar": "RESULTADO INCIERTO: no se reenvía; conciliar con «supervisor conciliar-aviso»",
 }
 
 
@@ -73,9 +82,14 @@ def _supervisor(args) -> int:
             if args.accion == "ronda-cerrar":
                 r = s.cerrar_ronda()
                 ruta = s.escribir_resumen(r["id"])
-                aviso = s.avisar(r["id"])  # sin mecanismo de correo autorizado: queda local
+                try:
+                    aviso = aviso_correo.avisar_cierre(s, r["id"])  # autorización continua de Henry (2026-10-25)
+                    texto = _TEXTO_AVISO.get(aviso["estado"], "EL CORREO NO SALIÓ: el resumen queda solo en local; "
+                                             f"ver «supervisor aviso {r['id']}»; otro intento solo con decisión de la persona")
+                except supervisor.ErrorSupervisor as e:  # la ronda queda cerrada y su resumen en local
+                    aviso, texto = {"estado": "no_enviado"}, f"EL CORREO NO SALIÓ ({e}): el resumen queda solo en local"
                 print(s.resumen(r["id"]))
-                print(f"Resumen: {ruta.relative_to(s.raiz).as_posix()} · aviso: {aviso['estado']}")
+                print(f"Resumen: {ruta.relative_to(s.raiz).as_posix()} · aviso: {aviso['estado']} · {texto}")
                 return 0
             res = _SUPERVISOR[args.accion](s, args.args, args)
     except (supervisor.ErrorSupervisor, TypeError, ValueError, IndexError, json.JSONDecodeError) as e:

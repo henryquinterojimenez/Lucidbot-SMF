@@ -9,7 +9,10 @@
 - Inicio de sesión: informe_inicio() lee el último traspaso y lo contrasta con
   el estado real de los archivos y de Git.
 
-Todo el texto pasa por redactar(): sin secretos ni datos personales.
+Todo el texto libre pasa por redactar(): sin secretos ni datos personales. Solo dos
+campos definidos se conservan sin redactar, y únicamente si tienen su formato exacto:
+`ronda` (R-AAAAMMDD-NN) y `huellas` (etiqueta de HUELLAS_ADMITIDAS -> SHA-256 en
+hexadecimal, 64 caracteres). Fuera de esos campos, un hexadecimal largo se sigue redactando.
 """
 from __future__ import annotations
 
@@ -30,6 +33,16 @@ OBLIGATORIOS = ("tarea_id", "objetivo", "cliente", "estado", "siguiente_accion")
 LISTAS = ("terminado", "propuesto", "pendiente", "decisiones", "evidencias", "pruebas", "bloqueos")
 ESTADOS = ("pendiente", "en_curso", "bloqueada", "en_revision", "hecha", "descartada")
 _TAREA = re.compile(r"^T-\d{8}-\d{2}$")
+_RONDA = re.compile(r"R-\d{8}-\d{2}")  # con fullmatch: sin saltos de línea finales
+_SHA256 = re.compile(r"[0-9a-f]{64}")
+# Huellas de integridad o aprobación que se conservan tal cual. Lista cerrada: una etiqueta nueva es un
+# cambio de código revisado, no un campo libre donde guardar cualquier cadena.
+HUELLAS_ADMITIDAS = {
+    "aprobacion_aviso": "cuerpo del aviso aprobado por la persona",
+    "cuerpo_aviso": "cuerpo del aviso preparado o enviado",
+    "settings": ".claude/settings.json aplicado o propuesto",
+    "entrega": "huella de entrega de una tarea del supervisor",
+}
 _ID_CLIENTE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 _JSON = re.compile(r"<!-- traspaso-json\n(.*?)\n-->", re.S)
 _RUTA = re.compile(r"`([\w.\-/]+\.\w+|[\w.\-]+/[\w.\-/]+)`")
@@ -87,6 +100,36 @@ def _limpiar(valor):
     return valor
 
 
+def _definidos(datos: dict) -> dict:
+    """`ronda` y `huellas`: se conservan sin redactar solo con su formato exacto; si no, error."""
+    salida = {}
+    ronda = datos.get("ronda")
+    if ronda not in (None, ""):
+        if not isinstance(ronda, str) or not _RONDA.fullmatch(ronda):
+            raise ErrorTraspaso("ronda inválida (formato R-AAAAMMDD-NN)")
+        salida["ronda"] = ronda
+    huellas = datos.get("huellas")
+    if huellas not in (None, {}):
+        if not isinstance(huellas, dict):
+            raise ErrorTraspaso("huellas debe ser un objeto {etiqueta: sha256}")
+        for etiqueta, valor in huellas.items():
+            if etiqueta not in HUELLAS_ADMITIDAS:
+                raise ErrorTraspaso(f"etiqueta de huella no admitida (válidas: {', '.join(HUELLAS_ADMITIDAS)})")
+            if not isinstance(valor, str) or not _SHA256.fullmatch(valor):
+                # El valor no se repite en el error: podría ser un secreto puesto por equivocación.
+                raise ErrorTraspaso(f"huella {etiqueta}: debe ser un SHA-256 en hexadecimal (64 caracteres, minúsculas)")
+        salida["huellas"] = dict(huellas)
+    return salida
+
+
+def _definidos_o_nada(datos: dict) -> dict:
+    """Para lo leído de un archivo (pudo editarse a mano): lo inválido se descarta, no se muestra."""
+    try:
+        return _definidos(datos)
+    except ErrorTraspaso:
+        return {}
+
+
 def validar(datos: dict, raiz: Path = RAIZ) -> dict:
     faltan = [c for c in OBLIGATORIOS if not str(datos.get(c, "")).strip()]
     if faltan:
@@ -103,6 +146,7 @@ def validar(datos: dict, raiz: Path = RAIZ) -> dict:
     for c in LISTAS:
         valor = datos.get(c) or []
         limpio[c] = _limpiar([str(v) for v in (valor if isinstance(valor, list) else [valor])])
+    limpio.update(_definidos(datos))
     return limpio
 
 
@@ -120,6 +164,11 @@ def _render(d: dict) -> str:
         f"**Objetivo**: {d['objetivo']}",
         "",
     ]
+    if d.get("ronda"):
+        cuerpo += [f"**Ronda**: {d['ronda']}", ""]
+    if d.get("huellas"):
+        cuerpo += ["## Huellas (integridad y aprobación)"]
+        cuerpo += [f"- {k} ({HUELLAS_ADMITIDAS[k]}): `{v}`" for k, v in d["huellas"].items()] + [""]
     if d["origen"] != "manual":
         cuerpo += ["> Guardado automático: hereda el último traspaso manual"
                    f" ({d.get('heredado_de') or 'ninguno'}) y actualiza el estado de Git.", ""]
@@ -199,7 +248,10 @@ def auto(raiz: Path = RAIZ, ahora: datetime | None = None, equipo: str | None = 
     equipo = equipo or equipo_actual()
     previo = ultimo(raiz, solo_manual=True)
     if previo:
-        base = {c: previo[0][c] for c in OBLIGATORIOS + LISTAS}
+        # Se vuelve a redactar: el traspaso manual pudo editarse a mano después de guardarse.
+        base = {c: (previo[0][c] if c in ("tarea_id", "cliente", "estado") else _limpiar(previo[0][c]))
+                for c in OBLIGATORIOS + LISTAS}
+        base.update(_definidos_o_nada(previo[0]))
         heredado = previo[1].relative_to(raiz).as_posix()
     else:
         base = {"tarea_id": "T-00000000-00", "objetivo": "(sin traspaso manual previo: usa /traspaso)",
@@ -239,6 +291,13 @@ def informe_inicio(raiz: Path = RAIZ, equipo: str | None = None) -> str:
             f"Último: {ruta.relative_to(raiz).as_posix()} ({d['fecha']}, equipo {d['equipo']}, {d['origen']})",
             f"Tarea {d['tarea_id']} · cliente {d['cliente']} · estado {d['estado']}",
             f"Objetivo: {d['objetivo']}",
+        ]
+        definidos = _definidos_o_nada(d)
+        if definidos.get("ronda"):
+            lineas.append(f"Ronda: {definidos['ronda']}")
+        for etiqueta, valor in definidos.get("huellas", {}).items():
+            lineas.append(f"Huella {etiqueta}: {valor}")
+        lineas += [
             f"Pendiente: {'; '.join(d['pendiente']) or '—'}",
             f"Bloqueos: {'; '.join(d['bloqueos']) or '—'}",
             f"Siguiente acción: {d['siguiente_accion']}",

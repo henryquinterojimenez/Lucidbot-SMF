@@ -79,7 +79,7 @@ No admite STARTTLS ni conexiones sin cifrar. Variables como `SMTP_SSL` o `SMTP_S
 - Comprobar sin enviar ni mostrar valores (desde `herramientas/`):
   `python -c "from botops import aviso_correo as ac; e = ac.comprobar(); print(e)"`
 
-## 4. Prueba concreta (preparada y no ejecutada; cada paso con red requiere la autorización de Henry)
+## 4. Prueba concreta (ejecutada el 2026-10-25 con autorización de Henry: un intento, aceptado; recepción confirmada por Henry)
 1. Henry añade `BOTOPS_MAIL_SMTP_HOST`, `BOTOPS_MAIL_SMTP_PUERTO`, `BOTOPS_MAIL_USUARIO`, `BOTOPS_MAIL_CLAVE` y `BOTOPS_MAIL_NOMBRE`. `comprobar()` debe devolver `faltan: []` y todos los booleanos en `true`; no conecta.
 2. **Comprobación de conexión y autenticación** (red; requiere autorización): `aviso_correo.probar_conexion()`.
    - Control en el código: sin `BOTOPS_MAIL_ENVIO=activo`, que pone Henry, no conecta. El envío sigue exigiendo además la huella aprobada (paso 4).
@@ -117,4 +117,11 @@ No admite STARTTLS ni conexiones sin cifrar. Variables como `SMTP_SSL` o `SMTP_S
 - La redacción del resumen cubre claves, correos y teléfonos, no nombres propios (como en el hook).
 - La huella de un correo se puede adivinar: evita publicar las direcciones, no las protege.
 - La clave SMTP la lee el proceso que envía y vive en el archivo local, con los permisos del usuario.
-- Relación con H8: el hook de Gmail solo actúa si `settings.json` dirige las herramientas de Gmail a él, y eso sigue pendiente de aplicación manual. Este conector no depende de H8 y no usa el conector de Gmail.
+- Relación con H8: el hook de Gmail actúa porque `settings.json` dirige a él las herramientas de Gmail (aplicado por Henry el 2026-10-25). Este conector no depende de H8 y no usa el conector de Gmail.
+
+## 6. Autorización continua (Henry, 2026-10-25)
+- **Qué cubre**: el aviso de cierre de cada ronda que Henry autorizó iniciar. Sale desde el buzón corporativo, solo al destinatario autorizado y con un resumen por ronda generado desde su registro. No lleva copias, adjuntos, secretos ni datos personales de clientes. Siempre pasa por `aviso_cierre_ronda` y los controles de este conector.
+- **Cómo**: `supervisor ronda-cerrar` guarda el resumen en `tareas/supervisor/rondas/` y llama a `aviso_correo.avisar_cierre()`. Esta exige una ronda cerrada con la autorización registrada y el interruptor activo; sin él, el aviso queda «no_configurado» y local.
+- **Integridad**: sustituye la aprobación de la huella de cada resumen. `avisar()` guarda la huella del cuerpo preparado y el transporte no envía un cuerpo con otra huella.
+- **Límites**: 1 intento + 2 reintentos, y solo de fallos transitorios confirmados. Lo incierto queda en «verificar» y no se reenvía. Si el correo falla, la terminal lo informa y el resumen queda en local.
+- **No cubre**: otros correos, iniciar rondas ni contactar clientes o proveedores. La recepción la registra la persona con `supervisor confirmar-recepcion R-… --quien … --evidencia …`.
