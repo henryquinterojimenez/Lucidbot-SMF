@@ -20,9 +20,15 @@ Controles que hace cumplir el código:
     (credenciales, configuración, política) no se reintenta. Si un envío quedó a
     medias se marca «verificar»: una persona lo concilia con evidencia
     (conciliar_aviso) y solo una decisión explícita (reenviar_aviso) permite otro
-    intento. El cuerpo preparado queda con su huella (huella_cuerpo) y el
-    transporte solo envía un cuerpo con esa misma huella. La recepción la
-    registra una persona (confirmar_recepcion), sin cambiar el estado.
+    intento. El cuerpo preparado queda con su huella (huella_cuerpo) y solo se
+    acepta un transporte con el contrato TransporteAviso, que no entrega un
+    contenido construido con otra huella. La recepción se anota con
+    confirmar_recepcion, sin cambiar el estado.
+  - «quien» en conciliar, reenviar y confirmar rechaza unos pocos nombres de
+    agente: es un control de procedimiento, no una verificación de identidad
+    (P32). Esos comandos los ejecuta Henry; el hook los bloquea a los agentes.
+  - la autorización de una ronda es la referencia, escrita en el registro, a
+    la instrucción de la persona; no es prueba independiente de quién la dio.
 
 Lo que depende del comportamiento del agente está en ADR 0015.
 """
@@ -87,6 +93,8 @@ class EnvioRequiereCorreccion(EnvioNoRealizado):
 # qué evidencia, y nunca envía ni reintenta nada por sí misma.
 RESULTADOS_CONCILIACION = {"enviado": "envío confirmado", "no_enviado": "no enviado, confirmado",
                            "incierto": "resultado todavía incierto"}
+# Filtro de errores evidentes, NO verificación de identidad (P32): cualquier otro nombre pasa. Quién ejecuta
+# estos comandos lo controla el procedimiento (los ejecuta Henry; el hook los bloquea a los agentes).
 _NO_PERSONAS = {"claude", "sesion principal", "agente", "supervisor", EVALUADOR_INDEPENDIENTE}
 
 
@@ -111,6 +119,46 @@ def _redactar(texto: str) -> str:
 def huella_cuerpo(cuerpo: str) -> str:
     """SHA-256 del cuerpo del aviso (saltos de línea normalizados): integridad entre lo preparado y lo enviado."""
     return hashlib.sha256(cuerpo.replace("\r\n", "\n").strip().encode("utf-8")).hexdigest()
+
+
+class TransporteAviso:
+    """Contrato de todo transporte de avisos, actual o futuro (P32): avisar() solo acepta instancias de
+    esta clase. __call__ construye el mensaje, comprueba que el contenido construido tiene la huella del
+    cuerpo preparado por avisar() y solo entonces lo entrega. Una subclase implementa construir(),
+    contenido() y entregar(), y no puede redefinir __call__ al declararse.
+
+    Límite (P32): es un contrato de estructura, no una garantía. Depende de que la subclase lo cumpla de
+    buena fe: contenido() tiene que leer el mensaje construido y entregar() tiene que enviar ese mismo
+    mensaje. Asignar __call__ después de crear la clase también lo saltaría. Cada transporte nuevo se
+    revisa y se prueba como TransporteSMTP."""
+
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        if "__call__" in cls.__dict__:
+            raise TypeError(f"{cls.__name__}: un transporte de avisos no redefine __call__ (contrato de integridad)")
+
+    def __call__(self, asunto: str, cuerpo: str, destinatario: str, huella: str) -> str:
+        try:
+            mensaje = self.construir(asunto, cuerpo, destinatario)
+            coincide = bool(huella) and huella_cuerpo(self.contenido(mensaje)) == huella
+        except EnvioNoRealizado:
+            raise
+        except Exception as e:  # noqa: BLE001 - antes de entregar nada ha salido
+            raise EnvioRequiereCorreccion(f"no se pudo construir o leer el mensaje ({type(e).__name__}); no salió") from None
+        if not coincide:
+            raise EnvioRequiereCorreccion("el contenido construido no coincide con la huella del cuerpo preparado; "
+                                          "no salió")
+        return self.entregar(mensaje, asunto, cuerpo, destinatario)
+
+    def construir(self, asunto: str, cuerpo: str, destinatario: str):
+        raise NotImplementedError
+
+    def contenido(self, mensaje) -> str:
+        """El texto que realmente saldría, leído del mensaje construido (no el cuerpo recibido)."""
+        raise NotImplementedError
+
+    def entregar(self, mensaje, asunto: str, cuerpo: str, destinatario: str) -> str:
+        raise NotImplementedError
 
 
 def _solapan(a: str, b: str) -> bool:
@@ -682,6 +730,9 @@ class Supervisor:
              f"- Inicio real {r['inicio']} · fin {r['fin'] or '—'} · completadas {len(r['completadas'])}"
              f"/{r['limites']['tareas_ronda']} · límite {r['limites']['minutos_ronda']} min"
              + (f" · **límite de tiempo excedido en {r['exceso_min']} min**" if r["exceso_min"] else "")]
+        if r.get("autorizacion"):
+            l.append(f"- Autorización de inicio registrada: «{_redactar(r['autorizacion'])}». Es una referencia escrita "
+                     "en el registro a la instrucción de la persona, no una prueba independiente de quién la dio.")
         for x in r.get("retiradas", []):
             l.append(f"- {x['tarea']} retirada del lote el {x['fecha']} para reevaluarla: {_redactar(x['motivo'])}")
         for c in r.get("correcciones", []):
@@ -742,13 +793,15 @@ class Supervisor:
 
     def avisar(self, ronda_id: str, destinatario: str | None = None, transporte=None,
                max_intentos: int | None = None) -> dict:
-        """Un aviso por ronda. transporte(asunto, cuerpo, destinatario) -> id de mensaje.
+        """Un aviso por ronda. transporte: un TransporteAviso; transporte(asunto, cuerpo, destinatario, huella) -> id.
         El destinatario no se guarda en el estado."""
         r = next((x for x in self.d["rondas"] if x["id"] == ronda_id), None)
         if not r:
             raise ErrorSupervisor(f"ronda inexistente: {ronda_id}")
         if r["estado"] != "cerrada":
             raise ErrorSupervisor("el aviso se envía al cerrar la ronda")
+        if transporte is not None and destinatario and not isinstance(transporte, TransporteAviso):
+            raise ErrorSupervisor("el transporte no cumple el contrato TransporteAviso (huella del contenido); no se envía")
         a = self.d["avisos"].setdefault(ronda_id, {"estado": "pendiente", "intentos": 0, "errores": [],
                                                    "id_mensaje": None})
         if a["estado"] in ("enviado", "fallido", "no_enviado", "requiere_correccion"):
@@ -771,7 +824,7 @@ class Supervisor:
             self._estado_aviso(a, "enviando")
             self.guardar()  # punto seguro: si se corta aquí, la próxima vez queda «verificar»
             try:
-                a["id_mensaje"] = str(transporte(asunto, cuerpo, destinatario))
+                a["id_mensaje"] = str(transporte(asunto, cuerpo, destinatario, a["huella_cuerpo"]))
                 self._estado_aviso(a, "enviado", "aceptado por el servidor (aceptado no es entregado)")
                 return a
             except EnvioRequiereCorreccion as e:

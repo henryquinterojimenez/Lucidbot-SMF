@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "herramientas"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # también con «unittest pruebas.test_supervisor»
 
-from botops.supervisor import EnvioNoRealizado, ErrorSupervisor, Supervisor  # noqa: E402
+from botops.supervisor import EnvioNoRealizado, ErrorSupervisor, Supervisor, TransporteAviso  # noqa: E402
 import base  # noqa: E402,F401  (rutas de importación de los hooks)
 import traspaso_hook  # noqa: E402
 from proteger import evaluar  # noqa: E402
@@ -25,6 +25,22 @@ class Reloj:
 
     def avanzar(self, minutos):
         self.ahora += timedelta(minutes=minutos)
+
+
+class TF(TransporteAviso):
+    """Adaptador de prueba: una función simulada con el contrato de transporte (la huella la comprueba la base)."""
+
+    def __init__(self, f):
+        self.f = f
+
+    def construir(self, asunto, cuerpo, destinatario):
+        return (asunto, cuerpo, destinatario)
+
+    def contenido(self, mensaje):
+        return mensaje[1]
+
+    def entregar(self, mensaje, asunto, cuerpo, destinatario):
+        return self.f(asunto, cuerpo, destinatario)
 
 
 class Base(unittest.TestCase):
@@ -556,8 +572,8 @@ class Avisos(Base):
         rid = self.preparar()
         enviados = []
         transporte = lambda asunto, cuerpo, dest: enviados.append(asunto) or "m1"  # noqa: E731
-        self.assertEqual(self.s.avisar(rid, "persona@ejemplo.test", transporte)["estado"], "enviado")
-        self.s.avisar(rid, "persona@ejemplo.test", transporte)
+        self.assertEqual(self.s.avisar(rid, "persona@ejemplo.test", TF(transporte))["estado"], "enviado")
+        self.s.avisar(rid, "persona@ejemplo.test", TF(transporte))
         self.assertEqual(len(enviados), 1)
         self.assertIn(rid, enviados[0])
         self.assertNotIn("persona@ejemplo.test", str(self.s.d))  # el destinatario no se guarda
@@ -569,9 +585,9 @@ class Avisos(Base):
         def falla(*_):
             llamadas.append(1)
             raise EnvioNoRealizado("servidor rechazó la conexión")
-        a = self.s.avisar(rid, "persona@ejemplo.test", falla)
+        a = self.s.avisar(rid, "persona@ejemplo.test", TF(falla))
         self.assertEqual((a["estado"], len(llamadas)), ("fallido", 3))  # 1 + 2 reintentos
-        self.s.avisar(rid, "persona@ejemplo.test", falla)
+        self.s.avisar(rid, "persona@ejemplo.test", TF(falla))
         self.assertEqual(len(llamadas), 3)
         self.assertTrue(self.s.escribir_resumen(rid).is_file())  # el resumen local se conserva
 
@@ -582,13 +598,13 @@ class Avisos(Base):
         def timeout(*_):
             llamadas.append(1)
             raise TimeoutError()
-        self.assertEqual(self.s.avisar(rid, "persona@ejemplo.test", timeout)["estado"], "verificar")
+        self.assertEqual(self.s.avisar(rid, "persona@ejemplo.test", TF(timeout))["estado"], "verificar")
         self.assertEqual(len(llamadas), 1)
 
     def test_no_se_avisa_con_la_ronda_abierta(self):
         self.s.iniciar_ronda("pedido")
         with self.assertRaises(ErrorSupervisor):
-            self.s.avisar(self.s.ronda_abierta()["id"], "persona@ejemplo.test", lambda *_: "m")
+            self.s.avisar(self.s.ronda_abierta()["id"], "persona@ejemplo.test", TF(lambda *_: "m"))
 
     def test_resumen_conserva_ids_y_rutas(self):
         rid = self.preparar()
@@ -622,7 +638,7 @@ class Avisos(Base):
         self.s.d["avisos"][rid] = {"estado": "enviando", "intentos": 1, "errores": [], "id_mensaje": None}
         self.s.reanudar()
         llamadas = []
-        a = self.s.avisar(rid, "persona@ejemplo.test", lambda *_: llamadas.append(1) or "m")
+        a = self.s.avisar(rid, "persona@ejemplo.test", TF(lambda *_: llamadas.append(1) or "m"))
         self.assertEqual((a["estado"], llamadas), ("verificar", []))
         a = self.s.conciliar_aviso(rid, "enviado", "Henry", "visto en la bandeja de entrada del destinatario")
         self.assertEqual(a["estado"], "enviado")

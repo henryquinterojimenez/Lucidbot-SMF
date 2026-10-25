@@ -125,3 +125,25 @@ No admite STARTTLS ni conexiones sin cifrar. Variables como `SMTP_SSL` o `SMTP_S
 - **Integridad**: sustituye la aprobación de la huella de cada resumen. `avisar()` guarda la huella del cuerpo preparado y el transporte no envía un cuerpo con otra huella.
 - **Límites**: 1 intento + 2 reintentos, y solo de fallos transitorios confirmados. Lo incierto queda en «verificar» y no se reenvía. Si el correo falla, la terminal lo informa y el resumen queda en local.
 - **No cubre**: otros correos, iniciar rondas ni contactar clientes o proveedores. La recepción la registra la persona con `supervisor confirmar-recepcion R-… --quien … --evidencia …`.
+
+## 7. Decisiones de la persona sobre avisos: control de procedimiento (P32, 2026-10-25)
+- **Qué hay**: `conciliar-aviso`, `reenviar-aviso` y `confirmar-recepcion` exigen `--quien`, y el código rechaza unos pocos nombres de agente («Claude», «agente», «supervisor»…). **Eso no verifica que quien lo ejecuta sea una persona**: cualquier otro nombre pasa. Hoy es un **control de procedimiento**, no de identidad.
+- **Mientras no exista un mecanismo verificable**, los agentes no ejecutan esos comandos.
+  - El hook (`proteger.py`, regla 6) bloquea en Bash y PowerShell cualquier comando que **nombre** esas acciones o sus métodos, en cualquier posición, después de quitar comillas, barras invertidas y acentos graves. Solo pasa un `grep` simple en Bash.
+  - Es coincidencia de texto. **No ve** código escrito antes en un archivo y ejecutado después, ni un nombre armado por partes, ya sea en la propia shell (variables partidas, `$(printf …)`, llaves, `$'\x2d'`, base64 o `rev` en una tubería, concatenación en PowerShell) o dentro de un intérprete. Por eso la regla para los agentes es procedimiento: no hacerlo nunca, aunque la shell lo permitiera.
+  - Falso positivo aceptado: un `sed`, `Select-String` o mensaje de commit que nombre esas acciones también se bloquea.
+- **Comandos preparados para Henry**, que los ejecuta él en su propia terminal de PowerShell, en la carpeta del repositorio. Sustituye `R-…` por la ronda y redacta tú la evidencia:
+  ```powershell
+  # Consultar el estado de un aviso (solo lectura; esto sí lo puede hacer un agente)
+  python herramientas/botops/cli.py supervisor aviso R-…
+  # Aviso en «verificar»: registrar lo que comprobaste (no reenvía nada)
+  python herramientas/botops/cli.py supervisor conciliar-aviso R-… enviado --quien "Henry" --evidencia "dónde y cómo lo buscaste"
+  python herramientas/botops/cli.py supervisor conciliar-aviso R-… no_enviado --quien "Henry" --evidencia "…"
+  python herramientas/botops/cli.py supervisor conciliar-aviso R-… incierto --quien "Henry" --evidencia "…"
+  # Autorizar otro intento (dentro de 1 + 2); con un resultado incierto, aceptar el posible duplicado
+  python herramientas/botops/cli.py supervisor reenviar-aviso R-… --quien "Henry" --motivo "por qué"
+  python herramientas/botops/cli.py supervisor reenviar-aviso R-… --quien "Henry" --motivo "por qué" --acepto-duplicado
+  # Confirmar que el aviso llegó a tu bandeja
+  python herramientas/botops/cli.py supervisor confirmar-recepcion R-… --quien "Henry" --evidencia "visto en la bandeja de entrada el AAAA-MM-DD"
+  ```
+  `reenviar-aviso` solo deja el aviso en «pendiente». Hoy no hay un comando que ejecute ese intento en una ronda ya cerrada: hace falta pedirlo de forma expresa, y no se construye ahora.

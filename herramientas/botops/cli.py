@@ -72,7 +72,7 @@ _SUPERVISOR = {
 _TEXTO_AVISO = {
     "enviado": "aceptado por el servidor (aceptado no es entregado; la recepción la confirma la persona)",
     "no_configurado": "no sale: correo no configurado o interruptor apagado; el resumen queda solo en local",
-    "verificar": "RESULTADO INCIERTO: no se reenvía; conciliar con «supervisor conciliar-aviso»",
+    "verificar": "RESULTADO INCIERTO: no se reenvía; lo concilia Henry (docs/propuestas/aviso-correo.md §7)",
 }
 
 
@@ -117,6 +117,8 @@ def main(argv=None) -> int:
     e.add_argument("metodo")
     e.add_argument("ruta")
     sub.add_parser("redactar")
+    cr = sub.add_parser("credenciales", help="presencia y formato de las credenciales de un cliente, sin valores")
+    cr.add_argument("cliente")
     tr = sub.add_parser("traspaso")
     tr.add_argument("accion", choices=["guardar", "inicio", "auto"])
     ro = sub.add_parser("router")
@@ -136,6 +138,11 @@ def main(argv=None) -> int:
 
     if args.cmd == "supervisor":
         return _supervisor(args)
+
+    if args.cmd == "credenciales":
+        from botops import secretos
+        print(json.dumps(secretos.estado_credenciales(args.cliente), ensure_ascii=False, indent=1))
+        return 0
 
     if args.cmd == "router":
         print(json.dumps(router.enrutar(" ".join(args.pedido)).a_dict(), ensure_ascii=False, indent=2))

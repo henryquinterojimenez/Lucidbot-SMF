@@ -15,6 +15,15 @@ Bloquea (exit 2, motivo en stderr):
      secretos/, privado/). Solo se permite la plantilla exacta .env.example y,
      por FP-1, un grep simple que nombra un secreto solo en su patrón y lee
      archivos explícitos que no lo son (_grep_solo_patron).
+  6. Comandos de shell que nombran las decisiones de la persona sobre avisos
+     (P32): conciliar-aviso, reenviar-aviso, confirmar-recepcion o sus métodos
+     (conciliar_aviso…), en cualquier posición y tras quitar comillas, escapes y
+     acentos graves. Solo pasa un grep simple en Bash (_grep_solo_patron). Las
+     ejecuta Henry. Es coincidencia de texto y control de procedimiento, no
+     verificación de identidad. No ve: código escrito antes en un archivo y
+     ejecutado después; nombres construidos por partes en la propia shell
+     (variables partidas, $(printf …), llaves, $'\x2d', base64 o rev en una
+     tubería, concatenación en PowerShell) ni dentro de un intérprete.
 
 "git push" dentro de texto citado o de un heredoc que escribe a un archivo no
 bloquea, salvo que el comando invoque un intérprete que podría ejecutarlo.
@@ -68,6 +77,12 @@ _INTERPRETE = re.compile(
 # Se quita solo el cuerpo; la cabecera (p. ej. "| bash") se conserva para revisarla.
 _HEREDOC = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*)\n.*?\n\s*\3\s*(?:\n|$)", re.S)
 _CITADO = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
+# P32: decisiones sobre avisos que solo toma la persona. Se busca el NOMBRE en cualquier parte del
+# comando (las opciones de argparse pueden ir antes de la acción) después de quitar comillas, escapes y
+# acentos graves, que la shell elimina al ejecutar. Sin excepción para texto citado: un intérprete
+# podría ejecutarlo.
+_DECISION_PERSONA = re.compile(r"(?i)(?:conciliar|reenviar)[-_]aviso|confirmar[-_]recepcion")
+_QUITAR_SHELL = re.compile(r"[\"'`\\^]")
 
 
 def _sin_texto_citado(cmd: str) -> str:
@@ -117,7 +132,9 @@ def _expande_fuera_de_comillas(cmd: str) -> bool:
     return comilla is not None  # comillas sin cerrar: no se analiza
 
 
-def _grep_solo_patron(cmd: str) -> bool:
+def _grep_solo_patron(cmd: str, exigir_secreto: bool = True) -> bool:
+    """grep simple que solo lee archivos explícitos. Con exigir_secreto (FP-1), además su patrón nombra un
+    secreto; sin él (P32), basta con que sea un grep simple: grep no ejecuta lo que busca."""
     if _GREP_PROHIBIDO_EN_COMANDO.search(cmd) or _expande_fuera_de_comillas(cmd):
         return False
     lexer = shlex.shlex(cmd, posix=True, punctuation_chars=True)
@@ -158,7 +175,7 @@ def _grep_solo_patron(cmd: str) -> bool:
     for archivo in operandos:
         if archivo == "-" or _COMODINES.search(archivo) or _menciona_secretos(" " + archivo):
             return False
-    return any(_menciona_secretos(" " + p) for p in patrones)
+    return not exigir_secreto or any(_menciona_secretos(" " + p) for p in patrones)
 
 
 def _norm(ruta: str) -> str:
@@ -280,6 +297,9 @@ def evaluar(evento: dict, raiz: str) -> str | None:
             return "peticiones de escritura a LucidBot deben pasar por el conector con política"
         if _menciona_secretos(cmd) and not (herramienta == "Bash" and _grep_solo_patron(cmd)):
             return "los archivos de secretos no se leen ni manipulan desde la shell"
+        if _DECISION_PERSONA.search(_QUITAR_SHELL.sub("", cmd)) and not (herramienta == "Bash" and _grep_solo_patron(cmd, exigir_secreto=False)):
+            return ("conciliar, reenviar o confirmar la recepción de un aviso lo ejecuta Henry, no un agente "
+                    "(P32; comandos preparados en docs/propuestas/aviso-correo.md §7)")
     return None
 
 

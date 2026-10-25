@@ -4,7 +4,7 @@ Transportes simulados: nada se conecta ni se envía.
 """
 import unittest
 
-from test_supervisor import Base  # primero: añade herramientas/ a sys.path
+from test_supervisor import TF, Base  # primero: añade herramientas/ a sys.path
 from botops.supervisor import EnvioNoRealizado, EnvioRequiereCorreccion, ErrorSupervisor
 
 DEST = "persona@ejemplo.test"
@@ -29,7 +29,7 @@ class Conciliacion(Base):
         return "<id@ejemplo.test>"
 
     def en_verificar(self):
-        self.assertEqual(self.s.avisar(self.rid, DEST, self.incierto)["estado"], "verificar")
+        self.assertEqual(self.s.avisar(self.rid, DEST, TF(self.incierto))["estado"], "verificar")
         return self.s.d["avisos"][self.rid]
 
     def test_tres_resultados_distintos(self):
@@ -45,7 +45,7 @@ class Conciliacion(Base):
         self.en_verificar()
         a = self.s.conciliar_aviso(self.rid, "enviado", "Henry", EVIDENCIA)
         self.assertEqual(a["estado"], "enviado")
-        self.s.avisar(self.rid, DEST, self.ok)
+        self.s.avisar(self.rid, DEST, TF(self.ok))
         self.assertEqual(self.llamadas, ["incierto"])
 
     def test_registra_quien_cuando_y_evidencia_y_conserva_el_historial(self):
@@ -65,7 +65,7 @@ class Conciliacion(Base):
         for resultado in ("incierto", "no_enviado"):
             if self.s.d["avisos"][self.rid]["estado"] == "verificar":
                 self.s.conciliar_aviso(self.rid, resultado, "Henry", EVIDENCIA)
-            self.s.avisar(self.rid, DEST, self.ok)
+            self.s.avisar(self.rid, DEST, TF(self.ok))
         self.assertEqual(self.llamadas, ["incierto"])
         self.assertEqual(self.s.d["avisos"][self.rid]["estado"], "no_enviado")
 
@@ -104,7 +104,7 @@ class Conciliacion(Base):
         a = self.s.reenviar_aviso(self.rid, "Henry", "no aparece en la bandeja tras una hora", acepta_duplicado=True)
         self.assertEqual(a["estado"], "pendiente")
         self.assertTrue(a["reenvios"][0]["acepta_duplicado"])
-        a = self.s.avisar(self.rid, DEST, self.ok)
+        a = self.s.avisar(self.rid, DEST, TF(self.ok))
         self.assertEqual((a["estado"], a["intentos"], self.llamadas), ("enviado", 2, ["incierto", "ok"]))
 
     def test_reenviar_un_no_enviado_confirmado(self):
@@ -113,7 +113,7 @@ class Conciliacion(Base):
         with self.assertRaises(ErrorSupervisor):
             self.s.reenviar_aviso(self.rid, "Claude", "lo decide el agente")
         self.s.reenviar_aviso(self.rid, "Henry", "confirmado que no salió; reintentar")
-        self.assertEqual(self.s.avisar(self.rid, DEST, self.ok)["estado"], "enviado")
+        self.assertEqual(self.s.avisar(self.rid, DEST, TF(self.ok))["estado"], "enviado")
 
     def test_reenvio_dentro_del_limite_de_1_mas_2(self):
         a = self.en_verificar()
@@ -122,7 +122,7 @@ class Conciliacion(Base):
             self.s.reenviar_aviso(self.rid, "Henry", "quiero otro intento", acepta_duplicado=True)
 
     def test_no_se_reenvia_lo_enviado_ni_lo_fallido(self):
-        self.s.avisar(self.rid, DEST, self.ok)
+        self.s.avisar(self.rid, DEST, TF(self.ok))
         with self.assertRaises(ErrorSupervisor):
             self.s.reenviar_aviso(self.rid, "Henry", "enviar otra vez", acepta_duplicado=True)
 
@@ -141,12 +141,12 @@ class ErroresQueRequierenCorreccion(Base):
         def credenciales(*_):
             llamadas.append(1)
             raise EnvioRequiereCorreccion("autenticación rechazada")
-        a = self.s.avisar(self.rid, DEST, credenciales)
+        a = self.s.avisar(self.rid, DEST, TF(credenciales))
         self.assertEqual((a["estado"], len(llamadas)), ("requiere_correccion", 1))
-        self.s.avisar(self.rid, DEST, credenciales)
+        self.s.avisar(self.rid, DEST, TF(credenciales))
         self.assertEqual(len(llamadas), 1)
         self.s.reenviar_aviso(self.rid, "Henry", "credenciales corregidas en el archivo local")
-        self.assertEqual(self.s.avisar(self.rid, DEST, lambda *_: "m")["estado"], "enviado")
+        self.assertEqual(self.s.avisar(self.rid, DEST, TF(lambda *_: "m"))["estado"], "enviado")
 
     def test_transitorio_confirmado_si_se_reintenta_hasta_1_mas_2(self):
         llamadas = []
@@ -154,7 +154,7 @@ class ErroresQueRequierenCorreccion(Base):
         def transitorio(*_):
             llamadas.append(1)
             raise EnvioNoRealizado("conexión rechazada")
-        a = self.s.avisar(self.rid, DEST, transitorio)
+        a = self.s.avisar(self.rid, DEST, TF(transitorio))
         self.assertEqual((a["estado"], len(llamadas), a["intentos"]), ("fallido", 3, 3))
         with self.assertRaises(ErrorSupervisor):
             self.s.reenviar_aviso(self.rid, "Henry", "otro intento más", acepta_duplicado=True)

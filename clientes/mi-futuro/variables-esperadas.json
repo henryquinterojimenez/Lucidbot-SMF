@@ -1,0 +1,96 @@
+{
+ "cliente": "mi-futuro",
+ "nota": "Solo nombres y formato esperado; nunca valores. Lo usa secretos.estado_credenciales() (T-20261025-16; renombrado en T-18 porque .gitignore excluye credenciales*.json). Tipos: secreto, configuracion, identificador, desconocida (función no documentada: no se usa) y sobrante.",
+ "variables": {
+  "MIFUTURO_LUCIDBOT_TOKEN": {
+   "servicio": "API de plataforma de LucidBot",
+   "tipo": "secreto",
+   "formato": "token",
+   "requerida_por": [
+    "conector_lucidbot.py"
+   ],
+   "uso": "cabecera X-ACCESS-TOKEN (securityDefinitions de la especificación); solo GET por la política"
+  },
+  "MIFUTURO_LUCIDBOT_ACCOUNT_ID": {
+   "servicio": "API de plataforma de LucidBot",
+   "tipo": "identificador",
+   "formato": "entero",
+   "requerida_por": [],
+   "uso": "no la necesita el conector con un token de cuenta. Según R1-21, account_id va en la URL solo con la Whitelabel Master API Key. Sirve para verificar la identidad de la cuenta"
+  },
+  "MIFUTURO_LUCIDBOT_USER_ID": {
+   "servicio": "LucidBot",
+   "tipo": "identificador",
+   "formato": "entero",
+   "requerida_por": [],
+   "uso": "no la usa el conector para autenticar. Henry la copió de Ajustes del panel, junto a Account ID y Key; su significado no está documentado. En la especificación, user_id aparece como 'The contact ID' en esquemas de pedidos y, según R1-11, es el ID de un usuario o contacto: no consta que identifique al propietario"
+  },
+  "MIFUTURO_LUCIDBOT_PANEL_URL": {
+   "servicio": "panel web de LucidBot (no es la API)",
+   "tipo": "configuracion",
+   "formato": "url_https",
+   "host": "panel.lucidbot.co",
+   "consulta_igual_a": {
+    "acc": "MIFUTURO_LUCIDBOT_ACCOUNT_ID"
+   },
+   "requerida_por": [],
+   "uso": "solo referencia humana; la API usa https://panel.lucidbot.co/api/ (host y basePath de la especificación)"
+  },
+  "MIFUTURO_LUCIDBOT_KEY": {
+   "servicio": "LucidBot (función sin comprobar)",
+   "tipo": "desconocida",
+   "formato": "token",
+   "requerida_por": [],
+   "uso": "procedencia (Henry, 2026-10-25): campo 'Key' al final de Ajustes del panel (/en/settings), debajo de User ID y Account ID; no viene de Integraciones ni de Whitelabel. Función no documentada: uso pendiente hasta comprobarla. No es MIFUTURO_LUCIDBOT_TOKEN ni se envía a ningún servicio"
+  },
+  "MIFUTURO_N8N_API_URL": {
+   "servicio": "API REST de n8n",
+   "tipo": "configuracion",
+   "formato": "url_https",
+   "host": "smfautomatic.com",
+   "requerida_por": [],
+   "uso": "ningún conector de BotOps la lee todavía"
+  },
+  "MIFUTURO_N8N_API_KEY": {
+   "servicio": "API REST de n8n",
+   "tipo": "secreto",
+   "formato": "token",
+   "requerida_por": [],
+   "uso": "ningún conector de BotOps la lee todavía"
+  },
+  "MIFUTURO_N8N_MCP_SERVER_URL": {
+   "servicio": "servidor MCP HTTP de la instancia de n8n (remoto)",
+   "tipo": "configuracion",
+   "formato": "url_https",
+   "host": "smfautomatic.com",
+   "ruta": "/mcp-server/http",
+   "requerida_por": [],
+   "uso": "ningún conector de BotOps la lee todavía; la ruta /mcp-server/http es la que dio Henry (sin fuente documental en el repositorio)"
+  },
+  "MIFUTURO_N8N_MCP_ACCESS_TOKEN": {
+   "servicio": "servidor MCP HTTP de la instancia de n8n (remoto)",
+   "tipo": "secreto",
+   "formato": "token",
+   "requerida_por": [],
+   "uso": "ningún conector de BotOps la lee todavía"
+  },
+  "MIFUTURO_MCP_MODE": {
+   "servicio": "paquete local n8n-mcp (stdio)",
+   "tipo": "sobrante",
+   "requerida_por": [],
+   "uso": "ajuste de un servidor LOCAL; no aplica al endpoint HTTP remoto y el envoltorio stdio de n8n-mcp ya lo fija"
+  },
+  "MIFUTURO_LOG_LEVEL": {
+   "servicio": "paquete local n8n-mcp (stdio)",
+   "tipo": "sobrante",
+   "requerida_por": [],
+   "uso": "ajuste de un servidor LOCAL; no es secreto y el envoltorio stdio de n8n-mcp ya lo fija"
+  },
+  "MIFUTURO_DISABLE_CONSOLE_OUTPUT": {
+   "servicio": "paquete local n8n-mcp (stdio)",
+   "tipo": "sobrante",
+   "requerida_por": [],
+   "uso": "ajuste de un servidor LOCAL; no es secreto y el envoltorio stdio de n8n-mcp ya lo fija"
+  }
+ }
+}

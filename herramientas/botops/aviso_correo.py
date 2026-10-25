@@ -3,7 +3,7 @@
 Autorización continua de Henry (2026-10-25): al cerrar cada ronda que él autorizó iniciar sale un aviso
 (avisar_cierre), solo con el interruptor activo y por estos mismos controles. No autoriza otros correos.
 
-Se integra con Supervisor.avisar() como `transporte(asunto, cuerpo, destinatario)`. Antes de conectar:
+Se integra con Supervisor.avisar() como TransporteAviso: `transporte(asunto, cuerpo, destinatario, huella)`. Antes de conectar:
   - politica.permitir(POLITICA_INTERNA, "aviso_cierre_ronda", mensaje=…) (H11, opción B): remitente
     y destinatario fijos, solo los campos del aviso, sin secretos ni datos que la redacción ocultaría,
     e intento dentro del límite;
@@ -59,7 +59,7 @@ from pathlib import Path
 from . import politica
 from .aislamiento import RAIZ
 from .secretos import leer_archivo_env, proveedor_por_defecto
-from .supervisor import EnvioNoRealizado, EnvioRequiereCorreccion, ErrorSupervisor, huella_cuerpo
+from .supervisor import EnvioNoRealizado, EnvioRequiereCorreccion, ErrorSupervisor, TransporteAviso, huella_cuerpo
 
 DIRECCIONES = ("BOTOPS_MAIL_FROM", "BOTOPS_MAIL_TO")
 SMTP = ("BOTOPS_MAIL_SMTP_HOST", "BOTOPS_MAIL_SMTP_PUERTO", "BOTOPS_MAIL_USUARIO", "BOTOPS_MAIL_CLAVE")
@@ -151,8 +151,8 @@ def contexto_tls() -> ssl.SSLContext:
     return contexto
 
 
-class TransporteSMTP:
-    """transporte(asunto, cuerpo, destinatario) para Supervisor.avisar(). smtp_ssl es inyectable
+class TransporteSMTP(TransporteAviso):
+    """TransporteAviso para Supervisor.avisar(): transporte(asunto, cuerpo, destinatario, huella). smtp_ssl es inyectable
     (en las pruebas, un servidor simulado); por defecto smtplib.SMTP_SSL, que cifra desde el primer
     byte y comprueba el certificado contra `host` (server_hostname)."""
 
@@ -240,13 +240,18 @@ class TransporteSMTP:
         msg.set_content(cuerpo)  # solo texto plano: sin HTML ni adjuntos
         return msg
 
-    def __call__(self, asunto: str, cuerpo: str, destinatario: str) -> str:
-        # El mensaje se construye ANTES de crear la marca del intento: si falla, nada salió y el
-        # intento no queda dudoso.
+    # Contrato TransporteAviso: el mensaje se construye y su contenido se coteja con la huella ANTES de
+    # crear la marca del intento; si algo falla ahí, nada salió y el intento no queda dudoso.
+    def construir(self, asunto: str, cuerpo: str, destinatario: str) -> EmailMessage:
         try:
-            msg = self.mensaje(asunto, cuerpo)
+            return self.mensaje(asunto, cuerpo)
         except Exception as e:  # noqa: BLE001 - configuración o datos del aviso inválidos
             raise EnvioRequiereCorreccion(f"no se pudo construir el mensaje ({type(e).__name__})") from None
+
+    def contenido(self, msg: EmailMessage) -> str:
+        return msg.get_content()
+
+    def entregar(self, msg: EmailMessage, asunto: str, cuerpo: str, destinatario: str) -> str:
         self._comprobar(asunto, cuerpo, destinatario)
         conexion = self.conectar()
         try:

@@ -10,9 +10,11 @@
   el estado real de los archivos y de Git.
 
 Todo el texto libre pasa por redactar(): sin secretos ni datos personales. Solo dos
-campos definidos se conservan sin redactar, y únicamente si tienen su formato exacto:
-`ronda` (R-AAAAMMDD-NN) y `huellas` (etiqueta de HUELLAS_ADMITIDAS -> SHA-256 en
-hexadecimal, 64 caracteres). Fuera de esos campos, un hexadecimal largo se sigue redactando.
+campos definidos se conservan sin redactar: `ronda` (R-AAAAMMDD-NN y existente en el registro
+del supervisor) y `huellas`. Las huellas NO se aceptan como valores: se indican solo las
+etiquetas de HUELLAS_ADMITIDAS y el traspaso las calcula desde su artefacto (P32). Una cadena
+con formato SHA-256 no prueba que sea una huella. Al leer, una huella que ya no coincide con su
+artefacto no se muestra. Fuera de esos campos, un hexadecimal largo se sigue redactando.
 """
 from __future__ import annotations
 
@@ -35,14 +37,12 @@ ESTADOS = ("pendiente", "en_curso", "bloqueada", "en_revision", "hecha", "descar
 _TAREA = re.compile(r"^T-\d{8}-\d{2}$")
 _RONDA = re.compile(r"R-\d{8}-\d{2}")  # con fullmatch: sin saltos de línea finales
 _SHA256 = re.compile(r"[0-9a-f]{64}")
-# Huellas de integridad o aprobación que se conservan tal cual. Lista cerrada: una etiqueta nueva es un
-# cambio de código revisado, no un campo libre donde guardar cualquier cadena.
+# Huellas que se calculan desde su artefacto (P32). Lista cerrada: añadir una es un cambio de código revisado.
 HUELLAS_ADMITIDAS = {
-    "aprobacion_aviso": "cuerpo del aviso aprobado por la persona",
-    "cuerpo_aviso": "cuerpo del aviso preparado o enviado",
-    "settings": ".claude/settings.json aplicado o propuesto",
-    "entrega": "huella de entrega de una tarea del supervisor",
+    "settings": "SHA-256 de .claude/settings.json",
+    "cuerpo_aviso": "huella del cuerpo del aviso de la ronda, del registro del supervisor",
 }
+_ESTADO_SUPERVISOR = Path("tareas") / "supervisor" / "estado.json"
 _ID_CLIENTE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 _JSON = re.compile(r"<!-- traspaso-json\n(.*?)\n-->", re.S)
 _RUTA = re.compile(r"`([\w.\-/]+\.\w+|[\w.\-]+/[\w.\-/]+)`")
@@ -100,34 +100,73 @@ def _limpiar(valor):
     return valor
 
 
-def _definidos(datos: dict) -> dict:
-    """`ronda` y `huellas`: se conservan sin redactar solo con su formato exacto; si no, error."""
+def _supervisor(raiz: Path) -> dict:
+    try:
+        return json.loads((Path(raiz) / _ESTADO_SUPERVISOR).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise ErrorTraspaso("no se pudo leer el registro del supervisor") from None
+
+
+def _ronda_valida(ronda, raiz: Path) -> str:
+    if not isinstance(ronda, str) or not _RONDA.fullmatch(ronda):
+        raise ErrorTraspaso("ronda inválida (formato R-AAAAMMDD-NN)")
+    if not any(r.get("id") == ronda for r in _supervisor(raiz).get("rondas", [])):
+        raise ErrorTraspaso(f"la ronda {ronda} no existe en el registro del supervisor")
+    return ronda
+
+
+def _calcular(etiqueta: str, raiz: Path, ronda: str | None) -> str:
+    """La huella se lee o se calcula del artefacto; nunca se toma de lo que diga el traspaso."""
+    if etiqueta == "settings":
+        try:
+            return hashlib.sha256((Path(raiz) / ".claude" / "settings.json").read_bytes()).hexdigest()
+        except OSError:
+            raise ErrorTraspaso("no existe .claude/settings.json para calcular su huella") from None
+    if etiqueta == "cuerpo_aviso":
+        if not ronda:
+            raise ErrorTraspaso("la huella cuerpo_aviso necesita el campo ronda")
+        valor = (_supervisor(raiz).get("avisos", {}).get(ronda) or {}).get("huella_cuerpo")
+        if not isinstance(valor, str) or not _SHA256.fullmatch(valor):
+            raise ErrorTraspaso(f"el supervisor no tiene la huella del cuerpo del aviso de {ronda}")
+        return valor
+    raise ErrorTraspaso(f"etiqueta de huella no admitida (válidas: {', '.join(HUELLAS_ADMITIDAS)})")
+
+
+def _definidos(datos: dict, raiz: Path) -> dict:
+    """`ronda` (comprobada en el supervisor) y `huellas` (lista de etiquetas, calculadas aquí)."""
     salida = {}
-    ronda = datos.get("ronda")
-    if ronda not in (None, ""):
-        if not isinstance(ronda, str) or not _RONDA.fullmatch(ronda):
-            raise ErrorTraspaso("ronda inválida (formato R-AAAAMMDD-NN)")
-        salida["ronda"] = ronda
+    if datos.get("ronda") not in (None, ""):
+        salida["ronda"] = _ronda_valida(datos["ronda"], raiz)
     huellas = datos.get("huellas")
-    if huellas not in (None, {}):
-        if not isinstance(huellas, dict):
-            raise ErrorTraspaso("huellas debe ser un objeto {etiqueta: sha256}")
-        for etiqueta, valor in huellas.items():
-            if etiqueta not in HUELLAS_ADMITIDAS:
-                raise ErrorTraspaso(f"etiqueta de huella no admitida (válidas: {', '.join(HUELLAS_ADMITIDAS)})")
-            if not isinstance(valor, str) or not _SHA256.fullmatch(valor):
-                # El valor no se repite en el error: podría ser un secreto puesto por equivocación.
-                raise ErrorTraspaso(f"huella {etiqueta}: debe ser un SHA-256 en hexadecimal (64 caracteres, minúsculas)")
-        salida["huellas"] = dict(huellas)
+    if huellas not in (None, [], {}):
+        if not isinstance(huellas, list) or not all(isinstance(e, str) for e in huellas):
+            # El contenido no se repite en el error: podría ser un secreto puesto por equivocación.
+            raise ErrorTraspaso("huellas es una lista de etiquetas "
+                                f"({', '.join(HUELLAS_ADMITIDAS)}); los valores se calculan desde los artefactos")
+        salida["huellas"] = {e: _calcular(e, raiz, salida.get("ronda")) for e in dict.fromkeys(huellas)}
     return salida
 
 
-def _definidos_o_nada(datos: dict) -> dict:
-    """Para lo leído de un archivo (pudo editarse a mano): lo inválido se descarta, no se muestra."""
+def _definidos_actuales(d: dict, raiz: Path) -> dict:
+    """Para lo leído de un archivo (pudo editarse a mano): la ronda solo si sigue siendo válida y cada
+    huella recalculada desde su artefacto. Lo que no se puede comprobar se descarta, no se muestra."""
+    salida, cambiadas = {}, []
     try:
-        return _definidos(datos)
+        salida["ronda"] = _ronda_valida(d.get("ronda"), raiz) if d.get("ronda") else None
     except ErrorTraspaso:
-        return {}
+        salida["ronda"] = None
+    guardadas = d.get("huellas") if isinstance(d.get("huellas"), dict) else {}
+    salida["huellas"] = {}
+    for etiqueta in guardadas:
+        try:
+            actual = _calcular(etiqueta, raiz, salida["ronda"])
+        except ErrorTraspaso:
+            cambiadas.append(etiqueta)
+            continue
+        (salida["huellas"].__setitem__(etiqueta, actual) if guardadas[etiqueta] == actual else cambiadas.append(etiqueta))
+    previas = d.get("huellas_cambiadas") if isinstance(d.get("huellas_cambiadas"), list) else []
+    salida["cambiadas"] = list(dict.fromkeys(e for e in cambiadas + previas if e in HUELLAS_ADMITIDAS))
+    return salida
 
 
 def validar(datos: dict, raiz: Path = RAIZ) -> dict:
@@ -146,7 +185,7 @@ def validar(datos: dict, raiz: Path = RAIZ) -> dict:
     for c in LISTAS:
         valor = datos.get(c) or []
         limpio[c] = _limpiar([str(v) for v in (valor if isinstance(valor, list) else [valor])])
-    limpio.update(_definidos(datos))
+    limpio.update(_definidos(datos, raiz))
     return limpio
 
 
@@ -169,6 +208,8 @@ def _render(d: dict) -> str:
     if d.get("huellas"):
         cuerpo += ["## Huellas (integridad y aprobación)"]
         cuerpo += [f"- {k} ({HUELLAS_ADMITIDAS[k]}): `{v}`" for k, v in d["huellas"].items()] + [""]
+    if d.get("huellas_cambiadas"):
+        cuerpo += ["**Huellas que ya no coinciden con el traspaso manual**: " + ", ".join(d["huellas_cambiadas"]), ""]
     if d["origen"] != "manual":
         cuerpo += ["> Guardado automático: hereda el último traspaso manual"
                    f" ({d.get('heredado_de') or 'ninguno'}) y actualiza el estado de Git.", ""]
@@ -251,7 +292,30 @@ def auto(raiz: Path = RAIZ, ahora: datetime | None = None, equipo: str | None = 
         # Se vuelve a redactar: el traspaso manual pudo editarse a mano después de guardarse.
         base = {c: (previo[0][c] if c in ("tarea_id", "cliente", "estado") else _limpiar(previo[0][c]))
                 for c in OBLIGATORIOS + LISTAS}
-        base.update(_definidos_o_nada(previo[0]))
+        # Ronda y huellas se vuelven a comprobar y calcular ahora, desde sus artefactos.
+        previa = previo[0]
+        if previa.get("ronda"):
+            try:
+                base["ronda"] = _ronda_valida(previa["ronda"], raiz)
+            except ErrorTraspaso:
+                pass
+        # Se hereda una huella solo si sigue coincidiendo con su artefacto; si no, se anota que cambió
+        # (sin valor), para no ocultar el cambio respecto del traspaso manual.
+        guardadas = previa.get("huellas") if isinstance(previa.get("huellas"), dict) else {}
+        vigentes, cambiadas = {}, []
+        for e in (x for x in guardadas if x in HUELLAS_ADMITIDAS):
+            try:
+                actual = _calcular(e, raiz, base.get("ronda"))
+            except ErrorTraspaso:
+                actual = None
+            if actual and guardadas[e] == actual:
+                vigentes[e] = actual
+            else:
+                cambiadas.append(e)
+        if vigentes:
+            base["huellas"] = vigentes
+        if cambiadas:
+            base["huellas_cambiadas"] = cambiadas
         heredado = previo[1].relative_to(raiz).as_posix()
     else:
         base = {"tarea_id": "T-00000000-00", "objetivo": "(sin traspaso manual previo: usa /traspaso)",
@@ -292,11 +356,14 @@ def informe_inicio(raiz: Path = RAIZ, equipo: str | None = None) -> str:
             f"Tarea {d['tarea_id']} · cliente {d['cliente']} · estado {d['estado']}",
             f"Objetivo: {d['objetivo']}",
         ]
-        definidos = _definidos_o_nada(d)
-        if definidos.get("ronda"):
+        definidos = _definidos_actuales(d, raiz)
+        if definidos["ronda"]:
             lineas.append(f"Ronda: {definidos['ronda']}")
-        for etiqueta, valor in definidos.get("huellas", {}).items():
-            lineas.append(f"Huella {etiqueta}: {valor}")
+        for etiqueta, valor in definidos["huellas"].items():
+            lineas.append(f"Huella {etiqueta}: {valor} (coincide con su artefacto)")
+        for etiqueta in definidos["cambiadas"]:
+            lineas.append(f"Huella {etiqueta}: ya no coincide con su artefacto o no se puede comprobar; "
+                          "no se muestra el valor guardado")
         lineas += [
             f"Pendiente: {'; '.join(d['pendiente']) or '—'}",
             f"Bloqueos: {'; '.join(d['bloqueos']) or '—'}",

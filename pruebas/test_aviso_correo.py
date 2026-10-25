@@ -123,9 +123,9 @@ class Correo(CorreoBase):
         rid = self.preparar()
         self.s.d["avisos"][rid] = self.enviando(rid)
         t = self.transporte()
-        t(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)
+        t(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO, ac.huella_cuerpo(self.s.resumen(rid)))
         with self.assertRaises(ac.AvisoYaIntentado):
-            t(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)
+            t(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO, ac.huella_cuerpo(self.s.resumen(rid)))
         self.assertFalse(issubclass(ac.AvisoYaIntentado, EnvioNoRealizado))
 
     def test_marca_previa_por_avisar_queda_en_verificar_sin_enviar(self):
@@ -192,7 +192,7 @@ class Correo(CorreoBase):
         t = self.transporte()
         with mock.patch.object(ac.TransporteSMTP, "mensaje", side_effect=ValueError("cabecera")):
             with self.assertRaises(EnvioRequiereCorreccion):
-                t(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)
+                t(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO, ac.huella_cuerpo(self.s.resumen(rid)))
         self.assertFalse((self.s.carpeta / "avisos" / f"{rid}-intento-1.marca").exists())
         self.assertEqual(ServidorSimulado.instancias, [])
 
@@ -202,8 +202,8 @@ class Correo(CorreoBase):
         self.s.d["avisos"][rid] = self.enviando(rid)
         t = transporte or self.transporte()
         with self.assertRaises(ac.AvisoNoPermitido) as e:
-            t(asunto or self.s.asunto_aviso(rid), cuerpo if cuerpo is not None else self.s.resumen(rid),
-              destinatario)
+            c = cuerpo if cuerpo is not None else self.s.resumen(rid)
+            t(asunto or self.s.asunto_aviso(rid), c, destinatario, ac.huella_cuerpo(c))
         self.assertEqual(ServidorSimulado.instancias, [])  # no llegó a conectar
         return str(e.exception)
 
@@ -226,14 +226,14 @@ class Correo(CorreoBase):
         self.s.d["avisos"][rid] = self.enviando(rid)
         with mock.patch.object(self.s, "resumen", lambda r=None: f"resumen con {CLAVE}"):
             with self.assertRaises(ac.AvisoNoPermitido) as e:
-                self.transporte()(self.s.asunto_aviso(rid), f"resumen con {CLAVE}", DESTINO)
+                self.transporte()(self.s.asunto_aviso(rid), f"resumen con {CLAVE}", DESTINO, ac.huella_cuerpo(f"resumen con {CLAVE}"))
         self.assertIn("dato de acceso", str(e.exception))
         self.assertNotIn(CLAVE, str(e.exception))
 
     def test_aviso_no_preparado(self):
         rid = self.preparar()
         with self.assertRaises(ac.AvisoNoPermitido):
-            self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)  # estado «pendiente»
+            self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO, ac.huella_cuerpo(self.s.resumen(rid)))  # estado «pendiente»
 
     # ── fallos del servidor ───────────────────────────────────────────────
     def test_autenticacion_fallida_no_salio(self):
@@ -287,7 +287,7 @@ class Correo(CorreoBase):
         self.s.d["avisos"][rid] = self.enviando(rid)
         with mock.patch.object(politica, "permitir", return_value=politica.Decision(False, "prueba")) as p:
             with self.assertRaises(ac.AvisoNoPermitido) as e:
-                self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO)
+                self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO, ac.huella_cuerpo(self.s.resumen(rid)))
         self.assertIn("política del aviso de ronda", str(e.exception))
         self.assertEqual(p.call_args.args[1], "aviso_cierre_ronda")
         self.assertEqual(set(p.call_args.kwargs["mensaje"]), politica.AVISO_CAMPOS | politica.AVISO_OPCIONALES)

@@ -1,117 +1,130 @@
-# Traspaso automático · T-20261025-05 · comun
+# Traspaso automático · T-20261025-09 · comun
 
-**Fecha**: 2026-10-25T12:04:45-05:00 · **Equipo**: coorsistemas · **Origen**: auto:pre_compact · **Estado**: hecha
+**Fecha**: 2026-10-25T14:13:11-05:00 · **Equipo**: coorsistemas · **Origen**: auto:session_end · **Estado**: bloqueada
 
-**Objetivo**: Ronda R-[TEL…01]: FP-1, P29, correo con configuracion confirmada, MCP sin afirmaciones absolutas, settings.json propuesto
+**Objetivo**: Verificar H8/H5-A aplicados y la carga en sesion; comprobacion de conexion y envio unico del aviso de R-[TEL…01]
 
-> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-10-25T110310-coorsistemas-T-20261025-05.md) y actualiza el estado de Git.
+> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-10-25T125914-coorsistemas-T-20261025-09.md) y actualiza el estado de Git.
 
 ## Terminado
-- FP-1 corregido en el hook con pruebas de regresion (T-01, 2 evaluaciones)
-- Conciliacion manual de avisos y reenvio solo con decision explicita (T-02, T-06)
-- Correo: errores que exigen correccion sin reintento; TLS implicito verificado; comprobacion de conexion y prueba unica preparadas (T-03, 2 evaluaciones)
-- Nombre visible autorizado en la politica, intento unico, historial en reanudar (T-08)
-- Propuesta n8n-mcp 2.99.0 sin afirmaciones absolutas (T-04)
-- Documentacion (T-05)
-- Commit local [TEL…72], sin push
+- settings.json identico a docs/propuestas/[SECRETO].json (sha256 igual, cmp)
+- JSON valido, validar_config valida, comprobar_h8_h5a: completo y 4 OK
+- Carga en sesion nueva: herramientas negadas de Gmail/Drive/Sheets ausentes de las disponibles; superpowers no cargado
+- comprobar(): faltan [], direcciones y nombre autorizados, interruptor activo
+- probar_conexion() real: conexion_tls True, autenticacion True, sin envio
+- docs/estado.md y tareas/registro.md actualizados
 
 ## Propuesto
-- settings.json completo para H8/H5-A en docs/propuestas/[SECRETO].json
-- Aviso de prueba de R-[TEL…01] con huella de cuerpo [SECRETO]
+- Envio unico del aviso de R-[TEL…01]; huella actual del cuerpo empieza por 31e5493e702aa1fe; politica: permitido en nivel 2
 
 ## Pendiente
-- Henry: aplicar settings.json; despues Claude ejecuta la comprobacion simulada y la de carga en sesion nueva
-- Henry: anadir variables BOTOPS_MAIL_SMTP_HOST, _PUERTO, _USUARIO, _CLAVE, _NOMBRE y BOTOPS_MAIL_ENVIO=activo al autorizar
-- Henry: autorizar probar_conexion y el envio unico con la huella aprobada
-- Henry: valorar el cambio a Edit tras el bloqueo del hook y P30
-- H5-B, aprobacion n8n-mcp 2.99.0 y Node [TEL…21], H9
+- Henry: confirmar que la huella aprobada es la actual (o volver a aprobar el cuerpo)
+- Claude: tras la confirmacion, enviar_prueba_unica y despues registrar H8 en el supervisor
+- Henry: comprobar /permissions en la sesion (el agente no puede ejecutarlo)
 
 ## Decisiones
-- T-07 cancelada y sustituida por T-08
-- Un solo interruptor BOTOPS_MAIL_ENVIO autoriza conectar y enviar; el envio exige ademas la huella aprobada
+- No enviar: la huella aprobada quedo redactada en el traspaso anterior y no se pudo cotejar
+- No registrar H8 en el supervisor antes del envio, porque cambia el cuerpo y su huella
 
 ## Evidencias
-- `tareas/supervisor/rondas/R-[TEL…01].md`
-- `docs/propuestas/incidencia-hook-r07.md`
-- `docs/propuestas/aviso-correo.md`
 - `docs/propuestas/[SECRETO].json`
+- `herramientas/hooks/comprobar_h8_h5a.py`
+- `herramientas/botops/aviso_correo.py`
+- `docs/estado.md`
 
 ## Pruebas
-- python -m unittest discover -s pruebas: 318 OK
-- python herramientas/validar_config.py: Configuracion valida
+- python -m unittest discover -s pruebas: 318 OK (skipped=1)
+- python herramientas/validar_config.py: Configuracion valida (4 avisos de terceros)
+- python herramientas/hooks/comprobar_h8_h5a.py: completo x3, OK x4
 
 ## Bloqueos
-- Nada se conecta ni envia sin las variables y la autorizacion de Henry
-- settings.json sin aplicar
+- Envio unico detenido hasta que Henry confirme la huella del cuerpo
 
 ## Siguiente acción
-Esperar a Henry: confirmacion de settings.json aplicado, variables de correo y autorizacion de la conexion y del envio con la huella
+Henry confirma la huella del cuerpo; despues enviar_prueba_unica con esa huella
 
 ## Estado de Git (local)
-- Rama: main · HEAD: 5887972
-- Sincronización: sin remoto configurado: nada está sincronizado con GitHub; 1 archivo(s) con cambios sin commit
-- Cambios sin commit: `tareas/traspasos/2026-10-25T110310-coorsistemas-T-20261025-05.md`
+- Rama: main · HEAD: de7ba9d
+- Sincronización: sin remoto configurado: nada está sincronizado con GitHub; 22 archivo(s) con cambios sin commit
+- Cambios sin commit: `claude/skills/traspaso/SKILL.md`, `clientes/mi-futuro/propuestas/2026-10-25-credenciales-y-plan-lectura.md`, `docs/decisiones/0015-supervisor-de-ejecucion.md`, `docs/estado.md`, `docs/propuestas/aviso-correo.md`, `herramientas/botops/aviso_correo.py`, `herramientas/botops/cli.py`, `herramientas/botops/secretos.py`, `herramientas/botops/supervisor.py`, `herramientas/botops/traspaso.py`, `herramientas/hooks/proteger.py`, `pruebas/test_aviso_continuo.py`, `pruebas/test_aviso_correo.py`, `pruebas/test_comprobar_h8_h5a.py`, `pruebas/test_conciliacion_aviso.py`, `pruebas/test_credenciales_cliente.py`, `pruebas/test_proteger_p32.py`, `pruebas/test_supervisor.py`, `pruebas/test_transporte_contrato.py`, `pruebas/test_traspaso.py`
 - Guardar este archivo **no** significa que esté en GitHub.
 
 <!-- traspaso-json
 {
- "tarea_id": "T-20261025-05",
- "objetivo": "Ronda R-[TEL…01]: FP-1, P29, correo con configuracion confirmada, MCP sin afirmaciones absolutas, settings.json propuesto",
+ "tarea_id": "T-20261025-09",
+ "objetivo": "Verificar H8/H5-A aplicados y la carga en sesion; comprobacion de conexion y envio unico del aviso de R-[TEL…01]",
  "cliente": "comun",
- "estado": "hecha",
- "siguiente_accion": "Esperar a Henry: confirmacion de settings.json aplicado, variables de correo y autorizacion de la conexion y del envio con la huella",
+ "estado": "bloqueada",
+ "siguiente_accion": "Henry confirma la huella del cuerpo; despues enviar_prueba_unica con esa huella",
  "terminado": [
-  "FP-1 corregido en el hook con pruebas de regresion (T-01, 2 evaluaciones)",
-  "Conciliacion manual de avisos y reenvio solo con decision explicita (T-02, T-06)",
-  "Correo: errores que exigen correccion sin reintento; TLS implicito verificado; comprobacion de conexion y prueba unica preparadas (T-03, 2 evaluaciones)",
-  "Nombre visible autorizado en la politica, intento unico, historial en reanudar (T-08)",
-  "Propuesta n8n-mcp 2.99.0 sin afirmaciones absolutas (T-04)",
-  "Documentacion (T-05)",
-  "Commit local [TEL…72], sin push"
+  "settings.json identico a docs/propuestas/[SECRETO].json (sha256 igual, cmp)",
+  "JSON valido, validar_config valida, comprobar_h8_h5a: completo y 4 OK",
+  "Carga en sesion nueva: herramientas negadas de Gmail/Drive/Sheets ausentes de las disponibles; superpowers no cargado",
+  "comprobar(): faltan [], direcciones y nombre autorizados, interruptor activo",
+  "probar_conexion() real: conexion_tls True, autenticacion True, sin envio",
+  "docs/estado.md y tareas/registro.md actualizados"
  ],
  "propuesto": [
-  "settings.json completo para H8/H5-A en docs/propuestas/[SECRETO].json",
-  "Aviso de prueba de R-[TEL…01] con huella de cuerpo [SECRETO]"
+  "Envio unico del aviso de R-[TEL…01]; huella actual del cuerpo empieza por 31e5493e702aa1fe; politica: permitido en nivel 2"
  ],
  "pendiente": [
-  "Henry: aplicar settings.json; despues Claude ejecuta la comprobacion simulada y la de carga en sesion nueva",
-  "Henry: anadir variables BOTOPS_MAIL_SMTP_HOST, _PUERTO, _USUARIO, _CLAVE, _NOMBRE y BOTOPS_MAIL_ENVIO=activo al autorizar",
-  "Henry: autorizar probar_conexion y el envio unico con la huella aprobada",
-  "Henry: valorar el cambio a Edit tras el bloqueo del hook y P30",
-  "H5-B, aprobacion n8n-mcp 2.99.0 y Node [TEL…21], H9"
+  "Henry: confirmar que la huella aprobada es la actual (o volver a aprobar el cuerpo)",
+  "Claude: tras la confirmacion, enviar_prueba_unica y despues registrar H8 en el supervisor",
+  "Henry: comprobar /permissions en la sesion (el agente no puede ejecutarlo)"
  ],
  "decisiones": [
-  "T-07 cancelada y sustituida por T-08",
-  "Un solo interruptor BOTOPS_MAIL_ENVIO autoriza conectar y enviar; el envio exige ademas la huella aprobada"
+  "No enviar: la huella aprobada quedo redactada en el traspaso anterior y no se pudo cotejar",
+  "No registrar H8 en el supervisor antes del envio, porque cambia el cuerpo y su huella"
  ],
  "evidencias": [
-  "`tareas/supervisor/rondas/R-[TEL…01].md`",
-  "`docs/propuestas/incidencia-hook-r07.md`",
-  "`docs/propuestas/aviso-correo.md`",
-  "`docs/propuestas/[SECRETO].json`"
+  "`docs/propuestas/[SECRETO].json`",
+  "`herramientas/hooks/comprobar_h8_h5a.py`",
+  "`herramientas/botops/aviso_correo.py`",
+  "`docs/estado.md`"
  ],
  "pruebas": [
-  "python -m unittest discover -s pruebas: 318 OK",
-  "python herramientas/validar_config.py: Configuracion valida"
+  "python -m unittest discover -s pruebas: 318 OK (skipped=1)",
+  "python herramientas/validar_config.py: Configuracion valida (4 avisos de terceros)",
+  "python herramientas/hooks/comprobar_h8_h5a.py: completo x3, OK x4"
  ],
  "bloqueos": [
-  "Nada se conecta ni envia sin las variables y la autorizacion de Henry",
-  "settings.json sin aplicar"
+  "Envio unico detenido hasta que Henry confirme la huella del cuerpo"
  ],
- "fecha": "2026-10-25T12:04:45-05:00",
+ "fecha": "2026-10-25T14:13:11-05:00",
  "equipo": "coorsistemas",
- "origen": "auto:pre_compact",
+ "origen": "auto:session_end",
  "git": {
   "rama": "main",
-  "head": "5887972",
+  "head": "de7ba9d",
   "upstream": null,
   "cambios": [
-   "tareas/traspasos/2026-10-25T110310-coorsistemas-T-20261025-05.md"
+   "claude/skills/traspaso/SKILL.md",
+   "clientes/mi-futuro/propuestas/2026-10-25-credenciales-y-plan-lectura.md",
+   "docs/decisiones/0015-supervisor-de-ejecucion.md",
+   "docs/estado.md",
+   "docs/propuestas/aviso-correo.md",
+   "herramientas/botops/aviso_correo.py",
+   "herramientas/botops/cli.py",
+   "herramientas/botops/secretos.py",
+   "herramientas/botops/supervisor.py",
+   "herramientas/botops/traspaso.py",
+   "herramientas/hooks/proteger.py",
+   "pruebas/test_aviso_continuo.py",
+   "pruebas/test_aviso_correo.py",
+   "pruebas/test_comprobar_h8_h5a.py",
+   "pruebas/test_conciliacion_aviso.py",
+   "pruebas/test_credenciales_cliente.py",
+   "pruebas/test_proteger_p32.py",
+   "pruebas/test_supervisor.py",
+   "pruebas/test_transporte_contrato.py",
+   "pruebas/test_traspaso.py",
+   "tareas/registro.md",
+   "tareas/supervisor/estado.json"
   ],
-  "sincronizacion": "sin remoto configurado: nada está sincronizado con GitHub; 1 archivo(s) con cambios sin commit",
+  "sincronizacion": "sin remoto configurado: nada está sincronizado con GitHub; 22 archivo(s) con cambios sin commit",
   "sincronizado": false
  },
- "heredado_de": "tareas/traspasos/2026-10-25T110310-coorsistemas-T-20261025-05.md",
- "huella": "d0508867adce6142"
+ "heredado_de": "tareas/traspasos/2026-10-25T125914-coorsistemas-T-20261025-09.md",
+ "huella": "aa5a4affa407a32c"
 }
 -->
