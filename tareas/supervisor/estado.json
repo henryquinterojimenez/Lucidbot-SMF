@@ -8338,12 +8338,15 @@
     "revisión entregada: huella 9de27a72f91a401f",
     "correccion 2: rutas UNC, extendidas y relativas a unidad rechazadas, comparacion por identidad de carpeta, archivos como cadena rechazado, decisiones validadas antes de crearse y con cliente en el resumen, prefijos con fullmatch, hosts declarados normalizados, URL con controles o barra invertida rechazada, temporales sin nombres de dispositivo; suite completa OK",
     "pruebas ejecutadas al entregar: Ran 393 tests in 37.531s · OK (skipped=1)",
-    "revisión entregada: huella dbbcebee3d963068"
+    "revisión entregada: huella dbbcebee3d963068",
+    "correccion 3 (H15 opcion A): lista de permitidos ambito_tarea sobre la ruta efectiva (realpath: enlaces, junctions, nombres cortos), solo rutas relativas normalizadas (rechaza NT, dispositivo, extendidas, UNC, absolutas, unidad, flujos alternos), lectura y escritura distintas con recursos comunes permitidos, enlaces duros rechazados, carpeta de cliente que es enlace rechazada; ruta_cliente con las mismas reglas; crear acepta lecturas y guarda rutas normalizadas; _solapan sin mayusculas; docs/aislamiento-clientes.md 3.1 y limites",
+    "pruebas ejecutadas al entregar: Ran 401 tests in 44.495s · OK (skipped=1)",
+    "revisión entregada: huella 65fb6038ff477d6c"
    ],
    "estimacion_min": 30,
-   "estado": "bloqueada_humano",
-   "intentos": 3,
-   "evaluaciones_fallidas": 3,
+   "estado": "bloqueada_tecnica",
+   "intentos": 4,
+   "evaluaciones_fallidas": 4,
    "fallos": [
     {
      "firma": "4a6b63e1ee60",
@@ -8361,6 +8364,12 @@
      "firma": "389e92b227c5",
      "evidencias": "b77bb871d63a",
      "hallazgo": "Correccion 2 evaluada: todos los puntos anteriores corregidos y sin regresiones (393 pruebas OK). ALTA: Supervisor._cliente_de_ruta acepta rutas con el prefijo de espacio de nombres NT de Windows (barra, dos interrogaciones, barra) hacia la carpeta de otro cliente; crear las admite y la ruta abre el archivo sintetico de beta. Bajas: enlaces duros creados de antemano; la documentacion promete cubrir rutas extendidas y enlaces en general; ruta_temporal admite CONIN, CONOUT, CLOCK y nul con espacio, y rechaza nombres que empiezan por punto; hosts ajenos escritos con barra invertida, comodin o consulta; politica.json como lista sin envolver; file URI y variables de entorno engañan al registro sin abrir nada. Evidencia: casos sinteticos alfa/beta del evaluador. Sin correcciones restantes.",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "8f63c81ef918",
+     "evidencias": "d846698d3a8f",
+     "hallazgo": "Correccion 3 (H15): NO APROBADO. Alta H-1: crear acepta declarar una carpeta (clientes/alfa/carp/ o docs/sub/) que contiene una junction o enlace duro hacia otro cliente; _huella y _conjunto_probado recorren con rglob y leen archivos del otro cliente; _solapan no detecta el conflicto. Bajas: H-2 declarar la carpeta padre esquiva los archivos solo personas; H-3 CONIN$/CONOUT$ no estan entre los nombres de dispositivo; H-4 la documentacion atribuye a cargar_politica y al catalogo controles que no aplican; H-5 comun es tambien un id valido. Resisten: todas las formas de ruta de Windows probadas (NT, dispositivo, extendidas, UNC, 8.3, flujos alternos, Unicode) y los enlaces escritos en la propia ruta. Suite 401 OK.",
      "evaluador": "evaluador-independiente"
     }
    ],
@@ -8434,13 +8443,43 @@
      "de": "bloqueada_tecnica",
      "a": "bloqueada_humano",
      "nota": "espera H15"
+    },
+    {
+     "fecha": "2026-10-26T09:06:34-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-10-26T09:06:34-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-26T09:06:54-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 4"
+    },
+    {
+     "fecha": "2026-10-26T09:17:55-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T09:28:00-05:00",
+     "de": "en_evaluacion",
+     "a": "bloqueada_tecnica",
+     "nota": "límite de correcciones"
     }
    ],
-   "ronda": "R-20261026-01",
+   "ronda": "R-20261026-04",
    "entrega": {
-    "fecha": "2026-10-26T00:26:33-05:00",
-    "pruebas": "Ran 393 tests in 37.531s · OK (skipped=1)",
-    "huella": "dbbcebee3d963068"
+    "fecha": "2026-10-26T09:17:09-05:00",
+    "pruebas": "Ran 401 tests in 44.495s · OK (skipped=1)",
+    "huella": "65fb6038ff477d6c"
    },
    "evaluaciones": [
     {
@@ -8463,6 +8502,13 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "Correccion 2 evaluada: todos los puntos anteriores corregidos y sin regresiones (393 pruebas OK). ALTA: Supervisor._cliente_de_ruta acepta rutas con el prefijo de espacio de nombres NT de Windows (barra, dos interrogaciones, barra) hacia la carpeta de otro cliente; crear las admite y la ruta abre el archivo sintetico de beta. Bajas: enlaces duros creados de antemano; la documentacion promete cubrir rutas extendidas y enlaces en general; ruta_temporal admite CONIN, CONOUT, CLOCK y nul con espacio, y rechaza nombres que empiezan por punto; hosts ajenos escritos con barra invertida, comodin o consulta; politica.json como lista sin envolver; file URI y variables de entorno engañan al registro sin abrir nada. Evidencia: casos sinteticos alfa/beta del evaluador. Sin correcciones restantes."
+    },
+    {
+     "fecha": "2026-10-26T09:28:00-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Correccion 3 (H15): NO APROBADO. Alta H-1: crear acepta declarar una carpeta (clientes/alfa/carp/ o docs/sub/) que contiene una junction o enlace duro hacia otro cliente; _huella y _conjunto_probado recorren con rglob y leen archivos del otro cliente; _solapan no detecta el conflicto. Bajas: H-2 declarar la carpeta padre esquiva los archivos solo personas; H-3 CONIN$/CONOUT$ no estan entre los nombres de dispositivo; H-4 la documentacion atribuye a cargar_politica y al catalogo controles que no aplican; H-5 comun es tambien un id valido. Resisten: todas las formas de ruta de Windows probadas (NT, dispositivo, extendidas, UNC, 8.3, flujos alternos, Unicode) y los enlaces escritos en la propia ruta. Suite 401 OK."
     }
    ]
   },
@@ -10336,6 +10382,66 @@
      "hallazgo": "Aprobada: texto coherente con la tabla, P42 y la sintesis. Bajas: parrafo de la prueba del 25 pegado a la seccion nueva; condicion previa obsoleta en el orden sugerido; las filas no indican lote; filas de lotes 20-22 sin declarar en archivos de sus tareas"
     }
    ]
+  },
+  "T-20261026-17": {
+   "id": "T-20261026-17",
+   "cliente": "comun",
+   "objetivo": "Rutas ficticias de pruebas/test_supervisor.py dentro de la lista de permitidos de H15",
+   "criterio": "las tres rutas ficticias (salida/N.md por defecto, salida/1.md y a.md) pasan a docs/...; ningun otro cambio en el archivo; suite completa en verde junto con T-20261025-36",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "auxiliar de T-20261025-36 (H15 opcion A): no cambia lo que prueban los casos; si T-36 falla, se revierte y se cancela",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "pruebas/test_supervisor.py"
+   ],
+   "lecturas": [],
+   "evidencias": [
+    "pruebas/test_supervisor.py: tres rutas ficticias movidas a docs/ (salida/N.md por defecto, salida/1.md y a.md); sin otro cambio",
+    "pruebas ejecutadas al entregar: Ran 401 tests in 54.368s · OK (skipped=1)",
+    "revisión entregada: huella 5fe909c33e7c94d8"
+   ],
+   "estimacion_min": 5,
+   "estado": "cancelada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-26T09:13:22-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-26T09:13:23-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-26T09:18:52-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T09:28:01-05:00",
+     "de": "en_evaluacion",
+     "a": "cancelada",
+     "nota": "auxiliar de T-36: el evaluador aprobo su cambio, pero T-36 no se aprobo; segun su alcance se revierte y se aparta con el codigo de T-36"
+    }
+   ],
+   "ronda": "R-20261026-04",
+   "entrega": {
+    "fecha": "2026-10-26T09:17:56-05:00",
+    "pruebas": "Ran 401 tests in 54.368s · OK (skipped=1)",
+    "huella": "5fe909c33e7c94d8"
+   }
   }
  },
  "decisiones": {
@@ -10620,9 +10726,9 @@
    "tareas": [
     "T-20261025-36"
    ],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null,
+   "estado": "respondida",
+   "respuesta": "opcion A",
+   "fecha_respuesta": "2026-10-26T09:06:34-05:00",
    "historial": [
     {
      "fecha": "2026-10-26T00:43:52-05:00",
@@ -11019,6 +11125,20 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261026-04",
+   "inicio": "2026-10-26T09:06:32-05:00",
+   "fin": "2026-10-26T09:28:53-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [],
+   "autorizacion": "Henry 2026-10-26: H15 opcion A, una unica correccion adicional de T-36 con lista de permitidos; descargas de YouTube suspendidas; commit del traspaso",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -11300,6 +11420,29 @@
     },
     {
      "fecha": "2026-10-26T01:36:31-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261026-04": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179302493308.17260.2671574477784639316@ticds.com>",
+   "huella_cuerpo": "aef6d380a314cbc1269946726043d78c3d9f74dadcb8367dd3d4d2e7ff7fbc7c",
+   "historial": [
+    {
+     "fecha": "2026-10-26T09:28:53-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T09:29:13-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
