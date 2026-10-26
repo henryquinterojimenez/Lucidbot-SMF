@@ -7956,11 +7956,13 @@
     "conocimiento/lucidbot/videos/fichas/2026-10-25-xzBXKSGKGK4.md",
     "conocimiento/lucidbot/videos/fichas/2026-10-25-stHD9yO6cgA.md",
     "conocimiento/lucidbot/videos/fichas/2026-10-25-uU8OKmZTniY.md",
-    "revisión entregada: huella adca8f352330cdec"
+    "revisión entregada: huella adca8f352330cdec",
+    "correcciones de la evaluacion aplicadas en R-20261025-05 (nombres retirados, citas en parafrasis); comprobacion de nombres de personas sin coincidencias salvo el ponente publico",
+    "revisión entregada: huella 62a396a8e099a0b4"
    ],
    "estimacion_min": 40,
-   "estado": "bloqueada_tecnica",
-   "intentos": 1,
+   "estado": "completada",
+   "intentos": 2,
    "evaluaciones_fallidas": 1,
    "fallos": [
     {
@@ -7970,8 +7972,8 @@
      "evaluador": "evaluador-independiente"
     }
    ],
-   "resultado": "",
-   "motivo_bloqueo": "correcciones de la evaluacion ya aplicadas (nombres de asistentes y de un companero retirados, citas en parafrasis); no cabe reentregar y reevaluar en el presupuesto de R-20261025-05; siguiente ronda de videos: reentregar y evaluar",
+   "resultado": "aprobada en la primera correccion; medios restantes (tres reglas de prompt reconstruidas entre comillas) y bajos corregidos despues en la documentacion",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -8004,12 +8006,36 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "correcciones de la evaluacion ya aplicadas (nombres de asistentes y de un companero retirados, citas en parafrasis); no cabe reentregar y reevaluar en el presupuesto de R-20261025-05; siguiente ronda de videos: reentregar y evaluar"
+    },
+    {
+     "fecha": "2026-10-25T17:39:58-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-25T17:39:58-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-25T17:39:59-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:44:09-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261025-05",
+   "ronda": "R-20261025-06",
    "entrega": {
-    "fecha": "2026-10-25T17:22:41-05:00",
-    "huella": "adca8f352330cdec"
+    "fecha": "2026-10-25T17:39:59-05:00",
+    "huella": "62a396a8e099a0b4"
    },
    "evaluaciones": [
     {
@@ -8018,6 +8044,13 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "ALTA: uU8OKmZTniY reproduce nombres de dos asistentes del directo. MEDIA: citas entre comillas no literales (prompt reconstruido de pantalla en stHD y uU8; parafrasis en 2GX, xzB). BAJA: nombre de un companero en xzB; cobertura 65:xx en 2GX"
+    },
+    {
+     "fecha": "2026-10-25T17:44:09-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada en la primera correccion; medios restantes (tres reglas de prompt reconstruidas entre comillas) y bajos corregidos despues en la documentacion"
     }
    ]
   },
@@ -8125,6 +8158,675 @@
      "aprobado": true,
      "independiente": true,
      "hallazgo": "aprobada en la primera correccion; baja: Eyov0r-NJdY menciona un correo y un numero que el subtitulo no contiene"
+    }
+   ]
+  },
+  "T-20261025-34": {
+   "id": "T-20261025-34",
+   "cliente": "comun",
+   "objetivo": "Lote 5 de videos de LucidBot: W8RWI1ZtMQY, POJzC0SVTlg, 6Y8_3ATBuMs, --iRjPdPFeg y kS1p4cRcZgc; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-W8RWI1ZtMQY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-POJzC0SVTlg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-6Y8_3ATBuMs.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25---iRjPdPFeg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-kS1p4cRcZgc.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-W8RWI1ZtMQY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-POJzC0SVTlg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-6Y8_3ATBuMs.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25---iRjPdPFeg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-kS1p4cRcZgc.md",
+    "revisión entregada: huella f33b542eb8f6c9b8"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; 3 bajas de redaccion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:40:33-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:40:33-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:42:49-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:49:42-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:42:49-05:00",
+    "huella": "f33b542eb8f6c9b8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:49:42-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; 3 bajas de redaccion"
+    }
+   ]
+  },
+  "T-20261025-35": {
+   "id": "T-20261025-35",
+   "cliente": "comun",
+   "objetivo": "Lote 6 de videos de LucidBot: HApBrW04HbU, zOEZBa9J3_s, tBZ6GZ0-i7A, Vig-FN7SDVc y lo5k8i0eDuw; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-HApBrW04HbU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-zOEZBa9J3_s.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-tBZ6GZ0-i7A.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Vig-FN7SDVc.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-lo5k8i0eDuw.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-HApBrW04HbU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-zOEZBa9J3_s.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-tBZ6GZ0-i7A.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Vig-FN7SDVc.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-lo5k8i0eDuw.md",
+    "revisión entregada: huella 51ee18a36d008305"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; 3 bajas de redaccion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:43:08-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:43:08-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:46:08-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:49:42-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:46:08-05:00",
+    "huella": "51ee18a36d008305"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:49:42-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; 3 bajas de redaccion"
+    }
+   ]
+  },
+  "T-20261025-36": {
+   "id": "T-20261025-36",
+   "cliente": "comun",
+   "objetivo": "Separacion entre clientes: prefijos unicos, temporales y destinos por cliente, coherencia cliente-archivos en el registro de tareas, pruebas sinteticas y limites documentados",
+   "criterio": "una tarea de un cliente no puede tomar credenciales, archivos, temporales, informes ni destinos de otro, con pruebas sinteticas; limites del mismo usuario de Windows documentados; sin aislamiento absoluto declarado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "herramientas/botops/aislamiento.py",
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_separacion_clientes.py",
+    "docs/aislamiento-clientes.md"
+   ],
+   "evidencias": [
+    "herramientas/botops/aislamiento.py",
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_separacion_clientes.py",
+    "docs/aislamiento-clientes.md",
+    "pruebas ejecutadas al entregar: Ran 389 tests in 15.793s · OK (skipped=1)",
+    "revisión entregada: huella 8fb620ee5c65a3a5"
+   ],
+   "estimacion_min": 30,
+   "estado": "lista",
+   "intentos": 1,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "4a6b63e1ee60",
+     "evidencias": "b1c0ea352082",
+     "hallazgo": "Componente: Supervisor.crear y modulo aislamiento (ruta_temporal, prefijos, destino_permitido). Fallo: (1) la comprobacion de archivos de otro cliente en crear se podia eludir con rutas sin normalizar (Clientes con mayuscula, rutas absolutas, segmentos punto-punto, espacios); (2) las decisiones H no estaban ligadas a un cliente; (3) la comparacion de prefijos distinguia mayusculas y no validaba su formato; (4) los temporales podian salir de su subcarpeta dentro de la carpeta excluida de Git del cliente; (5) destino_permitido aceptaba http y puertos explicitos y no envolvia errores de JSON. Evidencia: casos sinteticos del evaluador con los clientes ficticios alfa y beta. Correccion: pendiente, correccion 1. Redaccion sin la ruta literal de la carpeta excluida autorizada por Henry (P40) tras un falso positivo del hook.",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:45:52-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:46:09-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:49:25-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:04:39-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:49:09-05:00",
+    "pruebas": "Ran 389 tests in 15.793s · OK (skipped=1)",
+    "huella": "8fb620ee5c65a3a5"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T00:04:39-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Componente: Supervisor.crear y modulo aislamiento (ruta_temporal, prefijos, destino_permitido). Fallo: (1) la comprobacion de archivos de otro cliente en crear se podia eludir con rutas sin normalizar (Clientes con mayuscula, rutas absolutas, segmentos punto-punto, espacios); (2) las decisiones H no estaban ligadas a un cliente; (3) la comparacion de prefijos distinguia mayusculas y no validaba su formato; (4) los temporales podian salir de su subcarpeta dentro de la carpeta excluida de Git del cliente; (5) destino_permitido aceptaba http y puertos explicitos y no envolvia errores de JSON. Evidencia: casos sinteticos del evaluador con los clientes ficticios alfa y beta. Correccion: pendiente, correccion 1. Redaccion sin la ruta literal de la carpeta excluida autorizada por Henry (P40) tras un falso positivo del hook."
+    }
+   ]
+  },
+  "T-20261025-37": {
+   "id": "T-20261025-37",
+   "cliente": "comun",
+   "objetivo": "Lote 7 de videos de LucidBot: 1JHUf-EPP2c, kx9gLnAr4Ww, HOFSAhtW7g8, zBs-KIrZQTE e I-J38OAna8I; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-1JHUf-EPP2c.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-kx9gLnAr4Ww.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-HOFSAhtW7g8.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-zBs-KIrZQTE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-I-J38OAna8I.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-1JHUf-EPP2c.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-kx9gLnAr4Ww.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-HOFSAhtW7g8.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-zBs-KIrZQTE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-I-J38OAna8I.md",
+    "revisión entregada: huella ea649d0f4f381bd5"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; 3 bajas de redaccion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:46:09-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:46:09-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:48:06-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:53:06-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:48:06-05:00",
+    "huella": "ea649d0f4f381bd5"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:53:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; 3 bajas de redaccion"
+    }
+   ]
+  },
+  "T-20261025-38": {
+   "id": "T-20261025-38",
+   "cliente": "comun",
+   "objetivo": "Lote 8 de videos de LucidBot: u06Eu3wxAoM, Jamvd_XXr0U, 5O_bnaAvLfU, aGDNjT_XSkk y ku8gujrpGtY; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-u06Eu3wxAoM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Jamvd_XXr0U.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-5O_bnaAvLfU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-aGDNjT_XSkk.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-ku8gujrpGtY.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-u06Eu3wxAoM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Jamvd_XXr0U.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-5O_bnaAvLfU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-aGDNjT_XSkk.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-ku8gujrpGtY.md",
+    "revisión entregada: huella f8eb8391939d1d97"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "aprobada; 2 bajas de redaccion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:48:25-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:48:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:51:03-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-25T17:53:06-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:51:03-05:00",
+    "huella": "f8eb8391939d1d97"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-25T17:53:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "aprobada; 2 bajas de redaccion"
+    }
+   ]
+  },
+  "T-20261025-39": {
+   "id": "T-20261025-39",
+   "cliente": "tortas-negle",
+   "objetivo": "Registrar el cliente tortas-negle con perfil minimo, reglas, bots, integraciones y prefijo de credenciales, todo lo no confirmado como pendiente",
+   "criterio": "carpeta del cliente con perfil, reglas, bots y variables esperadas sin valores; prefijo propio sin solapes; carpeta privada excluida de Git; nada inventado ni copiado de otro cliente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "clientes/tortas-negle/perfil.md",
+    "clientes/tortas-negle/reglas-comerciales.md",
+    "clientes/tortas-negle/bots.json",
+    "clientes/tortas-negle/variables-esperadas.json"
+   ],
+   "evidencias": [
+    "clientes/tortas-negle/perfil.md",
+    "clientes/tortas-negle/reglas-comerciales.md",
+    "clientes/tortas-negle/bots.json",
+    "clientes/tortas-negle/variables-esperadas.json",
+    "revisión entregada: huella 5f8d9dab03be62b9"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada con un hallazgo medio. Componente: perfil del cliente tortas-negle. Fallo: el perfil nombraba el host n8n exclusivo de otro cliente al advertir que no se comparte. Evidencia: revision del archivo, sin datos reales. Correccion: sustituir la mencion por una advertencia generica (no se supone compartido con otro cliente); se aplica en esta ronda y se comprueba con busqueda del host en la carpeta del cliente.",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:49:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:49:54-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:50:50-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:04:48-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:50:50-05:00",
+    "huella": "5f8d9dab03be62b9"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T00:04:48-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada con un hallazgo medio. Componente: perfil del cliente tortas-negle. Fallo: el perfil nombraba el host n8n exclusivo de otro cliente al advertir que no se comparte. Evidencia: revision del archivo, sin datos reales. Correccion: sustituir la mencion por una advertencia generica (no se supone compartido con otro cliente); se aplica en esta ronda y se comprueba con busqueda del host en la carpeta del cliente."
+    }
+   ]
+  },
+  "T-20261025-40": {
+   "id": "T-20261025-40",
+   "cliente": "medicina-nuclear",
+   "objetivo": "Registrar el cliente medicina-nuclear con perfil minimo, reglas, bots, integraciones y prefijo de credenciales, todo lo no confirmado como pendiente",
+   "criterio": "carpeta del cliente con perfil, reglas, bots y variables esperadas sin valores; prefijo propio sin solapes; carpeta privada excluida de Git; nada inventado ni copiado de otro cliente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "clientes/medicina-nuclear/perfil.md",
+    "clientes/medicina-nuclear/reglas-comerciales.md",
+    "clientes/medicina-nuclear/bots.json",
+    "clientes/medicina-nuclear/variables-esperadas.json"
+   ],
+   "evidencias": [
+    "clientes/medicina-nuclear/perfil.md",
+    "clientes/medicina-nuclear/reglas-comerciales.md",
+    "clientes/medicina-nuclear/bots.json",
+    "clientes/medicina-nuclear/variables-esperadas.json",
+    "revisión entregada: huella 593d5f16859707bd"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada sin hallazgos bloqueantes. Componente: perfil minimo del cliente medicina-nuclear. Evidencia: revision de archivos y pruebas sinteticas de separacion; prefijo propio, sin credenciales ni hosts inventados, datos de salud marcados como sensibles.",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:49:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:49:55-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:50:50-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:04:49-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:50:50-05:00",
+    "huella": "593d5f16859707bd"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T00:04:49-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada sin hallazgos bloqueantes. Componente: perfil minimo del cliente medicina-nuclear. Evidencia: revision de archivos y pruebas sinteticas de separacion; prefijo propio, sin credenciales ni hosts inventados, datos de salud marcados como sensibles."
+    }
+   ]
+  },
+  "T-20261025-41": {
+   "id": "T-20261025-41",
+   "cliente": "comun",
+   "objetivo": "Lote 9 de videos de LucidBot: yA3w4uUGhVM, 3CQvb_6hQFk, 2Gu7xnoocrE, mjU2chMrjrM y vV9pvIPpOU0; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-yA3w4uUGhVM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-3CQvb_6hQFk.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-2Gu7xnoocrE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-mjU2chMrjrM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-vV9pvIPpOU0.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-yA3w4uUGhVM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-3CQvb_6hQFk.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-2Gu7xnoocrE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-mjU2chMrjrM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-vV9pvIPpOU0.md",
+    "revisión entregada: huella b4de1528254f9c29"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada. Citas literales comprobadas todas, sin nombres de persona, sin datos de clientes, formato e inventario correctos (316 = 52 + 1 + 263). Bajos: la relacion con la documentacion dice No contrastado aunque la cobertura tiene material relacionado (hallazgo 3: archivar y bloquear); la seccion Procesamiento posterior del inventario no menciona los lotes 9 y 10.",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:51:37-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:51:37-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:53:19-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:08:54-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:53:19-05:00",
+    "huella": "b4de1528254f9c29"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T00:08:54-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada. Citas literales comprobadas todas, sin nombres de persona, sin datos de clientes, formato e inventario correctos (316 = 52 + 1 + 263). Bajos: la relacion con la documentacion dice No contrastado aunque la cobertura tiene material relacionado (hallazgo 3: archivar y bloquear); la seccion Procesamiento posterior del inventario no menciona los lotes 9 y 10."
+    }
+   ]
+  },
+  "T-20261025-42": {
+   "id": "T-20261025-42",
+   "cliente": "comun",
+   "objetivo": "Lote 10 de videos de LucidBot: VdJmZA0czRU, CojTW62UBsQ, fokvHg9BztY, k7ZbGGMpWuo y -w4bDpMf_g8; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-VdJmZA0czRU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-CojTW62UBsQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-fokvHg9BztY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-k7ZbGGMpWuo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25--w4bDpMf_g8.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-VdJmZA0czRU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-CojTW62UBsQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-fokvHg9BztY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-k7ZbGGMpWuo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25--w4bDpMf_g8.md",
+    "revisión entregada: huella 401d0b664771e4a5"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada. Citas literales comprobadas todas, sin nombres de persona, sin datos de clientes, articulos citados existen en la cobertura. Bajos: CojTW62UBsQ relaciona Respuestas automatizadas con el articulo 9816548, que trata un ajuste de la integracion OpenAI ChatGPT (equivalencia no confirmada); la seccion Procesamiento posterior del inventario no menciona los lotes 9 y 10.",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-25T17:53:39-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-25T17:53:40-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-25T17:56:07-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:08:54-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261025-06",
+   "entrega": {
+    "fecha": "2026-10-25T17:56:07-05:00",
+    "huella": "401d0b664771e4a5"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T00:08:54-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada. Citas literales comprobadas todas, sin nombres de persona, sin datos de clientes, articulos citados existen en la cobertura. Bajos: CojTW62UBsQ relaciona Respuestas automatizadas con el articulo 9816548, que trata un ajuste de la integracion OpenAI ChatGPT (equivalencia no confirmada); la seccion Procesamiento posterior del inventario no menciona los lotes 9 y 10."
     }
    ]
   }
@@ -8697,6 +9399,31 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261025-06",
+   "inicio": "2026-10-25T17:39:57-05:00",
+   "fin": "2026-10-26T00:09:31-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [
+    "T-20261025-32",
+    "T-20261025-34",
+    "T-20261025-35",
+    "T-20261025-37",
+    "T-20261025-38",
+    "T-20261025-39",
+    "T-20261025-40",
+    "T-20261025-41",
+    "T-20261025-42"
+   ],
+   "autorizacion": "Henry 2026-10-25 (P38): continuar el procesamiento de videos de LucidBot en lotes de 5 entre rondas dedicadas, con tope acumulado de 3 horas desde las 17:11 (hasta las 20:11); parar al primer 429. Referencia escrita por el agente, no prueba independiente",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 329.6,
+   "limite_excedido": true
   }
  ],
  "avisos": {
@@ -8886,6 +9613,29 @@
     },
     {
      "fecha": "2026-10-25T17:39:37-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261025-06": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179299137160.19360.17133665106567949592@ticds.com>",
+   "huella_cuerpo": "ef987cbd3244edd894465b21547596470f9a5f46b7464f4a9e274c2fd3edefae",
+   "historial": [
+    {
+     "fecha": "2026-10-26T00:09:31-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:09:34-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

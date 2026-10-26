@@ -1,0 +1,27 @@
+{
+ "cliente": "tortas-negle",
+ "nota": "Solo nombres esperados, sin valores. Prefijo propuesto TORTASNEGLE_; no se usa hasta que Henry cree politica.json. Hosts sin declarar: instancias pendientes de confirmar (no se supone que coincidan con las de otro cliente).",
+ "variables": {
+  "TORTASNEGLE_N8N_API_URL": {
+   "servicio": "API REST de n8n del cliente (instancia por confirmar)",
+   "tipo": "configuracion",
+   "formato": "url_https",
+   "requerida_por": [],
+   "uso": "pendiente"
+  },
+  "TORTASNEGLE_N8N_API_KEY": {
+   "servicio": "API REST de n8n del cliente (instancia por confirmar)",
+   "tipo": "secreto",
+   "formato": "token",
+   "requerida_por": [],
+   "uso": "pendiente"
+  },
+  "TORTASNEGLE_ODOO_URL": {
+   "servicio": "Odoo del cliente (instancia y versión por confirmar)",
+   "tipo": "configuracion",
+   "formato": "url_https",
+   "requerida_por": [],
+   "uso": "pendiente; método de autenticación por confirmar"
+  }
+ }
+}

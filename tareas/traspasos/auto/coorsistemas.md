@@ -1,6 +1,6 @@
 # Traspaso automático · T-20261025-09 · comun
 
-**Fecha**: 2026-10-25T14:13:11-05:00 · **Equipo**: coorsistemas · **Origen**: auto:session_end · **Estado**: bloqueada
+**Fecha**: 2026-10-25T18:50:08-05:00 · **Equipo**: coorsistemas · **Origen**: auto:pre_compact · **Estado**: bloqueada
 
 **Objetivo**: Verificar H8/H5-A aplicados y la carga en sesion; comprobacion de conexion y envio unico del aviso de R-[TEL…01]
 
@@ -44,9 +44,9 @@
 Henry confirma la huella del cuerpo; despues enviar_prueba_unica con esa huella
 
 ## Estado de Git (local)
-- Rama: main · HEAD: de7ba9d
-- Sincronización: sin remoto configurado: nada está sincronizado con GitHub; 22 archivo(s) con cambios sin commit
-- Cambios sin commit: `claude/skills/traspaso/SKILL.md`, `clientes/mi-futuro/propuestas/2026-10-25-credenciales-y-plan-lectura.md`, `docs/decisiones/0015-supervisor-de-ejecucion.md`, `docs/estado.md`, `docs/propuestas/aviso-correo.md`, `herramientas/botops/aviso_correo.py`, `herramientas/botops/cli.py`, `herramientas/botops/secretos.py`, `herramientas/botops/supervisor.py`, `herramientas/botops/traspaso.py`, `herramientas/hooks/proteger.py`, `pruebas/test_aviso_continuo.py`, `pruebas/test_aviso_correo.py`, `pruebas/test_comprobar_h8_h5a.py`, `pruebas/test_conciliacion_aviso.py`, `pruebas/test_credenciales_cliente.py`, `pruebas/test_proteger_p32.py`, `pruebas/test_supervisor.py`, `pruebas/test_transporte_contrato.py`, `pruebas/test_traspaso.py`
+- Rama: main · HEAD: 9e5ce8f
+- Sincronización: sin remoto configurado: nada está sincronizado con GitHub; 49 archivo(s) con cambios sin commit
+- Cambios sin commit: `clientes/medicina-nuclear/bots.json`, `clientes/medicina-nuclear/perfil.md`, `clientes/medicina-nuclear/reglas-comerciales.md`, `clientes/medicina-nuclear/variables-esperadas.json`, `clientes/tortas-negle/bots.json`, `clientes/tortas-negle/perfil.md`, `clientes/tortas-negle/reglas-comerciales.md`, `clientes/tortas-negle/variables-esperadas.json`, `conocimiento/lucidbot/videos/fichas/2026-10-25---iRjPdPFeg.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25--w4bDpMf_g8.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-1JHUf-EPP2c.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-2Gu7xnoocrE.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-3CQvb_6hQFk.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-5O_bnaAvLfU.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-6Y8_3ATBuMs.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-9MhYFoERYWc.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-CojTW62UBsQ.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-HApBrW04HbU.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-HOFSAhtW7g8.md`, `conocimiento/lucidbot/videos/fichas/2026-10-25-I-J38OAna8I.md`
 - Guardar este archivo **no** significa que esté en GitHub.
 
 <!-- traspaso-json
@@ -90,41 +90,68 @@ Henry confirma la huella del cuerpo; despues enviar_prueba_unica con esa huella
  "bloqueos": [
   "Envio unico detenido hasta que Henry confirme la huella del cuerpo"
  ],
- "fecha": "2026-10-25T14:13:11-05:00",
+ "fecha": "2026-10-25T18:50:08-05:00",
  "equipo": "coorsistemas",
- "origen": "auto:session_end",
+ "origen": "auto:pre_compact",
  "git": {
   "rama": "main",
-  "head": "de7ba9d",
+  "head": "9e5ce8f",
   "upstream": null,
   "cambios": [
-   "claude/skills/traspaso/SKILL.md",
-   "clientes/mi-futuro/propuestas/2026-10-25-credenciales-y-plan-lectura.md",
-   "docs/decisiones/0015-supervisor-de-ejecucion.md",
-   "docs/estado.md",
-   "docs/propuestas/aviso-correo.md",
-   "herramientas/botops/aviso_correo.py",
-   "herramientas/botops/cli.py",
-   "herramientas/botops/secretos.py",
+   "clientes/medicina-nuclear/bots.json",
+   "clientes/medicina-nuclear/perfil.md",
+   "clientes/medicina-nuclear/reglas-comerciales.md",
+   "clientes/medicina-nuclear/variables-esperadas.json",
+   "clientes/tortas-negle/bots.json",
+   "clientes/tortas-negle/perfil.md",
+   "clientes/tortas-negle/reglas-comerciales.md",
+   "clientes/tortas-negle/variables-esperadas.json",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25---iRjPdPFeg.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25--w4bDpMf_g8.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-1JHUf-EPP2c.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-2Gu7xnoocrE.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-3CQvb_6hQFk.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-5O_bnaAvLfU.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-6Y8_3ATBuMs.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-9MhYFoERYWc.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-CojTW62UBsQ.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-HApBrW04HbU.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-HOFSAhtW7g8.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-I-J38OAna8I.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-Jamvd_XXr0U.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-POJzC0SVTlg.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-VdJmZA0czRU.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-Vig-FN7SDVc.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-W8RWI1ZtMQY.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-aGDNjT_XSkk.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-fokvHg9BztY.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-k7ZbGGMpWuo.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-kS1p4cRcZgc.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-ku8gujrpGtY.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-kx9gLnAr4Ww.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-lo5k8i0eDuw.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-mjU2chMrjrM.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-stHD9yO6cgA.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-tBZ6GZ0-i7A.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-u06Eu3wxAoM.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-vV9pvIPpOU0.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-xzBXKSGKGK4.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-yA3w4uUGhVM.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-zBs-KIrZQTE.md",
+   "conocimiento/lucidbot/videos/fichas/2026-10-25-zOEZBa9J3_s.md",
+   "conocimiento/lucidbot/videos/inventario.md",
+   "docs/aislamiento-clientes.md",
+   "herramientas/botops/aislamiento.py",
    "herramientas/botops/supervisor.py",
-   "herramientas/botops/traspaso.py",
-   "herramientas/hooks/proteger.py",
-   "pruebas/test_aviso_continuo.py",
-   "pruebas/test_aviso_correo.py",
-   "pruebas/test_comprobar_h8_h5a.py",
-   "pruebas/test_conciliacion_aviso.py",
-   "pruebas/test_credenciales_cliente.py",
-   "pruebas/test_proteger_p32.py",
-   "pruebas/test_supervisor.py",
-   "pruebas/test_transporte_contrato.py",
-   "pruebas/test_traspaso.py",
+   "onocimiento/lucidbot/videos/fichas/2026-10-25-2GXEkvGrmfY.md",
+   "pruebas/test_separacion_clientes.py",
    "tareas/registro.md",
    "tareas/supervisor/estado.json"
   ],
-  "sincronizacion": "sin remoto configurado: nada está sincronizado con GitHub; 22 archivo(s) con cambios sin commit",
+  "sincronizacion": "sin remoto configurado: nada está sincronizado con GitHub; 49 archivo(s) con cambios sin commit",
   "sincronizado": false
  },
  "heredado_de": "tareas/traspasos/2026-10-25T125914-coorsistemas-T-20261025-09.md",
- "huella": "aa5a4affa407a32c"
+ "huella": "fedde40ddc7dc72d"
 }
 -->
