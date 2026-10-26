@@ -29,6 +29,9 @@
 ## Pendiente de revisión visual
 La ubicación exacta del menú del CRM, los botones de agregar, de los tres puntos y de ir a la bandeja, el panel de ajustes y de permisos, y cómo se ve la tarjeta. El audio solo dice «aquí» y «este botón».
 
+## Relación con la documentación
+- R1-23, video '1. Introducción al CRM de Lucid Bot' (Localizada, descripción leída, sin transcripción; `conocimiento/lucidbot/sintesis-plataforma-api-crm.md`): es el propio video de esta ficha, registrado en la síntesis (Publicado 2025-03-07 (unos 23 min)). La síntesis solo leyó la descripción y la asigna al tema pipelines y oportunidades; no dice nada más de su contenido, por lo que no hay contraste con el audio. Fecha y duración coinciden con esta ficha (2025-03-07, 22:41). También figura como módulo del curso de R1-05 'Dominando el CRM de LucidBot al 100%' (artículo 10847173; la síntesis lo cita para los tres módulos). Esta ficha aporta la transcripción que la síntesis no tenía.
+
 ## Aplicación a la auditoría de bots (hipótesis, no comprobadas)
 - Para medir pedidos y compras en el CRM, comprobar que el cliente usa **estados** (ganado o perdido) y no etapas llamadas «ganado». Si no, el embudo y las métricas quedan distorsionados (`docs/modelo-comercial.md`).
 - Revisar los **permisos de eliminar**: la auditoría de oportunidades perdidas pierde valor si se pueden borrar.

@@ -17,6 +17,7 @@
 Nombres exactos de menús y botones, qué muestra el paso configurado y dónde se ven las conversaciones archivadas. El audio no dice si el contacto vuelve a la bandeja al escribir de nuevo.
 
 ## Relación con la documentación
+- R2-23, artículo 9524993 'Cómo archivar o desarchivar una conversación en un flujo' (Localizada; `conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md`): la síntesis lo cita entre las acciones de flujo solo localizadas (R2-22 a R2-25), sin leerlas. No se leyó y no puede contrastarse con el audio. En la cobertura no tiene fila propia; figura en la síntesis de artículos leídos en las rondas R1 y R2.
 - Artículo 8896371 'Cómo archivar una conversación' (Leída): archivar conversación; se desarchiva sola si el contacto vuelve a escribir. Coincide en el tema; el video trata la acción dentro de un flujo y no menciona el desarchivado automático.
 - Artículo 9523646 'Cómo archivar un contacto desde la bandeja de entrada' (Leída): vía por la bandeja, no por flujo.
 

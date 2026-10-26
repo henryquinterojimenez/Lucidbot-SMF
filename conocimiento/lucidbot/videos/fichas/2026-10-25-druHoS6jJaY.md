@@ -33,6 +33,9 @@
 ## Pendiente de revisión visual
 Pantallas del editor de flujos (bloques, condiciones y conexión del disparador), formulario de la acción de pipeline y el aspecto del disparador «confirma su pedido».
 
+## Relación con la documentación
+- R1-24, video '2. Funcionalidades del CRM en flujos de trabajo' (Localizada, descripción leída, sin transcripción; `conocimiento/lucidbot/sintesis-plataforma-api-crm.md`): es el propio video de esta ficha, registrado en la síntesis (Publicado 2025-03-04 (unos 17 min)). De su descripción la síntesis recoge que el CRM permite automatizar el movimiento de contactos y el seguimiento de oportunidades; no se contrastó con el audio. Fecha y duración coinciden con esta ficha (2025-03-04, 17:14). También figura como módulo del curso de R1-05 'Dominando el CRM de LucidBot al 100%' (artículo 10847173; la síntesis lo cita para los tres módulos). Esta ficha aporta la transcripción que la síntesis no tenía.
+
 ## Aplicación a la auditoría de bots (hipótesis, no comprobadas)
 - Para atribuir pedidos al bot, comprobar si el cliente crea o mueve oportunidades desde los flujos y con qué disparador. Si solo lo hace a mano, el CRM no mide lo que hace el bot.
 - **Riesgo de datos**: con varias oportunidades por contacto en el mismo pipeline, la acción modifica la última. Se pueden sobrescribir valores o estados de un pedido anterior (recompra). Hay que verificar si ya existe la selección por ID.

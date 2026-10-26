@@ -17,7 +17,8 @@
 Nombre exacto de la opción de nueva carpeta, qué campo se señala en «seleccione este campo» (el audio no lo nombra; podría ser un selector de carpeta, es una suposición), si hay carpetas anidadas y si mover un flujo afecta su funcionamiento.
 
 ## Relación con la documentación
-No contrastado con artículos de ayuda en esta tarea; queda pendiente cruzarlo con `conocimiento/lucidbot/cobertura-2026-10-25.md`. Vídeo relacionado: carpetas para campos personalizados en vV9pvIPpOU0.
+- R2-12, artículo 9522993 'Cómo crear carpetas para almacenar los flujos' (Leída; `conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md`): según la síntesis, los flujos se organizan en carpetas, por ejemplo «Flujos de remarketing» (cita de la síntesis). Coincide con el audio en el objetivo (carpetas para organizar flujos); el audio no da ese ejemplo y la síntesis no detalla los pasos.
+- Vídeo relacionado: carpetas para campos personalizados en vV9pvIPpOU0.
 
 ## Aplicación a la auditoría (hipótesis, no comprobadas)
 - La estructura de carpetas ayuda a leer el inventario de flujos de un bot. Mover flujos es una escritura: no se hace en la etapa actual.

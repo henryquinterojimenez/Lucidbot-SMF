@@ -18,8 +18,9 @@
 Qué es la casilla que se rellena (nombre de la organización, clave u otro dato), qué permisos pide la instalación, qué módulos o disparadores de LucidBot aparecen en Make y si hace falta algún token de LucidBot. El audio no lo aclara.
 
 ## Relación con la documentación
-- No se identificó en `conocimiento/lucidbot/cobertura-2026-10-25.md` un artículo de ayuda específico sobre Make (búsqueda por «Make» e «Integromat» sin coincidencias). Cualquier contenido sobre integraciones queda por contrastar con la sección de integraciones de ese inventario.
-- La indicación «Ajustes > Integraciones» no se ha contrastado con la interfaz actual.
+- R2-48, artículo 8924182 'Integración Make (antiguamente Integromat)' (Leída; `conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md`): según la síntesis, la app 'Lucid Bot in Make' se instala por invitación, redirige a `us1.make.com` con 'Install' y 'My Organization', y ofrece el trigger 'Watch new Trigger make event'. Coincide con el audio en la redirección a Make, instalar y acceder a la organización; el audio no menciona el trigger. (En `conocimiento/lucidbot/cobertura-2026-10-25.md` no hay fila propia para este artículo; figura en la síntesis de artículos leídos en las rondas R1 y R2.)
+- R2-50, artículo 9509597 'Integración con MAKE (guía paso a paso)' (Leída; `conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md`): la síntesis lo cita junto con R2-48 para la misma app, la instalación y el mismo trigger. Es el artículo del mismo tema que el video; no dice qué es la casilla que se rellena.
+- La ruta «Ajustes > Integraciones» del audio: entre Make y Zapier, la síntesis solo la recoge para Zapier (la API KEY se genera en Ajustes > Integraciones, R2-49); también la recoge para OpenAI (R2-61, R2-57). Para Make no la confirma.
 
 ## Aplicación a la auditoría (hipótesis, no comprobadas)
 - Si un cliente usa Make, preguntar qué organización de Make está instalada y quién la administra: una integración instalada puede enviar datos fuera de LucidBot.

@@ -23,6 +23,9 @@
 ## Pendiente de revisión visual
 Menú exacto, lista completa de eventos y acciones (el audio la resume con «etcétera») y la forma de activar cada disparador.
 
+## Relación con la documentación
+- R1-25, video '3. Utilizas disparadores y acciones en el CRM' (Localizada, descripción leída, sin transcripción; `conocimiento/lucidbot/sintesis-plataforma-api-crm.md`): es el propio video de esta ficha, registrado en la síntesis (Publicado 2025-03-04 (unos 9 min)). De la descripción la síntesis recoge como eventos la creación de un contacto, el cambio de etapa en un pipeline y la apertura de un correo. En el audio se oyen nuevo contacto y cambio de etapa (además de nueva oportunidad, cambio de valor o estado, etiqueta añadida, campo personalizado y disparadores por fecha y hora); la apertura de un correo no aparece en la transcripción. Fecha y duración coinciden con esta ficha (2025-03-04, 8:43). También figura como módulo del curso de R1-05 'Dominando el CRM de LucidBot al 100%' (artículo 10847173; la síntesis lo cita para los tres módulos). Esta ficha aporta la transcripción que la síntesis no tenía.
+
 ## Aplicación a la auditoría de bots (hipótesis, no comprobadas)
 - Si el estado «ganado» depende de una etiqueta («compra realizada») o del estado de la guía, la auditoría tiene que saber **quién o qué pone esa etiqueta**: un asesor, el bot o una integración. Sin eso, «ganado» no es una compra verificada (`docs/modelo-comercial.md`).
 - Los disparadores que transfieren a una persona o notifican a los administradores son puntos a revisar en la atención (escalados).

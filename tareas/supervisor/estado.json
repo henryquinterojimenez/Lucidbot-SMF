@@ -9779,13 +9779,21 @@
     "conocimiento/lucidbot/videos/fichas/2026-10-26-ZzR16uGg_fo.md",
     "conocimiento/lucidbot/videos/fichas/2026-10-26-aHsvcXCijJA.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-rHRS4SIt38o.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-0ht3tKT_DD0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-zz6CnuL47Zs.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-ZzR16uGg_fo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-aHsvcXCijJA.md",
+    "rHRS4SIt38o y zz6CnuL47Zs parciales (sin frase de cierre); 3 completas; sin peticiones a YouTube; nombres sin personas; sin omisiones de cruces",
+    "revisión entregada: huella 6561bc8bfbce53f4"
+   ],
    "estimacion_min": 15,
-   "estado": "lista",
-   "intentos": 0,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "Aprobada; citas, cobertura y parciales correctos. Bajas: aHsvcXCijJA podria mencionar R2-10 (tema cercano, Localizada); mayuscula en una cita de rHRS4SIt38o",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -9795,6 +9803,537 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-26T01:07:04-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-26T01:10:41-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:14:22-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261026-03",
+   "entrega": {
+    "fecha": "2026-10-26T01:10:41-05:00",
+    "huella": "6561bc8bfbce53f4"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T01:14:22-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; citas, cobertura y parciales correctos. Bajas: aHsvcXCijJA podria mencionar R2-10 (tema cercano, Localizada); mayuscula en una cita de rHRS4SIt38o"
+    }
+   ]
+  },
+  "T-20261026-12": {
+   "id": "T-20261026-12",
+   "cliente": "comun",
+   "objetivo": "Lote 21 de videos de LucidBot: Gkzvibg0ysE, NEDeh3kQeHw, rIXp8WLx-RU, HWSEnLoCcMQ y kYPePE6V6HE; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-Gkzvibg0ysE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-NEDeh3kQeHw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-rIXp8WLx-RU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-HWSEnLoCcMQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-kYPePE6V6HE.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-Gkzvibg0ysE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-NEDeh3kQeHw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-rIXp8WLx-RU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-HWSEnLoCcMQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-kYPePE6V6HE.md",
+    "5 transcripciones completas; rIXp8WLx-RU, HWSEnLoCcMQ y kYPePE6V6HE terminan con frase completa en el ultimo paso, sin frase de cierre (anotado); sin peticiones a YouTube; nombres sin personas",
+    "revisión entregada: huella 45c2fd5f79555ed0",
+    "correccion 1: kYPePE6V6HE separa el ejemplo (asistente en un flujo) de la alternativa (configuracion principal) como dice el audio 01:25-01:41; Gkzvibg0ysE con el 10 del ejemplo y el nombre lucid Bot de la clave; NEDeh3kQeHw atribuye a R2-07 solo el constructor visual",
+    "revisión entregada: huella 778ed234e316640e"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "20ca1a49c472",
+     "evidencias": "91ff1f3e029a",
+     "hallazgo": "ALTA: kYPePE6V6HE presenta como procedimiento del ejemplo agregar el disparador en la configuracion principal de ChatGPT; el audio dice que en el ejemplo el asistente esta en un flujo y la configuracion principal es la alternativa. Bajas: Gkzvibg0ysE dice sin montos (el audio da 10) y el nombre de la clave es ambiguo (el audio usa el de la plataforma LucidBot); NEDeh3kQeHw atribuye a R2-07 el paso inicial",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Aprobada en la segunda evaluacion: las cuatro correcciones respaldadas por el audio y la sintesis. Baja: el inicio del bloque [01:32-02:12] de kYPePE6V6HE se dice en 01:23-01:32",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-26T01:07:02-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-26T01:07:05-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-26T01:11:36-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:14:40-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-26T01:14:41-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-26T01:15:01-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:16:31-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261026-03",
+   "entrega": {
+    "fecha": "2026-10-26T01:15:01-05:00",
+    "huella": "778ed234e316640e"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T01:14:40-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: kYPePE6V6HE presenta como procedimiento del ejemplo agregar el disparador en la configuracion principal de ChatGPT; el audio dice que en el ejemplo el asistente esta en un flujo y la configuracion principal es la alternativa. Bajas: Gkzvibg0ysE dice sin montos (el audio da 10) y el nombre de la clave es ambiguo (el audio usa el de la plataforma LucidBot); NEDeh3kQeHw atribuye a R2-07 el paso inicial"
+    },
+    {
+     "fecha": "2026-10-26T01:16:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada en la segunda evaluacion: las cuatro correcciones respaldadas por el audio y la sintesis. Baja: el inicio del bloque [01:32-02:12] de kYPePE6V6HE se dice en 01:23-01:32"
+    }
+   ]
+  },
+  "T-20261026-13": {
+   "id": "T-20261026-13",
+   "cliente": "comun",
+   "objetivo": "Lote 22 de videos de LucidBot: rbDQo7rspc0 (unico video descargado que queda tras el 429); subtitulos ya en cache y una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas, pendientes visuales; sin peticiones a YouTube",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-rbDQo7rspc0.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-rbDQo7rspc0.md",
+    "transcripcion completa (196 segmentos, cierre en 03:57); sin peticiones a YouTube; nombres sin personas; sin omisiones de cruces",
+    "revisión entregada: huella 128ea188ca167058"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada. Baja: tramos 01:30-02:15 y 01:30-03:00 de rbDQo7rspc0 solapados; el pedido de prueba empieza hacia 02:08",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-26T01:07:03-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-26T01:07:06-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-26T01:08:29-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:14:23-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261026-03",
+   "entrega": {
+    "fecha": "2026-10-26T01:08:29-05:00",
+    "huella": "128ea188ca167058"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T01:14:23-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada. Baja: tramos 01:30-02:15 y 01:30-03:00 de rbDQo7rspc0 solapados; el pedido de prueba empieza hacia 02:08"
+    }
+   ]
+  },
+  "T-20261026-14": {
+   "id": "T-20261026-14",
+   "cliente": "comun",
+   "objetivo": "Citar en las fichas de video los articulos de las sintesis R1/R2 con el mismo titulo (22 fichas) y corregir los hallazgos medios y bajos pendientes de las evaluaciones aprobadas (5 fichas)",
+   "criterio": "cada ficha de la lista cita su articulo con codigo, numero y estado fieles a la sintesis, sin afirmar nada que el audio no diga; hallazgos pendientes resueltos; el script de cruces no devuelve omisiones reales",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25---iRjPdPFeg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-2Gu7xnoocrE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-5O_bnaAvLfU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-k7ZbGGMpWuo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-lo5k8i0eDuw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-mjU2chMrjrM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Vig-FN7SDVc.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-vV9pvIPpOU0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-XwQdBZ_vgNA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-druHoS6jJaY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-LGwaZCXByN0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-24-PuAodKZy2Vk.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-3avde7ias00.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-40WH6JKuxc4.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-8y2ojl_h_aQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-_Mut_tqF4eY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-CRG298jn4ks.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-E2xUiR8njzQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-ixR5kMLH0BY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-KUQJzo0rRd0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-SLceZEFrW6c.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-vfxWBsv_Od0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-475B93bxkx0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-V-IocGrWJ2k.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-kUHgMVDa758.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-uiQ9RCdRKeM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-3si5I4M17BY.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25---iRjPdPFeg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-2Gu7xnoocrE.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-5O_bnaAvLfU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-k7ZbGGMpWuo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-lo5k8i0eDuw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-mjU2chMrjrM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Vig-FN7SDVc.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-vV9pvIPpOU0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-XwQdBZ_vgNA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-druHoS6jJaY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-LGwaZCXByN0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-24-PuAodKZy2Vk.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-3avde7ias00.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-40WH6JKuxc4.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-8y2ojl_h_aQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-_Mut_tqF4eY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-CRG298jn4ks.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-E2xUiR8njzQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-ixR5kMLH0BY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-KUQJzo0rRd0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-SLceZEFrW6c.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-vfxWBsv_Od0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-475B93bxkx0.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-V-IocGrWJ2k.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-kUHgMVDa758.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-uiQ9RCdRKeM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-3si5I4M17BY.md",
+    "22 fichas citan su articulo R1/R2 con codigo, numero, estado y ruta de la sintesis; 5 hallazgos de evaluaciones aprobadas resueltos tras comprobarlos en la cruda o la sintesis; cruces.py deja 14 lineas, todas falsos positivos explicados (curso cap. 2-8 frente a R1-08, imagen frente a video, Claude frente a Make/Zapier/Klaviyo)",
+    "revisión entregada: huella 7bd3006e4d4647f4",
+    "correccion 1: R2-26 limitado a la accion de flujo y la via de la bandeja remitida a 9524001 (404); Ajustes > Integraciones tambien para OpenAI; evento Make/Zapier atribuido a R2-47/R2-48; marca Pro como dato con fuente y dependencia del plan como inferencia; frase de los 196 sustituida en 13 fichas",
+    "revisión entregada: huella 4fafdf50773c21e8"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "5b6601c53133",
+     "evidencias": "93a80bd62b38",
+     "hallazgo": "25 de 27 cambios sostenidos. ALTA: 5O_bnaAvLfU atribuye a la sintesis que R2-26 cubre la asignacion en la bandeja; la sintesis solo lo cita como accion de flujo. Media: --iRjPdPFeg dice que la sintesis solo recoge Ajustes > Integraciones para Zapier (tambien para OpenAI). Bajas: evento Make/Zapier atribuido a R2-31 en 3avde7ias00; marca Pro presentada como inferencia en Vig-FN7SDVc y E2xUiR8njzQ; frase cuenta dentro de los 196 por la sintesis imprecisa",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Aprobada en la segunda evaluacion: 27 fichas con cruces fieles a la sintesis y al audio; cruces.py sin omisiones reales. Bajas: matiz 'segun la sintesis' en 5O_bnaAvLfU; frase de sintesis aplicada a articulos Localizados (aclarado en cada ficha); Configuracion frente a Ajustes en R2-57",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-26T01:08:09-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-26T01:08:30-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-26T01:13:44-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:18:01-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-26T01:18:02-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-26T01:18:41-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:22:54-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261026-03",
+   "entrega": {
+    "fecha": "2026-10-26T01:18:41-05:00",
+    "huella": "4fafdf50773c21e8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T01:18:01-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "25 de 27 cambios sostenidos. ALTA: 5O_bnaAvLfU atribuye a la sintesis que R2-26 cubre la asignacion en la bandeja; la sintesis solo lo cita como accion de flujo. Media: --iRjPdPFeg dice que la sintesis solo recoge Ajustes > Integraciones para Zapier (tambien para OpenAI). Bajas: evento Make/Zapier atribuido a R2-31 en 3avde7ias00; marca Pro presentada como inferencia en Vig-FN7SDVc y E2xUiR8njzQ; frase cuenta dentro de los 196 por la sintesis imprecisa"
+    },
+    {
+     "fecha": "2026-10-26T01:22:54-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada en la segunda evaluacion: 27 fichas con cruces fieles a la sintesis y al audio; cruces.py sin omisiones reales. Bajas: matiz 'segun la sintesis' en 5O_bnaAvLfU; frase de sintesis aplicada a articulos Localizados (aclarado en cada ficha); Configuracion frente a Ajustes en R2-57"
+    }
+   ]
+  },
+  "T-20261026-15": {
+   "id": "T-20261026-15",
+   "cliente": "comun",
+   "objetivo": "Sintesis del conocimiento obtenido de los videos de LucidBot procesados hasta el 429 (fichas e inventario), con limitaciones restantes y recuentos separados",
+   "criterio": "sintesis por temas con referencia a las fichas que la respaldan; recuentos separados de transcripcion completa, parcial, revision visual, bloqueados y pendientes que cuadran con el inventario; limitaciones explicitas; no declara comprendidos videos con demostraciones visuales sin revisar; sin datos de clientes",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md",
+    "sintesis de 20 temas que cita las 109 fichas; recuentos iguales al inventario (316: 99 completas, 10 parciales, 0 visuales, 1 bloqueado, 206 pendientes); limitaciones, contradicciones entre fuentes y 15 videos prioritarios para revision visual",
+    "revisión entregada: huella aa6280acc23d0392",
+    "correccion 1: evento de etiqueta atribuido a R2-47/R2-48 como la ficha; nota sobre las dos fichas antiguas con Procesado parcialmente; lugares cercanos atribuido al capitulo 1; verificacion de robot citada en su texto original; motivo remitido a P41 sin cita inventada",
+    "revisión entregada: huella 59a0aa5aab7e2a19"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "79ab35497064",
+     "evidencias": "ab8a47a4ba75",
+     "hallazgo": "ALTA: la sintesis atribuye a R2-31 el evento de etiqueta hacia Make/Zapier y la ficha citada dice que es de R2-47/R2-48. Media: no explica que dos fichas antiguas usan Procesado parcialmente por falta de fotogramas. Bajas: lugares cercanos atribuido al capitulo 2; no eres un robot como cita traducida; cita al finalizar lo procesable sin fuente",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Aprobada en la segunda evaluacion: las cinco correcciones hechas y 18 afirmaciones nuevas muestreadas sin contradicciones. Baja: la lista de fichas de 3.16 no incluye la del capitulo 1 que cita",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-26T01:13:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-26T01:13:56-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-26T01:24:46-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:33:39-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-26T01:33:40-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-26T01:34:08-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:36:15-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261026-03",
+   "entrega": {
+    "fecha": "2026-10-26T01:34:08-05:00",
+    "huella": "59a0aa5aab7e2a19"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T01:33:39-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: la sintesis atribuye a R2-31 el evento de etiqueta hacia Make/Zapier y la ficha citada dice que es de R2-47/R2-48. Media: no explica que dos fichas antiguas usan Procesado parcialmente por falta de fotogramas. Bajas: lugares cercanos atribuido al capitulo 2; no eres un robot como cita traducida; cita al finalizar lo procesable sin fuente"
+    },
+    {
+     "fecha": "2026-10-26T01:36:15-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada en la segunda evaluacion: las cinco correcciones hechas y 18 afirmaciones nuevas muestreadas sin contradicciones. Baja: la lista de fichas de 3.16 no incluye la del capitulo 1 que cita"
+    }
+   ]
+  },
+  "T-20261026-16": {
+   "id": "T-20261026-16",
+   "cliente": "comun",
+   "objetivo": "Poner al dia el texto del inventario de videos (procesamiento posterior, orden sugerido, 429) y el README de videos tras los bloques de P41",
+   "criterio": "el texto del inventario y el README describen los lotes procesados, el 429 y la sintesis sin contradecir la tabla; recuentos intactos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "conocimiento/lucidbot/videos/README.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "conocimiento/lucidbot/videos/README.md",
+    "texto del inventario con lotes 5-22, 429 y sintesis; orden sugerido marcado como ya analizado; lote 3 aprobado; README remite a la tabla de recuentos y describe la plantilla breve; tabla y recuentos sin cambios",
+    "revisión entregada: huella 66ebfc89a02e490a"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada: texto coherente con la tabla, P42 y la sintesis. Bajas: parrafo de la prueba del 25 pegado a la seccion nueva; condicion previa obsoleta en el orden sugerido; las filas no indican lote; filas de lotes 20-22 sin declarar en archivos de sus tareas",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-26T01:24:47-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-26T01:24:47-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-26T01:25:08-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:33:38-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261026-03",
+   "entrega": {
+    "fecha": "2026-10-26T01:25:08-05:00",
+    "huella": "66ebfc89a02e490a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-26T01:33:38-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada: texto coherente con la tabla, P42 y la sintesis. Bajas: parrafo de la prueba del 25 pegado a la seccion nueva; condicion previa obsoleta en el orden sugerido; las filas no indican lote; filas de lotes 20-22 sin declarar en archivos de sus tareas"
     }
    ]
   }
@@ -10459,6 +10998,27 @@
    },
    "exceso_min": 0,
    "limite_excedido": false
+  },
+  {
+   "id": "R-20261026-03",
+   "inicio": "2026-10-26T01:07:01-05:00",
+   "fin": "2026-10-26T01:36:28-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [
+    "T-20261026-11",
+    "T-20261026-13",
+    "T-20261026-12",
+    "T-20261026-14",
+    "T-20261026-16",
+    "T-20261026-15"
+   ],
+   "autorizacion": "Henry 2026-10-26 (P41, bloque 1, ronda 2): analizar los subtitulos ya descargados antes del 429 (P42), sin nuevas peticiones a YouTube, y atender hallazgos pendientes de las evaluaciones. Referencia escrita por el agente, no prueba independiente",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -10717,6 +11277,29 @@
     },
     {
      "fecha": "2026-10-26T01:06:41-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261026-03": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179299658855.21024.17396983520433906107@ticds.com>",
+   "huella_cuerpo": "7d7ea4832923a47a21581d62f25fb51f6cdded0adb2d76a1ce1fa4cb58547134",
+   "historial": [
+    {
+     "fecha": "2026-10-26T01:36:28-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T01:36:31-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

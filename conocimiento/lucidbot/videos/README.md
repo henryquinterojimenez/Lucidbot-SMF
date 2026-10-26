@@ -2,8 +2,9 @@
 
 Reglas: `docs/decisiones/0012-estudio-videos-almacenamiento.md`. Aquí solo va material revisado. Los videos, audios y fotogramas completos se quedan en la caché local, fuera de Git.
 
-- `inventario.md`: una fila por video. Estado 2026-10-25: 316 elementos del canal localizados (221 videos, 63 shorts, 32 directos); 3 procesados con subtítulos, ninguno con revisión visual; la ronda R-20261025-04 no pudo procesar más por un bloqueo anti-bot de YouTube hacia yt-dlp (detalle en el inventario).
-- `fichas/<AAAA-MM-DD>-<id-video>.md`: una ficha por video, con la plantilla de abajo.
+- `inventario.md`: una fila por video. 316 elementos del canal localizados (221 videos, 63 shorts, 32 directos). Los recuentos por estado (transcripción completa, parcial, revisión visual, bloqueados, pendientes) están en la tabla de recuentos del inventario, que es la fuente única. Las descargas están detenidas desde el 429 de YouTube del 2026-10-26 (P42).
+- `sintesis-2026-10-24.md` y `sintesis-videos-2026-10-26.md`: síntesis del conocimiento obtenido y sus limitaciones.
+- `fichas/<AAAA-MM-DD>-<id-video>.md`: una ficha por video. Las fichas de 2026-10-25 y 2026-10-26 usan la plantilla breve de `fichas/2026-10-25-CojTW62UBsQ.md` (cobertura, qué explica el audio, pendiente de revisión visual, relación con la documentación y aplicación a la auditoría); la plantilla de abajo es la original.
 - `capturas/<id-video>-<mmss>.<png|jpg|webp>`: reducidas y revisadas; cada una citada en su ficha.
 
 ## Plantilla de ficha
