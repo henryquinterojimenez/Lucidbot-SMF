@@ -27,7 +27,7 @@ Estado: **diseño** (2026-10-23). Nada conectado a sistemas reales todavía.
 ```
 
 ## Principios
-1. **Aislamiento por directorio y por credencial.** Cada cliente tiene su carpeta y sus variables de entorno con prefijo (`MIFUTURO_LUCIDBOT_TOKEN`). `aislamiento.py` rechaza rutas fuera del cliente activo; el hook de Claude bloquea escrituras cruzadas.
+1. **Aislamiento por directorio y por credencial.** Cada cliente tiene su carpeta y sus variables de entorno con prefijo (`MIFUTURO_LUCIDBOT_TOKEN`). `aislamiento.ruta_cliente()` rechaza las rutas que salen de la carpeta del cliente para el código que la usa, y el hook de Claude bloquea escrituras cruzadas cuando hay un cliente activo. No es un aislamiento suficiente: el registro de tareas no valida rutas por cliente y hay hallazgos altos abiertos (`docs/aislamiento-clientes.md`).
 2. **Política en código.** Toda operación externa se clasifica (`lectura`, `escritura`, `envio`, `publicacion`, `sql`) y pasa por `politica.permitir()`. Lista blanca de operaciones, no lista negra.
 3. **Solo lectura por defecto.** Los conectores nacen sin métodos de escritura; se añaden solo cuando un nivel 3 autorizado lo requiera.
 4. **Versionado propio.** LucidBot puede no exponer respaldo/restauración por API (ver `conocimiento/lucidbot/capacidades.md`). Por eso guardamos instantáneas propias en `clientes/<id>/versiones/` (fuera de Git si contienen datos privados) con hash.

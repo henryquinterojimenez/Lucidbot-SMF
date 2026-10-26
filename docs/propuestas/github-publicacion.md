@@ -1,7 +1,7 @@
 # Publicación en GitHub privado: revisión previa y pasos humanos (H12)
 
 **Fecha**: 2026-10-25 · **Tarea**: T-20261025-21 (ronda R-20261025-04) · **Destino previsto**: `TIC-Digital-Services/TICDS-BotOps`, **privado**
-**Estado**: preparado, **no publicado**. No hay ningún remoto configurado (`git remote -v` vacío). Rama `main`, 13 commits locales, 267 archivos versionados, paquete de 1,25 MiB.
+**Estado** (2026-10-26): preparado, **no publicado**. No hay ningún remoto configurado (`git remote -v` vacío). Rama `main` con todos los commits locales revisados (§1 y §1.1).
 
 ## 1. Revisión de secretos (contenido actual e historial completo)
 Script de un solo uso en el directorio temporal de la sesión, fuera del repositorio. Solo imprimió rutas, commits, tipos y recuentos. Revisó **378 blobs**: todas las versiones de todos los archivos, en todas las ramas.
@@ -16,6 +16,9 @@ Script de un solo uso en el directorio temporal de la sesión, fuera del reposit
 | Cadenas largas de alta entropía | 7 casos, todos benignos: hashes de integridad de npm (`sha512-…`) de n8n-mcp, un nombre de clase de JavaScript y el ID público del canal de YouTube |
 
 `.gitignore` excluye el archivo de variables y sus variantes (menos `.env.example`), `clientes/*/privado/`, conversaciones, exportaciones y respaldos, la caché de videos y multimedia, la configuración local de motores y las marcas de envío del supervisor.
+
+### 1.1 Revisión incremental (2026-10-26)
+Mismo método, sobre los 200 blobs de los commits posteriores a la revisión anterior (`525cb5e..main`; los `git stash` no se publican con `main`). Sin rutas sensibles. **Ningún valor secreto** (clave SMTP, token de LucidBot, claves de n8n). Aparecen solo valores no secretos ya aceptados en H12: nombre visible y servidor SMTP (documentos) y las direcciones de correo de Henry (`tareas/supervisor/estado.json`, también como usuario SMTP). Las coincidencias de patrones son falsos positivos comprobados: la palabra «token» en un texto, nombres de archivo, identificadores de artículos de ayuda y el ID público del canal de YouTube. Debe repetirse para los commits que se hagan después de esta revisión y antes del push.
 
 ## 2. Qué se versiona (decisión propuesta)
 | Contenido | Propuesta | Motivo |

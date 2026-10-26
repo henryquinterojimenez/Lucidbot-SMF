@@ -10701,8 +10701,8 @@
   "H14": {
    "id": "H14",
    "titulo": "Comenzar la auditoría real de Mi Futuro",
-   "motivo": "Falta: (1) U20, la autorización y la política de tratamiento de datos de Mi Futuro; hasta resolverla solo se usan datos sintéticos; (2) U1, un token de LucidBot de solo lectura que Henry carga en la variable MIFUTURO_LUCIDBOT_TOKEN, nunca por el chat; (3) U2, autorización de lecturas GET; (4) U3, la lista de bots, canales y números; (5) U4, la vía para obtener las conversaciones (exportación manual o flujo a n8n); (6) P24, el respaldo cifrado de los datos privados antes de guardar datos reales",
-   "recomendacion": "Resolver primero U20 y U4; después U1-U3 para inspeccionar capacidades con GET y auditar una primera muestra exportada a mano",
+   "motivo": "Falta: (1) U20, la autorizacion y la politica de tratamiento de datos de Mi Futuro; hasta resolverla solo se usan datos sinteticos; (2) U4, la via para obtener las conversaciones (exportacion manual o flujo a n8n); (3) U2, autorizacion de lecturas concretas: la autorizacion anterior cubrio solo la consulta GET /accounts/me, no cualquier lectura posterior; (4) U3, la lista de bots, canales y numeros; (5) P24, el respaldo cifrado de los datos privados antes de guardar datos reales; (6) sin comprobar: si el token tiene permisos de solo lectura. Ya resuelto: el token de LucidBot de Mi Futuro esta configurado por Henry y se autentico correctamente en GET /accounts/me (2026-10-25); eso no demuestra que sea de solo lectura. No se vuelve a pedir ni se sustituye",
+   "recomendacion": "Resolver primero U20 y U4; despues autorizar lecturas GET concretas (U2) con U3 para inspeccionar capacidades y auditar una primera muestra exportada a mano; tratar el token como si pudiera escribir: el conector bloquea las escrituras en codigo",
    "alternativas": [
     "A: empezar por U20 y U4",
     "B: pendiente"
@@ -10710,7 +10710,17 @@
    "tareas": [],
    "estado": "pendiente",
    "respuesta": null,
-   "fecha_respuesta": null
+   "fecha_respuesta": null,
+   "historial": [
+    {
+     "fecha": "2026-10-26T10:52:11-05:00",
+     "motivo": "correccion de Henry 2026-10-26: el token de LucidBot ya esta configurado",
+     "antes": {
+      "motivo": "Falta: (1) U20, la autorización y la política de tratamiento de datos de Mi Futuro; hasta resolverla solo se usan datos sintéticos; (2) U1, un token de LucidBot de solo lectura que Henry carga en la variable MIFUTURO_LUCIDBOT_TOKEN, nunca por el chat; (3) U2, autorización de lecturas GET; (4) U3, la lista de bots, canales y números; (5) U4, la vía para obtener las conversaciones (exportación manual o flujo a n8n); (6) P24, el respaldo cifrado de los datos privados antes de guardar datos reales",
+      "recomendacion": "Resolver primero U20 y U4; después U1-U3 para inspeccionar capacidades con GET y auditar una primera muestra exportada a mano"
+     }
+    }
+   ]
   },
   "H15": {
    "id": "H15",
