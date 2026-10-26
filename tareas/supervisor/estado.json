@@ -8315,7 +8315,9 @@
    "objetivo": "Separacion entre clientes: prefijos unicos, temporales y destinos por cliente, coherencia cliente-archivos en el registro de tareas, pruebas sinteticas y limites documentados",
    "criterio": "una tarea de un cliente no puede tomar credenciales, archivos, temporales, informes ni destinos de otro, con pruebas sinteticas; limites del mismo usuario de Windows documentados; sin aislamiento absoluto declarado",
    "dependencias": [],
-   "decisiones": [],
+   "decisiones": [
+    "H15"
+   ],
    "alcance": "",
    "responsable": "sesion-principal",
    "archivos": [
@@ -8330,22 +8332,40 @@
     "pruebas/test_separacion_clientes.py",
     "docs/aislamiento-clientes.md",
     "pruebas ejecutadas al entregar: Ran 389 tests in 15.793s · OK (skipped=1)",
-    "revisión entregada: huella 8fb620ee5c65a3a5"
+    "revisión entregada: huella 8fb620ee5c65a3a5",
+    "correccion 1: rutas normalizadas en crear, decisiones ligadas a cliente, prefijos con formato y sin distinguir mayusculas, temporales solo con nombre simple, destinos https sin puerto y fallo cerrado; suite completa OK",
+    "pruebas ejecutadas al entregar: Ran 392 tests in 40.234s · OK (skipped=1)",
+    "revisión entregada: huella 9de27a72f91a401f",
+    "correccion 2: rutas UNC, extendidas y relativas a unidad rechazadas, comparacion por identidad de carpeta, archivos como cadena rechazado, decisiones validadas antes de crearse y con cliente en el resumen, prefijos con fullmatch, hosts declarados normalizados, URL con controles o barra invertida rechazada, temporales sin nombres de dispositivo; suite completa OK",
+    "pruebas ejecutadas al entregar: Ran 393 tests in 37.531s · OK (skipped=1)",
+    "revisión entregada: huella dbbcebee3d963068"
    ],
    "estimacion_min": 30,
-   "estado": "lista",
-   "intentos": 1,
-   "evaluaciones_fallidas": 1,
+   "estado": "bloqueada_humano",
+   "intentos": 3,
+   "evaluaciones_fallidas": 3,
    "fallos": [
     {
      "firma": "4a6b63e1ee60",
      "evidencias": "b1c0ea352082",
      "hallazgo": "Componente: Supervisor.crear y modulo aislamiento (ruta_temporal, prefijos, destino_permitido). Fallo: (1) la comprobacion de archivos de otro cliente en crear se podia eludir con rutas sin normalizar (Clientes con mayuscula, rutas absolutas, segmentos punto-punto, espacios); (2) las decisiones H no estaban ligadas a un cliente; (3) la comparacion de prefijos distinguia mayusculas y no validaba su formato; (4) los temporales podian salir de su subcarpeta dentro de la carpeta excluida de Git del cliente; (5) destino_permitido aceptaba http y puertos explicitos y no envolvia errores de JSON. Evidencia: casos sinteticos del evaluador con los clientes ficticios alfa y beta. Correccion: pendiente, correccion 1. Redaccion sin la ruta literal de la carpeta excluida autorizada por Henry (P40) tras un falso positivo del hook.",
      "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "2c69471eae7a",
+     "evidencias": "5090f5b24c1b",
+     "hallazgo": "Correccion 1 evaluada: 4 de 5 puntos corregidos (decisiones por cliente, prefijos, temporales, destinos), sin regresiones (392 pruebas OK) y documentacion sin aislamiento absoluto. ALTA: Supervisor._cliente_de_ruta acepta rutas extendidas de Windows (prefijo de barra doble con interrogacion) y rutas UNC a la propia maquina (localhost o 127.0.0.1 con el recurso de la unidad) que apuntan a la carpeta de otro cliente; crear las admite y la ruta lee el archivo sintetico de beta. Bajas: patron de prefijo con salto de linea final; comprobacion cruzada de hosts declarados como URL o con punto final, carpetas no canonicas y archivo de variables que es carpeta; url no textual sin envolver; nombres de dispositivo de Windows en temporales; archivos como cadena; resumen de decisiones sin cliente; prefijos nuevos presentados como fijados. Evidencia: casos sinteticos alfa/beta del evaluador. Correccion: pendiente, correccion 2.",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "389e92b227c5",
+     "evidencias": "b77bb871d63a",
+     "hallazgo": "Correccion 2 evaluada: todos los puntos anteriores corregidos y sin regresiones (393 pruebas OK). ALTA: Supervisor._cliente_de_ruta acepta rutas con el prefijo de espacio de nombres NT de Windows (barra, dos interrogaciones, barra) hacia la carpeta de otro cliente; crear las admite y la ruta abre el archivo sintetico de beta. Bajas: enlaces duros creados de antemano; la documentacion promete cubrir rutas extendidas y enlaces en general; ruta_temporal admite CONIN, CONOUT, CLOCK y nul con espacio, y rechaza nombres que empiezan por punto; hosts ajenos escritos con barra invertida, comodin o consulta; politica.json como lista sin envolver; file URI y variables de entorno engañan al registro sin abrir nada. Evidencia: casos sinteticos alfa/beta del evaluador. Sin correcciones restantes.",
+     "evaluador": "evaluador-independiente"
     }
    ],
    "resultado": "",
-   "motivo_bloqueo": "",
+   "motivo_bloqueo": "límite de correcciones",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -8372,13 +8392,55 @@
      "de": "en_evaluacion",
      "a": "lista",
      "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-26T00:09:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-26T00:15:11-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:22:31-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-26T00:22:32-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-26T00:27:11-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:34:33-05:00",
+     "de": "en_evaluacion",
+     "a": "bloqueada_tecnica",
+     "nota": "límite de correcciones"
+    },
+    {
+     "fecha": "2026-10-26T00:34:46-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "bloqueada_humano",
+     "nota": "espera H15"
     }
    ],
-   "ronda": "R-20261025-06",
+   "ronda": "R-20261026-01",
    "entrega": {
-    "fecha": "2026-10-25T17:49:09-05:00",
-    "pruebas": "Ran 389 tests in 15.793s · OK (skipped=1)",
-    "huella": "8fb620ee5c65a3a5"
+    "fecha": "2026-10-26T00:26:33-05:00",
+    "pruebas": "Ran 393 tests in 37.531s · OK (skipped=1)",
+    "huella": "dbbcebee3d963068"
    },
    "evaluaciones": [
     {
@@ -8387,6 +8449,20 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "Componente: Supervisor.crear y modulo aislamiento (ruta_temporal, prefijos, destino_permitido). Fallo: (1) la comprobacion de archivos de otro cliente en crear se podia eludir con rutas sin normalizar (Clientes con mayuscula, rutas absolutas, segmentos punto-punto, espacios); (2) las decisiones H no estaban ligadas a un cliente; (3) la comparacion de prefijos distinguia mayusculas y no validaba su formato; (4) los temporales podian salir de su subcarpeta dentro de la carpeta excluida de Git del cliente; (5) destino_permitido aceptaba http y puertos explicitos y no envolvia errores de JSON. Evidencia: casos sinteticos del evaluador con los clientes ficticios alfa y beta. Correccion: pendiente, correccion 1. Redaccion sin la ruta literal de la carpeta excluida autorizada por Henry (P40) tras un falso positivo del hook."
+    },
+    {
+     "fecha": "2026-10-26T00:22:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Correccion 1 evaluada: 4 de 5 puntos corregidos (decisiones por cliente, prefijos, temporales, destinos), sin regresiones (392 pruebas OK) y documentacion sin aislamiento absoluto. ALTA: Supervisor._cliente_de_ruta acepta rutas extendidas de Windows (prefijo de barra doble con interrogacion) y rutas UNC a la propia maquina (localhost o 127.0.0.1 con el recurso de la unidad) que apuntan a la carpeta de otro cliente; crear las admite y la ruta lee el archivo sintetico de beta. Bajas: patron de prefijo con salto de linea final; comprobacion cruzada de hosts declarados como URL o con punto final, carpetas no canonicas y archivo de variables que es carpeta; url no textual sin envolver; nombres de dispositivo de Windows en temporales; archivos como cadena; resumen de decisiones sin cliente; prefijos nuevos presentados como fijados. Evidencia: casos sinteticos alfa/beta del evaluador. Correccion: pendiente, correccion 2."
+    },
+    {
+     "fecha": "2026-10-26T00:34:33-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Correccion 2 evaluada: todos los puntos anteriores corregidos y sin regresiones (393 pruebas OK). ALTA: Supervisor._cliente_de_ruta acepta rutas con el prefijo de espacio de nombres NT de Windows (barra, dos interrogaciones, barra) hacia la carpeta de otro cliente; crear las admite y la ruta abre el archivo sintetico de beta. Bajas: enlaces duros creados de antemano; la documentacion promete cubrir rutas extendidas y enlaces en general; ruta_temporal admite CONIN, CONOUT, CLOCK y nul con espacio, y rechaza nombres que empiezan por punto; hosts ajenos escritos con barra invertida, comodin o consulta; politica.json como lista sin envolver; file URI y variables de entorno engañan al registro sin abrir nada. Evidencia: casos sinteticos alfa/beta del evaluador. Sin correcciones restantes."
     }
    ]
   },
@@ -9098,6 +9174,24 @@
    "estado": "pendiente",
    "respuesta": null,
    "fecha_respuesta": null
+  },
+  "H15": {
+   "id": "H15",
+   "cliente": "comun",
+   "titulo": "T-36 separacion entre clientes: agotadas sus correcciones",
+   "motivo": "Tres evaluaciones independientes fallidas. Corregidos: decisiones ligadas a cliente, prefijos, temporales, destinos y rutas UNC, extendidas y relativas a unidad. Queda una elusion alta en el registro de tareas: rutas con el prefijo de espacio de nombres NT de Windows hacia la carpeta de otro cliente; requiere escribir la ruta a proposito. El codigo no aprobado queda sin commit.",
+   "recomendacion": "A: autorizar una correccion adicional acotada que acepte solo rutas relativas a la raiz o absolutas bajo la raiz real del repositorio (lista de permitidos en vez de lista de bloqueos), con su prueba y una cuarta evaluacion",
+   "alternativas": [
+    "A: una correccion adicional acotada con lista de permitidos",
+    "B: aceptar el estado actual como mejora parcial, documentar la elusion como limite y hacer commit",
+    "C: descartar los cambios de codigo de T-36 y conservar solo los perfiles y la documentacion"
+   ],
+   "tareas": [
+    "T-20261025-36"
+   ],
+   "estado": "pendiente",
+   "respuesta": null,
+   "fecha_respuesta": null
   }
  },
  "rondas": [
@@ -9424,6 +9518,20 @@
    },
    "exceso_min": 329.6,
    "limite_excedido": true
+  },
+  {
+   "id": "R-20261026-01",
+   "inicio": "2026-10-26T00:09:56-05:00",
+   "fin": "2026-10-26T00:34:58-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [],
+   "autorizacion": "Henry 2026-10-26 (P40): corregir T-20261025-36 dentro de sus intentos disponibles, solicitar su evaluacion independiente y no ampliar el alcance. Referencia escrita por el agente, no prueba independiente",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -9636,6 +9744,29 @@
     },
     {
      "fecha": "2026-10-26T00:09:34-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261026-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179299289833.27324.1107620139181808064@ticds.com>",
+   "huella_cuerpo": "d21c54f2133a020cc86baf22247198c200d9e8534adfb9f84920f3469993d1d6",
+   "historial": [
+    {
+     "fecha": "2026-10-26T00:34:58-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-26T00:35:00-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
