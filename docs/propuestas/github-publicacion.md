@@ -1,7 +1,12 @@
 # Publicación en GitHub privado: revisión previa y pasos humanos (H12)
 
 **Fecha**: 2026-10-25 · **Tarea**: T-20261025-21 (ronda R-20261025-04) · **Destino previsto**: `TIC-Digital-Services/TICDS-BotOps`, **privado**
-**Estado** (2026-10-26): preparado, **no publicado**. No hay ningún remoto configurado (`git remote -v` vacío). Rama `main` con todos los commits locales revisados (§1 y §1.1).
+**Estado** (2026-10-27): **primer push hecho por Henry** desde su terminal. Comprobado con lecturas el 2026-10-27:
+- `git remote -v`: `origin` = `https://github.com/TIC-Digital-Services/TICDS-BotOps.git` (fetch y push);
+- `git ls-remote origin`: `refs/heads/main` y `HEAD` = `84a3700888c5044e58e3420f1d851b9fb1f535f6`, igual que `git rev-parse HEAD` en ese momento, y `main` sigue a `origin/main`. Lo publicado es exactamente el historial revisado en §1 y §1.1 (los `git stash` no se publicaron);
+- **visibilidad**: sin credenciales, `https://github.com/TIC-Digital-Services/TICDS-BotOps` y la API de GitHub responden 404 y el endpoint de Git responde 401, así que **no es público**. Eso no distingue «Private» de «Internal»; **Henry confirmó el 2026-10-27 que la web muestra «Private»** (el agente no usó `gh`).
+
+Los commits hechos después de `84a3700` no están en GitHub hasta que Henry haga el siguiente push; antes de cada push se repite la revisión incremental de §1.1 sobre los commits nuevos.
 
 ## 1. Revisión de secretos (contenido actual e historial completo)
 Script de un solo uso en el directorio temporal de la sesión, fuera del repositorio. Solo imprimió rutas, commits, tipos y recuentos. Revisó **378 blobs**: todas las versiones de todos los archivos, en todas las ramas.
@@ -71,4 +76,4 @@ Las protecciones siguen vigentes: los `deny` de `git push` y `git remote add` en
 **Pushes siguientes**: los hace Henry de la misma forma. Una autorización acotada para que lo haga el agente exigiría cambiar los `deny`, porque prevalecen sobre cualquier `allow`. Eso se decidiría aparte (H12).
 
 ## 4. Lo que no se hace
-No se crea el repositorio, no se añade el remoto, no se hace push, no se cambia la visibilidad y no se retiran protecciones. Hasta comprobar el remoto y el commit, el proyecto **no** está en GitHub.
+El agente no crea repositorios, no añade remotos, no hace push, no cambia la visibilidad y no retira protecciones. Que exista el remoto no significa que el trabajo local esté sincronizado: se comprueba cada vez comparando `git rev-parse HEAD` con `git ls-remote origin main` y revisando `git status`.

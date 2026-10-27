@@ -1,107 +1,109 @@
-# Traspaso automático · T-20261026-15 · comun
+# Traspaso automático · T-20261025-36 · comun
 
-**Fecha**: 2026-10-26T02:30:53-05:00 · **Equipo**: coorsistemas · **Origen**: auto:pre_compact · **Estado**: bloqueada
+**Fecha**: 2026-10-27T10:17:20-05:00 · **Equipo**: coorsistemas · **Origen**: auto:registro · **Estado**: bloqueada
 
-**Objetivo**: Completar el inventario de videos de LucidBot por bloques (P41) y entregar la sintesis del conocimiento y de las limitaciones
+**Objetivo**: Cerrar la decision sobre T-36, documentar los controles activos, corregir H14 y dejar lista la publicacion en GitHub
 
-> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-10-26T013651-coorsistemas-T-20261026-15.md) y actualiza el estado de Git.
+> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-10-26T105331-coorsistemas-T-20261025-36.md) y actualiza el estado de Git.
 
 ## Terminado
-- Rondas R-[TEL…02] y R-[TEL…03] cerradas con aviso y commits locales be286e6 y daf8ad7
-- Lotes 11 a 22 aprobados por el evaluador independiente
-- Cruces de 27 fichas con articulos R1/R2 aprobados
-- Sintesis conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md aprobada
-- Inventario: 316 localizados, 99 transcripcion completa, 10 parciales, 0 revision visual, 1 bloqueado, 206 pendientes
+- Codigo de T-36 conservado como referencia: stash y respaldo local en DESARROLLOS_IA/respaldos-ticds-botops/t36-codigo-apartado con recuperacion comprobada
+- Prueba sintetica aislada: el supervisor activo acepta carpetas de otro cliente y su huella sigue junctions y enlaces duros; ruta_cliente acepta enlace duro y carpeta junction
+- docs/aislamiento-clientes.md describe solo controles activos y hallazgos abiertos; P44
+- H14 y U1/U2 corregidos
+- Revision de secretos incremental de 525cb5e..main sin secretos
 
 ## Propuesto
-- Revision visual priorizada de 15 videos (lista en la sintesis, apartado 6)
+- (ninguno)
 
 ## Pendiente
-- Henry: decidir si y cuando reanudar las descargas tras el 429 (P42)
-- Henry: H15 sobre el codigo de T-36 apartado en git stash
-- Henry: H13, H14, politica.json de tortas-negle y medicina-nuclear, U20
-- Hallazgos bajos anotados en las evaluaciones (p. ej. tramo de rbDQo7rspc0, R2-10 en aHsvcXCijJA, parrafos del inventario)
+- Henry: pasos manuales de GitHub (docs/propuestas/github-publicacion.md seccion 3)
+- Henry: H13, H14 (U20, U4, U2, U3, P24, permisos del token)
+- Henry: cuando volver a probar YouTube
+- Hallazgos altos de separacion abiertos sin tarea autorizada
 
 ## Decisiones
-- P41 registrada: bloques de hasta 3 h sin pedir autorizacion entre bloques
-- P42 registrada: 429 de YouTube el 2026-[TEL…01]:03, descargas detenidas
+- T-36: conservar el codigo como referencia sin activarlo; sin nueva correccion
+- P44
 
 ## Evidencias
+- `docs/aislamiento-clientes.md`
+- `docs/propuestas/github-publicacion.md`
 - `tareas/registro.md`
-- `tareas/supervisor/rondas/R-[TEL…02].md`
-- `tareas/supervisor/rondas/R-[TEL…03].md`
-- `conocimiento/lucidbot/videos/inventario.md`
-- `conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md`
 
 ## Pruebas
-- python -m unittest discover -s pruebas: 381 OK, 1 omitida (ejecutada por los evaluadores)
+- python -m unittest discover -s pruebas: 381 OK, 1 omitida
+- prueba_recorrido.py (sintetica, raiz temporal): huella cambia al modificar el archivo del otro cliente
 
 ## Bloqueos
-- HTTP 429 de YouTube: no se hacen mas peticiones sin nueva instruccion de Henry; marca en estudio-videos/cache/PARAR-YOUTUBE
+- YouTube 429 sin plazo
+- Publicacion en GitHub la hace Henry
 
 ## Siguiente acción
-Esperar la instruccion de Henry sobre el 429 y las decisiones H13-H15
+Henry ejecuta los pasos de GitHub y avisa; despues comprobar remoto y commit con lecturas
 
 ## Estado de Git (local)
-- Rama: main · HEAD: daf8ad7
-- Sincronización: sin remoto configurado: nada está sincronizado con GitHub; 1 archivo(s) con cambios sin commit
-- Cambios sin commit: `tareas/traspasos/2026-10-26T013651-coorsistemas-T-20261026-15.md`
+- Rama: main · HEAD: 84a3700
+- Sincronización: 0 commit(s) sin subir, 0 sin bajar (según el último fetch); 5 archivo(s) con cambios sin commit
+- Cambios sin commit: `docs/guia-otro-equipo.md`, `docs/propuestas/github-publicacion.md`, `ocs/estado.md`, `tareas/registro.md`, `tareas/traspasos/auto/coorsistemas.md`
 - Guardar este archivo **no** significa que esté en GitHub.
 
 <!-- traspaso-json
 {
- "tarea_id": "T-20261026-15",
- "objetivo": "Completar el inventario de videos de LucidBot por bloques (P41) y entregar la sintesis del conocimiento y de las limitaciones",
+ "tarea_id": "T-20261025-36",
+ "objetivo": "Cerrar la decision sobre T-36, documentar los controles activos, corregir H14 y dejar lista la publicacion en GitHub",
  "cliente": "comun",
  "estado": "bloqueada",
- "siguiente_accion": "Esperar la instruccion de Henry sobre el 429 y las decisiones H13-H15",
+ "siguiente_accion": "Henry ejecuta los pasos de GitHub y avisa; despues comprobar remoto y commit con lecturas",
  "terminado": [
-  "Rondas R-[TEL…02] y R-[TEL…03] cerradas con aviso y commits locales be286e6 y daf8ad7",
-  "Lotes 11 a 22 aprobados por el evaluador independiente",
-  "Cruces de 27 fichas con articulos R1/R2 aprobados",
-  "Sintesis conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md aprobada",
-  "Inventario: 316 localizados, 99 transcripcion completa, 10 parciales, 0 revision visual, 1 bloqueado, 206 pendientes"
+  "Codigo de T-36 conservado como referencia: stash y respaldo local en DESARROLLOS_IA/respaldos-ticds-botops/t36-codigo-apartado con recuperacion comprobada",
+  "Prueba sintetica aislada: el supervisor activo acepta carpetas de otro cliente y su huella sigue junctions y enlaces duros; ruta_cliente acepta enlace duro y carpeta junction",
+  "docs/aislamiento-clientes.md describe solo controles activos y hallazgos abiertos; P44",
+  "H14 y U1/U2 corregidos",
+  "Revision de secretos incremental de 525cb5e..main sin secretos"
  ],
- "propuesto": [
-  "Revision visual priorizada de 15 videos (lista en la sintesis, apartado 6)"
- ],
+ "propuesto": [],
  "pendiente": [
-  "Henry: decidir si y cuando reanudar las descargas tras el 429 (P42)",
-  "Henry: H15 sobre el codigo de T-36 apartado en git stash",
-  "Henry: H13, H14, politica.json de tortas-negle y medicina-nuclear, U20",
-  "Hallazgos bajos anotados en las evaluaciones (p. ej. tramo de rbDQo7rspc0, R2-10 en aHsvcXCijJA, parrafos del inventario)"
+  "Henry: pasos manuales de GitHub (docs/propuestas/github-publicacion.md seccion 3)",
+  "Henry: H13, H14 (U20, U4, U2, U3, P24, permisos del token)",
+  "Henry: cuando volver a probar YouTube",
+  "Hallazgos altos de separacion abiertos sin tarea autorizada"
  ],
  "decisiones": [
-  "P41 registrada: bloques de hasta 3 h sin pedir autorizacion entre bloques",
-  "P42 registrada: 429 de YouTube el 2026-[TEL…01]:03, descargas detenidas"
+  "T-36: conservar el codigo como referencia sin activarlo; sin nueva correccion",
+  "P44"
  ],
  "evidencias": [
-  "`tareas/registro.md`",
-  "`tareas/supervisor/rondas/R-[TEL…02].md`",
-  "`tareas/supervisor/rondas/R-[TEL…03].md`",
-  "`conocimiento/lucidbot/videos/inventario.md`",
-  "`conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md`"
+  "`docs/aislamiento-clientes.md`",
+  "`docs/propuestas/github-publicacion.md`",
+  "`tareas/registro.md`"
  ],
  "pruebas": [
-  "python -m unittest discover -s pruebas: 381 OK, 1 omitida (ejecutada por los evaluadores)"
+  "python -m unittest discover -s pruebas: 381 OK, 1 omitida",
+  "prueba_recorrido.py (sintetica, raiz temporal): huella cambia al modificar el archivo del otro cliente"
  ],
  "bloqueos": [
-  "HTTP 429 de YouTube: no se hacen mas peticiones sin nueva instruccion de Henry; marca en estudio-videos/cache/PARAR-YOUTUBE"
+  "YouTube 429 sin plazo",
+  "Publicacion en GitHub la hace Henry"
  ],
- "fecha": "2026-10-26T02:30:53-05:00",
+ "fecha": "2026-10-27T10:17:20-05:00",
  "equipo": "coorsistemas",
- "origen": "auto:pre_compact",
+ "origen": "auto:registro",
  "git": {
   "rama": "main",
-  "head": "daf8ad7",
-  "upstream": null,
+  "head": "84a3700",
+  "upstream": "origin/main",
   "cambios": [
-   "tareas/traspasos/2026-10-26T013651-coorsistemas-T-20261026-15.md"
+   "docs/guia-otro-equipo.md",
+   "docs/propuestas/github-publicacion.md",
+   "ocs/estado.md",
+   "tareas/registro.md",
+   "tareas/traspasos/auto/coorsistemas.md"
   ],
-  "sincronizacion": "sin remoto configurado: nada está sincronizado con GitHub; 1 archivo(s) con cambios sin commit",
+  "sincronizacion": "0 commit(s) sin subir, 0 sin bajar (según el último fetch); 5 archivo(s) con cambios sin commit",
   "sincronizado": false
  },
- "heredado_de": "tareas/traspasos/2026-10-26T013651-coorsistemas-T-20261026-15.md",
- "huella": "c14454fe30819afe"
+ "heredado_de": "tareas/traspasos/2026-10-26T105331-coorsistemas-T-20261025-36.md",
+ "huella": "1d18f372910be923"
 }
 -->
