@@ -25,6 +25,9 @@ Script de un solo uso en el directorio temporal de la sesión, fuera del reposit
 ### 1.1 Revisión incremental (2026-10-26)
 Mismo método, sobre los 200 blobs de los commits posteriores a la revisión anterior (`525cb5e..main`; los `git stash` no se publican con `main`). Sin rutas sensibles. **Ningún valor secreto** (clave SMTP, token de LucidBot, claves de n8n). Aparecen solo valores no secretos ya aceptados en H12: nombre visible y servidor SMTP (documentos) y las direcciones de correo de Henry (`tareas/supervisor/estado.json`, también como usuario SMTP). Las coincidencias de patrones son falsos positivos comprobados: la palabra «token» en un texto, nombres de archivo, identificadores de artículos de ayuda y el ID público del canal de YouTube. Debe repetirse para los commits que se hagan después de esta revisión y antes del push.
 
+### 1.2 Revisión incremental de `84a3700..331e622` (2026-10-27)
+Mismo método, 6 blobs del commit `331e622`, antes del segundo push de Henry. Sin rutas sensibles ni valores secretos; solo el nombre visible y el servidor SMTP ya aceptados en H12. Las coincidencias de patrones eran nombres de archivo y una línea de texto de `docs/estado.md`. Los commits posteriores necesitan su propia revisión antes del siguiente push.
+
 ## 2. Qué se versiona (decisión propuesta)
 | Contenido | Propuesta | Motivo |
 |---|---|---|

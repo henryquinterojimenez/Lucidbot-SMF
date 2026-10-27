@@ -13,16 +13,20 @@ Consulta: 2026-10-23; ampliado el 2026-10-24 (tienda, herramientas y variantes d
 
 ## Cobertura real
 
-Cifras vigentes tras T-20261025-30 (2026-10-25). Antes de T-30: Leída 172 · Parcialmente revisada 48 · Localizada 27 · Pendiente de acceso 8 · Capacidad comprobada 0 (total 255).
+Cifras vigentes tras T-20261027-03 (2026-10-27). Antes de T-20261027-03 (tras T-30): Leída 192 · Parcialmente revisada 33 · Localizada 22 · Pendiente de acceso 8 · Capacidad comprobada 0 (total 255). Antes de T-30: Leída 172 · Parcialmente revisada 48 · Localizada 27 · Pendiente de acceso 8.
 
 | Estado | R1 | R2 | S | T | V | H | Total |
 |---|---|---|---|---|---|---|---|
-| Leída | 13 | 44 | 9 | 3 | 0 | 123 | **192** |
-| Parcialmente revisada | 8 | 4 | 0 | 2 | 2 | 17 | **33** |
-| Localizada | 5 | 15 | 1 | 1 | 0 | 0 | **22** |
+| Leída | 14 | 61 | 9 | 3 | 0 | 140 | **227** |
+| Parcialmente revisada | 7 | 2 | 0 | 2 | 2 | 0 | **13** |
+| Localizada | 5 | 0 | 1 | 1 | 0 | 0 | **7** |
 | Pendiente de acceso | 1 | 1 | 0 | 3 | 0 | 3 | **8** |
 | Capacidad comprobada | 0 | 0 | 0 | 0 | 0 | 0 | **0** |
 | **Total** | 27 | 64 | 10 | 9 | 2 | 143 | **255** |
+
+Centro de ayuda (196 artículos únicos, sin duplicados entre colecciones): Leída 188 · Parcialmente revisada 4 · Localizada 0 · Pendiente de acceso 4 · Capacidad comprobada 0. Detalle en `cobertura-2026-10-27.md`.
+
+T-20261027-03 (2026-10-27, copias archivadas de Wayback; el centro de ayuda en vivo falló otra vez por TLS en 1 intento, `SEC_E_ILLEGAL_MESSAGE`): 35 artículos pasan a Leída (texto completo; capturas sin ver): 20 desde Parcialmente revisada (los 17 H restantes, más R1-14 [8901240], R2-22 [9524969] y R2-34 [9528255]) y 15 desde Localizada (R2-10, 18, 23, 24, 25, 32, 33, 35, 37, 39, 40, 42, 44, 45, 46). Siguen Parcialmente revisada 9882328 (R1-04) y 10571147 (R1-21) por ejemplos en imagen, y 10847173 (R1-05/R2-62) y 11828347 (R2-38) por ser casi todo video. Nada pasa a Capacidad comprobada.
 
 Nota sobre «Capacidad comprobada»: la columna es 0 porque son fuentes de documentación. Según el encargo de la ronda R-20261025-04, lo único comprobado en una cuenta real es `GET /accounts/me` con HTTP 200 en la cuenta de un cliente; esa prueba ya está registrada en `comprobaciones/2026-10-25-identificar-cuenta.md` y en `capacidades.md` (T-20261025-24).
 
@@ -63,8 +67,19 @@ Todas son del centro de ayuda y se leyeron en **copias de Wayback Machine** (202
 | R2-09 (8900844), R2-36 (9541465), R2-56 (9736501) | Leídas en T-30 (antes Localizada); R2-22 (9524969) y R2-34 (9528255) pasan a Parcialmente revisada (casi sin texto). Wayback 2026-05-13 | `https://ayuda.lucidbot.co/es/articles/<id>` | Leída (archivo) las tres primeras; Parcialmente revisada (archivo) las dos últimas | 2026-10-25 |
 | T-01, T-07, R1-09, S-02, S-04 | Reconfirmadas sin cambio de estado: tienda, `herramientas.lucidbot.co`, parte pública de Skool y huellas de Swagger (S-02 `9874c957…`, S-04 `f48d2fd6…`; sin cambios desde 2026-10-24) | ver filas anteriores | sin cambio | 2026-10-25 |
 
+## Fuentes actualizadas el 2026-10-27 (T-20261027-03)
+
+Todas leídas en copias de Wayback (capturas 2026-01-22 a 2026-06-13, la fecha de cada una está en `cobertura-2026-10-27.md` §2). Estado nuevo: Leída (archivo), salvo las cuatro marcadas.
+
+| ID | URL | Estado anterior → nuevo | Fecha consulta |
+|---|---|---|---|
+| H-8900454, H-8896331, H-8909546, H-8908292, H-8901140, H-9508851, H-9528981, H-9529015, H-8894986, H-8895660, H-8901156, H-9524745, H-9722085, H-9903906, H-10570706, H-10570871, H-12386452 | `https://ayuda.lucidbot.co/es/articles/<id>` | Parcialmente revisada → Leída (archivo) | 2026-10-27 |
+| R1-14 (8901240), R2-22 (9524969), R2-34 (9528255) | `https://ayuda.lucidbot.co/es/articles/<id>` | Parcialmente revisada → Leída (archivo) | 2026-10-27 |
+| R2-10 (8900901), R2-18 (9524820), R2-23 (9524993), R2-24 (9525000), R2-25 (9525024), R2-32 (9528238), R2-33 (9528253), R2-35 (9528271), R2-37 (9554734), R2-39 (8907785), R2-40 (8907827), R2-42 (8907869), R2-44 (8908167), R2-45 (8908179), R2-46 (8908241) | `https://ayuda.lucidbot.co/es/articles/<id>` | Localizada → Leída (archivo) | 2026-10-27 |
+| R1-04 (9882328), R1-21 (10571147), R1-05/R2-62 (10847173), R2-38 (11828347) | `https://ayuda.lucidbot.co/es/articles/<id>` | Siguen Parcialmente revisada (archivo): texto leído, ejemplos en imagen o contenido en video | 2026-10-27 |
+
 ## Advertencias de calidad
-1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`). Reintentado el 2026-10-25 (dos intentos; un tercero en T-30 con curl, mismo error `SEC_E_ILLEGAL_MESSAGE`): sigue caído. El selector de idioma de la copia de 2026-05-13 solo ofrece español; `/en/` y `/pt-BR/` dan 404 en Wayback.
+1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`). Reintentado el 2026-10-25 (dos intentos; un tercero en T-30 con curl, mismo error `SEC_E_ILLEGAL_MESSAGE`) y el 2026-10-27 (1 intento, mismo error): sigue caído. El selector de idioma de la copia de 2026-05-13 solo ofrece español; `/en/` y `/pt-BR/` dan 404 en Wayback.
 2. **Videos: solo análisis de transcripción, sin análisis visual.** Desde el 2026-10-24 hay 3 fichas y una síntesis (`videos/sintesis-2026-10-24.md`), hechas con Watch a partir de subtítulos automáticos; nada comprobado en LucidBot. Antes, YouTube no entregaba transcripciones sin sesión. Los demás videos siguen como *Localizada* (solo título y descripción). El CRM y Lucid Voice se explican casi solo en video.
 3. **Skool es privado**: solo se revisó la parte pública (reconfirmada el 2026-10-25: 8,9 mil miembros, 10 administradores, seis normas). Propuesta de acceso en `cobertura-2026-10-25.md` §4.3; no ejecutada.
 4. **Canal de YouTube indicado** (`@LucidBot-qg3gd`) devuelve 404; el canal vigente es `@lucidbotco` [R1-06, R1-07].

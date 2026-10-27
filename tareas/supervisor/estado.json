@@ -10442,6 +10442,252 @@
     "pruebas": "Ran 401 tests in 54.368s · OK (skipped=1)",
     "huella": "5fe909c33e7c94d8"
    }
+  },
+  "T-20261027-01": {
+   "id": "T-20261027-01",
+   "cliente": "comun",
+   "objetivo": "Estado maestro conciliado: matriz de requisitos (12 objetivos originales y requisitos posteriores) con estado, evidencia, siguiente accion, dependencia, responsable y criterio de terminado; etapas A-G con resultado y condicion de paso",
+   "criterio": "cada fila cita evidencia existente (archivo, prueba o commit) o dice que no hay; estados solo comprobado, implementado sin validar, parcial, bloqueado o pendiente; distingue disenado/implementado, sintetico/real, instalado/conectado, inventariado/estudiado, commit local/publicado; no reabre decisiones resueltas; conserva hallazgos altos de aislamiento y T-36 apartada; enlaza al registro en lugar de duplicarlo",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "docs/estado-maestro.md",
+    "docs/estado.md"
+   ],
+   "evidencias": [
+    "docs/estado-maestro.md",
+    "docs/estado.md",
+    "matriz con 12 frentes y 16 requisitos, etapas A-G y decisiones ordenadas; 381 pruebas OK, validar_config valida",
+    "revisión entregada: huella 6f1b795e7721db4c",
+    "docs/propuestas/github-publicacion.md",
+    "correccion 1: T-03 como cancelada por error; revision de 84a3700..331e622 registrada (1.2); frentes 5 y 10 Pendiente; P46 en registro; navegador sin comprobar",
+    "revisión entregada: huella b10b8f84f1622c27"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "e21414304d3d",
+     "evidencias": "58f7129f2f03",
+     "hallazgo": "Evaluacion 1: sin altas; MEDIA estado-maestro dice en curso T-03 (esta cancelada); MEDIA afirma revision de secretos de todo lo publicado sin registro para 331e622; BAJAS frentes 5 y 10 como Parcial sin parte comprobada, fallo de ruta truncada sin fila en registro, navegador disponible sin evidencia (U12). La sesion corrigio antes de registrar la evaluacion",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Segunda evaluacion: aprobada sin hallazgos; las 5 correcciones verificadas; la revision de valores de 331e622 no la verifico el evaluador (solo registro, 6 archivos y rutas)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T10:33:47-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T10:33:53-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T10:38:02-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T10:43:12-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-27T10:43:23-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-27T10:43:24-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T10:48:31-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-01",
+   "entrega": {
+    "fecha": "2026-10-27T10:43:24-05:00",
+    "huella": "b10b8f84f1622c27"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T10:43:12-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Evaluacion 1: sin altas; MEDIA estado-maestro dice en curso T-03 (esta cancelada); MEDIA afirma revision de secretos de todo lo publicado sin registro para 331e622; BAJAS frentes 5 y 10 como Parcial sin parte comprobada, fallo de ruta truncada sin fila en registro, navegador disponible sin evidencia (U12). La sesion corrigio antes de registrar la evaluacion"
+    },
+    {
+     "fecha": "2026-10-27T10:48:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Segunda evaluacion: aprobada sin hallazgos; las 5 correcciones verificadas; la revision de valores de 331e622 no la verifico el evaluador (solo registro, 6 archivos y rutas)"
+    }
+   ]
+  },
+  "T-20261027-02": {
+   "id": "T-20261027-02",
+   "cliente": "comun",
+   "objetivo": "Registrar la prueba unica de subtitulos del 2026-10-27 (429) y preparar la revision visual de los 15 videos propuestos: lista priorizada, herramienta, capacidad y autorizacion que faltan, sin instalar nada",
+   "criterio": "429 registrado con hora y sin Retry-After en inventario y registro; recuentos sin cambios inventados; plan visual que separa subtitulos de imagen, nombra los 15 videos con su motivo y la capacidad exacta que falta; no presenta videos como terminados",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "conocimiento/lucidbot/videos/revision-visual-plan.md",
+    "tareas/registro.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/revision-visual-plan.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "tareas/registro.md",
+    "429 de 2026-10-27 10:32 registrado (P45), 4 intentos; plan visual de 15 videos con vias y capacidades que faltan",
+    "revisión entregada: huella d11c65342d65e050",
+    "correccion 1: fichas sin seccion nombradas; vias A/B frente a C/D precisadas",
+    "revisión entregada: huella ee1211618ca30f9b"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "8ed93fb4c812",
+     "evidencias": "b0b34bce5393",
+     "hallazgo": "Evaluacion 1: sin altas ni medias; BAJAS tres fichas sin seccion Pendiente de revision visual (82yhOAu6eNQ, ss3yKhsmuqM, PuAodKZy2Vk); vias C y D no exigen YouTube; peticion a robots.txt (ya registrada). La sesion corrigio antes de registrar la evaluacion",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Segunda evaluacion: aprobada; bajas pendientes: via B dice extension disponible sin evidencia (U12 abierto); tramos de PuAodKZy2Vk estan en Explicado por la fuente/Nuestra interpretacion, no en Procedimientos",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T10:33:47-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T10:33:54-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T10:38:03-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T10:43:13-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-27T10:43:23-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-27T10:43:24-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T10:48:31-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-01",
+   "entrega": {
+    "fecha": "2026-10-27T10:43:24-05:00",
+    "huella": "ee1211618ca30f9b"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T10:43:13-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Evaluacion 1: sin altas ni medias; BAJAS tres fichas sin seccion Pendiente de revision visual (82yhOAu6eNQ, ss3yKhsmuqM, PuAodKZy2Vk); vias C y D no exigen YouTube; peticion a robots.txt (ya registrada). La sesion corrigio antes de registrar la evaluacion"
+    },
+    {
+     "fecha": "2026-10-27T10:48:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Segunda evaluacion: aprobada; bajas pendientes: via B dice extension disponible sin evidencia (U12 abierto); tramos de PuAodKZy2Vk estan en Explicado por la fuente/Nuestra interpretacion, no en Procedimientos"
+    }
+   ]
+  },
+  "T-20261027-03": {
+   "id": "T-20261027-03",
+   "cliente": "comun",
+   "objetivo": "Continuar la documentacion accesible de LucidBot: leer los articulos del centro de ayuda parciales o solo localizados de la cobertura del 2026-10-25 y actualizar la base de conocimiento con fuente, fecha y estado",
+   "criterio": "cada articulo nuevo o ampliado con URL, fecha de consulta y estado; recuentos de cobertura actualizados y cuadrados; no usa YouTube ni copias de videos; contradicciones con videos senaladas; sin datos de clientes",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "investigador-lucidbot",
+   "archivos": [
+    "conocimiento/lucidbot/cobertura-2026-10-27.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 60,
+   "estado": "cancelada",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T10:33:48-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T10:34:40-05:00",
+     "de": "lista",
+     "a": "cancelada",
+     "nota": "estimacion de 60 min mayor que el tiempo restante de la ronda; se registra de nuevo como T-20261027-04 con 50 min, mismo alcance y mismo agente ya en curso"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -11149,6 +11395,23 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261027-01",
+   "inicio": "2026-10-27T10:33:09-05:00",
+   "fin": "2026-10-27T10:53:44-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261027-01",
+    "T-20261027-02"
+   ],
+   "autorizacion": "Henry 2026-10-27: conciliar estado maestro (matriz de requisitos y etapas A-G, sin ronda de mantenimiento); P41 vigente; una prueba unica de subtitulos de Yjm29k_AnUg; si 429, analizar lo local y seguir con documentacion accesible; preparar revision visual sin instalar nada; sin push",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -11453,6 +11716,29 @@
     },
     {
      "fecha": "2026-10-26T09:29:13-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261027-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179311642413.27412.10828012550004999084@ticds.com>",
+   "huella_cuerpo": "12c9cce13ccd87521455a1197088406e327bdd687b49388590eee9fe9dfd1435",
+   "historial": [
+    {
+     "fecha": "2026-10-27T10:53:44-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T10:53:53-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

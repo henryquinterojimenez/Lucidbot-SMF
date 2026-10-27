@@ -344,7 +344,8 @@ Sacado de las secciones «Aplicación a la auditoría» de las fichas. Es una li
   - marcas de tiempo: en los directos son aproximadas (bloques de unos 2 minutos).
 - **Contenido fechado:** 90 de los 109 videos con ficha son de junio a agosto de 2024. Los capítulos del curso son de finales de 2025 y ya mencionan cambios («esto ya no existiría», plantillas B3 Pro y Lucid Sales). Pueden estar desactualizados: modelos de IA (3.5 y 4 en 2024), rutas de menú, nombres de secciones («mensajes masivos» frente a «Retransmisiones»), precios de ElevenLabs y Lucid Voice, y límites de tamaño.
 - **Contradicciones sin resolver:** tamaño máximo de archivo (15, 25, menos de 14, 16 y 8 MB); tiempos de inactividad; número de disparadores por modelo; quitar o no «connect user to human»; si la clase en directo sube a Skool.
-- **Artículos de ayuda solo Localizados** (sin leer) que las fichas no pudieron contrastar:
+- **Actualización 2026-10-27**: la lista siguiente está superada. Esos artículos se leyeron (texto, sin capturas) en `../cobertura-2026-10-27.md`, aprobada por evaluación independiente con hallazgos bajos. Diferencias con esta síntesis en su §5; la de «continuación» queda sin verificar.
+- **Artículos de ayuda solo Localizados** (sin leer, a fecha 2026-10-26) que las fichas no pudieron contrastar:
   - 9524820 (imagen en flujo, R2-18), 9528238 (video, R2-32), 9528271 (audio, R2-35);
   - R2-24 (seguimiento en flujo), R2-25 (notas en flujo), 9524993 (archivar en flujo, R2-23);
   - 9554734 (ubicación desde un flujo, R2-37).
