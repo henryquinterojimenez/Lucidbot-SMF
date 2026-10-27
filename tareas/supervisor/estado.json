@@ -12054,6 +12054,346 @@
      "hallazgo": "Aprobada; bajas: A04AjMkTUkw y 3OKc0acnlkY dicen no comprobado que esten incrustados en 11828347 aunque la cobertura 27 los enumera; ZzLIsZI80Rs interpreta 'Lucamos' sin marcarlo"
     }
    ]
+  },
+  "T-20261027-23": {
+   "id": "T-20261027-23",
+   "cliente": "comun",
+   "objetivo": "Lote 41 de videos de LucidBot: xnuIKcjbWAc (directo largo ya descargado antes del 429 de P49); una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; sin peticiones a YouTube",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-xnuIKcjbWAc.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-xnuIKcjbWAc.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 41: xnuIKcjbWAc transcripcion completa (6238 segmentos, 146 bloques); analisis local tras el 429 de P49",
+    "revisión entregada: huella a196e4055bc205b2"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; bajas: marcas de 'Errores tipicos' y de una cita fuera de rango; 'e-commerce version 2' es literal [72:15]; atribucion ambigua de la cita [71:30]",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:57:58-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:58:00-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:01:58-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:06:04-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-04",
+   "entrega": {
+    "fecha": "2026-10-27T12:01:58-05:00",
+    "huella": "a196e4055bc205b2"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:06:04-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; bajas: marcas de 'Errores tipicos' y de una cita fuera de rango; 'e-commerce version 2' es literal [72:15]; atribucion ambigua de la cita [71:30]"
+    }
+   ]
+  },
+  "T-20261027-24": {
+   "id": "T-20261027-24",
+   "cliente": "comun",
+   "objetivo": "Lote 42 de videos de LucidBot: a9Q5pXLMdOA (directo largo ya descargado antes del 429 de P49); una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; sin peticiones a YouTube",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-a9Q5pXLMdOA.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-a9Q5pXLMdOA.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 42: a9Q5pXLMdOA transcripcion completa (4067 segmentos, 132 bloques); analisis local tras el 429 de P49",
+    "revisión entregada: huella 7a81ce955c48505c"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; bajas: tiempos de la secuencia contradictorios en el audio [04:43-05:30] sin avisar; el compresor se pasa a los usuarios [18:31]; cita literal marcada como parafrasis",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:57:58-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:58:00-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:01:34-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:04:22-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-04",
+   "entrega": {
+    "fecha": "2026-10-27T12:01:34-05:00",
+    "huella": "7a81ce955c48505c"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:04:22-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; bajas: tiempos de la secuencia contradictorios en el audio [04:43-05:30] sin avisar; el compresor se pasa a los usuarios [18:31]; cita literal marcada como parafrasis"
+    }
+   ]
+  },
+  "T-20261027-25": {
+   "id": "T-20261027-25",
+   "cliente": "comun",
+   "objetivo": "Lote 43 de videos de LucidBot: 4seGJ_-JmoA (directo largo ya descargado antes del 429 de P49); una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; sin peticiones a YouTube",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-4seGJ_-JmoA.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-4seGJ_-JmoA.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 43: 4seGJ_-JmoA transcripcion completa (6903 segmentos, 178 bloques); analisis local tras el 429 de P49",
+    "revisión entregada: huella 70db60309edd7ac0"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; bajas: 'Cloud' = Claude y 'EOM Day' = evento de comercio electronico son interpretaciones no marcadas",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:57:59-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:58:01-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:02:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:06:04-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-04",
+   "entrega": {
+    "fecha": "2026-10-27T12:02:17-05:00",
+    "huella": "70db60309edd7ac0"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:06:04-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; bajas: 'Cloud' = Claude y 'EOM Day' = evento de comercio electronico son interpretaciones no marcadas"
+    }
+   ]
+  },
+  "T-20261027-26": {
+   "id": "T-20261027-26",
+   "cliente": "comun",
+   "objetivo": "Lote 44 de videos de LucidBot: m9M2D299q1s (directo largo ya descargado antes del 429 de P49); una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; sin peticiones a YouTube",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-m9M2D299q1s.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-m9M2D299q1s.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 44: m9M2D299q1s transcripcion completa (5591 segmentos, 156 bloques); analisis local tras el 429 de P49",
+    "revisión entregada: huella a4ac2d752bf317da"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; bajas: la nota sobre el nombre de la plataforma es incompleta ([18:43], [118:52]); cita literal marcada como parafrasis",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:57:59-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T12:01:35-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:05:23-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:09:41-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-04",
+   "entrega": {
+    "fecha": "2026-10-27T12:05:23-05:00",
+    "huella": "a4ac2d752bf317da"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:09:41-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; bajas: la nota sobre el nombre de la plataforma es incompleta ([18:43], [118:52]); cita literal marcada como parafrasis"
+    }
+   ]
+  },
+  "T-20261027-27": {
+   "id": "T-20261027-27",
+   "cliente": "comun",
+   "objetivo": "Lote 45 de videos de LucidBot: B7blUrdFRXI (directo largo ya descargado antes del 429 de P49); una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; sin peticiones a YouTube",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-B7blUrdFRXI.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-B7blUrdFRXI.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 45: B7blUrdFRXI transcripcion completa (5988 segmentos, 144 bloques); analisis local tras el 429 de P49",
+    "revisión entregada: huella 49b3a1c462a80cee"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; bajas: titulo 'Soporte y Skool' afirma una interpretacion de 'school'; 'no lo recomienda' omite que si recomienda un numero del pais [26:45]",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:58:00-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T12:01:58-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:05:32-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:09:42-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-04",
+   "entrega": {
+    "fecha": "2026-10-27T12:05:32-05:00",
+    "huella": "49b3a1c462a80cee"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:09:42-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; bajas: titulo 'Soporte y Skool' afirma una interpretacion de 'school'; 'no lo recomienda' omite que si recomienda un numero del pais [26:45]"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -12827,6 +13167,26 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261027-04",
+   "inicio": "2026-10-27T11:57:57-05:00",
+   "fin": "2026-10-27T12:09:42-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261027-24",
+    "T-20261027-23",
+    "T-20261027-25",
+    "T-20261027-26",
+    "T-20261027-27"
+   ],
+   "autorizacion": "P41 y P48 (Henry): tras el 429 de las 11:57 (P49) no hay mas peticiones a YouTube; se analizan localmente los 5 directos ya descargados",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -13200,6 +13560,29 @@
     },
     {
      "fecha": "2026-10-27T11:55:42-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261027-04": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179312098275.16816.10711798016808413263@ticds.com>",
+   "huella_cuerpo": "7f3e296cdcb610395aa23c5abd2242fc085a81c053842c259178be131caa081e",
+   "historial": [
+    {
+     "fecha": "2026-10-27T12:09:42-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:09:45-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

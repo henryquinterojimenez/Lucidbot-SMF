@@ -6,13 +6,13 @@ Estados: Localizado · Procesado parcialmente · Analizado · Comprobado en Luci
 | Concepto | Cantidad |
 |---|---|
 | Localizados (total del canal) | 316 |
-| Transcripción analizada (completa) | 151 |
+| Transcripción analizada (completa) | 156 |
 | Procesado parcialmente (transcripción leída en parte) | 13 |
 | Transcripción obtenida y sin leer | 0 |
 | Con revisión visual | 0 (no se ha visto ninguna imagen) |
 | Bloqueados (sin subtítulos u otro motivo, ver fila) | 1 |
 | No aplicables (con justificación) | 0 |
-| Pendientes | 151 |
+| Pendientes | 146 |
 
 ## Bloqueo técnico de la ronda R-20261025-04 (histórico)
 Tras listar el canal y consultar los metadatos de 217 de los 316 elementos con 6 peticiones en paralelo, YouTube devolvió HTTP 429 y después «Sign in to confirm you're not a bot» a yt-dlp. Un segundo intento más lento (una petición cada 5 s) y una prueba posterior con un solo video (XwQdBZ_vgNA) fallaron igual. Cualquier extracción de subtítulos necesita la misma consulta, así que **no se procesó ningún video nuevo ni se creó ninguna ficha**: no hay transcripción real que citar y no se inventó contenido. Para salir del bloqueo habría que usar cookies del navegador, que no están autorizadas (implican una sesión), o esperar a que expire el límite desde esta IP. Se detuvo según la regla de «dos fallos». Los 98 elementos sin fecha son los que no llegaron a consultarse (46 videos, 21 shorts y 31 directos; en los directos el listado plano no trae fecha). Duración y título sí están, tomados del listado plano en español.
@@ -30,6 +30,9 @@ Yjm29k_AnUg queda Bloqueado (429 propio de ese video). Prueba única con otro vi
 
 ## Procesamiento posterior (R-20261027-03, P41 y P48)
 Lotes 33 a 40 (2026-10-27), sin ningún 429; directos largos en lotes de un solo video (36 a 38); el lote 40 incluye los tres primeros shorts procesados. Todos aprobados por evaluación independiente en la primera evaluación. En tres testimonios el nombre de la persona del título se sustituye por «[nombre omitido]», en la ficha y en esta tabla.
+
+## Procesamiento posterior (R-20261027-04, P49)
+**Nuevo 429 a las 11:57** con el short ycYLwQCq6E4 (sin Retry-After): peticiones a YouTube detenidas sin repetir la excepción de P48; ycYLwQCq6E4 sigue Localizado. Se analizaron en local los 5 directos ya descargados (lotes 41 a 45), todos aprobados por evaluación independiente.
 **Prueba del 2026-10-25, tras el ajuste del antivirus que hizo Henry** (T-20261025-22). El video se abrió en Chrome sin verificación pendiente. Luego, una sola descarga de subtítulos con Watch (`--engine local --detail transcript --no-whisper --sub-lang es`), sin cookies, proxies ni reintentos: **funcionó** (código 0, 1051 segmentos, sin 429 ni verificación de robot). Esto no prueba que el límite no vuelva con más peticiones: el lote debe seguir en serie y con pausas.
 
 Orden sugerido (2026-10-25; todos los videos de esta lista ya están analizados por transcripción, ver sus filas) para auditoría de bots de atención y venta: Curso Básico capítulos 2 a 8 (9MhYFoERYWc, 2GXEkvGrmfY, xzBXKSGKGK4, stHD9yO6cgA, uU8OKmZTniY, Eyov0r-NJdY, EMP9L_6Ygs4); CRM (XwQdBZ_vgNA, druHoS6jJaY, LGwaZCXByN0); flujos (SV-xnXA6qNU, J9KE6FLc748, I5yEgCuYJiU); asistente de IA (xcUd6HAyz28, TNzomMSxARY); bandeja (lUqvigZpq78, OkB0a9NJOdg); inactividad (bWDa9oYqL3Y). Condición previa: que YouTube vuelva a atender a yt-dlp sin sesión, y comprobar con `--sub-lang es` que cada video tenga subtítulos en español.
@@ -184,12 +187,12 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | jMzwbzo2lZc | Prelanzamiento Lucid Sales | video | 2025-05-16 | 21:47 | https://www.youtube.com/watch?v=jMzwbzo2lZc | Lucid Sales / ecommerce | Analizado (transcripción) | transcripción completa leída (986 segmentos); sin revisión visual | fichas/2026-10-27-jMzwbzo2lZc.md |
 | bWDa9oYqL3Y | Mensajes de inactividad | video | 2025-05-20 | 14:08 | https://www.youtube.com/watch?v=bWDa9oYqL3Y | Flujos, etiquetas y campos | Analizado (transcripción) | transcripción completa leída (871 segmentos); empieza a mitad de explicación; sin revisión visual | fichas/2026-10-25-bWDa9oYqL3Y.md |
 | mgAYA5xG8no | Master class Lucid Bot 2025-05-15 | video | 2025-05-20 | 1:33:57 | https://www.youtube.com/watch?v=mgAYA5xG8no | Clase/Q&A en vivo | Analizado (transcripción) | transcripción completa leída (4416 segmentos); sin revisión visual | fichas/2026-10-27-mgAYA5xG8no.md |
-| xnuIKcjbWAc | Master class Lucid Bot 2025-05-22 | video | 2025-05-23 | 1:51:54 | https://www.youtube.com/watch?v=xnuIKcjbWAc | Clase/Q&A en vivo | Localizado | sin revisar | — |
+| xnuIKcjbWAc | Master class Lucid Bot 2025-05-22 | video | 2025-05-23 | 1:51:54 | https://www.youtube.com/watch?v=xnuIKcjbWAc | Clase/Q&A en vivo | Analizado (transcripción) | transcripción completa leída (6238 segmentos); sin revisión visual | fichas/2026-10-27-xnuIKcjbWAc.md |
 | IW6SmiNBWrE | Afiliados Lucid Bot | video | 2025-05-27 | 2:42 | https://www.youtube.com/watch?v=IW6SmiNBWrE | Otros / por clasificar | Analizado (transcripción) | transcripción completa leída (135 segmentos); sin revisión visual | fichas/2026-10-27-IW6SmiNBWrE.md |
-| a9Q5pXLMdOA | Master Class Lucid Bot 2025-05-27 | video | 2025-05-30 | 1:46:24 | https://www.youtube.com/watch?v=a9Q5pXLMdOA | Clase/Q&A en vivo | Localizado | sin revisar | — |
-| 4seGJ_-JmoA | Master Class Lucid Bot 2025-05-29 | video | 2025-06-03 | 2:16:54 | https://www.youtube.com/watch?v=4seGJ_-JmoA | Clase/Q&A en vivo | Localizado | sin revisar | — |
-| m9M2D299q1s | Master class Lucid Bot 2025-06-12 | video | 2025-06-18 | 2:00:53 | https://www.youtube.com/watch?v=m9M2D299q1s | Clase/Q&A en vivo | Localizado | sin revisar | — |
-| B7blUrdFRXI | Master Class Lucid Bot 2025-06-19 | video | 2025-06-20 | 1:49:50 | https://www.youtube.com/watch?v=B7blUrdFRXI | Clase/Q&A en vivo | Localizado | sin revisar | — |
+| a9Q5pXLMdOA | Master Class Lucid Bot 2025-05-27 | video | 2025-05-30 | 1:46:24 | https://www.youtube.com/watch?v=a9Q5pXLMdOA | Clase/Q&A en vivo | Analizado (transcripción) | transcripción completa leída (4067 segmentos); sin revisión visual | fichas/2026-10-27-a9Q5pXLMdOA.md |
+| 4seGJ_-JmoA | Master Class Lucid Bot 2025-05-29 | video | 2025-06-03 | 2:16:54 | https://www.youtube.com/watch?v=4seGJ_-JmoA | Clase/Q&A en vivo | Analizado (transcripción) | transcripción completa leída (6903 segmentos); sin revisión visual | fichas/2026-10-27-4seGJ_-JmoA.md |
+| m9M2D299q1s | Master class Lucid Bot 2025-06-12 | video | 2025-06-18 | 2:00:53 | https://www.youtube.com/watch?v=m9M2D299q1s | Clase/Q&A en vivo | Analizado (transcripción) | transcripción completa leída (5591 segmentos); sin revisión visual | fichas/2026-10-27-m9M2D299q1s.md |
+| B7blUrdFRXI | Master Class Lucid Bot 2025-06-19 | video | 2025-06-20 | 1:49:50 | https://www.youtube.com/watch?v=B7blUrdFRXI | Clase/Q&A en vivo | Analizado (transcripción) | transcripción completa leída (5988 segmentos); sin revisión visual | fichas/2026-10-27-B7blUrdFRXI.md |
 | dnEGRKfAzCg | 6. Configuración de Mensajes Iniciales y asistentes de IA | video | 2025-07-11 | 4:53 | https://www.youtube.com/watch?v=dnEGRKfAzCg | IA y agentes | Analizado (transcripción) | transcripción completa leída (234 segmentos); sin revisión visual | fichas/2026-10-27-dnEGRKfAzCg.md |
 | Q7XefgFQWIg | 3. Cómo recargar créditos | video | 2025-07-11 | 1:46 | https://www.youtube.com/watch?v=Q7XefgFQWIg | Otros / por clasificar | Analizado (transcripción) | transcripción completa leída (81 segmentos); sin revisión visual | fichas/2026-10-27-Q7XefgFQWIg.md |
 | D6C1d91NX5s | 5. Como integrar lucid voice a lucid bot | video | 2025-07-11 | 1:29 | https://www.youtube.com/watch?v=D6C1d91NX5s | Lucid Voice / llamadas | Analizado (transcripción) | transcripción completa leída (59 segmentos); sin revisión visual | fichas/2026-10-27-D6C1d91NX5s.md |
