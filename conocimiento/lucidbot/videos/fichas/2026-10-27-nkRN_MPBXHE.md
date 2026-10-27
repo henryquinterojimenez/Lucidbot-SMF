@@ -1,0 +1,94 @@
+# Resolviendo dudas plantilla V2 CRM y ejercicio practico para hacer remark 2025 03 11
+
+| Campo | Valor |
+|---|---|
+| URL | https://www.youtube.com/watch?v=nkRN_MPBXHE |
+| Canal / fecha | Lucid Bot (@lucidbotco) · 2025-03-19 · 1:27:35 |
+| Tarea | T-20261027-10 (ronda R-20261027-02) |
+| Cobertura | **Transcripción completa leída** (subtítulos automáticos en español, 4179 segmentos del subtítulo crudo, fusionados en 115 bloques; en `estudio-videos/cache/`). **Revisión visual: ninguna.** |
+| Limitaciones | Clase en directo (grabada el 2025-03-11 según el título) con preguntas del público; subtítulos automáticos sin puntuación y con errores («dispares» = disparadores, «openi»/«Open Ai», «losb», «lubot», «voob», «lu Bot», «dropy»/«dropi»). El nombre de la plataforma solo sale deformado («lubot», «lu Bot»). Casi todo es demostración en pantalla («aquí», «acá»): los nombres de menús y opciones salen del audio, no de la imagen. Las marcas de tiempo son las de los bloques fusionados y, por tanto, **aproximadas**. El texto termina en [87:32] con la despedida cortada en «para que ya quede guardada para»; no falta contenido de clase. Se oyen nombres de pila del ponente y de asistentes (no se reproducen) y el nombre y las cifras de ventas de la tienda de un cliente de la plataforma usada como ejemplo (no se reproduce el nombre). Contenido de marzo de 2025, sobre la plantilla de ecommerce «versión 2». |
+
+## Qué explica (según el audio)
+
+Resumen del hilo: el ponente repasa el CRM de pedidos que montó la clase anterior, construye en directo un flujo de remarketing por producto con plantillas de WhatsApp para un cliente de la plataforma, y luego resuelve dudas: activación masiva del bot, coste por contactos, importación por lotes, mensajes de inactividad por producto y venta en varios países.
+
+### Repaso del CRM de pedidos en oficina
+- **[00:00-01:31] Estado del CRM.** El pipeline de «pedidos en oficina» de la clase anterior sigue recibiendo pedidos automáticamente (el audio da cifras de pedidos y de valor en pesos). Añadió etapas como «ya reclamó» (cuando el cliente dice que ya recogió y el pedido sigue en oficina, sirve para reclamar a la transportadora o plataforma) y «pasa a recoger»; una empleada llama a los clientes y los mueve de etapa (paráfrasis).
+- **[01:31-05:17] Disparador por cambio de etapa.** Para pagar comisiones a esa persona, creó en herramientas > «desencadenadores» una regla: cuando la oportunidad del pipeline de pedidos en oficina pasa a la etapa «pasa a recoger», el sistema cambia la prioridad, para después filtrar por prioridad y contar cuántos se entregaron. El audio es inconsistente: habla de bandera amarilla y prioridad «media», luego de «alta», y la regla que lee dice «cambiar prioridad a baja». Menciona que ese día se añadieron más opciones de filtrado (paráfrasis).
+- **[04:32-05:49] Regla apagada.** No funcionaba porque no la había activado ([05:49]): «recuerden siempre que creen dispares activarlos miren que si los crea quedan desactivados» (cita parcial).
+
+### Ejercicio: remarketing por producto (plantilla «ecommerce versión 2»)
+- **[06:03-07:34] Caso.** Tienda de producto propio, cliente de la plataforma, con muchas ventas y cientos de contactos al día según el audio. Se construye «el sistema de remarketing desde ceros».
+- **[07:34-09:50] Un solo flujo para todos los productos.** Flujo «remarketing» que empieza con una **condición** sobre el campo «productos ordenados» con el operador «contiene» (una palabra del nombre del producto en vez del nombre exacto). Insiste en revisar en qué campo se guarda el producto (paráfrasis).
+- **[09:50-13:40] Variantes y tiempos.** Una condición más por presentación (500 ml o 300 ml; en el caso que el audio llama «un merco», «uno» o «dos» unidades ([12:56]; término sin identificar, no es Dropi)) y un paso de **espera** distinto por rama: 55 días para la de 500 ml (cinco días antes de que se acabe, sobre 60) y 25 días para la de 300 ml. Para el segundo producto («anticaída», una sola presentación) usa 25 días. Dice que es improvisado: «Recuerden que eso es en vivo» (cita parcial).
+- **[13:40-19:05] Plantilla de WhatsApp.** Fuera de la conversación activa hace falta plantilla. Ruta según el audio: ajustes > canales > WhatsApp > gestionar > crear plantilla con imagen. El nombre no admite mayúsculas ni signos (dice que el sistema ya los corrige). Categoría: «si yo voy a hacer marketing pongan marketing porque pues no intenten poner aquí es utilidad porque realmente no les va a funcionar» (cita parcial). Usa variables para el nombre del cliente y el tiempo («hace dos meses»), rellena los ejemplos y no añade botones: «intentemos no trabajar con botones porque eso hace ver como si fuera un Bot». Dice que la aprobación suele tardar alrededor de un minuto y que aparece «pendiente» mientras tanto.
+- **[20:40-23:46] Envío en el flujo.** Paso de enviar mensaje > plantilla de WhatsApp (paráfrasis); si no aparece, hay que «actualizar». Variables: el campo del nombre (First name, hacia [25:19]) y el número de meses; vuelve a subir la imagen. Reconoce un error en directo: la plantilla dice «meses» fijo y la variable debía incluir la unidad («un mes»/«dos meses») (paráfrasis). Repite el proceso para la plantilla del segundo producto [22:58-25:19].
+- **[26:06-29:57] Contextualizar a la IA.** Tras la plantilla, una acción de OpenAI (en «acciones», no en mensajes) con un texto que simula lo que el cliente dijo: sus datos de pedido (nombre, número, ciudad, departamento, dirección) y «Quiero realizar la compra de» el producto (cita parcial). El objetivo es que la IA no vuelva a pedir los datos y continúe la venta: «Para que sea mucho más humano más real». La respuesta de esa acción no se envía al cliente.
+- **[29:10-30:51] Una sola salida.** La acción se conecta desde la salida de entrega del mensaje y no también desde «continuar»: «nunca hagan esto de éxito y esto porque lo que hace es que rep o sea le manda dos veces las cosas» (cita parcial); cuenta que hay usuarios que se quejan de que el bot responde dos veces por eso.
+- **[30:51-33:09] Cuándo se activa.** En «ecommerce versión 2 automatizaciones», flujo de estado de pedido, rama «entregado»: añadir el paso de iniciar otro flujo (el subtítulo dice «iniciar ot fluo») hacia el flujo de remarketing (el tiempo empieza a contar en la entrega). Sugiere usos parecidos para devoluciones (preguntar el motivo) (paráfrasis).
+- **[33:09-34:40] Volver al asistente de ventas.** En el flujo de remarketing añade una acción para quitar la etiqueta «compra realizada»: con esa etiqueta el cliente lo atiende el asistente de postventa; sin ella, el de ventas, que puede tomar y subir el pedido (paráfrasis).
+- **[34:40-35:29] Correcciones del público.** Orden de las variables (primero la 1, luego la 2) y una condición mal escrita («anticaída»). Más tarde [41:34] muestra en la prueba que había invertido las variables.
+
+### Dudas y lógica de la plantilla
+- **[35:29-38:33] Lógica de asistentes.** Anuncia un curso de flujos (condición, espera, plantilla, OpenAI, etiquetas). Repite que al cerrar una venta se pone «compra realizada» y queda con el asistente de postventa, que la quita si el cliente quiere volver a comprar. Plantillas: «si yo quiero enviar un mensaje después de 24 horas tengo que crear una plantilla»; un mensaje normal daría error. Dice que paga unos 30 pesos por cada envío entregado.
+- **[38:33-42:20] Probar una plantilla antes de un masivo.** Enviársela a uno mismo con un mensaje masivo filtrado a su número y revisar cómo se ve en el móvil.
+- **[42:20-43:51] Quién cierra el pedido tras el remarketing.** El asistente de ventas: «este flujo nunca desconecta al Bot siempre está en el asistente de ventas» (cita parcial); con la etiqueta «compra realizada» atiende el de postventa. En [43:05] el audio dice que sin la etiqueta «siempre lo atiende el de posventa», lo que contradice lo anterior (probable lapsus). Las clases se editan antes de subirlas a YouTube para quitar datos de clientes.
+- **[51:30-54:37] Memoria del bot.** Tras el remarketing no se reenvía el mensaje inicial ni las fotos; sin la contextualización, la IA pediría de nuevo todos los datos porque «ya perdió la memoria» (cita parcial); «por eso simulamos que el cliente le dijo eso» (cita parcial).
+
+### Activar el bot de forma masiva
+- **[44:37-46:08] Caso.** En Contactos, filtro por etiqueta de compra del bot anterior y condición de conversación transferida a humano (paráfrasis): unas 4.900 personas con el bot desconectado. Lo mismo serviría para quitar etiquetas o guardar un campo (el ID del anuncio, «post ID») a contactos antiguos.
+- **[46:08-49:17] Flujo de acción.** Flujo «activar Bot» que empieza con acción > bandeja de entrada > «transferir conversación a Bot», y opcionalmente la acción que asigna el post ID (copiada del flujo principal con Ctrl+C). Según el audio, «eso no va a ejecutar nada no les va a mandar nada no va a hacer nada simplemente se los vamos a activar» (cita parcial). Advierte: «por favor revisen muy bien antes de mandar un masivo» y «Y eso sí no tiene reversa» (habría que crear otro flujo para arreglarlo).
+- **[49:12-49:57] Empezar con acción.** «siempre arranquen con una acción no arranquen con un mensaje»; error frecuente: montar OpenAI o el masivo dentro de mensajes y no en acciones.
+- **[49:57-51:30] Envío.** Mensajes masivos, canal omnicanal, enviar el flujo «activar Bot» ahora, con las dos condiciones; dice que es gratis porque no se envía nada. Muestra el número de receptores; con otro cliente lo hicieron para unas 17.000 personas y tardó casi 10 minutos. No hay que recargar ni salir mientras se ejecuta.
+
+### Coste, límites de Meta e importación por lotes
+- **[54:37-56:53] Coste por contactos.** Añadir contactos no tiene coste por mensaje, pero el plan sube al pasar de 20.000 contactos; se factura por el máximo alcanzado: «el día que tuviste más contactos ese día es el» (cita parcial) que cuenta, aunque luego se borren. Propone que los usuarios hagan sistemas que borren contactos. Ofrece pago anual con 20 % de descuento y hasta 100.000 contactos (paráfrasis; oferta comercial del directo).
+- **[56:53-58:25] Límite de envíos de Meta.** A una pregunta sobre empezar con 1.000 envíos: el límite sube con el uso si no hay reportes ni problemas (paráfrasis).
+- **[58:25-61:26] Importar por lotes.** Hoja de Google Sheets con nombre y celular, descargar en CSV de 1.000 en 1.000, Contactos > importar contactos, origen WhatsApp; «no pueden haber espacios los números»; o todos los números llevan código de país o ninguno. Al importar, añadir una etiqueta y, en el masivo, quitarla para no repetir envíos a los mismos.
+- **[61:26-63:43] Cobro de plantillas.** Solo se cobra lo entregado (doble check): «Y te cobran por cada envío efectivo entregado 30 pes entre 20 y 40 pesos dependiendo si es si es utilidad o es marketing». Repite que borrar contactos no reduce el plan del mes. Una sola línea de WhatsApp por cuenta (respuesta a una pregunta).
+
+### Inactividad por producto
+- **[63:43-67:33] Imágenes por producto.** Mandó hacer imágenes para mensajes de inactividad y un video de agradecimiento. Si se venden varios productos, el mensaje inicial debe poner la etiqueta del producto y el flujo de inactividad debe llevar una condición por etiqueta, con su imagen en cada rama (paráfrasis).
+
+### Más preguntas y cierre
+- **[67:33-71:26] Cierre parcial.** Reflexión general («estamos creando humanos»); las clases se suben más o menos dos días después de la clase ([69:53], paráfrasis).
+- **[71:26-72:59] MasterShop.** Un asistente pide que MasterShop coordine el token para subir pedidos (con Dropi funciona); la respuesta: pedirlo a MasterShop, porque la plataforma trabaja «a la velocidad que ellos vayan» (MasterShop).
+- **[72:59-78:17] Obsequios con Dropi.** Subir ventas con obsequios es difícil; se puede, cuadrando el prompt de la acción que sube el pedido a Dropi (algunos pagan una hora de implementación); sugiere trabajar por ID de producto. Menciona que está creando un asistente de reporte diario de ventas por anuncio (aún no disponible).
+- **[78:17-80:33] Próxima clase.** Asistentes por producto («unproducto» y «multiproducto»), y mejorar el prompt general de la plantilla, que dice que es genérico.
+- **[80:33-82:51] Probar variantes.** A una pregunta sobre entrenar con bots que simulan clientes, responde con otra cosa: dividir el tráfico en tres mensajes iniciales (30 % cada uno) con una etiqueta por variante y comparar ventas; lo mismo con tres asesores (paráfrasis).
+- **[82:51-86:40] Varios países.** Condición por país; duplicar asistentes, mensajes iniciales y la confirmación de pedido; para Dropi en otro país hace falta su token y los ID de productos de ese país; adaptar el prompt (en Panamá se pregunta provincia, no departamento). El país se detecta porque «se sabe por el indicativo de cada país» (cita parcial). Dice que el bot cuesta lo mismo con más asesores o países.
+- **[86:40-87:32] Despedida.**
+
+## Pendiente de revisión visual
+- La regla de «desencadenadores» del CRM: nombre del disparador por cambio de etapa, la acción «cambiar prioridad», el valor real elegido (el audio dice media, alta y baja) y el interruptor de activación.
+- La pantalla de creación de plantilla (nombre, categoría, encabezado de imagen, variables, ejemplos, estado «pendiente») y el selector de plantillas en el paso de mensaje, con el botón para actualizar.
+- Las salidas reales del paso de plantilla («entregado», «continuar», «éxito») y desde cuál se conectó la acción de OpenAI.
+- Los campos reales de la acción de OpenAI de contextualización (texto del usuario, prompt «eres un asistente», campo de respuesta).
+- La ruta «ecommerce versión 2 automatizaciones» > estado de pedido > entregado y el paso de iniciar otro flujo.
+- Los filtros de Contactos, la pantalla de mensajes masivos (omnicanal, flujo, condiciones, número de receptores) y la de importar contactos (origen, código de país, etiquetas).
+- Todo lo que el ponente señala con «aquí» o «acá».
+
+## Relación con la documentación
+Artículos de `conocimiento/lucidbot/cobertura-2026-10-25.md`, `cobertura-2026-10-27.md` y de las síntesis. No hay un artículo con el mismo título que el video.
+- **9816613** «Cómo crear plantillas de Whatsapp desde Lucid Bot» (Leída): encabezado de imagen, categorías Utilidad (más barata) y Marketing (más cara), variables y ejemplos obligatorios, aprobación que suele ser instantánea. Coincide con el audio. El audio añade que el nombre no admite mayúsculas ni signos y que usar Utilidad para marketing «no les va a funcionar» (cita parcial); el artículo no dice eso.
+- **9834930** «Cómo enviar una plantilla en un flujo» (Leída): si la plantilla no aparece hay que sincronizar; variables asignadas a campos personalizados. Coincide con el «actualizar» del audio.
+- **9509022** «Cómo enviar mensajes masivos en Lucid Bot» y **8903349** (difusión de WhatsApp) (Leídas): sin plantilla solo llegan a quien interactuó en 24 h; filtros y número de contactos antes de continuar. Coinciden. El audio usa el masivo también para ejecutar un flujo de acciones sin enviar nada, cosa que los artículos no describen.
+- **8900800** «Cómo transferir una conversación a un humano» (Leída) y **R2-27** 9528098 (Leída): transferir a bot desde Contactos con acción masiva y desde flujos. El audio lo hace con un flujo enviado por masivo; no se contrasta si la acción masiva de Contactos haría lo mismo.
+- **8892915** y **9508935** «Cómo importar contactos» (Leídas): CSV, código de país, posible factura automática al superar el plan (plan básico hasta 20.000 contactos). Coincide; el audio añade que se cobra el pico del mes aunque se borren contactos. **R1-01** (sitio, Leída): desde 44 USD con hasta 20.000 contactos. **9903906** (marca blanca, Leída el 2026-10-27) cuenta todos los contactos de la cuenta, pero es facturación de marca blanca, no el mismo caso.
+- **R1-14** 8901240 «Disparadores y Acciones» (Leída desde 2026-10-27): no lista eventos de pipeline. El audio usa un disparador por cambio de etapa del CRM y confirma que las reglas se crean apagadas (hallazgo 2 de `cobertura-2026-10-27.md`, que lo atribuía a otros videos). **R2-62** 10847173 «Dominando el CRM de LucidBot al 100%» (Parcialmente revisada): solo describe los módulos en video.
+- **R2-21** 9524945 «Crear una condición en un flujo» y **R2-20** 9524910 «Definir una espera en un flujo para continuar» (Leídas): condición y espera usadas en el flujo de remarketing; el operador «contiene» no se contrasta. **R2-12** 9522993 (Leída) pone como ejemplo una carpeta «Flujos de remarketing».
+- **9524576** (secuencias, Leída) y **9834337** (inactividad MasterShop, Leída): inactividad con etiqueta de producto. Coincide con la idea de una condición por etiqueta de producto [63:43-67:33].
+- **R2-60** y el patrón de control de errores de OpenAI: el audio no lo usa; su advertencia es distinta (no conectar desde dos salidas).
+- **No contrastado**: el disparador de cambio de prioridad en el CRM, la etiqueta «compra realizada» y el cambio entre asistentes de ventas y postventa (no hay artículo leído sobre la plantilla V2), el cobro de 20-40 pesos por plantilla entregada, los límites de envío de Meta, la detección del país por indicativo y la oferta anual (comercial, del directo).
+
+## Aplicación a la auditoría (hipótesis, no comprobadas)
+- Comprobar que cada disparador creado está activo; el audio dice que se crean apagados [04:32].
+- En flujos con plantillas, revisar que las acciones posteriores salen de una sola salida (no de «entregado» y «continuar» a la vez), porque si no se duplican respuestas [29:57].
+- Revisar si el flujo de remarketing quita la etiqueta «compra realizada» (o la que use el bot) y si la IA recibe contexto del pedido anterior; si no, el cliente vuelve a dar todos sus datos o lo atiende el asistente equivocado [26:06, 33:09].
+- Comprobar que la condición de producto usa el campo correcto y que «contiene» no atrapa productos con nombres parecidos [07:34-13:40].
+- Revisar los tiempos de espera del remarketing frente a la duración real del producto y que se cuentan desde la entrega [12:53, 20:40].
+- Antes de cualquier envío o acción masiva (Nivel 3, no autorizado en esta etapa): el propio audio dice que no tiene reversa; el plan de un cliente debería incluir prueba con un número propio y un flujo de reversión [41:34, 49:17].
+- Importaciones de contactos: riesgo de subir el plan por el pico de contactos del mes [55:22, 62:12].
+- Bots multiproducto: comprobar que los mensajes de inactividad usan la etiqueta del producto para enviar la imagen correcta [64:29].
+- Varios países: comprobar que cada país tiene sus asistentes, prompts (provincia o departamento) y credenciales de Dropi [82:51-85:55].
+- Nada de esto está comprobado en una cuenta real.

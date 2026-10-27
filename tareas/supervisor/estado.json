@@ -10688,6 +10688,794 @@
      "nota": "estimacion de 60 min mayor que el tiempo restante de la ronda; se registra de nuevo como T-20261027-04 con 50 min, mismo alcance y mismo agente ya en curso"
     }
    ]
+  },
+  "T-20261027-05": {
+   "id": "T-20261027-05",
+   "cliente": "comun",
+   "objetivo": "Lote 23 de videos de LucidBot: -lFwRCoODRU, oiFbF3N98Nw, zrR0kUDkmro, jL4cOE1xHiU y MlVeEWL7L6U; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27--lFwRCoODRU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-oiFbF3N98Nw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-zrR0kUDkmro.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-jL4cOE1xHiU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-MlVeEWL7L6U.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27--lFwRCoODRU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-oiFbF3N98Nw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-zrR0kUDkmro.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-jL4cOE1xHiU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-MlVeEWL7L6U.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 23: 5 fichas con transcripcion completa (91, 41, 150, 451, 118 segmentos); sin 429",
+    "revisión entregada: huella f5eddc7dd968a9c5",
+    "correccion 1: jL4cOE1xHiU remite a subida de productos a MasterShop [08:30]; -lFwRCoODRU pegado marcado como interpretacion",
+    "revisión entregada: huella 54b8b79a68d62bb0"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "2f388bfbeec9",
+     "evidencias": "5d98b112eb5e",
+     "hallazgo": "ALTA: jL4cOE1xHiU Limitaciones dice que remite a un video sobre subida de pedidos; el audio [08:30] anuncia subir los productos a Master Shop. Baja: -lFwRCoODRU 'se copia y pega el enlace' infiere el pegado",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Aprobada en la segunda evaluacion; baja: la marca [08:30] es el inicio del bloque, la frase esta en [08:49-08:51]",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:10:44-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:10:45-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:15:58-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:21:08-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-27T11:21:22-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-27T11:21:22-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:23:01-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:21:22-05:00",
+    "huella": "54b8b79a68d62bb0"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:21:08-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: jL4cOE1xHiU Limitaciones dice que remite a un video sobre subida de pedidos; el audio [08:30] anuncia subir los productos a Master Shop. Baja: -lFwRCoODRU 'se copia y pega el enlace' infiere el pegado"
+    },
+    {
+     "fecha": "2026-10-27T11:23:01-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada en la segunda evaluacion; baja: la marca [08:30] es el inicio del bloque, la frase esta en [08:49-08:51]"
+    }
+   ]
+  },
+  "T-20261027-06": {
+   "id": "T-20261027-06",
+   "cliente": "comun",
+   "objetivo": "Lote 24 de videos de LucidBot: X-TgtwCBA6k, y2atHT9EpgY, 570f_L_RekU, GDQYe9TzOmg y Qc5MtiwvpN0; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-X-TgtwCBA6k.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-y2atHT9EpgY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-570f_L_RekU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-GDQYe9TzOmg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-Qc5MtiwvpN0.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-X-TgtwCBA6k.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-y2atHT9EpgY.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-570f_L_RekU.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-GDQYe9TzOmg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-Qc5MtiwvpN0.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 24: 5 fichas con transcripcion completa (147, 55, 195, 87 y 411 segmentos); inventario 104 analizados, 201 pendientes; sin 429",
+    "revisión entregada: huella 2e95de4f195fa495"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada. Bajas: Qc5MtiwvpN0 'solo por gestos' y 'accion final' son interpretaciones; GDQYe9TzOmg 'carpeta de MasterShop' es interpretacion y el ajuste de pais se contrasto solo con el resumen; y2atHT9EpgY etiqueta de parafrasis sobre un termino literal",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:10:45-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:10:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:14:14-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:18:12-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:14:14-05:00",
+    "huella": "2e95de4f195fa495"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:18:12-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada. Bajas: Qc5MtiwvpN0 'solo por gestos' y 'accion final' son interpretaciones; GDQYe9TzOmg 'carpeta de MasterShop' es interpretacion y el ajuste de pais se contrasto solo con el resumen; y2atHT9EpgY etiqueta de parafrasis sobre un termino literal"
+    }
+   ]
+  },
+  "T-20261027-07": {
+   "id": "T-20261027-07",
+   "cliente": "comun",
+   "objetivo": "Lote 25 de videos de LucidBot: hASg7Ps_Xjw, HXnsU-s3Bgs, ajXKTUOsKhQ, dH7VF4D6vA8 y 7JBgzlC3nJ8; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-hASg7Ps_Xjw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-HXnsU-s3Bgs.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-ajXKTUOsKhQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-dH7VF4D6vA8.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-7JBgzlC3nJ8.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-hASg7Ps_Xjw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-HXnsU-s3Bgs.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-ajXKTUOsKhQ.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-dH7VF4D6vA8.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-7JBgzlC3nJ8.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 25: 4 fichas completas y hASg7Ps_Xjw leida en parte (hueco 01:38-02:28); sin 429",
+    "revisión entregada: huella a125b30632a75076"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada. Bajas: hASg7Ps_Xjw dice 'sin audio' en vez de 'sin subtitulo' en Pendiente visual; la cita 'Haz click elige al' cruza el hueco en el crudo",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:10:45-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:10:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:15:47-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:21:08-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:15:47-05:00",
+    "huella": "a125b30632a75076"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:21:08-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada. Bajas: hASg7Ps_Xjw dice 'sin audio' en vez de 'sin subtitulo' en Pendiente visual; la cita 'Haz click elige al' cruza el hueco en el crudo"
+    }
+   ]
+  },
+  "T-20261027-08": {
+   "id": "T-20261027-08",
+   "cliente": "comun",
+   "objetivo": "Lote 26 de videos de LucidBot: 2MNajfGrQ9w, IyiwmqE98uc, QAyXTqn9gDA, yNe8EAIjXIA y KMytcFEVA50; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-2MNajfGrQ9w.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-IyiwmqE98uc.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-QAyXTqn9gDA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-yNe8EAIjXIA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-KMytcFEVA50.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-2MNajfGrQ9w.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-IyiwmqE98uc.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-QAyXTqn9gDA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-yNe8EAIjXIA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-KMytcFEVA50.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 26: 4 fichas completas e IyiwmqE98uc leida en parte (subtitulo termina en 12:07 de 12:12); sin 429",
+    "revisión entregada: huella 9d8eebccb7cb8645"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; baja informativa: R2-58 a R2-64 se citan desde sintesis-flujos-integraciones-ia.md, no desde las coberturas",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:13:50-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:14:14-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:18:57-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:25:17-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:18:57-05:00",
+    "huella": "9d8eebccb7cb8645"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:25:17-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; baja informativa: R2-58 a R2-64 se citan desde sintesis-flujos-integraciones-ia.md, no desde las coberturas"
+    }
+   ]
+  },
+  "T-20261027-09": {
+   "id": "T-20261027-09",
+   "cliente": "comun",
+   "objetivo": "Lote 27 de videos de LucidBot: Y-Szwy19Xt0 (directo largo, lote de un solo video); subtitulos en espanol y una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-Y-Szwy19Xt0.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-Y-Szwy19Xt0.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 27: Y-Szwy19Xt0 transcripcion completa (3698 segmentos, 89 bloques, marcas aproximadas); sin 429",
+    "revisión entregada: huella 453ed32824cf3c7d"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; 74 citas literales, 20 afirmaciones muestreadas, sin nombres; baja: comillas para titulos de articulos",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:13:51-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:15:47-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:19:47-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:25:18-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:19:47-05:00",
+    "huella": "453ed32824cf3c7d"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:25:18-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; 74 citas literales, 20 afirmaciones muestreadas, sin nombres; baja: comillas para titulos de articulos"
+    }
+   ]
+  },
+  "T-20261027-10": {
+   "id": "T-20261027-10",
+   "cliente": "comun",
+   "objetivo": "Lote 28 de videos de LucidBot: nkRN_MPBXHE (directo largo, lote de un solo video); subtitulos en espanol y una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-nkRN_MPBXHE.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-nkRN_MPBXHE.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 28: nkRN_MPBXHE transcripcion completa (4179 segmentos, 115 bloques, marcas aproximadas); sin 429",
+    "revisión entregada: huella 0ad1136275735f61",
+    "correccion 1: 'un merco' en lugar de Dropi [12:56]; rangos ajustados a [05:49], [49:17] y [25:19]; dos dias despues de la clase [69:53]; cita literal sobre MasterShop",
+    "revisión entregada: huella 6548772fb4afcddf"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "a74274497ae6",
+     "evidencias": "1cbffb63a074",
+     "hallazgo": "ALTA: [09:50-13:40] atribuye a Dropi 'uno' o 'dos' unidades; el audio dice 'un merco' ([12:56]). Bajas: citas fuera de rango (quedan desactivados [05:49], no tiene reversa [49:17], First name [25:19]); 'dos dias despues de editarlas' (audio: de la clase [69:53]); 'ellos dependen de su ritmo' ambiguo",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Aprobada en la segunda evaluacion; bajas: 'sin identificar, no es Dropi' mejor 'el audio no dice Dropi'; marcas mixtas de segmento y de bloque",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:13:52-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:18:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:22:24-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:26:13-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-27T11:26:33-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-27T11:26:34-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:28:16-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:26:34-05:00",
+    "huella": "6548772fb4afcddf"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:26:13-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: [09:50-13:40] atribuye a Dropi 'uno' o 'dos' unidades; el audio dice 'un merco' ([12:56]). Bajas: citas fuera de rango (quedan desactivados [05:49], no tiene reversa [49:17], First name [25:19]); 'dos dias despues de editarlas' (audio: de la clase [69:53]); 'ellos dependen de su ritmo' ambiguo"
+    },
+    {
+     "fecha": "2026-10-27T11:28:16-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada en la segunda evaluacion; bajas: 'sin identificar, no es Dropi' mejor 'el audio no dice Dropi'; marcas mixtas de segmento y de bloque"
+    }
+   ]
+  },
+  "T-20261027-11": {
+   "id": "T-20261027-11",
+   "cliente": "comun",
+   "objetivo": "Lote 29 de videos de LucidBot: enudtAyao6I (directo largo, lote de un solo video); subtitulos en espanol y una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-enudtAyao6I.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-enudtAyao6I.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 29: enudtAyao6I transcripcion completa (6867 segmentos, 180 bloques; empieza a mitad de una explicacion); sin 429",
+    "revisión entregada: huella 62247306e1753178"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; 82 citas literales, 25 afirmaciones muestreadas, sin nombres; bajas: marcas solapadas [60:31-62:03]/[61:17-64:19]; 'asistente' ambiguo en [17:47-23:12]; 'menos de 1.500' por 'menor o igual'",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:13:52-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:18:58-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:25:19-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:28:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:25:19-05:00",
+    "huella": "62247306e1753178"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:28:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; 82 citas literales, 25 afirmaciones muestreadas, sin nombres; bajas: marcas solapadas [60:31-62:03]/[61:17-64:19]; 'asistente' ambiguo en [17:47-23:12]; 'menos de 1.500' por 'menor o igual'"
+    }
+   ]
+  },
+  "T-20261027-12": {
+   "id": "T-20261027-12",
+   "cliente": "comun",
+   "objetivo": "Lote 30 de videos de LucidBot: pnNIr8s834o (directo largo, lote de un solo video); subtitulos en espanol y una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-pnNIr8s834o.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-pnNIr8s834o.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 30: pnNIr8s834o transcripcion completa (6332 segmentos, 167 bloques, marcas aproximadas); sin 429",
+    "revisión entregada: huella b818e9038bd5a38b"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; bajas: parafrasis ambigua sobre plantillas Rocketfy/MasterShop 'manana' (lo que sale es el video) [16:02]; cita literal marcada como parafrasis (linea 84)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:13:53-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:22:24-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:25:46-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:28:40-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:25:46-05:00",
+    "huella": "b818e9038bd5a38b"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:28:40-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; bajas: parafrasis ambigua sobre plantillas Rocketfy/MasterShop 'manana' (lo que sale es el video) [16:02]; cita literal marcada como parafrasis (linea 84)"
+    }
+   ]
+  },
+  "T-20261027-13": {
+   "id": "T-20261027-13",
+   "cliente": "comun",
+   "objetivo": "Lote 31 de videos de LucidBot: AelKBfGrrfw (directo largo, lote de un solo video); subtitulos en espanol y una ficha",
+   "criterio": "una ficha con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-AelKBfGrrfw.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-AelKBfGrrfw.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 31: AelKBfGrrfw transcripcion completa (4521 segmentos, 105 bloques; empieza a mitad de la clase); sin 429",
+    "revisión entregada: huella c446b1824f3b03d1"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; bajas: la mencion al script de cruces no es verificable desde el repositorio (esta en el temporal de la sesion); la memoria de 6 horas la atribuye el asistente al propio ponente [54:41]",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:13:53-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:25:19-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:28:34-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:31:41-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:28:34-05:00",
+    "huella": "c446b1824f3b03d1"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:31:41-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; bajas: la mencion al script de cruces no es verificable desde el repositorio (esta en el temporal de la sesion); la memoria de 6 horas la atribuye el asistente al propio ponente [54:41]"
+    }
+   ]
+  },
+  "T-20261027-14": {
+   "id": "T-20261027-14",
+   "cliente": "comun",
+   "objetivo": "Lote 32 de videos de LucidBot: 7vSrtVb0x5A, DChR_Ps9r-Q, 65GHsZ-5Vlo, ZLNKLbRxpvM y HjkgIgktscQ; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-7vSrtVb0x5A.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-DChR_Ps9r-Q.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-65GHsZ-5Vlo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-ZLNKLbRxpvM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-HjkgIgktscQ.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-7vSrtVb0x5A.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-DChR_Ps9r-Q.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-65GHsZ-5Vlo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-ZLNKLbRxpvM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-HjkgIgktscQ.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "lote 32: 5 fichas con transcripcion completa (183, 73, 285, 42, 45 segmentos); sin 429",
+    "revisión entregada: huella 91c98ec3d644efc8"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada sin hallazgos; fuera de alcance: columna Tema heredada del 2026-10-25 clasifica 4 videos como marketing",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:28:25-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T11:28:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T11:35:03-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:37:50-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-02",
+   "entrega": {
+    "fecha": "2026-10-27T11:35:03-05:00",
+    "huella": "91c98ec3d644efc8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T11:37:50-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada sin hallazgos; fuera de alcance: columna Tema heredada del 2026-10-25 clasifica 4 videos como marketing"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -11412,6 +12200,32 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261027-02",
+   "inicio": "2026-10-27T11:07:21-05:00",
+   "fin": "2026-10-27T11:37:59-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [
+    "T-20261027-06",
+    "T-20261027-07",
+    "T-20261027-05",
+    "T-20261027-08",
+    "T-20261027-09",
+    "T-20261027-10",
+    "T-20261027-11",
+    "T-20261027-12",
+    "T-20261027-13",
+    "T-20261027-14"
+   ],
+   "autorizacion": "Henry 2026-10-27: distinguir video inaccesible de bloqueo general; Yjm29k_AnUg queda pendiente; prueba unica con otro video (-lFwRCoODRU, funciono 11:06); continuar lotes de P41 (hasta 5, bloques de hasta 3 h); al siguiente 429 detenerse sin repetir la excepcion; sin cookies, proxies ni reintentos sobre el mismo video",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0,
+   "limite_excedido": false
   }
  ],
  "avisos": {
@@ -11739,6 +12553,29 @@
     },
     {
      "fecha": "2026-10-27T10:53:53-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261027-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179311907985.18268.704365869563810351@ticds.com>",
+   "huella_cuerpo": "e1f6d10fb41b16395a5a45aa512aa5ebc95928e764c035040681b770adae62f7",
+   "historial": [
+    {
+     "fecha": "2026-10-27T11:37:59-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T11:38:12-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
