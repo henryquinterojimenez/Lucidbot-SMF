@@ -140,7 +140,7 @@ Solo se justifica si el mensaje no resuelve (ver `criterios-seleccion.md` §2). 
 | **S18** | ¿Panel, contactos y catálogo compartidos? | LucidBot, LucidSales, LucidCalls | Crear un contacto y un producto sintéticos en uno y buscarlos en los otros (mismo correo, mismo teléfono); comprobar si las sesiones se comparten | C | Contradicción 9.1 resuelta con evidencia | Matriz 9.1 |
 | **S19** | Requisitos legales y de país de LucidCalls | LucidCalls | Documental: términos, privacidad (no localizados), países de origen y destino, consentimiento, grabación; pedir confirmación escrita a soporte | L | Lista de requisitos por país | `lucidcalls.md` §11 |
 | **S20** | Carrito abandonado de LucidSales hoy | LucidSales | Cuenta de pruebas: ¿existe disparador o pedido preliminar? Sin enviar mensajes | C | Estado actual frente al video de 2025 | Matriz 4 |
-| **S21** | Lectura de la especificación de LucidSales | LucidSales | Obtener `panel.lucidsales.co/api/swagger` sin ejecutar scripts de terceros ni rutas; guardar copia con huella | L (lectura) | Autenticación, eventos y límites reales; desbloquea el conector | Matriz 7 |
+| **S21** | Lectura de la especificación de LucidSales | LucidSales | Hecho el 2026-10-28: archivada desde `panel.lucidsales.co/b/swagger/swagger-ui-init.js` (`especificaciones/lucidsales-openapi-2026-10-28.json`); queda comprobar qué clave acepta cada ruta | L (lectura) | Autenticación, eventos y límites reales; desbloquea el conector | Matriz 7 |
 
 ### 3.3 Orden recomendado y qué desbloquea
 

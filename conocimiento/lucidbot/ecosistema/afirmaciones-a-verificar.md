@@ -84,7 +84,7 @@ Para cada tema: «Hay indicios en fuentes restringidas, pendientes de corroborar
 | Enunciado neutral | Cómo se registra la recompra de un contacto en LucidSales |
 | Producto | LucidSales y LucidBot (subida de pedidos) |
 | Clasificación | Sin respaldo público |
-| Evidencia pública | **Sin respaldo.** `ecosistema/lucidsales.md`: no hay ayuda pública de LucidSales y su especificación no se leyó. Relacionadas pero distintas: `druHoS6jJaY` (2025): en el CRM la acción modifica la última oportunidad y hay riesgo de sobrescribir una recompra; `2GXEkvGrmfY` [62:45]: en la plantilla B2 con Dropi no se actualiza un pedido, se cancela y se vuelve a subir; `4seGJ_-JmoA` [57:43]: riesgo de pedido repetido durante el cierre |
+| Evidencia pública | **Sin respaldo.** `ecosistema/lucidsales.md`: no hay ayuda pública de LucidSales y su especificación se leyó el 2026-10-28 (`/b/swagger/swagger-ui-init.js`, sin webhooks). Relacionadas pero distintas: `druHoS6jJaY` (2025): en el CRM la acción modifica la última oportunidad y hay riesgo de sobrescribir una recompra; `2GXEkvGrmfY` [62:45]: en la plantilla B2 con Dropi no se actualiza un pedido, se cancela y se vuelve a subir; `4seGJ_-JmoA` [57:43]: riesgo de pedido repetido durante el cierre |
 | Indicios en fuentes restringidas | Hay indicios en fuentes restringidas, pendientes de corroborar con una fuente pública o una prueba |
 | Prueba propuesta | En cuenta de pruebas: un contacto sintético con dos pedidos; comprobar pedidos, métricas y una subida simulada a logística. Fuente primaria: ayuda de LucidSales o confirmación escrita de soporte. No se ejecuta sobre contactos de un bot real |
 
@@ -115,4 +115,4 @@ Para cada tema: «Hay indicios en fuentes restringidas, pendientes de corroborar
 1. Video `m9QFMis9tFs` (agrupar mensajes): localizado, sin revisar.
 2. Log de actualizaciones y enlace fijo de actualización V3: localizados, no accedidos.
 3. Documentación de OpenAI (verificación de cuenta), xAI (entradas soportadas) y Meta (calidad de plantillas): no consultada.
-4. Especificación de LucidSales (`panel.lucidsales.co/api/swagger`): no leída.
+4. Especificación de LucidSales: leída el 2026-10-28 (`especificaciones/lucidsales-openapi-2026-10-28.json`); queda comprobar qué clave acepta cada ruta.

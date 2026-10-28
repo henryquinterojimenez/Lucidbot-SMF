@@ -84,6 +84,7 @@ El detalle de cada fuente está en las fichas de `ecosistema/` (sección 10). Aq
 
 | ID | URL | Estado | Fecha consulta |
 |---|---|---|---|
+| E-LS-SPEC | `https://panel.lucidsales.co/b/swagger/swagger-ui-init.js` (SHA-256 del .js `014cf93cd72a24b13f686fa96b5ba4af62ce21ffd032492b8236d8ad6ed8ffe5`) → `especificaciones/lucidsales-openapi-2026-10-28.json` (SHA-256 del JSON `4b9906b2eedd0e92b24dbf1eb940246f7232bacedfe912cd3c0146c99c2f813a`; ejemplos de clave redactados) | Leída (especificación «LucidSales Core API» 1.0.0, 16 rutas, sin webhooks; capacidad comprobada: no) | 2026-10-28 |
 | E-LC-SPEC | `https://panel.lucidcalls.co/api/swagger/swagger-ui-init.js` → `especificaciones/lucidcalls-openapi-2026-10-28.json` (SHA-256 del JSON `67360241219f18cf78cd549e184696bc943a9aec0f47eb7cdfc0b6407eb1ccf7`) | Leída (especificación; capacidad comprobada: no) | 2026-10-28 |
 
 ## Advertencias de calidad

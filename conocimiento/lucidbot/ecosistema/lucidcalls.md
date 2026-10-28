@@ -57,6 +57,25 @@
 - **No suponer** que la cuenta, el panel, la clave o los créditos de LucidCalls se comparten con LucidBot, LucidSales o LucidVoice: la especificación solo dice que LucidCalls guarda la clave de API de LucidBot y puede ejecutar un flujo suyo.
 - Existen en la especificación **esquemas sin ruta publicada**: compra de créditos (`PurchaseCreditsDto`), recarga automática (`UpdateAutoRechargeConfigDto`, con umbral, monto y tope mensual), planes de pago, créditos promocionales y un token de inicio de sesión único (`SuperSsoTokenDto`). Que no tengan ruta no prueba que no existan en el servicio; tampoco que se puedan usar: **[Sin confirmar]**.
 
+### Contraste entre la especificación archivada y lo publicado (2026-10-28, solo lectura, sin llamadas)
+
+Fuentes: especificación archivada `../especificaciones/lucidcalls-openapi-2026-10-28.json` (releída ese día en `swagger-ui-init.js`: 24 rutas, 30 operaciones, sin clave `webhooks`, `servers` vacío; misma estructura que la copia, sin nueva huella) frente a `https://lucidcalls.co/` (sección de API, relectura del mismo día).
+
+| Aspecto | Especificación archivada [Documentada] | Sitio `lucidcalls.co` [Comercial] | Diferencia |
+|---|---|---|---|
+| Ruta de iniciar llamada | `POST /api/calls` | `POST https://panel.lucidcalls.co/api/make-call` (el `operationId` de la especificación se llama `CallsController_makeCall`, de ahí posiblemente el nombre) | Rutas distintas |
+| Autenticación de esa llamada | Encabezado `x-api-key` («API Key del usuario»); sin bloque `security` | `Authorization: Bearer <API_KEY>` | Esquemas distintos. En la especificación `Bearer` existe solo como JWT de usuario (`POST /api/auth/login`) para las demás rutas |
+| Campos del cuerpo | Obligatorios `agentId` (descrito como agente de Retell), `toNumber`, `fromNumber` (E.164); opcionales `userData`, `lucidbotUserId` | Ejemplo 1: `to`, `agent_id`, `variables`. Ejemplo 2: `phone_number`, `agent_id`, `context`, `call_type`, `max_duration`, `voice_profile` | Los tres conjuntos de nombres difieren; los dos ejemplos del sitio tampoco coinciden entre sí |
+| Respuesta | Códigos 200, 400, 401, 402; sin cuerpo tipificado | 200 con `call_id`, `status`, `estimated_cost`, `webhook_url` (formatos de `call_id` distintos entre ejemplos) | El sitio muestra campos que la especificación no define |
+| Webhooks | Ninguno (ni ruta ni clave `webhooks`) | «Tiempo real»: inicio, progreso, fin, transcripción; `webhook_url` de relleno (`your-app.com`) | Contradicción abierta; formato y firma desconocidos |
+| URL base | `servers` vacío | `https://panel.lucidcalls.co/api/...` | La especificación no declara base; el sitio sí |
+| Obtención de clave | No dice (solo «API Key del usuario»; hay `PATCH /api/auth/lucidbot-connection` para la clave de LucidBot) | Botones «Obtener API Key» hacia `/auth/register` | Sin descripción del origen de la `x-api-key` |
+| Documentación | La propia Swagger | Enlaza a `/api/swagger` y a una lección de la comunidad (restringida; contenido no usado aquí) | Las guías y ejemplos de código están tras acceso restringido |
+| SDK | Ninguno mencionado | Dos listas distintas (Python/Node/PHP/REST frente a Python/Node/PHP/Ruby/Go) | Sin página de SDK |
+| Latencia | No aplica | «<200 ms» y «<500 ms» | Contradicción interna del sitio |
+
+Conclusión: para diseñar, prevalece la especificación; ni la ruta `make-call`, ni el esquema `Bearer`, ni los webhooks del sitio tienen respaldo en ella. Ninguna de las dos descripciones está [Comprobada]. Si el sitio es más reciente que la especificación (la página no tiene fecha) es [Sin confirmar].
+
 ## 5. Entradas, salidas, eventos y webhooks
 
 - **Entradas** de una llamada: ver sección 2 (agente, números en E.164, datos adicionales, contacto de LucidBot) [Documentada, S-CALLS].
@@ -108,6 +127,8 @@ Todas con fecha de consulta 2026-10-28 salvo indicación.
 |---|---|---|---|---|
 | E-LC-1 | https://lucidcalls.co | Comercial | Leída | Descargada; ficha de producto, precios, 8 agentes, FAQ, pie de página |
 | E-LC-2 | https://panel.lucidcalls.co/api/swagger (+ `swagger-ui-init.js`) | Especificación | Leída | OpenAPI 3.0.0 embebida; 24 rutas / 30 operaciones; ver sección 4. **No se ejecutó ninguna operación** |
+| E-LC-2b | https://panel.lucidcalls.co/api/swagger/swagger-ui-init.js (relectura) y `/api/swagger.json` | Especificación | Leída | 2026-10-28: el JS contiene `swaggerDoc` con 24 rutas / 30 operaciones, sin `webhooks`, `servers` vacío; `/api/swagger.json` da 404. Sin operaciones ejecutadas |
+| E-LC-1b | https://lucidcalls.co/ (relectura de la sección de API) | Comercial | Leída | 2026-10-28: ejemplo `POST /api/make-call`, `Bearer`, webhooks, SDK, enlace a Swagger; base del contraste de la sección 4 |
 | E-LC-3 | https://panel.lucidcalls.co/auth/register | Comercial | Localizada | Responde 200; no se rellenó ni se envió |
 | E-LC-4 | https://stage.lucidbot.co (menú «Nuestras Apps») | Comercial (sitio de pruebas) | Leída | Lista LucidCalls entre las apps; **no confirma disponibilidad** (ver `catalogo.md`) |
 | E-LC-5 | https://lucidsales.co (FAQ y datos estructurados) | Comercial | Leída | Dice que las llamadas con IA son una plataforma aparte con precio propio |

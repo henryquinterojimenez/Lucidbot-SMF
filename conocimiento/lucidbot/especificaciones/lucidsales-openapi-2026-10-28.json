@@ -1,0 +1,1385 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "LucidSales Core API",
+    "version": "1.0.0",
+    "description": "API de gestión de productos, landings, pedidos y bot"
+  },
+  "servers": [
+    {
+      "url": "https://panel.lucidsales.co/b",
+      "description": "Servidor de producción"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Enviar api key de LucidBot o LucidSales en el encabezado Authorization sin incluir \"Bearer\". Ejemplo: Authorization: [EJEMPLO_REDACTADO]"
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKey": []
+    }
+  ],
+  "paths": {
+    "/account-connections/connect-lucid-account": {
+      "post": {
+        "summary": "Vincula o actualiza cuentas de Lucid (LucidCalls / LucidVoice) para la tienda activa.",
+        "tags": [
+          "AccountConnections"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JWT del usuario autenticado"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lucidcalls_acc_id": {
+                    "type": "integer",
+                    "nullable": true,
+                    "description": "ID de la cuenta de LucidCalls"
+                  },
+                  "lucidvoice_acc_id": {
+                    "type": "integer",
+                    "nullable": true,
+                    "description": "ID de la cuenta de LucidVoice"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cuenta(s) vinculada(s) o actualizada(s) exitosamente"
+          },
+          "400": {
+            "description": "Parámetros inválidos o tienda activa no encontrada"
+          },
+          "401": {
+            "description": "Token no válido o ausente"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
+    },
+    "/account-connections/get-connected-lucid-accounts": {
+      "get": {
+        "summary": "Obtiene las cuentas de Lucid (LucidCalls / LucidVoice) vinculadas a la tienda activa.",
+        "tags": [
+          "AccountConnections"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JWT del usuario autenticado"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información de las cuentas conectadas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "lucidcalls_acc_id": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "lucidvoice_acc_id": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Tienda activa no encontrada"
+          },
+          "401": {
+            "description": "Token no válido o ausente"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/create": {
+      "post": {
+        "summary": "Crear un nuevo pedido vía API externa",
+        "description": "La autenticación se realiza mediante la apiKey configurada en el botón \"Authorize\" (header Authorization).\n",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "phone",
+                  "products"
+                ],
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "example": "[EJEMPLO_REDACTADO]"
+                  },
+                  "products": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "product_id",
+                        "price",
+                        "quantity"
+                      ],
+                      "properties": {
+                        "product_id": {
+                          "type": "string",
+                          "example": "ls-prod-03249"
+                        },
+                        "price": {
+                          "type": "string",
+                          "example": "52000.00"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "example": 2
+                        },
+                        "discountValue": {
+                          "type": "number",
+                          "description": "Valor fijo a descontar del precio de este ítem",
+                          "example": 5000
+                        },
+                        "discountPercent": {
+                          "type": "number",
+                          "description": "Porcentaje de descuento para este ítem (0 a 100)",
+                          "example": 10
+                        },
+                        "addedValue": {
+                          "type": "number",
+                          "description": "Valor fijo adicional a sumar al precio de este ítem",
+                          "example": 2000
+                        },
+                        "variations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "variation_id": {
+                                "type": "string"
+                              },
+                              "price": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "discountValue": {
+                                "type": "number"
+                              },
+                              "discountPercent": {
+                                "type": "number",
+                                "description": "Porcentaje de descuento para esta variación (0 a 100)",
+                                "example": 10
+                              },
+                              "addedValue": {
+                                "type": "number",
+                                "description": "Valor fijo adicional a sumar a esta variación",
+                                "example": 2000
+                              }
+                            }
+                          },
+                          "example": []
+                        }
+                      }
+                    }
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Patricia"
+                  },
+                  "surname": {
+                    "type": "string",
+                    "example": "Lopez"
+                  },
+                  "city": {
+                    "type": "string",
+                    "example": "Piedecuesta"
+                  },
+                  "state": {
+                    "type": "string",
+                    "example": "Santander"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "example": "Calle 11"
+                  },
+                  "zipCode": {
+                    "type": "string",
+                    "example": "01000"
+                  },
+                  "document": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "client_email": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "shopify_order": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "shopify_order_id": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "discountValue": {
+                    "type": "number",
+                    "description": "Valor fijo a descontar unitariamente de cada ítem del pedido",
+                    "example": 5000
+                  },
+                  "discountPercent": {
+                    "type": "number",
+                    "description": "Valor global a distribuir entre todos los ítems del pedido",
+                    "example": 10000
+                  },
+                  "addedValue": {
+                    "type": "number",
+                    "description": "Valor fijo adicional a agregar globalmente distribuido entre todos los ítems del pedido",
+                    "example": 5000
+                  },
+                  "ctwa": {
+                    "type": "string",
+                    "description": "Token de Clic a WhatsApp",
+                    "example": "[EJEMPLO_REDACTADO]"
+                  },
+                  "references": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "rate_type": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "notes": {
+                    "type": "string",
+                    "example": "2 x Lemme Burn"
+                  },
+                  "source": {
+                    "type": "string",
+                    "description": "Origen del pedido",
+                    "enum": [
+                      "lucidbot",
+                      "shopify",
+                      "whatsapp",
+                      "manual",
+                      "Instagram",
+                      "WebChat",
+                      "testing",
+                      "messenger",
+                      "TikTok",
+                      "SMS"
+                    ],
+                    "example": "whatsapp"
+                  },
+                  "lucidbot_inbox": {
+                    "type": "string",
+                    "example": "https://panel.lucidbot.co/en/inbox?acc=[EJEMPLO_REDACTADO]&id=[EJEMPLO_REDACTADO]"
+                  },
+                  "ad": {
+                    "type": "string",
+                    "example": "[EJEMPLO_REDACTADO]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pedido creado exitosamente"
+          },
+          "400": {
+            "description": "Datos inválidos o faltantes"
+          },
+          "401": {
+            "description": "Token inválido (Authorization no coincide con apiKey)"
+          },
+          "500": {
+            "description": "Error interno"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/update": {
+      "put": {
+        "summary": "Actualizar un pedido existente vía API externa",
+        "description": "La autenticación se realiza mediante la apiKey configurada en el botón \"Authorize\" (header Authorization).\n",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "phone",
+                  "products"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 1025
+                  },
+                  "phone": {
+                    "type": "string",
+                    "example": "[EJEMPLO_REDACTADO]"
+                  },
+                  "products": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "product_id",
+                        "price",
+                        "quantity"
+                      ],
+                      "properties": {
+                        "product_id": {
+                          "type": "string",
+                          "example": "ls-prod-03249"
+                        },
+                        "price": {
+                          "type": "string",
+                          "example": "52000.00"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "example": 2
+                        },
+                        "discountValue": {
+                          "type": "number",
+                          "description": "Valor fijo a descontar del precio de este ítem",
+                          "example": 5000
+                        },
+                        "discountPercent": {
+                          "type": "number",
+                          "description": "Porcentaje de descuento para este ítem (0 a 100)",
+                          "example": 10
+                        },
+                        "addedValue": {
+                          "type": "number",
+                          "description": "Valor fijo adicional a sumar al precio de este ítem",
+                          "example": 2000
+                        },
+                        "addedPercent": {
+                          "type": "number",
+                          "description": "Porcentaje adicional a sumar a este ítem (0 a 100)",
+                          "example": 5
+                        },
+                        "variations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "variation_id": {
+                                "type": "string"
+                              },
+                              "price": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "discountValue": {
+                                "type": "number"
+                              },
+                              "discountPercent": {
+                                "type": "number",
+                                "description": "Porcentaje de descuento para esta variación (0 a 100)",
+                                "example": 10
+                              },
+                              "addedValue": {
+                                "type": "number",
+                                "description": "Valor fijo adicional a sumar a esta variación",
+                                "example": 2000
+                              },
+                              "addedPercent": {
+                                "type": "number",
+                                "description": "Porcentaje adicional a sumar a esta variación (0 a 100)",
+                                "example": 5
+                              }
+                            }
+                          },
+                          "example": []
+                        }
+                      }
+                    }
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Patricia"
+                  },
+                  "surname": {
+                    "type": "string",
+                    "example": "Lopez"
+                  },
+                  "city": {
+                    "type": "string",
+                    "example": "Piedecuesta"
+                  },
+                  "state": {
+                    "type": "string",
+                    "example": "Santander"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "example": "Calle 11"
+                  },
+                  "zipCode": {
+                    "type": "string",
+                    "example": "01000"
+                  },
+                  "document": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "client_email": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "shopify_order": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "shopify_order_id": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "discountValue": {
+                    "type": "number",
+                    "description": "Valor fijo a descontar unitariamente de cada ítem del pedido",
+                    "example": 5000
+                  },
+                  "discountPercent": {
+                    "type": "number",
+                    "description": "Valor global a distribuir entre todos los ítems del pedido",
+                    "example": 10000
+                  },
+                  "addedValue": {
+                    "type": "number",
+                    "description": "Valor fijo adicional a agregar globalmente distribuido entre todos los ítems del pedido",
+                    "example": 5000
+                  },
+                  "ctwa": {
+                    "type": "string",
+                    "description": "Token de Clic a WhatsApp",
+                    "example": "[EJEMPLO_REDACTADO]"
+                  },
+                  "references": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "rate_type": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "notes": {
+                    "type": "string",
+                    "example": "2 x Lemme Burn"
+                  },
+                  "source": {
+                    "type": "string",
+                    "description": "Origen del pedido",
+                    "enum": [
+                      "lucidbot",
+                      "shopify",
+                      "whatsapp",
+                      "manual",
+                      "Instagram",
+                      "WebChat",
+                      "testing",
+                      "messenger",
+                      "TikTok",
+                      "SMS"
+                    ],
+                    "example": "shopify"
+                  },
+                  "lucidbot_inbox": {
+                    "type": "string",
+                    "example": "https://panel.lucidbot.co/en/inbox?acc=[EJEMPLO_REDACTADO]&id=[EJEMPLO_REDACTADO]"
+                  },
+                  "ad": {
+                    "type": "string",
+                    "example": "[EJEMPLO_REDACTADO]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pedido actualizado correctamente"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "401": {
+            "description": "Token inválido (Authorization no coincide con apiKey)"
+          },
+          "500": {
+            "description": "Error interno"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/cancel": {
+      "post": {
+        "summary": "Cancelar un pedido",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "ID del pedido en Lucid Sales"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Motivo de la cancelación (opcional)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pedido cancelado exitosamente"
+          },
+          "400": {
+            "description": "Datos inválidos o faltantes"
+          },
+          "401": {
+            "description": "Token inválido"
+          },
+          "404": {
+            "description": "Pedido no encontrado"
+          },
+          "500": {
+            "description": "Error interno"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/add-item": {
+      "post": {
+        "summary": "Agregar un item a un pedido existente vía API externa",
+        "description": "La autenticación se realiza mediante la apiKey configurada en el botón \"Authorize\" (header Authorization).\n",
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "product_id",
+                  "price",
+                  "quantity"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "ID del pedido",
+                    "example": 1025
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "example": "ls-prod-03249"
+                  },
+                  "price": {
+                    "type": "string",
+                    "example": "52000.00"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "example": 2
+                  },
+                  "discountValue": {
+                    "type": "number",
+                    "description": "Valor fijo a descontar del precio de este ítem",
+                    "example": 5000
+                  },
+                  "discountPercent": {
+                    "type": "number",
+                    "description": "Porcentaje de descuento para este ítem (0 a 100)",
+                    "example": 10
+                  },
+                  "addedValue": {
+                    "type": "number",
+                    "description": "Valor fijo adicional a sumar al precio de este ítem",
+                    "example": 2000
+                  },
+                  "variations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "variation_id": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer"
+                        },
+                        "discountValue": {
+                          "type": "number"
+                        },
+                        "discountPercent": {
+                          "type": "number",
+                          "description": "Porcentaje de descuento para esta variación (0 a 100)",
+                          "example": 10
+                        },
+                        "addedValue": {
+                          "type": "number",
+                          "description": "Valor fijo adicional a sumar a esta variación",
+                          "example": 2000
+                        }
+                      }
+                    },
+                    "example": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Item agregado correctamente"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "401": {
+            "description": "Token inválido (Authorization no coincide con apiKey)"
+          },
+          "404": {
+            "description": "Pedido no encontrado"
+          },
+          "500": {
+            "description": "Error interno"
+          }
+        }
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "summary": "Listar productos de la tienda (puede filtrar por id, name o sku)",
+        "description": "La autenticación se realiza mediante la apiKey configurada en el botón \"Authorize\" (header Authorization).  \n",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sku",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de productos"
+          },
+          "401": {
+            "description": "Token inválido (Authorization no coincide con apiKey)"
+          },
+          "500": {
+            "description": "Error interno"
+          }
+        }
+      }
+    },
+    "/api/v1/products/{productId}": {
+      "get": {
+        "summary": "Obtener un producto por ID",
+        "description": "La autenticación se realiza mediante la apiKey configurada en el botón \"Authorize\" (header Authorization).\n",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "productId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalle del producto"
+          },
+          "401": {
+            "description": "Token inválido (Authorization no coincide con apiKey)"
+          },
+          "404": {
+            "description": "Producto no encontrado"
+          },
+          "500": {
+            "description": "Error interno"
+          }
+        }
+      }
+    },
+    "/subscription-plans/list": {
+      "get": {
+        "summary": "Listar planes de suscripción disponibles",
+        "description": "Devuelve el catálogo de planes de suscripción (Básico, Pro, etc.) ordenados por precio ascendente.",
+        "tags": [
+          "SubscriptionPlans"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de planes de suscripción",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "name": {
+                        "type": "string",
+                        "example": "Plan Básico"
+                      },
+                      "price": {
+                        "type": "number",
+                        "example": 29.99
+                      },
+                      "description": {
+                        "type": "string",
+                        "example": "Ideal para empezar"
+                      },
+                      "descriptionDetails": {
+                        "type": "string",
+                        "example": "Incluye X, Y, Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token no válido"
+          }
+        }
+      }
+    },
+    "/subscription-plans/permissions": {
+      "get": {
+        "summary": "Recursos y permisos del rol tier de la tienda activa",
+        "description": "Devuelve el rol tier de la tienda activa del usuario (tiendaActiva del token) y, por cada recurso de RBAC, las acciones que permite. Usa la misma fuente de verdad que grantAccess. Si la tienda no tiene rol tier asignado, roleTier y permissions son null. Si la tienda está exceptuada (subscription_exemptions por empresa/email/dominio o subscription_period_exceptions vigente), idRoleTier y roleTier son null y permissions incluye todos los recursos con todas las acciones (CREATE, READ, UPDATE, DELETE).",
+        "tags": [
+          "SubscriptionPlans"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rol tier y permisos por recurso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "idEmpresa",
+                    "idRoleTier",
+                    "roleTier",
+                    "currentPlanId",
+                    "permissions"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "idEmpresa": {
+                      "type": "integer",
+                      "example": 123
+                    },
+                    "idRoleTier": {
+                      "type": "integer",
+                      "nullable": true,
+                      "description": "Id del rol tier (subscriptions.id_role_tier); null si la tienda no tiene rol tier asignado o está exceptuada",
+                      "example": 2
+                    },
+                    "roleTier": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Nombre del rol tier (roles_tier.name); null si la tienda no tiene rol tier asignado o está exceptuada",
+                      "example": "PRO"
+                    },
+                    "currentPlanId": {
+                      "type": "integer",
+                      "nullable": true,
+                      "description": "Id del plan contratado (subscription_plans.id resuelto por subscriptions.stripePriceId); null si la tienda no tiene suscripción o está exceptuada",
+                      "example": 2
+                    },
+                    "permissions": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "Todas las llaves de RESOURCES_TIER, con las acciones permitidas en el orden CREATE, READ, UPDATE, DELETE ([] si no tiene ninguna); null si la tienda no tiene rol tier asignado; todas las acciones en todos los recursos si la tienda está exceptuada",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "CREATE",
+                            "READ",
+                            "UPDATE",
+                            "DELETE"
+                          ]
+                        }
+                      },
+                      "example": {
+                        "USERS": [
+                          "CREATE",
+                          "READ",
+                          "UPDATE",
+                          "DELETE"
+                        ],
+                        "SUBSCRIPTIONS": [
+                          "READ"
+                        ],
+                        "ANALYTICS": []
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No hay una tienda activa seleccionada"
+          },
+          "401": {
+            "description": "Token no válido o sin acceso a la tienda activa"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
+    },
+    "/subscription-plans/select": {
+      "post": {
+        "summary": "Seleccionar un plan (checkout o cambio de plan)",
+        "description": "Punto único para elegir un plan. El backend decide el flujo según el estado de la suscripción de la tienda. Sin suscripción o en estado incomplete, incomplete_expired, canceled o unpaid crea una Stripe Checkout Session (action CHECKOUT). Con una suscripción active o trialing vigente aplica un upgrade inmediato o programa un downgrade (action CHANGE). En past_due o en un estado no sincronizado responde 409.",
+        "tags": [
+          "SubscriptionPlans"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "idPlan",
+                  "idEmpresa"
+                ],
+                "properties": {
+                  "idPlan": {
+                    "type": "integer",
+                    "example": 2
+                  },
+                  "idEmpresa": {
+                    "type": "integer",
+                    "example": 123
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Checkout creado (CHECKOUT) o cambio de plan aplicado/programado (CHANGE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "action",
+                    "checkoutUrl",
+                    "direction",
+                    "effectiveImmediately",
+                    "newPrice",
+                    "pendingEffectiveAt"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "CHECKOUT",
+                        "CHANGE"
+                      ],
+                      "example": "CHECKOUT"
+                    },
+                    "checkoutUrl": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "URL de Stripe Checkout cuando action es CHECKOUT; null cuando es CHANGE",
+                      "example": "https://checkout.stripe.com/c/pay/cs_test_..."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "upgrade",
+                        "downgrade"
+                      ],
+                      "nullable": true,
+                      "description": "Dirección del cambio cuando action es CHANGE; null cuando es CHECKOUT",
+                      "example": null
+                    },
+                    "effectiveImmediately": {
+                      "type": "boolean",
+                      "description": "true en upgrade; false en downgrade y en CHECKOUT",
+                      "example": false
+                    },
+                    "newPrice": {
+                      "type": "number",
+                      "example": 49.99
+                    },
+                    "pendingEffectiveAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true,
+                      "description": "Fecha en que se aplica un downgrade; null en upgrade y en CHECKOUT",
+                      "example": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos o no se pudo crear la sesión de pago"
+          },
+          "401": {
+            "description": "Token no válido o sin acceso a la tienda indicada"
+          },
+          "404": {
+            "description": "Plan no encontrado"
+          },
+          "409": {
+            "description": "Suscripción en past_due o sincronizándose, plan no disponible, plan igual al actual, sin pago previo, downgrade pendiente ya existente, pago ya completado con la suscripción en activación, o checkout/cambio de plan en curso"
+          }
+        }
+      }
+    },
+    "/subscription-plans/cancel-pending-downgrade": {
+      "post": {
+        "summary": "Cancelar un downgrade programado",
+        "description": "Libera el Subscription Schedule que gestiona un downgrade pendiente, dejando la suscripción intacta en su plan actual. Se puede repetir sin límite dentro del mismo periodo de facturación.",
+        "tags": [
+          "SubscriptionPlans"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "idEmpresa"
+                ],
+                "properties": {
+                  "idEmpresa": {
+                    "type": "integer",
+                    "example": 123
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Downgrade cancelado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cancelled": {
+                      "type": "boolean"
+                    },
+                    "restoredPrice": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "401": {
+            "description": "Token no válido o sin acceso a la tienda indicada"
+          },
+          "404": {
+            "description": "La tienda no tiene una suscripción"
+          },
+          "409": {
+            "description": "No hay ningún downgrade pendiente que cancelar, o cambio de plan en curso"
+          }
+        }
+      }
+    },
+    "/subscriptions/portal": {
+      "post": {
+        "summary": "Abrir el portal de facturación",
+        "description": "Crea una sesión del portal de facturación de Stripe para gestionar la suscripción de la tienda activa.",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "URL del portal de facturación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "url": {
+                      "type": "string",
+                      "example": "https://billing.stripe.com/p/session/..."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token no válido"
+          },
+          "404": {
+            "description": "La tienda no tiene una suscripción"
+          }
+        }
+      }
+    },
+    "/subscriptions/status": {
+      "get": {
+        "summary": "Estado de la suscripción",
+        "description": "Devuelve el estado de la suscripción de la tienda activa y si habilita el acceso a recursos protegidos.",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estado de la suscripción",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "trialing"
+                    },
+                    "currentPeriodEnd": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "cancelAtPeriodEnd": {
+                      "type": "boolean"
+                    },
+                    "cancelAt": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "isActive": {
+                      "type": "boolean"
+                    },
+                    "trialDaysLeft": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "isTrialEligible": {
+                      "type": "boolean"
+                    },
+                    "periodExceptionEndDate": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Fecha límite (ISO) de la excepción de suscripción por periodo de tiempo vigente, si aplica"
+                    },
+                    "isActiveDowngrade": {
+                      "type": "boolean",
+                      "description": "true si hay un downgrade programado que aún no se aplica (fase 1 del Subscription Schedule)"
+                    },
+                    "downgradePlan": {
+                      "type": "object",
+                      "nullable": true,
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number"
+                        },
+                        "description": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "downgradeEffectiveAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true,
+                      "description": "Fecha en que se aplica el downgrade (fin del periodo de facturación actual)"
+                    },
+                    "hasCompletedAnyPayment": {
+                      "type": "boolean",
+                      "nullable": true,
+                      "description": "Solo en past_due. true si la suscripción ya registró al menos un pago en Stripe (mantiene el acceso). null en cualquier otro estado"
+                    },
+                    "hasActiveDiscount": {
+                      "type": "boolean",
+                      "description": "true si la suscripción con acceso tiene al menos un cupón de descuento aplicado en Stripe. false en exentos, sin suscripción, sin acceso o si Stripe no responde"
+                    },
+                    "currentPriceUsdDiscount": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Total en USD de la próxima factura con el descuento aplicado (Stripe invoices.createPreview). Solo cuando hasActiveDiscount es true; null en otro caso o si Stripe no responde"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token no válido"
+          }
+        }
+      }
+    },
+    "/system_references/{domain}": {
+      "get": {
+        "summary": "Obtener lista de referencias por dominio",
+        "tags": [
+          "SystemReferences"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Dominio de las referencias del sistema"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de referencias encontradas"
+          },
+          "400": {
+            "description": "Dominio inválido o faltante"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
+    },
+    "/system_references": {
+      "get": {
+        "summary": "Obtener lista de referencias por query parameter",
+        "tags": [
+          "SystemReferences"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Dominio de las referencias del sistema"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de referencias encontradas"
+          },
+          "400": {
+            "description": "Dominio requerido"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
+    }
+  },
+  "tags": []
+}

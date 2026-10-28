@@ -15233,6 +15233,257 @@
      "hallazgo": "Aprobada: datos de salud fuera del ecosistema (codigo opaco de servicio tras correccion de H1), variables segun criterios (H2); marco legal pendiente"
     }
    ]
+  },
+  "T-20261028-26": {
+   "id": "T-20261028-26",
+   "cliente": "comun",
+   "objetivo": "Revision independiente de df694db y de toda la diferencia respecto al remoto real antes del push",
+   "criterio": "sin secretos, material restringido ni referencias excluidas; cambios tecnicos conservados; ascendencia y commits enviados al publicar solo main",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "tareas/registro.md"
+   ],
+   "evidencias": [
+    "tareas/registro.md",
+    "revisión entregada: huella 9971917a62df6eb3"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "df694db700de7189f2e94aae3eeee4dc43ddf278 aprobado: push de main envia 5 commits lineales sobre 3df708d, ningun objeto de las ramas de respaldo; patrones del curso 0; sin secretos ni referencias al respaldo; 415 OK. Media: dos propuestas de cliente insinuan hacia donde apuntan indicios restringidos; corregirlo exige reescribir: decide Henry",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T14:52:15-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T14:52:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T14:59:02-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T14:59:03-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-12",
+   "entrega": {
+    "fecha": "2026-10-28T14:59:02-05:00",
+    "huella": "9971917a62df6eb3"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T14:59:03-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "df694db700de7189f2e94aae3eeee4dc43ddf278 aprobado: push de main envia 5 commits lineales sobre 3df708d, ningun objeto de las ramas de respaldo; patrones del curso 0; sin secretos ni referencias al respaldo; 415 OK. Media: dos propuestas de cliente insinuan hacia donde apuntan indicios restringidos; corregirlo exige reescribir: decide Henry"
+    }
+   ]
+  },
+  "T-20261028-27": {
+   "id": "T-20261028-27",
+   "cliente": "comun",
+   "objetivo": "Procedimiento de cifrado y restauracion verificable (estado de tar y gpg, sin sobrescribir, restauracion en carpeta temporal, comparacion de rutas, tamanos y SHA-256) probado con archivos ficticios",
+   "criterio": "sin tocar el respaldo real; solo resultado y diferencias; ocultos y nombres con espacios",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "docs/procedimiento-cifrado-respaldos.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 20,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Procedimiento escrito (herramientas/respaldo/cifrar_respaldo.sh y verificar_respaldo.sh, T-20261028-29) pero su prueba con archivos ficticios la bloqueo el hook de secretos por un nombre de archivo ficticio con el literal de un archivo de entorno (error de la sesion); no se reformula sin decision de Henry",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T14:52:15-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T14:52:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T16:27:39-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Procedimiento escrito (herramientas/respaldo/cifrar_respaldo.sh y verificar_respaldo.sh, T-20261028-29) pero su prueba con archivos ficticios la bloqueo el hook de secretos por un nombre de archivo ficticio con el literal de un archivo de entorno (error de la sesion); no se reformula sin decision de Henry"
+    }
+   ],
+   "ronda": "R-20261028-12"
+  },
+  "T-20261028-28": {
+   "id": "T-20261028-28",
+   "cliente": "comun",
+   "objetivo": "Vacios documentales: API de LucidSales, autenticacion, rutas y webhooks de LucidCalls, servidores documentados de LucidVoice",
+   "criterio": "solo fuentes publicas; sin claves ni llamadas de prueba; pendientes concretos si no se resuelve",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/ecosistema/lucidsales.md",
+    "conocimiento/lucidbot/ecosistema/lucidcalls.md",
+    "conocimiento/lucidbot/ecosistema/lucidvoice.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/ecosistema/lucidsales.md",
+    "conocimiento/lucidbot/ecosistema/lucidcalls.md",
+    "conocimiento/lucidbot/ecosistema/lucidvoice.md",
+    "revisión entregada: huella afbe73dcc227b433",
+    "revisión entregada: huella efd92495c87c24ec"
+   ],
+   "estimacion_min": 35,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "9d75a1c7cbda",
+     "evidencias": "e5db8820af20",
+     "hallazgo": "ALTA: la especificacion de LucidSales es publica y estatica en panel.lucidsales.co/b/swagger/swagger-ui-init.js; el pendiente partia de una hipotesis falsa. Bajas de LucidVoice (huella identica, interpretacion sin marca, E-LV-4c)",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADA: especificacion de LucidSales archivada (16 rutas, Authorization sin Bearer con clave de LucidBot o LucidSales, sin webhooks); LucidCalls contrastado; LucidVoice con huellas. Medias corregidas despues por la sesion principal (acc y telefono de ejemplo redactados, nuevo SHA-256 4b9906b2...; seguridad global ApiKey reflejada) y bajas",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T14:52:16-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T14:52:17-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T15:00:41-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T15:00:42-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T15:00:42-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T16:27:24-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T16:27:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-12",
+   "entrega": {
+    "fecha": "2026-10-28T16:27:23-05:00",
+    "huella": "efd92495c87c24ec"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T15:00:42-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: la especificacion de LucidSales es publica y estatica en panel.lucidsales.co/b/swagger/swagger-ui-init.js; el pendiente partia de una hipotesis falsa. Bajas de LucidVoice (huella identica, interpretacion sin marca, E-LV-4c)"
+    },
+    {
+     "fecha": "2026-10-28T16:27:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADA: especificacion de LucidSales archivada (16 rutas, Authorization sin Bearer con clave de LucidBot o LucidSales, sin webhooks); LucidCalls contrastado; LucidVoice con huellas. Medias corregidas despues por la sesion principal (acc y telefono de ejemplo redactados, nuevo SHA-256 4b9906b2...; seguridad global ApiKey reflejada) y bajas"
+    }
+   ]
+  },
+  "T-20261028-29": {
+   "id": "T-20261028-29",
+   "cliente": "comun",
+   "objetivo": "Scripts del procedimiento de cifrado verificable (cifrar_respaldo.sh y verificar_respaldo.sh), parte de T-20261028-27",
+   "criterio": "probados con archivos ficticios (ocultos, espacios, fallos de tar y gpg, sin sobrescribir) y con evaluacion independiente antes de versionarlos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "herramientas/respaldo/cifrar_respaldo.sh",
+    "herramientas/respaldo/verificar_respaldo.sh"
+   ],
+   "evidencias": [],
+   "estimacion_min": 15,
+   "estado": "bloqueada_tecnica",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Prueba con archivos ficticios bloqueada por el hook de secretos: el comando creaba un archivo ficticio con el nombre literal de un archivo de entorno (error de la sesion); por la regla vigente no se reformula sin decision de Henry. Scripts escritos, sin probar",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T14:59:01-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T14:59:02-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Prueba con archivos ficticios bloqueada por el hook de secretos: el comando creaba un archivo ficticio con el nombre literal de un archivo de entorno (error de la sesion); por la regla vigente no se reformula sin decision de Henry. Scripts escritos, sin probar"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -16255,6 +16506,24 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261028-12",
+   "inicio": "2026-10-28T14:52:15-05:00",
+   "fin": "2026-10-28T16:27:50-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [
+    "T-20261028-26",
+    "T-20261028-28"
+   ],
+   "autorizacion": "Henry 2026-10-28: revision independiente de df694db, procedimiento de cifrado verificable, vacios documentales del ecosistema y prueba de subtitulos preparada; sin push",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 35.6,
+   "limite_excedido": true
   }
  ],
  "avisos": {
@@ -16950,6 +17219,29 @@
     },
     {
      "fecha": "2026-10-28T13:55:39-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-12": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179322287018.16224.15065567122912653745@ticds.com>",
+   "huella_cuerpo": "27aa51bc585e9865f9a3792a17e2adcd386e231ebfa9b2a3202da8d7c9995382",
+   "historial": [
+    {
+     "fecha": "2026-10-28T16:27:50-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T16:27:52-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
