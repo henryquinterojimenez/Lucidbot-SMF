@@ -6,13 +6,13 @@ Estados: Localizado · Procesado parcialmente · Analizado · Comprobado en Luci
 | Concepto | Cantidad |
 |---|---|
 | Localizados (total del canal) | 316 |
-| Transcripción analizada (completa) | 208 |
+| Transcripción analizada (completa) | 209 |
 | Procesado parcialmente (transcripción leída en parte) | 14 |
 | Transcripción obtenida y sin leer | 0 |
 | Con revisión visual | 0 (no se ha visto ninguna imagen) |
 | Bloqueados (sin subtítulos u otro motivo, ver fila) | 0 |
 | No aplicables (con justificación) | 0 |
-| Pendientes | 94 |
+| Pendientes | 93 |
 
 ## Bloqueo técnico de la ronda R-20261025-04 (histórico)
 Tras listar el canal y consultar los metadatos de 217 de los 316 elementos con 6 peticiones en paralelo, YouTube devolvió HTTP 429 y después «Sign in to confirm you're not a bot» a yt-dlp. Un segundo intento más lento (una petición cada 5 s) y una prueba posterior con un solo video (XwQdBZ_vgNA) fallaron igual. Cualquier extracción de subtítulos necesita la misma consulta, así que **no se procesó ningún video nuevo ni se creó ninguna ficha**: no hay transcripción real que citar y no se inventó contenido. Para salir del bloqueo habría que usar cookies del navegador, que no están autorizadas (implican una sesión), o esperar a que expire el límite desde esta IP. Se detuvo según la regla de «dos fallos». Los 98 elementos sin fecha son los que no llegaron a consultarse (46 videos, 21 shorts y 31 directos; en los directos el listado plano no trae fecha). Duración y título sí están, tomados del listado plano en español.
@@ -57,6 +57,8 @@ Quedan 13 fechados sin intentar, porque Claude Code detuvo el descargador a las 
 **Reanudación (R-20261028-06, autorización de Henry del 2026-10-28)**: de los 13 fechados pendientes se descargaron 4, con una descarga a la vez y la guardia de memoria activa. Forman el lote 57: 5admn2a_-UU, D-5LgWM8j1U, gR2h2eciMQU y HF5ARxQqifo. El quinto, kmiTBXhYt3k, devolvió metadatos pero «no captions available» y el método se detuvo. Quedan 8 fechados sin intento válido (sus intentos del 2026-10-27 no son fiables, P50; ycYLwQCq6E4 tuvo el 429 de P49): llHCvWHtDRc, pdwZs5--C68, rfykFPvtCMw, RYHd5_mD89M, TJZ6EUPlqUI, xgABcleRerc, ycYLwQCq6E4 y z72C5__v9NA.
 
 **Continuación (R-20261028-07, decisión de Henry del 2026-10-28)**: se retiró la marca de kmiTBXhYt3k, que queda como «subtítulos no disponibles mediante el método probado» y no se reintentó. De los 8 fechados se descargaron 6, que forman el lote 58 (llHCvWHtDRc, pdwZs5--C68, rfykFPvtCMw, RYHd5_mD89M, TJZ6EUPlqUI) y el lote 59 (xgABcleRerc). ycYLwQCq6E4 devolvió **HTTP 429** a las 10:55 al descargar sus subtítulos, sin Retry-After visible; el descargador se detuvo sin reintentos (yt-dlp hizo un segundo intento interno, que también dio 429). z72C5__v9NA queda sin intentar.
+
+**Prueba única (R-20261028-08)**: z72C5__v9NA se descargó bien a las 11:24 (lote 61; el lote 60 se reservó para 6 videos que se intentaron leer por la interfaz de YouTube, sin resultado). La cola de los 89 sin fecha se detuvo en el primero, iZdd6K_kjSA, con «This video is not available»; es el tercer video sin fecha que falla así. Después, en la interfaz de YouTube en Chrome, el panel de transcripción no cargó en pLRhzY_WRuc ni en NpBQ1ch6RLc, y el reproductor indicó subtítulos no disponibles en pLRhzY_WRuc, que por la mañana tenía «es-asr». Se trata como **posible limitación general** y se detienen todas las solicitudes a YouTube.
 
 ## Tabla completa
 Ordenada por fecha de publicación (los que no tienen fecha, al final). Duración tal como la devuelve yt-dlp (mm:ss o h:mm:ss; los segundos sueltos son cortos). «Cobertura» describe lo realmente revisado.
@@ -226,7 +228,7 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | ycYLwQCq6E4 | TU NEGOCIO INTELIGENTE 🔥😱 | short | 2025-09-13 | 1:05 | https://www.youtube.com/watch?v=ycYLwQCq6E4 | Otros / por clasificar | Localizado | 2026-10-28 10:55: HTTP 429 al descargar sus subtítulos (también dio 429 en P49), sin Retry-After visible; el descargador no reintentó (yt-dlp hizo un segundo intento interno, que también dio 429) | — |
 | TJZ6EUPlqUI | Labs Summit 2025 🔥😱💜 | short | 2025-09-16 | 33 | https://www.youtube.com/watch?v=TJZ6EUPlqUI | Otros / por clasificar | Analizado (transcripción) | transcripción completa leída (24 segmentos); sin revisión visual | fichas/2026-10-28-TJZ6EUPlqUI.md |
 | llHCvWHtDRc | El cliente de último minuto 🙄😅😎 | short | 2025-09-18 | 38 | https://www.youtube.com/watch?v=llHCvWHtDRc | Otros / por clasificar | Analizado (transcripción) | transcripción completa leída (27 segmentos); sin revisión visual | fichas/2026-10-28-llHCvWHtDRc.md |
-| z72C5__v9NA | AUMENTA tus ventas un 40% 🔥💜😱 | short | 2025-09-25 | 42 | https://www.youtube.com/watch?v=z72C5__v9NA | Otros / por clasificar | Localizado | sin revisar | — |
+| z72C5__v9NA | AUMENTA tus ventas un 40% 🔥💜😱 | short | 2025-09-25 | 42 | https://www.youtube.com/watch?v=z72C5__v9NA | Otros / por clasificar | Analizado (transcripción) | transcripción completa leída (37 segmentos); sin revisión visual | fichas/2026-10-28-z72C5__v9NA.md |
 | pdwZs5--C68 | Opiniones sobre INTEGRACIÓN CON EFFI 😍🔥 | short | 2025-09-25 | 50 | https://www.youtube.com/watch?v=pdwZs5--C68 | Lucid Sales / ecommerce | Analizado (transcripción) | transcripción completa leída (41 segmentos); sin revisión visual | fichas/2026-10-28-pdwZs5--C68.md |
 | D-5LgWM8j1U | ¡Tu propio Asistente de INTELIGENCIA ARTIFICIAL! 🤖😱 | short | 2025-09-25 | 42 | https://www.youtube.com/watch?v=D-5LgWM8j1U | IA y agentes | Analizado (transcripción) | transcripción completa leída (35 segmentos); sin revisión visual | fichas/2026-10-28-D-5LgWM8j1U.md |
 | xgABcleRerc | Experiencia LAB SUMMIT 💜🔥 | short | 2025-09-25 | 51 | https://www.youtube.com/watch?v=xgABcleRerc | IA y agentes | Analizado (transcripción) | transcripción completa leída (19 segmentos); sin revisión visual | fichas/2026-10-28-xgABcleRerc.md |
@@ -283,7 +285,7 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | 82yhOAu6eNQ | 🔥 Llegó Lucid Voice Renovado : Más rápido, potente y fácil de usar | video | 2026-08-26 | 13:42 | https://www.youtube.com/watch?v=82yhOAu6eNQ | Lucid Voice / llamadas | Analizado (transcripción) | transcripción completa leída en español (13:42); sin revisión visual | fichas/2026-10-24-82yhOAu6eNQ.md |
 | tuCGJVZYz_g | PASO 8 - Automatización de Comentarios | video | sin dato | 2:53 | https://www.youtube.com/watch?v=tuCGJVZYz_g | Canales y plantillas de mensaje | Localizado | sin revisar | — |
 | pLRhzY_WRuc | INTRO - Plantilla Estándar V3 | video | 2025-10-22 (comprobado en Chrome) | 1:10 | https://www.youtube.com/watch?v=pLRhzY_WRuc | Canales y plantillas de mensaje | Localizado | sin revisar | — |
-| iZdd6K_kjSA | PASO 10 - Cambia Plantillas de WhatsApp | video | sin dato | 4:55 | https://www.youtube.com/watch?v=iZdd6K_kjSA | Canales y plantillas de mensaje | Localizado | sin revisar | — |
+| iZdd6K_kjSA | PASO 10 - Cambia Plantillas de WhatsApp | video | sin dato | 4:55 | https://www.youtube.com/watch?v=iZdd6K_kjSA | Canales y plantillas de mensaje | Localizado | 2026-10-28 11:24: yt-dlp «This video is not available» (como los otros videos sin fecha probados); disponibilidad no determinada | — |
 | fhrcXXl7FTo | PASO 6 - Crea tu Prompt | video | sin dato | 2:33 | https://www.youtube.com/watch?v=fhrcXXl7FTo | IA y agentes | Localizado | sin revisar | — |
 | NpBQ1ch6RLc | PASO 3 - Configura tu Lucid Voice | video | sin dato | 2:25 | https://www.youtube.com/watch?v=NpBQ1ch6RLc | Lucid Voice / llamadas | Localizado | sin revisar | — |
 | 5tOVSeR2cXw | PASO 4 - Configuración de Campos del BOT | video | sin dato | 6:10 | https://www.youtube.com/watch?v=5tOVSeR2cXw | Flujos, etiquetas y campos | Localizado | sin revisar | — |

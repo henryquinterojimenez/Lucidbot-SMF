@@ -14562,6 +14562,182 @@
     }
    ],
    "ronda": "R-20261028-07"
+  },
+  "T-20261028-17": {
+   "id": "T-20261028-17",
+   "cliente": "comun",
+   "objetivo": "Skool Classroom: resolver las 2 lecciones con error, revisar las 55 solo con video y los videos de las lecciones con texto por la interfaz normal; deduplicar con YouTube y Academy",
+   "criterio": "interfaz normal con la cuenta de Henry, sin endpoints ocultos ni extraccion masiva; distinguir texto, transcripcion y revision visual; notas fuera de Git; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/skool/inventario-classroom.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 55,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Classroom: 2 'errores' resueltos (secciones vacias, 336 lecciones). Videos de Skool (277) y Loom (37) no analizables: subtitulos solo en pantalla en tiempo real, lectura programatica denegada por permisos, capturas de Chrome fallan; recursos adjuntos sin abrir",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T11:24:45-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T11:24:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T12:44:33-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Classroom: 2 'errores' resueltos (secciones vacias, 336 lecciones). Videos de Skool (277) y Loom (37) no analizables: subtitulos solo en pantalla en tiempo real, lectura programatica denegada por permisos, capturas de Chrome fallan; recursos adjuntos sin abrir"
+    }
+   ],
+   "ronda": "R-20261028-08"
+  },
+  "T-20261028-18": {
+   "id": "T-20261028-18",
+   "cliente": "comun",
+   "objetivo": "Skool comunidad: publicaciones fijadas, anuncios oficiales, guias, novedades, preguntas y respuestas y recursos accesibles, con inventario y fecha de corte",
+   "criterio": "interfaz normal; sin perfiles, mensajes privados ni datos personales; oficial frente a miembro; sintesis propia fuera de Git; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/skool/inventario-classroom.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/skool/cobertura-y-condiciones-2026-10-28.md",
+    "revisión entregada: huella 21a30d30d7988dfa"
+   ],
+   "estimacion_min": 55,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Comunidad: inventario de 680 (42 oficiales aparentes, 628 de miembros, 10 spam), 288 abiertas, 279 con comentarios; sintesis sin datos personales; 12 afirmaciones verificadas en la fuente; leves corregidos (alias, atribucion no verificada). Pendientes: 392 solo del listado",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T11:24:45-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T12:44:53-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T12:44:54-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T12:44:54-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-09",
+   "entrega": {
+    "fecha": "2026-10-28T12:44:53-05:00",
+    "huella": "21a30d30d7988dfa"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T12:44:54-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Comunidad: inventario de 680 (42 oficiales aparentes, 628 de miembros, 10 spam), 288 abiertas, 279 con comentarios; sintesis sin datos personales; 12 afirmaciones verificadas en la fuente; leves corregidos (alias, atribucion no verificada). Pendientes: 392 solo del listado"
+    }
+   ]
+  },
+  "T-20261028-19": {
+   "id": "T-20261028-19",
+   "cliente": "comun",
+   "objetivo": "YouTube: prueba unica (z72C5__v9NA) y, si funciona, pendientes sin fecha bajo P41; fichas con evaluacion",
+   "criterio": "parada ante 429, verificacion, bloqueo general o memoria baja; sin repetir analizados",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "revisión entregada: huella da03315c4cd5b678"
+   ],
+   "estimacion_min": 50,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Ficha z72C5__v9NA (lote 61) e inventario aprobados (209/14/93); bajos: salto del lote 60 explicado; texto generico del log. Cola sin fecha detenida en iZdd6K_kjSA; interfaz de YouTube sin transcripcion: posible limitacion general, solicitudes detenidas",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T11:24:45-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T11:24:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T11:39:43-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T11:39:43-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-08",
+   "entrega": {
+    "fecha": "2026-10-28T11:39:43-05:00",
+    "huella": "da03315c4cd5b678"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T11:39:43-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Ficha z72C5__v9NA (lote 61) e inventario aprobados (209/14/93); bajos: salto del lote 60 explicado; texto generico del log. Cola sin fecha detenida en iZdd6K_kjSA; interfaz de YouTube sin transcripcion: posible limitacion general, solicitudes detenidas"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -15515,6 +15691,39 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261028-08",
+   "inicio": "2026-10-28T11:24:09-05:00",
+   "fin": "2026-10-28T12:44:50-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [
+    "T-20261028-19"
+   ],
+   "autorizacion": "Henry 2026-10-28: completar Skool (Classroom y comunidad) por la interfaz normal sin scripts masivos; una prueba unica de YouTube; propuesta breve del respaldo; verificar main; sin push",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 20.7,
+   "limite_excedido": true
+  },
+  {
+   "id": "R-20261028-09",
+   "inicio": "2026-10-28T12:44:53-05:00",
+   "fin": "2026-10-28T12:45:24-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261028-18"
+   ],
+   "autorizacion": "Henry 2026-10-28 ('continua por lotes mientras haya avance verificable'): registrar la revision de la comunidad de Skool ya evaluada, guardar el avance y verificar main; sin trabajo externo nuevo",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -16118,6 +16327,52 @@
     },
     {
      "fecha": "2026-10-28T11:02:36-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-08": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179320949008.25760.11819773681413822896@ticds.com>",
+   "huella_cuerpo": "b33476dc091f3751b9f7a107419bf3000fe56d50a1d2b849d43c8927e6c9cb52",
+   "historial": [
+    {
+     "fecha": "2026-10-28T12:44:50-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T12:44:52-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-09": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179320952460.7964.2019894090585635509@ticds.com>",
+   "huella_cuerpo": "350f8e01ff6c25f80e9f12c808b4f219304b71e6b43bcb97cd199f787135fcf1",
+   "historial": [
+    {
+     "fecha": "2026-10-28T12:45:24-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T12:45:27-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
