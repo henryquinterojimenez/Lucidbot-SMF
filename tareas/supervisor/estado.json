@@ -14408,6 +14408,160 @@
     }
    ],
    "ronda": "R-20261028-06"
+  },
+  "T-20261028-14": {
+   "id": "T-20261028-14",
+   "cliente": "comun",
+   "objetivo": "YouTube: retirar la marca de kmiTBXhYt3k (registrado como subtitulos no disponibles mediante el metodo probado) y procesar los 8 fechados pendientes",
+   "criterio": "Watch, pausas, guardia de memoria, cache y evaluacion independiente; parada ante 429, robot o problema general; sin reintentar kmiTBXhYt3k",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "revisión entregada: huella 583f07b8a9ea2f1a"
+   ],
+   "estimacion_min": 35,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "6 fichas (lotes 58-59) e inventario aprobados (208/14/94); 429 real en ycYLwQCq6E4 confirmado en las lineas de error de yt-dlp; bajos corregidos (atribucion de 'no captions available' a Watch, reintento interno de yt-dlp); queda una cita no literal ('domina') en llHCvWHtDRc",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T10:50:18-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T10:50:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T11:02:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T11:02:09-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-07",
+   "entrega": {
+    "fecha": "2026-10-28T11:02:09-05:00",
+    "huella": "583f07b8a9ea2f1a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T11:02:09-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "6 fichas (lotes 58-59) e inventario aprobados (208/14/94); 429 real en ycYLwQCq6E4 confirmado en las lineas de error de yt-dlp; bajos corregidos (atribucion de 'no captions available' a Watch, reintento interno de yt-dlp); queda una cita no literal ('domina') en llHCvWHtDRc"
+    }
+   ]
+  },
+  "T-20261028-15": {
+   "id": "T-20261028-15",
+   "cliente": "comun",
+   "objetivo": "Clausula exacta del reglamento del curso (solo esa fuente del notebook) y distincion con los terminos de Skool; borrador de solicitud de permiso transparente",
+   "criterio": "solo la fuente del reglamento con la cuenta de Henry; texto minimo; sin conclusion juridica; borrador sin enviar",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "tareas/borrador-solicitud-permiso-lucidbot-2026-10-28.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 15,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Clausula identificada en la unica fuente autorizada y pestana cerrada; la evaluacion independiente del texto exacto exigiria reabrir el material restringido: queda para revision de Henry; borrador de solicitud sin enviar",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T10:50:18-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T10:50:19-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T11:02:10-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Clausula identificada en la unica fuente autorizada y pestana cerrada; la evaluacion independiente del texto exacto exigiria reabrir el material restringido: queda para revision de Henry; borrador de solicitud sin enviar"
+    }
+   ],
+   "ronda": "R-20261028-07"
+  },
+  "T-20261028-16": {
+   "id": "T-20261028-16",
+   "cliente": "comun",
+   "objetivo": "Respaldo con secretos: comprobar por metadatos acceso y sincronizacion de la carpeta y proponer proteccion y respaldos de codigo sin secretos",
+   "criterio": "sin abrir ni mostrar valores; sin borrar ni mover el respaldo",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "tareas/registro.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 10,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Metadatos del respaldo comprobados (detalle no versionado); proteccion propuesta, pendiente de decision de Henry; respaldo sin tocar",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T10:50:18-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T10:50:19-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T11:02:10-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Metadatos del respaldo comprobados (detalle no versionado); proteccion propuesta, pendiente de decision de Henry; respaldo sin tocar"
+    }
+   ],
+   "ronda": "R-20261028-07"
   }
  },
  "decisiones": {
@@ -15332,14 +15486,30 @@
   {
    "id": "R-20261028-06",
    "inicio": "2026-10-28T10:31:57-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-28T10:45:53-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
    "completadas": [
     "T-20261028-12",
     "T-20261028-11"
    ],
    "autorizacion": "Henry 2026-10-28: autoriza reescribir los 3 commits locales segun la propuesta (con respaldo y comprobacion del remoto real), reanudar los 13 videos fechados y revisar cobertura y condiciones de Skool y del curso; sin push",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261028-07",
+   "inicio": "2026-10-28T10:50:17-05:00",
+   "fin": "2026-10-28T11:02:31-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261028-14"
+   ],
+   "autorizacion": "Henry 2026-10-28: retirar la marca de kmiTBXhYt3k y seguir con 8 fechados; abrir solo la fuente del reglamento; comprobar el respaldo con secretos; verificar main antes del push; sin push",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -15902,6 +16072,52 @@
     },
     {
      "fecha": "2026-10-28T10:31:39-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-06": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179320235341.26968.2706825969958281467@ticds.com>",
+   "huella_cuerpo": "15ed23dd1457f94c955b14a3216936c628ba7adaab049a56c803423417ab71a3",
+   "historial": [
+    {
+     "fecha": "2026-10-28T10:45:53-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T10:45:55-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-07": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179320335115.8656.7320067108482876089@ticds.com>",
+   "huella_cuerpo": "68825763014c54f8afe1ed26b2ea0828d777aeb64d7b4529967732248ad4583c",
+   "historial": [
+    {
+     "fecha": "2026-10-28T11:02:31-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T11:02:36-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
