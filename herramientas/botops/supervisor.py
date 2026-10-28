@@ -46,7 +46,8 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .aislamiento import RAIZ
+from .aislamiento import (RAIZ, ErrorAislamiento, carpeta_cliente, es_enlace, recorrer_sin_enlaces,
+                          ruta_de_tarea, sin_enlace_duro, sin_enlaces_en_ruta)
 from .redaccion import redactar
 
 CARPETA = Path("tareas") / "supervisor"
@@ -162,7 +163,8 @@ class TransporteAviso:
 
 
 def _solapan(a: str, b: str) -> bool:
-    a, b = a.strip("/"), b.strip("/")
+    # Sin distinguir mayúsculas: en Windows «Docs/x.md» y «docs/x.md» son el mismo archivo.
+    a, b = a.strip("/").lower(), b.strip("/").lower()
     return a == b or a.startswith(b + "/") or b.startswith(a + "/")
 
 
@@ -244,6 +246,7 @@ class Supervisor:
             raise ErrorSupervisor(f"la tarea {tid} ya existe")
         if not criterio.strip():
             raise ErrorSupervisor("toda tarea necesita un criterio verificable de terminación")
+        archivos = self._validar_archivos(cliente, archivos)
         for dep in dependencias:
             self._t(dep)
         for h in decisiones:
@@ -265,6 +268,19 @@ class Supervisor:
                 self.d["decisiones"][h]["tareas"].append(tid)
         self._refrescar()
         return t
+
+    def _validar_archivos(self, cliente: str, archivos) -> list[str]:
+        """Separación entre clientes (docs/aislamiento-clientes.md): el cliente tiene carpeta en clientes/ (o es
+        «comun») y cada ruta pasa aislamiento.ruta_de_tarea (carpeta propia o recursos comunes permitidos, sin
+        reservados, enlaces, junctions ni enlaces duros). Devuelve las rutas normalizadas."""
+        if isinstance(archivos, (str, bytes)):
+            raise ErrorSupervisor("archivos debe ser una lista de rutas, no una cadena")
+        try:
+            if cliente != "comun" and not carpeta_cliente(cliente, self.raiz).is_dir():
+                raise ErrorAislamiento(f"el cliente {cliente!r} no tiene carpeta en clientes/")
+            return [ruta_de_tarea(cliente, a, self.raiz) for a in archivos]
+        except ErrorAislamiento as e:
+            raise ErrorSupervisor(f"archivos de la tarea: {e}") from None
 
     @staticmethod
     def _minutos(valor) -> int:
@@ -330,35 +346,54 @@ class Supervisor:
 
     @classmethod
     def _es_codigo(cls, t: dict) -> bool:
-        return any(a.endswith(".py") or a.strip("/").split("/")[0] in cls.CODIGO for a in t["archivos"])
+        # Sin distinguir mayúsculas ni separador: Windows abre «Herramientas/» igual que «herramientas/» (P51)
+        rutas = [a.replace("\\", "/").lower() for a in t["archivos"]]
+        return any(a.endswith(".py") or a.strip("/").split("/")[0] in cls.CODIGO for a in rutas)
 
     def _conjunto_probado(self) -> set:
-        """Lo que ejecutan las pruebas: código y datos de herramientas/, pruebas/ y conectores/."""
+        """Lo que ejecutan las pruebas: código y datos de herramientas/, pruebas/ y conectores/. No sigue
+        enlaces: si una de esas carpetas es o contiene un enlace o junction, falla (no los salta)."""
         rutas = set()
-        for carpeta in ("herramientas", "pruebas", "conectores"):
-            base = self.raiz / carpeta
-            if base.is_dir():
-                rutas |= {x for x in base.rglob("*") if x.is_file() and "__pycache__" not in x.parts
-                          and x.suffix in (".py", ".json")}
+        try:
+            for carpeta in ("herramientas", "pruebas", "conectores"):
+                base = sin_enlaces_en_ruta(self.raiz, [carpeta])
+                if base.is_dir():
+                    rutas |= {sin_enlace_duro(x) for x in recorrer_sin_enlaces(base) if x.suffix in (".py", ".json")}
+        except ErrorAislamiento as e:
+            raise ErrorSupervisor(f"no se calcula la huella: {e}") from None
         return rutas
 
     def _huella(self, t: dict) -> str:
         """Revisión exacta de lo entregado: archivos declarados por la tarea más, si es de código, todo el
         conjunto que ejecutan las pruebas. Si cambia cualquiera de ellos, la evidencia deja de valer
-        (también cuando lo cambia otra tarea en paralelo: entonces hay que volver a entregar)."""
+        (también cuando lo cambia otra tarea en paralelo: entonces hay que volver a entregar).
+        Antes de leer se vuelve a validar el ámbito de cada ruta con el cliente de la tarea (pudieron cambiar
+        el disco o el estado) y no se sigue ningún enlace: con un enlace, junction o enlace duro, falla."""
         rutas = set()
-        for a in t["archivos"]:
-            p = self.raiz / a
-            if p.is_dir():
-                rutas |= {x for x in p.rglob("*") if x.is_file() and "__pycache__" not in x.parts}
-            elif p.is_file():
-                rutas.add(p)
-        if self._es_codigo(t):
-            rutas |= self._conjunto_probado()
-        h = hashlib.sha256()
-        for p in sorted(rutas):
-            h.update(p.relative_to(self.raiz).as_posix().encode() + b"\0" + p.read_bytes() + b"\0")
+        try:
+            for a in self._validar_archivos(t.get("cliente", "comun"), t["archivos"]):
+                p = sin_enlaces_en_ruta(self.raiz, a.strip("/").split("/"))
+                if p.is_dir():
+                    rutas |= set(recorrer_sin_enlaces(p))
+                elif p.is_file():
+                    rutas.add(p)
+            if self._es_codigo(t):
+                rutas |= self._conjunto_probado()
+            h = hashlib.sha256()
+            for p in sorted(rutas):
+                h.update(p.relative_to(self.raiz).as_posix().encode() + b"\0" + self._leer(p) + b"\0")
+        except ErrorAislamiento as e:
+            raise ErrorSupervisor(f"no se calcula la huella: {e}") from None
         return h.hexdigest()[:16]
+
+    @staticmethod
+    def _leer(p: Path) -> bytes:
+        """Lee un archivo de la huella sin seguir enlaces y sin enlaces duros. La comprobación se hace justo
+        antes de leer; un cambio entre ambas sigue siendo posible (docs/aislamiento-clientes.md)."""
+        if es_enlace(p):
+            raise ErrorAislamiento(f"{p.name!r} es un enlace")
+        sin_enlace_duro(p)
+        return p.read_bytes()
 
     def _git(self, *args: str) -> str | None:
         try:

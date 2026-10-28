@@ -12394,6 +12394,1423 @@
      "hallazgo": "Aprobada; bajas: titulo 'Soporte y Skool' afirma una interpretacion de 'school'; 'no lo recomienda' omite que si recomienda un numero del pais [26:45]"
     }
    ]
+  },
+  "T-20261027-28": {
+   "id": "T-20261027-28",
+   "cliente": "comun",
+   "objetivo": "Separacion entre clientes, tarea nueva acotada vinculada a T-20261025-36 y P44 (autorizacion de Henry 2026-10-27): corregir los 3 hallazgos altos del codigo activo con el cambio minimo; T-36 y sus intentos se conservan y sus versiones rechazadas no se aprueban",
+   "criterio": "crear rechaza archivos o carpetas de otro cliente y entradas ambiguas o imposibles de validar; huella y conjunto probado no leen fuera del ambito por junctions, enlaces simbolicos ni enlaces duros; declarar una carpeta no elude la proteccion de politica.json y otros reservados; ruta_cliente rechaza enlace duro y carpeta de cliente que sea junction; operaciones legitimas del cliente y recursos comunes siguen funcionando; pruebas solo con clientes y archivos ficticios en directorios temporales; suite completa OK; documentacion de controles y limites del mismo usuario de Windows sin aislamiento absoluto",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "general-purpose",
+   "archivos": [
+    "herramientas/botops/supervisor.py",
+    "herramientas/botops/aislamiento.py",
+    "pruebas/test_separacion_activa.py",
+    "pruebas/test_supervisor.py",
+    "pruebas/test_aislamiento.py",
+    "docs/aislamiento-clientes.md"
+   ],
+   "evidencias": [
+    "herramientas/botops/aislamiento.py",
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_separacion_activa.py",
+    "pruebas/test_supervisor.py",
+    "docs/aislamiento-clientes.md",
+    "python -m unittest discover -s pruebas: 413 OK, 1 omitida; 32 pruebas nuevas, 25 fallaban contra el codigo anterior; enlaces se rechazan; reservados en una lista; rutas ambiguas cerradas por defecto",
+    "pruebas ejecutadas al entregar: Ran 413 tests in 18.908s · OK (skipped=1)",
+    "revisión entregada: huella b76d8830af288962"
+   ],
+   "estimacion_min": 45,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada: mas de 160 sondas de elusion sin exito; 413 pruebas OK. Media: _es_codigo distingue mayusculas y rutas como 'Herramientas/' evitan ejecutar las pruebas al entregar (previo al cambio, no cruza clientes). Bajas: reservados no cubren tareas/supervisor/estado.tmp, estado.lock, avisos/, rondas/ ni herramientas/hooks/; tareas/traspasos/ es comun y contiene traspasos que nombran a un cliente",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T12:29:12-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T12:29:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:40:32-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:49:01-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-05",
+   "entrega": {
+    "fecha": "2026-10-27T12:40:12-05:00",
+    "pruebas": "Ran 413 tests in 18.908s · OK (skipped=1)",
+    "huella": "b76d8830af288962"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:49:01-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada: mas de 160 sondas de elusion sin exito; 413 pruebas OK. Media: _es_codigo distingue mayusculas y rutas como 'Herramientas/' evitan ejecutar las pruebas al entregar (previo al cambio, no cruza clientes). Bajas: reservados no cubren tareas/supervisor/estado.tmp, estado.lock, avisos/, rondas/ ni herramientas/hooks/; tareas/traspasos/ es comun y contiene traspasos que nombran a un cliente"
+    }
+   ]
+  },
+  "T-20261027-29": {
+   "id": "T-20261027-29",
+   "cliente": "comun",
+   "objetivo": "Coleccion Lucid Academy C2: leer el Excel de grabaciones (con hipervinculos, sin modificarlo), crear la coleccion separada del inventario de YouTube, comprobar el acceso a la sesion 1 con herramientas autorizadas y determinar que se puede obtener (subtitulos, transcripcion, audio o video)",
+   "criterio": "20 sesiones y 3 filas APLAZADA registradas; discrepancia PM/AM registrada sin corregir; conteos separados de los 316 de YouTube; enlaces de Drive fuera de Git; resultado del acceso a la sesion 1 con evidencia; capacidad que falta identificada sin instalar nada",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/lucid-academy/README.md",
+    "conocimiento/lucidbot/lucid-academy/inventario-c2.md",
+    "conocimiento/lucidbot/videos/README.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/lucid-academy/inventario-c2.md",
+    "conocimiento/lucidbot/lucid-academy/README.md",
+    "Excel leido sin modificar (20 sesiones, 3 APLAZADA, discrepancia PM/AM registrada); enlaces fuera de Git; sesion 1 accesible por conector de Drive y Chrome con transcripcion automatica en la interfaz; extraerla exige descarga de archivo (pendiente de Henry)",
+    "revisión entregada: huella ca50efe10855c2a8"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; medias: la forma de compartir solo se comprobó en una sesión; inviabilidad de descargar el MP4 es deduccion, no prueba (no se intento). Bajas: datos de la sesion 1 sin registro verificable; videos/README.md declarado y no tocado; campos por sesion pendientes",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T12:29:12-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T12:29:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:35:03-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:41:00-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-05",
+   "entrega": {
+    "fecha": "2026-10-27T12:35:03-05:00",
+    "huella": "ca50efe10855c2a8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:41:00-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; medias: la forma de compartir solo se comprobó en una sesión; inviabilidad de descargar el MP4 es deduccion, no prueba (no se intento). Bajas: datos de la sesion 1 sin registro verificable; videos/README.md declarado y no tocado; campos por sesion pendientes"
+    }
+   ]
+  },
+  "T-20261027-30": {
+   "id": "T-20261027-30",
+   "cliente": "comun",
+   "objetivo": "YouTube, diagnostico manual asistido: abrir solo Yjm29k_AnUg con Claude in Chrome, comprobar reproduccion y Mostrar transcripcion, y proponer concurrencia, pausas, reintentos y cache para reanudar a partir de la configuracion real del descargador",
+   "criterio": "una sola pagina abierta; sin yt-dlp, cookies ni proxies; si hay verificacion o inicio de sesion se deja abierta y se avisa; propuesta basada en la configuracion real que no promete evitar 429",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/diagnostico-youtube-2026-10-27.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/diagnostico-youtube-2026-10-27.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-Yjm29k_AnUg.md",
+    "conocimiento/lucidbot/videos/inventario.md",
+    "Yjm29k_AnUg abre y reproduce en Chrome sin verificacion; transcripcion en ingles leida en la interfaz (93 segmentos) y ficha; propuesta del descargador basada en la configuracion real",
+    "revisión entregada: huella 1c4748a3edb2c6fb"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; medias: ritmo real 60 descargas en 51 min (~70/h), no 110; fila Idioma: Watch ya omite videos sin clave es, el caso real es la pista es traducida automaticamente. Bajas: --sub-langs real '-all,^es$' y .err sobrescritos; textos que siguen diciendo Bloqueado; sin registro de la pestana; ruta del token no contrastada",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T12:29:13-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T12:29:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:35:03-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:41:01-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-05",
+   "entrega": {
+    "fecha": "2026-10-27T12:35:03-05:00",
+    "huella": "1c4748a3edb2c6fb"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:41:01-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; medias: ritmo real 60 descargas en 51 min (~70/h), no 110; fila Idioma: Watch ya omite videos sin clave es, el caso real es la pista es traducida automaticamente. Bajas: --sub-langs real '-all,^es$' y .err sobrescritos; textos que siguen diciendo Bloqueado; sin registro de la pestana; ruta del token no contrastada"
+    }
+   ]
+  },
+  "T-20261027-31": {
+   "id": "T-20261027-31",
+   "cliente": "comun",
+   "objetivo": "Trazabilidad documental: evaluacion complementaria de las dos correcciones posteriores a la evaluacion de la cobertura del 2026-10-27 y revision de las referencias a P45 y P47 sin borrar historial",
+   "criterio": "evaluacion independiente sobre la version final de las dos correcciones registrada; referencias P45 (429 y cancelacion) y P47 (documentacion) coherentes en estado, estado maestro, registro y cola; sin repetir el trabajo documental ni crear otra tarea para los conteos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "tareas/registro.md",
+    "docs/estado-maestro.md"
+   ],
+   "evidencias": [
+    "tareas/registro.md",
+    "conocimiento/lucidbot/cobertura-2026-10-27.md",
+    "conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md",
+    "evaluacion complementaria registrada (no aprobada en primera pasada) y correcciones aplicadas; trazabilidad de T-03/T-04 y P45/P47/P48/P49 en P47",
+    "revisión entregada: huella 15d2470a6ed8da47"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada en la segunda pasada (la primera, sobre las correcciones previas, no aprobo: contradiccion sobre Continuacion); baja: la nota de la sintesis dice 'de abajo' por una lista que esta arriba",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T12:29:13-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T12:35:04-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:37:37-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:39:06-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-05",
+   "entrega": {
+    "fecha": "2026-10-27T12:37:37-05:00",
+    "huella": "15d2470a6ed8da47"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:39:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada en la segunda pasada (la primera, sobre las correcciones previas, no aprobo: contradiccion sobre Continuacion); baja: la nota de la sintesis dice 'de abajo' por una lista que esta arriba"
+    }
+   ]
+  },
+  "T-20261027-32": {
+   "id": "T-20261027-32",
+   "cliente": "comun",
+   "objetivo": "YouTube: reanudacion tras la prueba de las 12:41 (kmiTBXhYt3k sin subtitulos, sin 429): descargar en serie los pendientes con pausas y analizar en lotes de hasta 5 con evaluacion independiente; registrar videos sin subtitulos",
+   "criterio": "descargas en serie con pausa de 30-45 s; parada al primer 429 sin reintentos; videos sin subtitulos registrados con motivo y no como analizados; recuentos del inventario coherentes (316); nada visual como revisado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 20,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "YouTube devuelve metadatos degradados (0 pistas, idioma vacio) desde las 12:41; descargas detenidas a las 12:46 sin reintentos (P50); 8 videos siguen pendientes",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T12:43:56-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T12:43:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:46:08-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "YouTube devuelve metadatos degradados (0 pistas, idioma vacio) desde las 12:41; descargas detenidas a las 12:46 sin reintentos (P50); 8 videos siguen pendientes"
+    }
+   ],
+   "ronda": "R-20261027-05"
+  },
+  "T-20261027-33": {
+   "id": "T-20261027-33",
+   "cliente": "comun",
+   "objetivo": "Swagger del panel y de Lucid Voice: especificaciones localizadas desde las paginas reales, conservadas con version, fecha, URL y huella; comparacion del panel con las copias anteriores; documentacion de operaciones, esquemas, autenticacion, paginacion, limites, errores y webhooks; clasificacion lectura/efectos; APIs separadas",
+   "criterio": "sin ejecutar endpoints ni Try it out ni credenciales; sin secretos en las copias; cambios del panel frente a 2026-10-24 documentados; Voice separada del panel sin suponer autenticacion compartida; cada operacion clasificada como lectura o con efectos; lo no documentado senalado sin deducir que no existe",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "investigador-lucidbot",
+   "archivos": [
+    "conocimiento/lucidbot/especificaciones/plataforma-openapi-2026-10-27.json",
+    "conocimiento/lucidbot/especificaciones/voice-openapi-2026-10-27.json",
+    "conocimiento/lucidbot/api-panel-2026-10-27.md",
+    "conocimiento/lucidbot/api-voice-2026-10-27.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/api-panel-2026-10-27.md",
+    "conocimiento/lucidbot/api-voice-2026-10-27.md",
+    "conocimiento/lucidbot/especificaciones/plataforma-openapi-2026-10-27.json",
+    "conocimiento/lucidbot/especificaciones/voice-openapi-2026-10-27.json",
+    "panel 1.1: +1 operacion (GET /inbox/admins/replies) sin subir version; 37 lectura y 33 con efectos; Voice 3.0.0 separada: 4 lectura y 4 con efectos; sin ejecutar endpoints",
+    "revisión entregada: huella 4f16d81624525fd5"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada; bajas: el endpoint nuevo es el unico con summary; la evidencia dice 'Voice 3.0.0' (es la version OpenAPI, info.version 1.0.0); procedencia no verificable sin red y fuentes.md sin actualizar",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T12:43:56-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T12:43:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T12:48:38-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:51:58-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-05",
+   "entrega": {
+    "fecha": "2026-10-27T12:48:38-05:00",
+    "huella": "4f16d81624525fd5"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T12:51:58-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada; bajas: el endpoint nuevo es el unico con summary; la evidencia dice 'Voice 3.0.0' (es la version OpenAPI, info.version 1.0.0); procedencia no verificable sin red y fuentes.md sin actualizar"
+    }
+   ]
+  },
+  "T-20261027-34": {
+   "id": "T-20261027-34",
+   "cliente": "comun",
+   "objetivo": "P51 correccion puntual: _es_codigo no distingue mayusculas ni separador, para que una tarea que declare Herramientas/ o una ruta .PY no entregue sin ejecutar las pruebas",
+   "criterio": "rutas con mayusculas, barra invertida o extension .PY se consideran codigo; prueba de regresion; suite completa en verde; sin tocar los demas hallazgos de P51",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_supervisor.py"
+   ],
+   "evidencias": [
+    "herramientas/botops/supervisor.py",
+    "pruebas/test_supervisor.py",
+    "regresion P51 mayusculas: 2 pruebas fallaban antes y pasan despues; suite 415 OK, 1 omitida",
+    "pruebas ejecutadas al entregar: Ran 415 tests in 40.075s · OK (skipped=1)",
+    "revisión entregada: huella f380bdea175460b2"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: 37 rutas sondeadas; Herramientas/, pRuEbAs, .CLAUDE/agents/, a.PY pasan a codigo; las 2 pruebas nuevas fallan con el codigo anterior; suite 415 OK, 1 omitida. Bajos: .py con barra final fuera de carpetas de codigo no cuenta como codigo; _conjunto_probado filtra .py/.json distinguiendo mayusculas; carpetas fuera de CODIGO con .py (preexistente)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T23:48:53-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T23:49:03-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T23:51:02-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T23:54:05-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-06",
+   "entrega": {
+    "fecha": "2026-10-27T23:50:21-05:00",
+    "pruebas": "Ran 415 tests in 40.075s · OK (skipped=1)",
+    "huella": "f380bdea175460b2"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T23:54:05-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 37 rutas sondeadas; Herramientas/, pRuEbAs, .CLAUDE/agents/, a.PY pasan a codigo; las 2 pruebas nuevas fallan con el codigo anterior; suite 415 OK, 1 omitida. Bajos: .py con barra final fuera de carpetas de codigo no cuenta como codigo; _conjunto_probado filtra .py/.json distinguiendo mayusculas; carpetas fuera de CODIGO con .py (preexistente)"
+    }
+   ]
+  },
+  "T-20261027-35": {
+   "id": "T-20261027-35",
+   "cliente": "mi-futuro",
+   "objetivo": "U20: mensaje breve para que Henry lo entregue al responsable de Mi Futuro, a partir de la lista de comprobacion existente, pidiendo confirmar el alcance de la auditoria de hasta 30 conversaciones y el procesamiento minimizado con Anthropic",
+   "criterio": "basado en tratamiento-datos-pendiente.md; sin datos personales ni conversaciones; no se envia; U20 sigue pendiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/u20-mensaje-responsable-2026-10-27.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/u20-mensaje-responsable-2026-10-27.md",
+    "borrador para Henry, no enviado; U20 pendiente",
+    "revisión entregada: huella 628b7cd4f836e10e",
+    "corregido: pide nombre, cargo y fecha; advierte que la muestra minimizada sigue siendo dato personal; pregunta el instrumento para el envio fuera de Colombia",
+    "revisión entregada: huella 241fe0a934a5871c"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "ec1ce1725ae3",
+     "evidencias": "8b0fc56fabdb",
+     "hallazgo": "Aprobable con medios a corregir: el punto 2 afirma de forma absoluta que no habra telefonos, correos, documentos ni direcciones y no advierte que la muestra minimizada sigue siendo dato personal; no pide nombre, cargo y fecha. Bajo: califica como transmision sin preguntar el instrumento",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la segunda evaluacion: pide nombre, cargo y fecha; minimizacion no absoluta y muestra sigue siendo dato personal; sin calificacion juridica; no enviado, U20 pendiente",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T23:48:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T23:49:04-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T23:52:07-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T23:57:47-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-27T23:58:31-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-27T23:59:20-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:03:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-06",
+   "entrega": {
+    "fecha": "2026-10-27T23:59:20-05:00",
+    "huella": "241fe0a934a5871c"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T23:57:47-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Aprobable con medios a corregir: el punto 2 afirma de forma absoluta que no habra telefonos, correos, documentos ni direcciones y no advierte que la muestra minimizada sigue siendo dato personal; no pide nombre, cargo y fecha. Bajo: califica como transmision sin preguntar el instrumento"
+    },
+    {
+     "fecha": "2026-10-28T00:03:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la segunda evaluacion: pide nombre, cargo y fecha; minimizacion no absoluta y muestra sigue siendo dato personal; sin calificacion juridica; no enviado, U20 pendiente"
+    }
+   ]
+  },
+  "T-20261027-36": {
+   "id": "T-20261027-36",
+   "cliente": "comun",
+   "objetivo": "Aclarar como se combinan las pausas de 30-45 s y el tope de 40 videos por hora en la propuesta del descargador, sin presentarla como garantia",
+   "criterio": "calculo explicito del ritmo efectivo; regla unica sin contradiccion; propuesta sigue sin aplicar; sin solicitudes a YouTube",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/videos/diagnostico-youtube-2026-10-27.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/diagnostico-youtube-2026-10-27.md",
+    "seccion 3.1: orden de la regla, ritmo estimado ~32/h, tope de 40 como techo, estimacion corregida a 4,5-5 h",
+    "revisión entregada: huella 8ab8ceafc83a57b5",
+    "corregido: tabla remite a 3.1; deteccion de 429 solo en errores HTTP; parada por fallo local; metadatos degradados basados en un solo video; pausa ya usada en T-32",
+    "revisión entregada: huella 8360d17f3aae78e4"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "a7ff52990d98",
+     "evidencias": "ca20ffe84cdd",
+     "hallazgo": "Aprobable con medio a corregir: 3.1 se apoya en la respuesta degradada de P50, pero desde las 12:42 yt-dlp no se ejecuto (FileNotFoundError) y solo kmiTBXhYt3k llego a YouTube; bajos: la tabla no remite a 3.1 y no dice que la pausa de 30-45 s ya se uso",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la segunda evaluacion: tabla remite a 3.1, pausa ya usada, degradacion basada en un solo video, calculo coherente, sin garantia. Bajo: los 0 pistas de kmiTBXhYt3k ya no se pueden verificar en la cache",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T23:48:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T23:49:04-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-27T23:52:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T23:57:49-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-27T23:58:31-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-27T23:59:21-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:03:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-06",
+   "entrega": {
+    "fecha": "2026-10-27T23:59:21-05:00",
+    "huella": "8360d17f3aae78e4"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-27T23:57:49-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Aprobable con medio a corregir: 3.1 se apoya en la respuesta degradada de P50, pero desde las 12:42 yt-dlp no se ejecuto (FileNotFoundError) y solo kmiTBXhYt3k llego a YouTube; bajos: la tabla no remite a 3.1 y no dice que la pausa de 30-45 s ya se uso"
+    },
+    {
+     "fecha": "2026-10-28T00:03:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la segunda evaluacion: tabla remite a 3.1, pausa ya usada, degradacion basada en un solo video, calculo coherente, sin garantia. Bajo: los 0 pistas de kmiTBXhYt3k ya no se pueden verificar en la cache"
+    }
+   ]
+  },
+  "T-20261027-37": {
+   "id": "T-20261027-37",
+   "cliente": "comun",
+   "objetivo": "Con la cuenta de Henry comprobada en Chrome: descargar las transcripciones .txt de Lucid Academy C2 y analizarlas en lotes de 5, leer Notebook y Skool Classroom, y comprobar Mostrar transcripcion en uno de los 7 videos de P50",
+   "criterio": "cuenta comprobada en la interfaz antes de Drive o Notebook; sin MP4; originales fuera de Git; sin datos personales en notas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "investigador-lucidbot",
+   "archivos": [
+    "conocimiento/lucidbot/lucid-academy/inventario-c2.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 60,
+   "estado": "bloqueada_tecnica",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Claude in Chrome sin ninguna extension conectada (list_connected_browsers vacio, 2026-10-27); no se puede comprobar la cuenta visible ni acceder a Drive, Notebook, Skool ni YouTube. No se uso el conector de Drive porque no permite comprobar la cuenta en la interfaz",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-27T23:48:56-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-27T23:49:05-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Claude in Chrome sin ninguna extension conectada (list_connected_browsers vacio, 2026-10-27); no se puede comprobar la cuenta visible ni acceder a Drive, Notebook, Skool ni YouTube. No se uso el conector de Drive porque no permite comprobar la cuenta en la interfaz"
+    }
+   ]
+  },
+  "T-20261027-38": {
+   "id": "T-20261027-38",
+   "cliente": "comun",
+   "objetivo": "YouTube (autorizacion de Henry 2026-10-28, Chrome no disponible): una unica prueba del descargador existente (Watch v0.3.2) con un video pendiente no intentado; si funciona, lotes de hasta 5 con pausas y cache, fichas por video y evaluacion independiente; parada ante 429, verificacion, fallo local o metadatos vacios",
+   "criterio": "sin cookies, proxies, reinstalaciones ni reintentos; metadatos vacios = disponibilidad no determinada; sin repetir videos analizados; fichas distinguen transcripcion de revision visual",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "conocimiento/lucidbot/videos/fichas/"
+   ],
+   "evidencias": [
+    "prueba unica 2026-10-28 00:02 con kzbQg2Uf_oM: Watch v0.3.2 + yt-dlp 2026.10.21, 73 segmentos (captions es, automatic, original), sin 429 ni verificacion",
+    "causa del fallo local de P50: bajar_todo.sh no anadia .venv/Scripts al PATH; corregido en el script temporal junto con la deteccion de 429 solo en lineas de error y parada ante metadatos vacios (no_determinada)",
+    "descargas secuenciales reanudadas en segundo plano; fichas por lotes de 5 en tareas propias",
+    "revisión entregada: huella ed52ab1bdf983d49",
+    "bajar_todo.sh corregido: patron de parada con rate-limited, try again later, captcha, sign in y verificacion de edad, evaluado antes que inaccesible; Video unavailable ya no cuenta como inaccesible (cae en no_determinada y para); marca PARAR revisada antes de cada video; candado contra ejecuciones simultaneas; se anulan WATCH_COOKIES_* y *_PROXY",
+    "simulacion sin red de 5 mensajes: limite suave, captcha y privado con sign in paran; eliminado = inaccesible; ruta con 429 no dispara. Patron aplicado a 173 descargas correctas: 0 falsos positivos",
+    "la causa del FileNotFoundError de P50 queda como hipotesis (bajar_lote.sh ya anadia el PATH)",
+    "descargas detenidas tras el lote 1 (5 ok) hasta esta evaluacion"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "8a9516f1389b",
+     "evidencias": "a81f809ab1dc",
+     "hallazgo": "NO APROBADO: alta, el limite suave de yt-dlp (Video unavailable... try again later... rate-limited) se clasificaba como inaccesible y el script seguia pidiendo; media, captcha no reconocida. Prueba unica correcta (kzbQg2Uf_oM 73 segmentos). Descargas detenidas tras 5 videos correctos",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la segunda evaluacion: todos los mensajes de bloqueo de yt-dlp 2026.10.21 paran antes de inaccesible; Video unavailable solo para; marca revisada cada vuelta; candado; sin cookies ni proxies; 0 falsos positivos en 126 descargas correctas. Medio: un video privado (Sign in if you've been granted access) para como bloqueo y se registraria como 429. Bajos: marca revisada antes de la pausa; reextraccion interna de yt-dlp; cookies dependen del entorno; ruta relativa de S",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T00:02:07-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T00:02:08-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T00:03:53-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:07:43-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T00:07:43-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T00:07:45-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:14:34-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-06",
+   "entrega": {
+    "fecha": "2026-10-28T00:07:44-05:00",
+    "huella": "ed52ab1bdf983d49"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T00:07:43-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, el limite suave de yt-dlp (Video unavailable... try again later... rate-limited) se clasificaba como inaccesible y el script seguia pidiendo; media, captcha no reconocida. Prueba unica correcta (kzbQg2Uf_oM 73 segmentos). Descargas detenidas tras 5 videos correctos"
+    },
+    {
+     "fecha": "2026-10-28T00:14:34-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la segunda evaluacion: todos los mensajes de bloqueo de yt-dlp 2026.10.21 paran antes de inaccesible; Video unavailable solo para; marca revisada cada vuelta; candado; sin cookies ni proxies; 0 falsos positivos en 126 descargas correctas. Medio: un video privado (Sign in if you've been granted access) para como bloqueo y se registraria como 429. Bajos: marca revisada antes de la pausa; reextraccion interna de yt-dlp; cookies dependen del entorno; ruta relativa de S"
+    }
+   ]
+  },
+  "T-20261027-39": {
+   "id": "T-20261027-39",
+   "cliente": "comun",
+   "objetivo": "Lote 46 de videos de LucidBot: kzbQg2Uf_oM, TBunRmox270, GTWFtOWrvgo, MJ1WthvNt44 y 8v0euvWehUI; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-kzbQg2Uf_oM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-TBunRmox270.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-GTWFtOWrvgo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-MJ1WthvNt44.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-8v0euvWehUI.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-kzbQg2Uf_oM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-TBunRmox270.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-GTWFtOWrvgo.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-MJ1WthvNt44.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-8v0euvWehUI.md",
+    "5 fichas, transcripciones completas (73/67/3463/29/71 segmentos), sin revision visual; contraste: prueba gratuita del short frente a 10908252 y R2-38 (posible cambio), Lucid Calls sin articulo; nombres omitidos tambien en el inventario",
+    "revisión entregada: huella b1774541ca2d3020",
+    "GTWFtOWrvgo corregida: cifras de 43.000 personas, 6.500 ventas, una persona y 70M frente a 2M atribuidas por el contexto al anfitrion; 25 clases del anfitrion frente a 14-15 de la invitada; 5.400 con referente; R1-01 anadido; rango 22:42-28:47. kzbQg2Uf_oM: toTIz8rp-Is como fuente pendiente",
+    "revisión entregada: huella 8633908941c49c9f",
+    "GTWFtOWrvgo: plantillas de Meta y procesos de pedidos atribuidos por el contexto al anfitrion; 10 modulos atribuidos a la invitada; nota de que los primeros 45 s son un montaje de varias voces. Revisadas todas las menciones de la invitada contra la transcripcion",
+    "revisión entregada: huella 0cafb046e26d418b"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 3,
+   "evaluaciones_fallidas": 2,
+   "fallos": [
+    {
+     "firma": "5d33328fc0de",
+     "evidencias": "0817548ac1b9",
+     "hallazgo": "FALLIDA por GTWFtOWrvgo: altas, atribuye a la invitada cifras del anfitrion (43.000 personas, 6.500 ventas, una persona en la operacion, 70M frente a 2M) y la frase de las 25 clases; bajos: los 5.400 si tienen referente, falta R1-01, rango 22:42-25:00 corto, toTIz8rp-Is como fuente pendiente. Las otras 4 fichas pasan",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "b78e144d5e5b",
+     "evidencias": "af04b9be2f74",
+     "hallazgo": "FALLIDA (segunda): GTWFtOWrvgo linea 40 atribuye a la invitada las plantillas de Meta como costo (en 09:51 es el anfitrion, como dice la linea 17); demas correcciones correctas; bajo: linea 26 no dice quien da los 10 modulos",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADA en la tercera evaluacion: atribuciones del podcast comprobadas una a una, 23 citas literales, sin nombres, cobertura e inventario correctos. Bajo: varias vinetas no nombran a quien habla (correctas)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T00:15:09-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T00:15:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T00:19:15-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:23:12-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T00:23:13-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T00:24:01-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:26:40-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-28T00:27:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-28T00:27:52-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:30:28-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-06",
+   "entrega": {
+    "fecha": "2026-10-28T00:27:52-05:00",
+    "huella": "0cafb046e26d418b"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T00:23:12-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "FALLIDA por GTWFtOWrvgo: altas, atribuye a la invitada cifras del anfitrion (43.000 personas, 6.500 ventas, una persona en la operacion, 70M frente a 2M) y la frase de las 25 clases; bajos: los 5.400 si tienen referente, falta R1-01, rango 22:42-25:00 corto, toTIz8rp-Is como fuente pendiente. Las otras 4 fichas pasan"
+    },
+    {
+     "fecha": "2026-10-28T00:26:40-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "FALLIDA (segunda): GTWFtOWrvgo linea 40 atribuye a la invitada las plantillas de Meta como costo (en 09:51 es el anfitrion, como dice la linea 17); demas correcciones correctas; bajo: linea 26 no dice quien da los 10 modulos"
+    },
+    {
+     "fecha": "2026-10-28T00:30:28-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADA en la tercera evaluacion: atribuciones del podcast comprobadas una a una, 23 citas literales, sin nombres, cobertura e inventario correctos. Bajo: varias vinetas no nombran a quien habla (correctas)"
+    }
+   ]
+  },
+  "T-20261027-40": {
+   "id": "T-20261027-40",
+   "cliente": "comun",
+   "objetivo": "Lote 47 de videos de LucidBot: MAxhJWCjALM, OrSGgt89t7o, --, -gZv_PJVWBg y SJU98I6zKys; subtitulos en espanol en serie y una ficha por video",
+   "criterio": "una ficha por video con cobertura real, citas literales, sin nombres de personas que se oigan, pendientes visuales; parar al primer 429 o verificacion de robot sin reintentos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-MAxhJWCjALM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-OrSGgt89t7o.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28---.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28--gZv_PJVWBg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-SJU98I6zKys.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-MAxhJWCjALM.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-OrSGgt89t7o.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28--gZv_PJVWBg.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-28-SJU98I6zKys.md",
+    "4 fichas, transcripciones completas (49/81/45/35 segmentos), sin revision visual; el «--» del objetivo y el archivo 2026-10-28---.md declarado son un error de argumentos al crear la tarea, no un video",
+    "revisión entregada: huella c2ee56936154d255"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADA: citas literales, sin nombres, coberturas y recuentos correctos, inventario coherente. Bajos: referencia de seccion inexacta en -gZv_PJVWBg (3.16 por 3.8, art. 9722085); 'IA' interpretada sin marcar en OrSGgt89t7o; fila de OrSGgt89t7o no dice que el subtitulo acaba en 01:11 de 1:18; tramos de tiempo aproximados en MAxhJWCjALM y SJU98I6zKys",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T00:15:11-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T00:15:26-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T00:17:39-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:20:44-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261027-06",
+   "entrega": {
+    "fecha": "2026-10-28T00:17:39-05:00",
+    "huella": "c2ee56936154d255"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T00:20:44-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADA: citas literales, sin nombres, coberturas y recuentos correctos, inventario coherente. Bajos: referencia de seccion inexacta en -gZv_PJVWBg (3.16 por 3.8, art. 9722085); 'IA' interpretada sin marcar en OrSGgt89t7o; fila de OrSGgt89t7o no dice que el subtitulo acaba en 01:11 de 1:18; tramos de tiempo aproximados en MAxhJWCjALM y SJU98I6zKys"
+    }
+   ]
+  },
+  "T-20261028-01": {
+   "id": "T-20261028-01",
+   "cliente": "comun",
+   "objetivo": "Parada del descargador: detener el proceso detiene tambien sus hijos y no empieza otra descarga; clasificacion por resultado del proceso y lineas de error; comprobado con procesos simulados sin peticiones a YouTube",
+   "criterio": "prueba simulada: tras la parada no comienza otra descarga y no quedan hijos; tambien si muere solo el proceso padre; sin peticiones a YouTube; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/videos/diagnostico-youtube-2026-10-27.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/diagnostico-youtube-2026-10-27.md",
+    "prueba simulada sin red: casos A (parar_bajar durante descarga), B (muere solo el padre, como TaskStop) y C (parada en la pausa): 1 inicio, 0 hijos vivos, script terminado; fallos=0",
+    "revisión entregada: huella acab235f86eadb55",
+    "segunda correccion: carrera al lanzar, SIGKILL y candado huerfano; prueba ampliada A-E con latidos verificados; D: 6 huerfanos de 40 con la version anterior y 0 de 40 con la corregida",
+    "revisión entregada: huella f04c6b74d2458136"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "66240620e5e7",
+     "evidencias": "8ffaba93a346",
+     "hallazgo": "NO APROBADO: alta, TERM entre el lanzamiento de Watch y hijo=$! deja vivo el arbol de Watch (reproducido 4 de 44); media, SIGKILL del script deja Watch huerfano y candado huerfano; bajos: candado vacio si se cruzan marca y TERM, DETENER-DESCARGAS sin documentar, la clasificacion no usa el codigo de salida, prueba debil. Casos A, B y C y variantes con temporizador pasan",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la segunda evaluacion: 0 hijos vivos en 180 senales TERM en torno al lanzamiento, senales dobles, caso B largo y candado huerfano correctos; la prueba ve latidos y la version vieja falla. Medio: SIGKILL en una ventana de 50-70 ms antes de guardar watch_winpid deja Watch huerfano hasta terminar el video (la documentacion lo prometia cubierto; se corrige el texto). Bajos: TERM antes de instalar las trampas deja candado vacio; la salvaguarda de PID solo mira el nombre python; bash -c hace exec; linea 55 del diagnostico; debilidades menores de la prueba. Incidencia: el evaluador termino python.exe ajenos a la simulacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T00:55:49-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T00:55:50-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T01:20:10-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T01:47:30-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T02:00:27-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T02:00:56-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T03:12:50-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-02",
+   "entrega": {
+    "fecha": "2026-10-28T02:00:56-05:00",
+    "huella": "f04c6b74d2458136"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T01:47:30-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, TERM entre el lanzamiento de Watch y hijo=$! deja vivo el arbol de Watch (reproducido 4 de 44); media, SIGKILL del script deja Watch huerfano y candado huerfano; bajos: candado vacio si se cruzan marca y TERM, DETENER-DESCARGAS sin documentar, la clasificacion no usa el codigo de salida, prueba debil. Casos A, B y C y variantes con temporizador pasan"
+    },
+    {
+     "fecha": "2026-10-28T03:12:50-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la segunda evaluacion: 0 hijos vivos en 180 senales TERM en torno al lanzamiento, senales dobles, caso B largo y candado huerfano correctos; la prueba ve latidos y la version vieja falla. Medio: SIGKILL en una ventana de 50-70 ms antes de guardar watch_winpid deja Watch huerfano hasta terminar el video (la documentacion lo prometia cubierto; se corrige el texto). Bajos: TERM antes de instalar las trampas deja candado vacio; la salvaguarda de PID solo mira el nombre python; bash -c hace exec; linea 55 del diagnostico; debilidades menores de la prueba. Incidencia: el evaluador termino python.exe ajenos a la simulacion"
+    }
+   ]
+  },
+  "T-20261028-02": {
+   "id": "T-20261028-02",
+   "cliente": "comun",
+   "objetivo": "Lucid Academy C2 con la cuenta de Henry comprobada en la interfaz: descargar las transcripciones .txt de las 20 sesiones a material-estudio-lucidbot/lucid-academy-c2 y analizarlas en lotes de 5 con notas propias revisadas",
+   "criterio": "sin MP4; originales fuera de Git; numero de sesion, procedencia y marcas de tiempo; sin datos personales ni enlaces en el repositorio; revision visual no marcada",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "investigador-lucidbot",
+   "archivos": [
+    "conocimiento/lucidbot/lucid-academy/"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/lucid-academy/",
+    "20 sesiones con acceso comprobado (cuenta de Henry visible en Drive); 16 transcripciones .txt guardadas fuera de Git (1 a 16); 17 a 20 sin descargar porque Chrome bloqueo las descargas automaticas de Drive; 10 notas (sesiones 1 a 10) aprobadas por evaluacion independiente, 3 de ellas tras corregir citas; correcciones de redaccion de gravedad baja aplicadas despues de las evaluaciones en las notas 01, 04, 07, 08 y 09",
+    "revisión entregada: huella 0210de4d7064a2e7"
+   ],
+   "estimacion_min": 45,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Lote 1 (sesiones 1-5): 02, 03, 04, 05 aprobadas en la primera evaluacion y 01 en la segunda tras corregir citas no literales; lote 2 (6-10): 08 y 09 aprobadas en la primera, 06, 07 y 10 en la segunda tras corregir el uso de comillas. Todas las citas comprobadas con busqueda; sin nombres ni datos personales. Bajos posteriores corregidos: redaccion en 01 y 04, estados R2 en 04, genero y estado en 09, frase en 08, hora interpretada en 07. Pendiente: analizar 11 a 16 y descargar 17 a 20",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T00:55:50-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T00:55:51-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T01:40:37-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T01:40:47-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-01",
+   "entrega": {
+    "fecha": "2026-10-28T01:40:37-05:00",
+    "huella": "0210de4d7064a2e7"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T01:40:47-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Lote 1 (sesiones 1-5): 02, 03, 04, 05 aprobadas en la primera evaluacion y 01 en la segunda tras corregir citas no literales; lote 2 (6-10): 08 y 09 aprobadas en la primera, 06, 07 y 10 en la segunda tras corregir el uso de comillas. Todas las citas comprobadas con busqueda; sin nombres ni datos personales. Bajos posteriores corregidos: redaccion en 01 y 04, estados R2 en 04, genero y estado en 09, frase en 08, hora interpretada en 07. Pendiente: analizar 11 a 16 y descargar 17 a 20"
+    }
+   ]
+  },
+  "T-20261028-03": {
+   "id": "T-20261028-03",
+   "cliente": "comun",
+   "objetivo": "Notebook IA Notebook Lucid C2 (cuenta de Henry comprobada): inventario de 134 fuentes por tipo, deduplicacion de videos con el inventario de YouTube y lectura en modo solo lectura de las 20 guias de clase y los documentos del curso, con notas propias",
+   "criterio": "sin editar el notebook, sin chat, sin importar ni borrar fuentes; chats de participantes no leidos; sin nombres ni datos personales; distinguir revisado de solo localizado; sin copias integras en Git",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "investigador-lucidbot",
+   "archivos": [
+    "conocimiento/lucidbot/notebook-c2/"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/notebook-c2/inventario.md",
+    "conocimiento/lucidbot/notebook-c2/guias-clase.md",
+    "conocimiento/lucidbot/notebook-c2/documentos-curso.md",
+    "30 de 134 fuentes leidas enteras en modo lectura con la cuenta de Henry comprobada; 104 no leidas a proposito (40 chats de participantes excluidos, 42 notas de Gemini y 5 txt de sesiones localizados, 17 videos duplicados del inventario de YouTube); sin chat, sin casillas, sin descargas; aviso de privacidad: una fuente de notas contiene correos de asistentes, no reproducidos",
+    "revisión entregada: huella 60f9dfd756e29ea2",
+    "inventario corregido: las filas 44 y 45 eran contenedores de la pagina; video 15, fuente web (portada de LucidBot) 1 localizada, 1 sin identificar (133 visibles de 134); bajos corregidos: [detalle del curso omitido], sesion 16 pendiente de contrastar, convencion de comillas",
+    "revisión entregada: huella 6b58b6368529b6f4"
+   ],
+   "estimacion_min": 45,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "fcaa5be86092",
+     "evidencias": "193ca269903f",
+     "hallazgo": "NO APROBADO: alta, las filas 44 y 45 se trataron como videos duplicados; son contenedores de la pagina y dentro hay una fuente web sin tipo (portada de LucidBot) que faltaba; recuento real 132 individuales + 1 web + 1 sin identificar. Bajos: [detalle del curso omitido], sesion 16 sin contrastar, uso de comillas para botones y titulos; decision de Henry sobre subir paráfrasis detalladas",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la segunda evaluacion: recuentos exactos (132 individuales + 1 web + 1 sin identificar = 134), tablas coherentes, correcciones bajas fieles, sin datos personales. Bajos posteriores corregidos: [detalle del curso omitido]; equivalencia con R1-01 presunta",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T01:23:01-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T02:00:28-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T02:16:53-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T02:21:13-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T03:13:51-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T03:14:26-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T03:16:16-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-03",
+   "entrega": {
+    "fecha": "2026-10-28T03:14:26-05:00",
+    "huella": "6b58b6368529b6f4"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T02:21:13-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, las filas 44 y 45 se trataron como videos duplicados; son contenedores de la pagina y dentro hay una fuente web sin tipo (portada de LucidBot) que faltaba; recuento real 132 individuales + 1 web + 1 sin identificar. Bajos: [detalle del curso omitido], sesion 16 sin contrastar, uso de comillas para botones y titulos; decision de Henry sobre subir paráfrasis detalladas"
+    },
+    {
+     "fecha": "2026-10-28T03:16:16-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la segunda evaluacion: recuentos exactos (132 individuales + 1 web + 1 sin identificar = 134), tablas coherentes, correcciones bajas fieles, sin datos personales. Bajos posteriores corregidos: [detalle del curso omitido]; equivalencia con R1-01 presunta"
+    }
+   ]
+  },
+  "T-20261028-04": {
+   "id": "T-20261028-04",
+   "cliente": "comun",
+   "objetivo": "Lucid Academy C2, sesiones 11 a 16 (transcripciones ya descargadas fuera de Git): notas propias por sesion en lotes de hasta 5 con evaluacion independiente",
+   "criterio": "citas literales verificadas (maximo 10), sin nombres ni datos personales, marcas h:mm:ss, revision visual no marcada, estados de articulos citados",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "investigador-lucidbot",
+   "archivos": [
+    "conocimiento/lucidbot/lucid-academy/sesiones/"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/lucid-academy/sesiones/",
+    "sesiones 11 a 16: 6 notas; 14, 15 y 16 aprobadas en la primera evaluacion; 11 y 13 en la segunda; 12 en la tercera; correcciones posteriores de gravedad media o baja aplicadas [detalle del curso omitido]",
+    "revisión entregada: huella cdae3c1fa9cf2ef7"
+   ],
+   "estimacion_min": 45,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Sesiones 11-16: 14, 15, 16 aprobadas en la primera evaluacion; 11 y 13 en la segunda (marcas h:mm:ss, atribuciones, anuncios); 12 en la tercera (citas no literales y estructura de la otra plantilla). Todas las citas comprobadas con busqueda; sin nombres ni datos dictados. Correcciones medias y bajas posteriores aplicadas [detalle del curso omitido]",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T02:01:37-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T02:01:38-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T02:24:22-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T02:24:34-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-02",
+   "entrega": {
+    "fecha": "2026-10-28T02:24:22-05:00",
+    "huella": "cdae3c1fa9cf2ef7"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T02:24:34-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Sesiones 11-16: 14, 15, 16 aprobadas en la primera evaluacion; 11 y 13 en la segunda (marcas h:mm:ss, atribuciones, anuncios); 12 en la tercera (citas no literales y estructura de la otra plantilla). Todas las citas comprobadas con busqueda; sin nombres ni datos dictados. Correcciones medias y bajas posteriores aplicadas [detalle del curso omitido]"
+    }
+   ]
+  },
+  "T-20261028-05": {
+   "id": "T-20261028-05",
+   "cliente": "comun",
+   "objetivo": "YouTube con Watch tras comprobar la parada: descarga secuencial de pendientes (sin tuCGJVZYz_g) con pausas, techo de 40 por hora y cache; fichas por lotes de 5 con evaluacion independiente",
+   "criterio": "solo subtitulos, sin revision visual; sin repetir analizados; parciales separados; parada ante bloqueo general, fallo local o disponibilidad no determinada; error individual confirmado se registra y se salta; parada solo con parar_bajar.sh",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 40,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Primera descarga tras reanudar (pLRhzY_WRuc, 03:15) dio 'This video is not available', igual que tuCGJVZYz_g; ambos sin fecha en el inventario (91 pendientes sin fecha, nunca consultados); los 9 correctos de esta madrugada tenian fecha; el mensaje del limite suave es otro. No se distingue con certeza fallo individual de general: parada segun la instruccion de Henry; sin reintentos",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T03:14:44-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T03:14:45-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T03:15:45-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Primera descarga tras reanudar (pLRhzY_WRuc, 03:15) dio 'This video is not available', igual que tuCGJVZYz_g; ambos sin fecha en el inventario (91 pendientes sin fecha, nunca consultados); los 9 correctos de esta madrugada tenian fecha; el mensaje del limite suave es otro. No se distingue con certeza fallo individual de general: parada segun la instruccion de Henry; sin reintentos"
+    }
+   ],
+   "ronda": "R-20261028-03"
   }
  },
  "decisiones": {
@@ -13187,6 +14604,98 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261027-05",
+   "inicio": "2026-10-27T12:29:12-05:00",
+   "fin": "2026-10-27T12:51:58-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261027-31",
+    "T-20261027-29",
+    "T-20261027-30",
+    "T-20261027-28",
+    "T-20261027-33"
+   ],
+   "autorizacion": "Henry 2026-10-27 (mensaje consolidado): tarea nueva acotada para los 3 hallazgos altos de separacion (vinculada a T-36 y P44); coleccion Lucid Academy C2 desde el Excel; diagnostico manual de un video de YouTube con Claude in Chrome y propuesta del descargador; evaluacion complementaria de dos correcciones documentales y revision de identificadores P45/P47; sin yt-dlp, sin push",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261027-06",
+   "inicio": "2026-10-27T23:48:52-05:00",
+   "fin": "2026-10-28T00:30:29-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261027-34",
+    "T-20261027-35",
+    "T-20261027-36",
+    "T-20261027-38",
+    "T-20261027-40",
+    "T-20261027-39"
+   ],
+   "autorizacion": "Henry 2026-10-27: corregir solo el fallo de mayusculas de P51 con regresion y evaluacion; mensaje U20 para Mi Futuro sin enviar; aclarar pausas y tope del descargador; Lucid Academy, Notebook, Skool y una comprobacion de YouTube en Chrome con su cuenta",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261028-01",
+   "inicio": "2026-10-28T00:55:48-05:00",
+   "fin": "2026-10-28T02:00:15-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [
+    "T-20261028-02"
+   ],
+   "autorizacion": "Henry 2026-10-28: conectar Chrome y retomar Lucid Academy, Notebook y Skool con su cuenta; corregir la parada del descargador con procesos simulados y evaluacion; luego reanudar YouTube con Watch",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 4.5,
+   "limite_excedido": true
+  },
+  {
+   "id": "R-20261028-02",
+   "inicio": "2026-10-28T02:00:26-05:00",
+   "fin": "2026-10-28T03:13:47-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [
+    "T-20261028-04",
+    "T-20261028-01"
+   ],
+   "autorizacion": "Henry 2026-10-28 (continuidad autorizada en bloques de hasta 3 h): corregir la parada del descargador con evaluacion; notebook en modo lectura; Lucid Academy 11 a 16; YouTube solo cuando la parada este comprobada",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 13.4,
+   "limite_excedido": true
+  },
+  {
+   "id": "R-20261028-03",
+   "inicio": "2026-10-28T03:13:50-05:00",
+   "fin": "2026-10-28T03:16:25-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261028-03"
+   ],
+   "autorizacion": "Henry 2026-10-28 (continuidad autorizada): parada del descargador comprobada; reanudar YouTube con Watch y sus limites, sin tuCGJVZYz_g; corregir el inventario del notebook",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -13583,6 +15092,121 @@
     },
     {
      "fecha": "2026-10-27T12:09:45-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261027-05": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179312351874.7272.13070124225417911651@ticds.com>",
+   "huella_cuerpo": "e1ce0babf83ad503e0b07c2c82f9ca090c20c112166d46186df9c3d7540e746a",
+   "historial": [
+    {
+     "fecha": "2026-10-27T12:51:58-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27T12:52:02-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261027-06": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179316542950.16004.4034806132483184317@ticds.com>",
+   "huella_cuerpo": "1c6c1ae14e7daf1c44a359f8ccb77f5ee0c7762b4390bff9a62f9136a38d7fb1",
+   "historial": [
+    {
+     "fecha": "2026-10-28T00:30:29-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T00:30:32-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179317081560.6856.17162486913407765975@ticds.com>",
+   "huella_cuerpo": "7b4f945f7517b06b275bc9008c1d65abd1133a75c5fb92655f4d820f1e6e9c16",
+   "historial": [
+    {
+     "fecha": "2026-10-28T02:00:15-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T02:00:18-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179317522731.9592.4026663828726722880@ticds.com>",
+   "huella_cuerpo": "460a9d7f9cad4a45f219277cec2bd4ab0158007ddd865947d464d3a63d7e5d5d",
+   "historial": [
+    {
+     "fecha": "2026-10-28T03:13:47-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T03:13:49-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-03": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179317538523.23964.12639341110704295630@ticds.com>",
+   "huella_cuerpo": "95cbec969b7a625475130c14937d90517149ce01a2b7982d77b755fa5dcbb37c",
+   "historial": [
+    {
+     "fecha": "2026-10-28T03:16:25-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T03:16:27-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

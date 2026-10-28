@@ -1,0 +1,810 @@
+{
+ "openapi": "3.0.0",
+ "components": {
+  "securitySchemes": {
+   "ApiKeyAuth": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Ingrese su apiKey obtenido en el panel de usuario"
+   }
+  }
+ },
+ "security": [
+  {
+   "ApiKeyAuth": []
+  }
+ ],
+ "servers": [
+  {
+   "description": "url actual",
+   "url": "https://panel.lucidvoice.co/api"
+  },
+  {
+   "description": "url lucidbot",
+   "url": "https://voice.lucidbot.co/api"
+  }
+ ],
+ "info": {
+  "title": "Voice API Documentation",
+  "version": "1.0.0",
+  "description": "[ Base URL: https://voice.lucidbot.co/api ] \n\nApi para transformar texto en voz usando IA."
+ },
+ "paths": {
+  "/voice/text2speech": {
+   "post": {
+    "tags": [
+     "Text to Speech"
+    ],
+    "summary": "Convierte texto a voz",
+    "description": "Este endpoint te permite enviar un texto y recibir un archivo de audio con una voz humana generada automáticamente.\n\nSolo necesitas enviar tu API Key en el encabezado y un texto en el cuerpo de la solicitud.\n\nTambién puedes escoger la voz que quieres usar y, si deseas, indicar un idioma, el cual debe estar en inglés.\n\nIdiomas disponibles:\n- Spanish — Español,\n- English — Inglés,\n- French — Francés,\n- German — Alemán,\n- Italian — Italiano,\n- Portuguese — Portugués,\n- Dutch — Neerlandés,\n- Russian — Ruso,\n- Chinese — Chino,\n- Japanese — Japonés,\n- Korean — Coreano.\n\nEl sistema procesará el texto, verificará tus créditos disponibles y devolverá un enlace donde podrás descargar el audio generado.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "text",
+         "voiceId"
+        ],
+        "properties": {
+         "text": {
+          "type": "string",
+          "example": "Hola, esto es una prueba de conversión de texto a voz."
+         },
+         "voiceId": {
+          "type": "string",
+          "example": "lucidbot-5dvkt7ji7vv"
+         },
+         "language": {
+          "type": "string",
+          "example": "Spanish",
+          "description": "Opcional. Lenguaje a usar."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Audio generado correctamente",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "isSuccess": {
+           "type": "boolean"
+          },
+          "url": {
+           "type": "string",
+           "example": "https://s3.amazon.com/bucket/audio.mp3"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Error en los datos enviados"
+     },
+     "401": {
+      "description": "API Key inválida o ausente"
+     },
+     "403": {
+      "description": "No tienes permisos para usar esta voz"
+     },
+     "500": {
+      "description": "Error interno generando la voz"
+     }
+    }
+   }
+  },
+  "/voice/text2speech/realtime": {
+   "post": {
+    "tags": [
+     "Text to Speech"
+    ],
+    "summary": "Convierte texto a voz en tiempo real (streaming)",
+    "description": "Igual que /voice/text2speech, pero la respuesta llega en streaming (NDJSON, una línea\nJSON por fragmento de audio) a medida que se va generando, en vez de esperar el audio\ncompleto.\n\nCada línea tiene la forma `{\"isSuccess\":true,\"audio\":\"<base64>\",\"isFinal\":boolean}`. La\núltima línea trae `isFinal:true`. Si ocurre un error en cualquier momento (antes o\ndurante el streaming), la línea (o respuesta) tiene la forma\n`{\"isSuccess\":false,\"message\":\"...\"}`.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "text",
+         "voiceId"
+        ],
+        "properties": {
+         "text": {
+          "type": "string",
+          "example": "Hola, esto es una prueba de conversión de texto a voz en tiempo real."
+         },
+         "voiceId": {
+          "type": "string",
+          "example": "lucidbot-5dvkt7ji7vv"
+         },
+         "language": {
+          "type": "string",
+          "example": "Spanish",
+          "description": "Opcional. Lenguaje a usar."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Streaming de audio en formato NDJSON (application/x-ndjson)"
+     },
+     "400": {
+      "description": "Error en los datos enviados"
+     },
+     "401": {
+      "description": "API Key inválida o ausente"
+     },
+     "402": {
+      "description": "Créditos insuficientes"
+     },
+     "403": {
+      "description": "No tienes permisos para usar esta voz"
+     },
+     "404": {
+      "description": "Voz no encontrada"
+     }
+    }
+   }
+  },
+  "/voice/public/clone": {
+   "post": {
+    "tags": [
+     "Clone Voice"
+    ],
+    "summary": "Clona una voz a partir de un audio",
+    "description": "Sube uno o varios archivos de audio y clona una voz personalizada.\n\nEl archivo debe estar en formato mp3, m4a o wav, con un peso máximo de 20MB entre todos y una duración entre 10 segundos y 5 minutos.\n\nLa primera clonación es gratuita únicamente tras la primera compra de un paquete de créditos. Las demás tienen un costo en créditos definido por la plataforma.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "files",
+         "apiVoiceTitle"
+        ],
+        "properties": {
+         "files": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "format": "binary"
+          },
+          "description": "Archivos de audio (mp3, m4a, wav). Máximo 20MB cada uno."
+         },
+         "apiVoiceTitle": {
+          "type": "string",
+          "example": "Mi voz clonada",
+          "description": "Nombre para identificar la voz clonada."
+         },
+         "country": {
+          "type": "string",
+          "example": "MX",
+          "description": "Opcional. Código ISO 3166-1 alpha-2 del país de la voz. Si se omite, se guarda como \"Desconocido\"."
+         },
+         "sexo": {
+          "type": "string",
+          "enum": [
+           "mujer",
+           "hombre",
+           "niña",
+           "niño"
+          ],
+          "example": "mujer",
+          "description": "Opcional. Sexo de la voz. Si se omite, queda sin definir."
+         }
+        }
+       },
+       "encoding": {
+        "files": {
+         "style": "form",
+         "explode": true
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Voz clonada correctamente",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "isSuccess": {
+           "type": "boolean"
+          },
+          "voiceId": {
+           "type": "string",
+           "example": "lucidbot-5dvkt7ji7vv"
+          },
+          "previewUrl": {
+           "type": "string",
+           "example": "https://s3.amazon.com/bucket/preview.mp3"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Error en los datos enviados"
+     },
+     "401": {
+      "description": "API Key inválida o ausente"
+     },
+     "402": {
+      "description": "Créditos insuficientes"
+     },
+     "500": {
+      "description": "Error interno clonando la voz"
+     }
+    }
+   }
+  },
+  "/voice/public/list": {
+   "get": {
+    "tags": [
+     "List Voices"
+    ],
+    "summary": "Lista las voces públicas (y, con API Key, las privadas propias)",
+    "description": "Endpoint público: sin encabezado `Authorization` retorna únicamente las voces\nmarcadas como públicas en la plataforma (`isPublic: true`), sin importar a qué\nnegocio pertenezcan, paginadas.\n\nSi se envía la API Key del negocio en `Authorization`, además de las voces\npúblicas se incluyen las voces privadas propias de ese negocio\n(`isPublic: false` y dueñas del mismo `business_id` que la API Key). Nunca se\nexponen voces privadas de otros negocios. Una API Key inválida responde 401.\n\nEl campo `isPublic` de cada elemento indica si esa voz es pública o privada. Por\ndefecto (sin `onlyPublic` ni `onlyPrivate`) y con API Key válida, el listado trae\nambas mezcladas; usa `onlyPublic=1` u `onlyPrivate=1` para pedir explícitamente\nsolo un tipo. `onlyPrivate=1` requiere API Key (responde 401 si no se envía).\n",
+    "security": [
+     {},
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "parameters": [
+     {
+      "in": "query",
+      "name": "page",
+      "schema": {
+       "type": "integer",
+       "example": 1
+      },
+      "description": "Número de página."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "schema": {
+       "type": "integer",
+       "example": 10
+      },
+      "description": "Cantidad de resultados por página."
+     },
+     {
+      "in": "query",
+      "name": "search",
+      "schema": {
+       "type": "string",
+       "example": "paisa"
+      },
+      "description": "Filtra por título de voz (insensible a mayúsculas y tildes)."
+     },
+     {
+      "in": "query",
+      "name": "country",
+      "schema": {
+       "type": "string",
+       "example": "MX"
+      },
+      "description": "Filtra por código de país (ISO 3166-1 alpha-2, o \"Desconocido\")."
+     },
+     {
+      "in": "query",
+      "name": "sexo",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "mujer",
+        "hombre",
+        "niña",
+        "niño"
+       ]
+      },
+      "description": "Filtra por sexo de la voz."
+     },
+     {
+      "in": "query",
+      "name": "onlyPublic",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      },
+      "description": "Si es \"1\", devuelve solo voces públicas (de cualquier negocio)."
+     },
+     {
+      "in": "query",
+      "name": "onlyPrivate",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      },
+      "description": "Si es \"1\", devuelve solo las voces privadas propias del negocio de la API Key. Requiere API Key."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Lista de voces públicas",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer"
+             },
+             "apiVoiceId": {
+              "type": "string"
+             },
+             "isPublic": {
+              "type": "boolean"
+             },
+             "apiVoiceTitle": {
+              "type": "string"
+             },
+             "country": {
+              "type": "string"
+             },
+             "sexo": {
+              "type": "string",
+              "nullable": true,
+              "enum": [
+               "mujer",
+               "hombre",
+               "niña",
+               "niño"
+              ]
+             },
+             "previewUrl": {
+              "type": "string",
+              "nullable": true
+             },
+             "createdAt": {
+              "type": "string"
+             },
+             "businessTitle": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "meta": {
+           "type": "object",
+           "properties": {
+            "total": {
+             "type": "integer"
+            },
+            "per_page": {
+             "type": "integer"
+            },
+            "current_page": {
+             "type": "integer"
+            },
+            "last_page": {
+             "type": "integer"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/voice/public/{apiVoiceId}/import": {
+   "post": {
+    "tags": [
+     "List Voices"
+    ],
+    "summary": "Importa una voz pública al negocio dueño de la API Key",
+    "description": "Endpoint externo autenticado por API Key (header `Authorization`). Agrega una voz\npública de la plataforma a las voces del negocio, creando su\n`BusinessVoiceConfiguration` con la configuración por defecto. Solo se pueden\nimportar voces con `isPublic: true`; intentar importar una privada de otro\nnegocio responde 403. Si la voz ya fue importada antes, responde 409.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "apiVoiceId",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "El apiVoiceId de la voz (campo `apiVoiceId` devuelto por /voice/public/list)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Voz importada correctamente"
+     },
+     "401": {
+      "description": "API Key faltante o inválida"
+     },
+     "403": {
+      "description": "La voz no es pública"
+     },
+     "404": {
+      "description": "Voz no encontrada"
+     },
+     "409": {
+      "description": "La voz ya fue agregada anteriormente"
+     }
+    }
+   }
+  },
+  "/voice/validate": {
+   "get": {
+    "tags": [
+     "Validate API Key"
+    ],
+    "summary": "Valida tu API Key y consulta los créditos disponibles",
+    "description": "Verifica que la API Key enviada en el encabezado `Authorization` sea válida (existe\nen la base de datos) y devuelve los créditos disponibles de la cuenta asociada.\n\nSi además envías `voiceId` (el `apiVoiceId` de la voz), valida que esa voz exista y\nsi es accesible para tu cuenta (pública, o privada y propia). Una voz privada de otro\nnegocio se reporta como no accesible, sin exponer a quién pertenece.\n\nÚtil para confirmar, antes de llamar a otros endpoints, que la API Key configurada\nen tu integración sigue siendo válida, cuánto saldo de créditos queda y si el\n`voiceId` que vas a usar es válido.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "parameters": [
+     {
+      "in": "query",
+      "name": "voiceId",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Opcional. El apiVoiceId de la voz a validar.",
+      "example": "lucidbot-5dvkt7ji7vv"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "API Key válida",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "isSuccess": {
+           "type": "boolean",
+           "example": true
+          },
+          "valid": {
+           "type": "boolean",
+           "example": true
+          },
+          "credits": {
+           "type": "integer",
+           "example": 1850
+          },
+          "voice": {
+           "type": "object",
+           "nullable": true,
+           "description": "Presente solo si se envió voiceId.",
+           "properties": {
+            "valid": {
+             "type": "boolean",
+             "example": true
+            },
+            "accessible": {
+             "type": "boolean",
+             "example": true
+            },
+            "isPublic": {
+             "type": "boolean",
+             "nullable": true,
+             "example": false
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "API Key inválida o ausente",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "isSuccess": {
+           "type": "boolean",
+           "example": false
+          },
+          "valid": {
+           "type": "boolean",
+           "example": false
+          },
+          "message": {
+           "type": "string",
+           "example": "Invalid API key"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/voice/pays/list": {
+   "get": {
+    "tags": [
+     "Histories"
+    ],
+    "summary": "Lista el histórico de pagos/recargas de créditos del negocio (vía API Key)",
+    "description": "Endpoint público autenticado con la API Key del negocio (header `Authorization`),\npensado para integraciones externas (ej. Sales). Devuelve el histórico de compras\nde créditos completadas (`status = completed`), paginado. Equivalente a\n`GET /histories/pays/list` pero sin requerir token de usuario.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "parameters": [
+     {
+      "in": "query",
+      "name": "page",
+      "schema": {
+       "type": "integer",
+       "example": 1
+      },
+      "description": "Número de página."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "schema": {
+       "type": "integer",
+       "example": 10
+      },
+      "description": "Cantidad de resultados por página."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Histórico de pagos del negocio",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer"
+             },
+             "credits": {
+              "type": "integer"
+             },
+             "amount": {
+              "type": "number"
+             },
+             "title": {
+              "type": "string",
+              "nullable": true,
+              "description": "Título del plan comprado."
+             },
+             "createdAt": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "meta": {
+           "type": "object",
+           "properties": {
+            "total": {
+             "type": "integer"
+            },
+            "per_page": {
+             "type": "integer"
+            },
+            "current_page": {
+             "type": "integer"
+            },
+            "last_page": {
+             "type": "integer"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "API Key inválida o ausente",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "isSuccess": {
+           "type": "boolean",
+           "example": false
+          },
+          "message": {
+           "type": "string",
+           "example": "Invalid API key"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/voice/use/list": {
+   "get": {
+    "tags": [
+     "Histories"
+    ],
+    "summary": "Lista el histórico de uso de créditos del negocio (vía API Key)",
+    "description": "Endpoint público autenticado con la API Key del negocio (header `Authorization`),\npensado para integraciones externas (ej. Sales). Devuelve el histórico de consumo\nde créditos (clonación de voz / TTS), paginado. Equivalente a\n`GET /histories/use/list` pero sin requerir token de usuario.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "parameters": [
+     {
+      "in": "query",
+      "name": "page",
+      "schema": {
+       "type": "integer",
+       "example": 1
+      },
+      "description": "Número de página."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "schema": {
+       "type": "integer",
+       "example": 10
+      },
+      "description": "Cantidad de resultados por página."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Histórico de uso de créditos del negocio",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer"
+             },
+             "credits": {
+              "type": "integer"
+             },
+             "description": {
+              "type": "string",
+              "nullable": true
+             },
+             "origin": {
+              "type": "string",
+              "nullable": true
+             },
+             "model": {
+              "type": "string",
+              "nullable": true
+             },
+             "apiVoiceTitle": {
+              "type": "string",
+              "nullable": true
+             },
+             "url": {
+              "type": "string",
+              "nullable": true
+             },
+             "createdAt": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "meta": {
+           "type": "object",
+           "properties": {
+            "total": {
+             "type": "integer"
+            },
+            "per_page": {
+             "type": "integer"
+            },
+            "current_page": {
+             "type": "integer"
+            },
+            "last_page": {
+             "type": "integer"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "API Key inválida o ausente",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "isSuccess": {
+           "type": "boolean",
+           "example": false
+          },
+          "message": {
+           "type": "string",
+           "example": "Invalid API key"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "tags": []
+}

@@ -54,7 +54,8 @@ class Base(unittest.TestCase):
         self._tmp.cleanup()
 
     def tarea(self, n, **kw):
-        kw.setdefault("archivos", [f"salida/{n}.md"])
+        # Bajo docs/: crear() solo admite recursos comunes permitidos (T-20261027-28).
+        kw.setdefault("archivos", [f"docs/salida/{n}.md"])
         return self.s.crear(f"T-20261024-{n:02d}", f"objetivo sintético {n}", "archivo creado y prueba OK", **kw)
 
     def ciclo_ok(self, tid, evaluador="evaluador-independiente"):
@@ -186,7 +187,7 @@ class Intentos(Base):
         self.s.iniciar_ronda("pedido")
         for n in (1, 2, 3, 4):
             self.tarea(n)
-        self.tarea(5, archivos=["salida/1.md"])
+        self.tarea(5, archivos=["docs/salida/1.md"])
         self.s.iniciar("T-20261024-01")
         with self.assertRaises(ErrorSupervisor):
             self.s.iniciar("T-20261024-05")  # mismo archivo
@@ -474,6 +475,22 @@ class EntregaConPruebas(Base):
         self.assertEqual(self.s.entregar("T-20261024-01", ["docs/x.md"], pruebas=no_debe_llamarse)["estado"],
                          "en_evaluacion")
 
+    def test_codigo_sin_distinguir_mayusculas_ni_separador(self):
+        # P51: declarar «Herramientas/» o «x.PY» no puede evitar las pruebas
+        for a in ("Herramientas/", "HERRAMIENTAS/x.py", "Pruebas/t.py", "Conectores/siesa/c.json",
+                  ".Claude/agents/a.md", "herramientas\\x.py", "docs/a.PY", "docs/a.Py"):
+            self.assertTrue(Supervisor._es_codigo({"archivos": [a]}), a)
+        for a in ("docs/x.md", "docs/herramientas.md", "conocimiento/pruebas-de-x.md"):
+            self.assertFalse(Supervisor._es_codigo({"archivos": [a]}), a)
+
+    def test_carpeta_de_codigo_en_mayusculas_ejecuta_las_pruebas(self):
+        self.s.iniciar_ronda("pedido")
+        self.tarea(1, archivos=["Herramientas/"])
+        self.s.iniciar("T-20261024-01")
+        with self.assertRaises(ErrorSupervisor):
+            self.s.entregar("T-20261024-01", ["x"], pruebas=lambda: (False, "FALLA"))
+        self.assertEqual(self.s.d["tareas"]["T-20261024-01"]["estado"], "en_ejecucion")
+
 
 class Presupuesto(Base):
     def test_parada_por_tiempo_con_exceso(self):
@@ -530,7 +547,7 @@ class Reanudacion(Base):
     def test_persistencia_y_tarea_interrumpida(self):
         with Supervisor.abrir(self.raiz, self.reloj) as s:
             s.iniciar_ronda("pedido")
-            s.crear("T-20261024-01", "objetivo", "criterio", archivos=["a.md"])
+            s.crear("T-20261024-01", "objetivo", "criterio", archivos=["docs/a.md"])
             s.crear("T-20261024-02", "otro", "criterio")
             s.iniciar("T-20261024-01")
             s.iniciar("T-20261024-02")
