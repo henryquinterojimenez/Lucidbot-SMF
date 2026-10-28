@@ -13811,6 +13811,603 @@
     }
    ],
    "ronda": "R-20261028-03"
+  },
+  "T-20261028-06": {
+   "id": "T-20261028-06",
+   "cliente": "comun",
+   "objetivo": "Skool LucidBot con la sesion de Henry: inventario del Classroom (cursos, modulos y lecciones) y lectura del texto de las lecciones; solo Classroom",
+   "criterio": "cuenta comprobada en la interfaz; sin perfiles, mensajes privados ni conversaciones de miembros; sin comentarios; sin descargas; videos solo localizados; distinguir leido de localizado; sin datos personales ni enlaces con tokens; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/skool/inventario-classroom.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/skool/inventario-classroom.md",
+    "revisión entregada: huella 21a30d30d7988dfa"
+   ],
+   "estimacion_min": 50,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "12 notas de Skool (fuera de Git) aprobadas: recuentos 338/281 comprobados, 300 citas cotejadas, sin nombres ni datos sensibles; 6 observaciones leves (comillas no literales corregidas)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T08:36:26-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T08:36:27-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T09:24:02-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T09:24:02-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-04",
+   "entrega": {
+    "fecha": "2026-10-28T09:24:02-05:00",
+    "huella": "21a30d30d7988dfa"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T09:24:02-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "12 notas de Skool (fuera de Git) aprobadas: recuentos 338/281 comprobados, 300 citas cotejadas, sin nombres ni datos sensibles; 6 observaciones leves (comillas no literales corregidas)"
+    }
+   ]
+  },
+  "T-20261028-07": {
+   "id": "T-20261028-07",
+   "cliente": "comun",
+   "objetivo": "YouTube: comprobar pLRhzY_WRuc en Chrome, una prueba unica con un pendiente fechado y, si funciona, pendientes fechados bajo P41; sin fecha en cola aparte",
+   "criterio": "solo subtitulos, sin revision visual; sin repetir analizados; parada ante 429, robot o restriccion general; sin reintentos ilimitados; 'no disponible' sin evidencia queda como disponibilidad no determinada; parada con parar_bajar.sh; evaluacion independiente de fichas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "revisión entregada: huella 2b5a8ca4d5541f4a"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "33 fichas (lotes 50-56) e inventario aprobados (198/14/104); evaluaciones previas FALLIDAS por inventario sin actualizar y nombres en 3 titulos, corregidos; bajos: solapes de tramos en cy_X0UzIbzk y QXz6ZG4VcVo, cruce con Skool incompleto en 2 fichas; pLRhzY_WRuc aclarado tras la evaluacion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T08:48:25-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T08:48:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T09:40:33-05:00",
+     "de": "en_ejecucion",
+     "a": "lista",
+     "nota": "ronda R-20261028-04 cerrada por límite"
+    },
+    {
+     "fecha": "2026-10-28T09:47:37-05:00",
+     "de": "lista",
+     "a": "lista",
+     "nota": "efectos comprobados: Efectos comprobados: descargador detenido 09:25:02 (parada limpia, sin candado); 33 subtitulos en cache con nombres corregidos; 33 fichas e inventario evaluados"
+    },
+    {
+     "fecha": "2026-10-28T09:47:37-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T09:47:38-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T09:47:38-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-05",
+   "entrega": {
+    "fecha": "2026-10-28T09:47:38-05:00",
+    "huella": "2b5a8ca4d5541f4a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T09:47:38-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "33 fichas (lotes 50-56) e inventario aprobados (198/14/104); evaluaciones previas FALLIDAS por inventario sin actualizar y nombres en 3 titulos, corregidos; bajos: solapes de tramos en cy_X0UzIbzk y QXz6ZG4VcVo, cruce con Skool incompleto en 2 fichas; pLRhzY_WRuc aclarado tras la evaluacion"
+    }
+   ]
+  },
+  "T-20261028-08": {
+   "id": "T-20261028-08",
+   "cliente": "comun",
+   "objetivo": "Lucid Academy C2 sesiones 17-20: descarga individual con clic explicito, comprobacion de principio y final contra la duracion de las 20 grabaciones y notas fuera de Git",
+   "criterio": "cuenta de Henry comprobada; sin cambiar permisos; parcial si falta el final; notas fuera de Git (Henry no autoriza publicar); citas literales, sin nombres; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/lucid-academy/inventario-c2.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/lucid-academy/inventario-c2.md",
+    "conocimiento/lucidbot/lucid-academy/sesiones/c2-sesion-11.md",
+    "conocimiento/lucidbot/lucid-academy/sesiones/c2-sesion-15.md",
+    "revisión entregada: huella 5aae91f10c181445"
+   ],
+   "estimacion_min": 45,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Notas 17-20 (fuera de Git) aprobadas: citas literales, sin nombres, coberturas correctas (19 parcial); 6 hallazgos bajos. Duraciones de las 20 grabaciones comprobadas por la sesion principal: 11, 15 y 19 parciales",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T09:00:38-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T09:41:13-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T09:41:14-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T09:41:15-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-05",
+   "entrega": {
+    "fecha": "2026-10-28T09:41:14-05:00",
+    "huella": "5aae91f10c181445"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T09:41:15-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Notas 17-20 (fuera de Git) aprobadas: citas literales, sin nombres, coberturas correctas (19 parcial); 6 hallazgos bajos. Duraciones de las 20 grabaciones comprobadas por la sesion principal: 11, 15 y 19 parciales"
+    }
+   ]
+  },
+  "T-20261028-09": {
+   "id": "T-20261028-09",
+   "cliente": "comun",
+   "objetivo": "Notebook C2: leer los 5 textos de sesion (3 distintos) y la pagina web pendientes con la cuenta de Henry; notas fuera de Git",
+   "criterio": "solo lectura; Gemini como fuente secundaria; chats excluidos; citas literales, sin nombres; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/notebook-c2/inventario.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/notebook-c2/inventario.md",
+    "revisión entregada: huella b3a354ba517f7e66"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "3 notas (fuera de Git) aprobadas: textos leidos completos, citas literales, sin nombres, comparacion con la sesion 2 correcta; hallazgos bajos",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T09:41:02-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T09:41:13-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T09:41:15-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T09:41:15-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-05",
+   "entrega": {
+    "fecha": "2026-10-28T09:41:15-05:00",
+    "huella": "b3a354ba517f7e66"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T09:41:15-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "3 notas (fuera de Git) aprobadas: textos leidos completos, citas literales, sin nombres, comparacion con la sesion 2 correcta; hallazgos bajos"
+    }
+   ]
+  },
+  "T-20261028-10": {
+   "id": "T-20261028-10",
+   "cliente": "comun",
+   "objetivo": "Material del curso y GitHub: identificar archivos y commits con material restringido, que dice el reglamento y propuesta para sacarlo de Git sin reescribir historial sin autorizacion",
+   "criterio": "sin borrar notas, sin reescribir historial, sin push; explicar el cambio que requiere autorizacion",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "tareas/propuesta-material-curso-2026-10-28.md"
+   ],
+   "evidencias": [
+    "tareas/propuesta-material-curso-2026-10-28.md",
+    "revisión entregada: huella f9acb0250c6a0b58",
+    "revisión entregada: huella 4cc2f82ee09c7fc9",
+    "revisión entregada: huella b7ac60650e91144f"
+   ],
+   "estimacion_min": 10,
+   "estado": "bloqueada_tecnica",
+   "intentos": 3,
+   "evaluaciones_fallidas": 3,
+   "fallos": [
+    {
+     "firma": "ab8706c21863",
+     "evidencias": "94a98fc818d1",
+     "hallazgo": "MEDIA: faltaban estado.json y rondas R-20261028-02/03 con fragmentos de sesiones; MEDIA: paso de commit ambiguo (mezcla de cambios sin commit); BAJAS: temas en inventario-c2, interpretacion sin marcar, remoto sin comprobar, README, Skool",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "db5ef6d1b4cb",
+     "evidencias": "4666234e2c0a",
+     "hallazgo": "MEDIA: paso 3 con git add -p no quita fragmentos y mezclaria R-04 (usar git reset -p) y paso 5 no revisaba tareas/supervisor; BAJAS: commits de estado.json, matiz de GitHub en linea 7, lista incompleta de cambios sin commit",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "dc4f7f17ee3d",
+     "evidencias": "169b6d6fb659",
+     "hallazgo": "MEDIA: git reset -p no sirve para R-20261028-02/03 (archivos nuevos); MEDIA: pasos 3 y 5 incoherentes con README e inventario minimo; BAJAS: R-05 inexistente, edicion de lineas largas, destino de los cambios de c2-sesion-11/15. Procedimiento rehecho con worktree aparte",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "límite de correcciones",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T09:41:02-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T09:41:14-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T09:41:27-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T09:45:24-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T09:45:24-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T09:45:25-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T09:47:52-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-28T09:47:53-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-28T09:47:53-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T09:51:03-05:00",
+     "de": "en_evaluacion",
+     "a": "bloqueada_tecnica",
+     "nota": "límite de correcciones"
+    }
+   ],
+   "ronda": "R-20261028-05",
+   "entrega": {
+    "fecha": "2026-10-28T09:47:53-05:00",
+    "huella": "b7ac60650e91144f"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T09:45:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "MEDIA: faltaban estado.json y rondas R-20261028-02/03 con fragmentos de sesiones; MEDIA: paso de commit ambiguo (mezcla de cambios sin commit); BAJAS: temas en inventario-c2, interpretacion sin marcar, remoto sin comprobar, README, Skool"
+    },
+    {
+     "fecha": "2026-10-28T09:47:52-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "MEDIA: paso 3 con git add -p no quita fragmentos y mezclaria R-04 (usar git reset -p) y paso 5 no revisaba tareas/supervisor; BAJAS: commits de estado.json, matiz de GitHub en linea 7, lista incompleta de cambios sin commit"
+    },
+    {
+     "fecha": "2026-10-28T09:51:03-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "MEDIA: git reset -p no sirve para R-20261028-02/03 (archivos nuevos); MEDIA: pasos 3 y 5 incoherentes con README e inventario minimo; BAJAS: R-05 inexistente, edicion de lineas largas, destino de los cambios de c2-sesion-11/15. Procedimiento rehecho con worktree aparte"
+    }
+   ]
+  },
+  "T-20261028-11": {
+   "id": "T-20261028-11",
+   "cliente": "comun",
+   "objetivo": "Reescribir los 3 commits locales sin subir para excluir el material restringido del curso, segun tareas/propuesta-material-curso-2026-10-28.md",
+   "criterio": "remoto real comprobado; respaldo recuperable de commits, cambios sin commit y stash; worktree separado; sin material ni secretos en la historia desde el commit publicado; pruebas OK; sin push",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "tareas/propuesta-material-curso-2026-10-28.md"
+   ],
+   "evidencias": [
+    "tareas/propuesta-material-curso-2026-10-28.md",
+    "revisión entregada: huella 0fc0a3ddace2b18d"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Commit limpio 1512977 revisado antes del commit: sin patrones ni rutas del curso, cambios tecnicos conservados, JSON valido, 415 pruebas OK; tras la revision se aplicaron sus 4 bajos (sanear2 y referencia del README), verificados por la sesion principal con git grep y pruebas (415 OK). Remoto real comprobado; respaldo local no versionado",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T10:32:08-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T10:35:01-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T10:44:50-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T10:44:51-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-06",
+   "entrega": {
+    "fecha": "2026-10-28T10:44:50-05:00",
+    "huella": "0fc0a3ddace2b18d"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T10:44:51-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Commit limpio 1512977 revisado antes del commit: sin patrones ni rutas del curso, cambios tecnicos conservados, JSON valido, 415 pruebas OK; tras la revision se aplicaron sus 4 bajos (sanear2 y referencia del README), verificados por la sesion principal con git grep y pruebas (415 OK). Remoto real comprobado; respaldo local no versionado"
+    }
+   ]
+  },
+  "T-20261028-12": {
+   "id": "T-20261028-12",
+   "cliente": "comun",
+   "objetivo": "YouTube: los 13 pendientes fechados con Watch, una descarga a la vez, limites P41; fichas con evaluacion independiente",
+   "criterio": "sin procesos propios activos y memoria suficiente; parada ante 429, robot, error no distinguible o falta de memoria; sin reinstalar ni cambiar permisos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/videos/inventario.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/inventario.md",
+    "revisión entregada: huella 56fda6acc2a957b1"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Lote 57 (4 fichas) e inventario aprobados (202/14/100); bajos: 'sin intentar' precisado como 'sin intento valido'; una inferencia en HF5ARxQqifo. Descargador detenido en kmiTBXhYt3k (metadatos sin subtitulos), 8 fechados pendientes",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T10:32:08-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T10:35:01-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T10:44:37-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T10:44:37-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-06",
+   "entrega": {
+    "fecha": "2026-10-28T10:44:37-05:00",
+    "huella": "56fda6acc2a957b1"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T10:44:37-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Lote 57 (4 fichas) e inventario aprobados (202/14/100); bajos: 'sin intentar' precisado como 'sin intento valido'; una inferencia en HF5ARxQqifo. Descargador detenido en kmiTBXhYt3k (metadatos sin subtitulos), 8 fechados pendientes"
+    }
+   ]
+  },
+  "T-20261028-13": {
+   "id": "T-20261028-13",
+   "cliente": "comun",
+   "objetivo": "Skool y curso: conteo reconciliado de las 338 lecciones y revision de condiciones de Skool y del curso en sus paginas normales; borrador de solicitud de permiso si hace falta",
+   "criterio": "sin extraer ni procesar material restringido nuevo; clausula exacta; prohibido frente a ambiguo; solicitud sin enviar",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/skool/inventario-classroom.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 30,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Condiciones revisadas: los terminos de Skool (paragrafos 3 y 4) prohiben la extraccion automatizada, la copia y el uso comercial; procesamiento pausado. Pendiente: decision de Henry, solicitud de permiso sin enviar y clausula exacta del reglamento (requiere seleccionar el navegador)",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T10:32:09-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T10:44:51-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T10:44:52-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Condiciones revisadas: los terminos de Skool (paragrafos 3 y 4) prohiben la extraccion automatizada, la copia y el uso comercial; procesamiento pausado. Pendiente: decision de Henry, solicitud de permiso sin enviar y clausula exacta del reglamento (requiere seleccionar el navegador)"
+    }
+   ],
+   "ronda": "R-20261028-06"
   }
  },
  "decisiones": {
@@ -14696,6 +15293,58 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261028-04",
+   "inicio": "2026-10-28T08:36:25-05:00",
+   "fin": "2026-10-28T09:40:33-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [
+    "T-20261028-06"
+   ],
+   "autorizacion": "Henry 2026-10-28: 'ya inicie sesion en Skool' tras la instruccion de retomar Skool con las autorizaciones ya otorgadas (solo Classroom, sin perfiles ni mensajes de miembros)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 4.1,
+   "limite_excedido": true
+  },
+  {
+   "id": "R-20261028-05",
+   "inicio": "2026-10-28T09:41:02-05:00",
+   "fin": "2026-10-28T10:31:29-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261028-08",
+    "T-20261028-09",
+    "T-20261028-07"
+   ],
+   "autorizacion": "Henry 2026-10-28 ('Continúa con estas decisiones'): solo cierre de lo ya hecho en R-20261028-04 (evaluacion final de YouTube, registro de Lucid Academy 17-20, notebook y propuesta del curso, commit local); sin trabajo externo nuevo",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261028-06",
+   "inicio": "2026-10-28T10:31:57-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261028-12",
+    "T-20261028-11"
+   ],
+   "autorizacion": "Henry 2026-10-28: autoriza reescribir los 3 commits locales segun la propuesta (con respaldo y comprobacion del remoto real), reanudar los 13 videos fechados y revisar cobertura y condiciones de Skool y del curso; sin push",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -15207,6 +15856,52 @@
     },
     {
      "fecha": "2026-10-28T03:16:27-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-04": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179319843367.12068.15184619780997316002@ticds.com>",
+   "huella_cuerpo": "2198c5a85fa820077e54d38e82762346fc48b50ad1af0487ba6f5540c4111f53",
+   "historial": [
+    {
+     "fecha": "2026-10-28T09:40:33-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T09:40:48-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-05": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179320148917.22140.11808591252032579705@ticds.com>",
+   "huella_cuerpo": "bc59ee2fafe77203bae7db13f0013fde764d752a56abcaaef8a14952021cda2f",
+   "historial": [
+    {
+     "fecha": "2026-10-28T10:31:29-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T10:31:39-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
