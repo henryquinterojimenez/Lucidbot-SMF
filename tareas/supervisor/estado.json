@@ -14738,6 +14738,501 @@
      "hallazgo": "Ficha z72C5__v9NA (lote 61) e inventario aprobados (209/14/93); bajos: salto del lote 60 explicado; texto generico del log. Cola sin fecha detenida en iZdd6K_kjSA; interfaz de YouTube sin transcripcion: posible limitacion general, solicitudes detenidas"
     }
    ]
+  },
+  "T-20261028-20": {
+   "id": "T-20261028-20",
+   "cliente": "comun",
+   "objetivo": "Ecosistema Lucid: fichas de LucidBot y LucidSales (finalidad, funciones, limites, configuracion, API y autenticacion, eventos, datos, costos, errores, permisos, fuentes y dudas)",
+   "criterio": "reutilizar el conocimiento existente sin duplicar; distinguir comercial, documentado y comprobado; solo fuentes publicas en Git; restringido en anexo fuera de Git; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/ecosistema/lucidbot.md",
+    "conocimiento/lucidbot/ecosistema/lucidsales.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/ecosistema",
+    "revisión entregada: huella 36adc8c606615973",
+    "Correccion de los hallazgos de la segunda evaluacion en curso (ultimo intento)",
+    "revisión entregada: huella 14abc08a8116eb48"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "341fa3a23c65",
+     "evidencias": "6d567587ced3",
+     "hallazgo": "Evaluacion 1: ALTA contenido de fuentes restringidas (comunidad Skool, Academy) en archivos para Git; medias de marcas y fuentes. Corregido y reevaluado",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Tercera evaluacion APROBADA (dos anteriores FALLIDAS por contenido restringido); sus 2 medias y bajos (pistas residuales, Superbodega, voces de LucidCalls, exportacion, erratas) corregidos despues por la sesion principal con ediciones puntuales; patrones restringidos 0; 415 pruebas OK",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T12:58:39-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T12:58:41-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T13:43:37-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:43:37-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T13:44:05-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Segunda evaluacion independiente FALLIDA (procedimiento de LucidVoice tomado de Skool marcado Documentada; grabacion/transcripcion de LucidCalls sin fuente publica; pistas restringidas residuales); sin tiempo de ronda para el ultimo intento de correccion"
+    },
+    {
+     "fecha": "2026-10-28T13:44:15-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-28T13:44:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T13:55:19-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:55:19-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-11",
+   "entrega": {
+    "fecha": "2026-10-28T13:55:19-05:00",
+    "huella": "14abc08a8116eb48"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T13:43:37-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Evaluacion 1: ALTA contenido de fuentes restringidas (comunidad Skool, Academy) en archivos para Git; medias de marcas y fuentes. Corregido y reevaluado"
+    },
+    {
+     "fecha": "2026-10-28T13:55:19-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Tercera evaluacion APROBADA (dos anteriores FALLIDAS por contenido restringido); sus 2 medias y bajos (pistas residuales, Superbodega, voces de LucidCalls, exportacion, erratas) corregidos despues por la sesion principal con ediciones puntuales; patrones restringidos 0; 415 pruebas OK"
+    }
+   ]
+  },
+  "T-20261028-21": {
+   "id": "T-20261028-21",
+   "cliente": "comun",
+   "objetivo": "Ecosistema Lucid: fichas de LucidCalls (nombre oficial; LucidCall como alias), LucidVoice y otros productos (LucidLunch: estado sin confirmar), y catalogo del ecosistema",
+   "criterio": "fuentes oficiales; paginas de pruebas no confirman disponibilidad; distinguir producto, funcion interna, herramienta auxiliar e integracion de terceros; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/ecosistema/lucidcalls.md",
+    "conocimiento/lucidbot/ecosistema/lucidvoice.md",
+    "conocimiento/lucidbot/ecosistema/catalogo.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/ecosistema",
+    "revisión entregada: huella c63ec7d9a90b5e6f",
+    "Correccion de los hallazgos de la segunda evaluacion en curso (ultimo intento)",
+    "revisión entregada: huella 26e9454500cd8c52"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "341fa3a23c65",
+     "evidencias": "92af5780c23a",
+     "hallazgo": "Evaluacion 1: ALTA contenido de fuentes restringidas (comunidad Skool, Academy) en archivos para Git; medias de marcas y fuentes. Corregido y reevaluado",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Tercera evaluacion APROBADA (dos anteriores FALLIDAS por contenido restringido); sus 2 medias y bajos (pistas residuales, Superbodega, voces de LucidCalls, exportacion, erratas) corregidos despues por la sesion principal con ediciones puntuales; patrones restringidos 0; 415 pruebas OK",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T12:58:39-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T12:58:41-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T13:43:38-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:43:39-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T13:44:06-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Segunda evaluacion independiente FALLIDA (procedimiento de LucidVoice tomado de Skool marcado Documentada; grabacion/transcripcion de LucidCalls sin fuente publica; pistas restringidas residuales); sin tiempo de ronda para el ultimo intento de correccion"
+    },
+    {
+     "fecha": "2026-10-28T13:44:16-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-28T13:44:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T13:55:19-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:55:20-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-11",
+   "entrega": {
+    "fecha": "2026-10-28T13:55:19-05:00",
+    "huella": "26e9454500cd8c52"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T13:43:39-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Evaluacion 1: ALTA contenido de fuentes restringidas (comunidad Skool, Academy) en archivos para Git; medias de marcas y fuentes. Corregido y reevaluado"
+    },
+    {
+     "fecha": "2026-10-28T13:55:20-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Tercera evaluacion APROBADA (dos anteriores FALLIDAS por contenido restringido); sus 2 medias y bajos (pistas residuales, Superbodega, voces de LucidCalls, exportacion, erratas) corregidos despues por la sesion principal con ediciones puntuales; patrones restringidos 0; 415 pruebas OK"
+    }
+   ]
+  },
+  "T-20261028-22": {
+   "id": "T-20261028-22",
+   "cliente": "comun",
+   "objetivo": "Ecosistema Lucid: matriz de integraciones, criterios de seleccion para el router, escenarios conjuntos y pruebas sinteticas",
+   "criterio": "no suponer panel, contactos, creditos, autenticacion o catalogo compartidos; contradicciones registradas; sin agentes nuevos por producto",
+   "dependencias": [
+    "T-20261028-20",
+    "T-20261028-21"
+   ],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/ecosistema/matriz-integraciones.md",
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/ecosistema",
+    "revisión entregada: huella 8167829238b8025b"
+   ],
+   "estimacion_min": 35,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Tercera evaluacion APROBADA (dos anteriores FALLIDAS por contenido restringido); sus 2 medias y bajos (pistas residuales, Superbodega, voces de LucidCalls, exportacion, erratas) corregidos despues por la sesion principal con ediciones puntuales; patrones restringidos 0; 415 pruebas OK",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T13:55:20-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T13:55:20-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T13:55:21-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:55:21-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-11",
+   "entrega": {
+    "fecha": "2026-10-28T13:55:21-05:00",
+    "huella": "8167829238b8025b"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T13:55:21-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Tercera evaluacion APROBADA (dos anteriores FALLIDAS por contenido restringido); sus 2 medias y bajos (pistas residuales, Superbodega, voces de LucidCalls, exportacion, erratas) corregidos despues por la sesion principal con ediciones puntuales; patrones restringidos 0; 415 pruebas OK"
+    }
+   ]
+  },
+  "T-20261028-23": {
+   "id": "T-20261028-23",
+   "cliente": "mi-futuro",
+   "objetivo": "Propuesta de diseno del ecosistema Lucid para Mi Futuro (SIESA, SQL Server y n8n propio): fuente de verdad, escenario completo, papel opcional de Sales, Voice y Calls, pruebas sinteticas",
+   "criterio": "solo diseno; ERP como sistema de registro; sin inventar sincronizaciones; aislamiento por cliente; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md",
+    "revisión entregada: huella 0f88bb444ec6e4fd"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada en la reevaluacion: acceso a SIESA por conector local conforme al ADR 0010; nombres de variables segun criterios; media pendiente declarada: que n8n atiende al conector (pregunta 1)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T13:14:46-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T13:28:52-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T13:28:53-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:28:54-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-10",
+   "entrega": {
+    "fecha": "2026-10-28T13:28:53-05:00",
+    "huella": "0f88bb444ec6e4fd"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T13:28:54-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada en la reevaluacion: acceso a SIESA por conector local conforme al ADR 0010; nombres de variables segun criterios; media pendiente declarada: que n8n atiende al conector (pregunta 1)"
+    }
+   ]
+  },
+  "T-20261028-24": {
+   "id": "T-20261028-24",
+   "cliente": "tortas-negle",
+   "objetivo": "Propuesta de diseno del ecosistema Lucid para Tortas Negle (Odoo y n8n): fuente de verdad, escenario completo, papel opcional de Sales, Voice y Calls, pruebas sinteticas",
+   "criterio": "solo diseno; ERP como sistema de registro; sin inventar sincronizaciones; aislamiento por cliente; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/tortas-negle/propuestas/2026-10-28-ecosistema-lucid.md"
+   ],
+   "evidencias": [
+    "clientes/tortas-negle/propuestas/2026-10-28-ecosistema-lucid.md",
+    "revisión entregada: huella 355e5adbe6dedf48"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada: Odoo como sistema de registro; nivel 1 hasta politica.json (media corregida); bajos de marcas y redaccion",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T13:14:46-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T13:28:56-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T13:28:57-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:28:58-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-10",
+   "entrega": {
+    "fecha": "2026-10-28T13:28:57-05:00",
+    "huella": "355e5adbe6dedf48"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T13:28:58-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada: Odoo como sistema de registro; nivel 1 hasta politica.json (media corregida); bajos de marcas y redaccion"
+    }
+   ]
+  },
+  "T-20261028-25": {
+   "id": "T-20261028-25",
+   "cliente": "medicina-nuclear",
+   "objetivo": "Propuesta de diseno del ecosistema Lucid para Medicina Nuclear (Odoo Lucy y n8n): fuente de verdad, escenario completo, papel opcional de Sales, Voice y Calls, pruebas sinteticas",
+   "criterio": "solo diseno; ERP como sistema de registro; sin inventar sincronizaciones; aislamiento por cliente; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/medicina-nuclear/propuestas/2026-10-28-ecosistema-lucid.md"
+   ],
+   "evidencias": [
+    "clientes/medicina-nuclear/propuestas/2026-10-28-ecosistema-lucid.md",
+    "revisión entregada: huella eba14bd0c633b7fc"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobada: datos de salud fuera del ecosistema (codigo opaco de servicio tras correccion de H1), variables segun criterios (H2); marco legal pendiente",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T13:14:46-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T13:28:59-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T13:29:02-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:29:06-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-10",
+   "entrega": {
+    "fecha": "2026-10-28T13:29:02-05:00",
+    "huella": "eba14bd0c633b7fc"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T13:29:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobada: datos de salud fuera del ecosistema (codigo opaco de servicio tras correccion de H1), variables segun criterios (H2); marco legal pendiente"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -15724,6 +16219,42 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261028-10",
+   "inicio": "2026-10-28T12:58:38-05:00",
+   "fin": "2026-10-28T13:44:06-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261028-23",
+    "T-20261028-24",
+    "T-20261028-25"
+   ],
+   "autorizacion": "Henry 2026-10-28: AMPLIACION DEL CONOCIMIENTO: ECOSISTEMA LUCID (solo investigacion y diseno; sin llamadas, clonacion, creditos, envios, cambios en bots ni conexiones nuevas)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261028-11",
+   "inicio": "2026-10-28T13:44:15-05:00",
+   "fin": "2026-10-28T13:55:37-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_tecnico",
+   "completadas": [
+    "T-20261028-20",
+    "T-20261028-21",
+    "T-20261028-22"
+   ],
+   "autorizacion": "Henry 2026-10-28 (instruccion directa del bloque del ecosistema Lucid): ultimo intento de correccion de los documentos comunes con evaluacion independiente y guardar el avance; sin trabajo externo nuevo",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -16373,6 +16904,52 @@
     },
     {
      "fecha": "2026-10-28T12:45:27-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-10": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179321304661.22212.6973975929735021574@ticds.com>",
+   "huella_cuerpo": "ec30d55c45589d30b3fd22c8b36ed21d4a8c3416c08588fe0ae6548f644a8f55",
+   "historial": [
+    {
+     "fecha": "2026-10-28T13:44:06-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:44:09-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-11": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179321373706.14588.9716890704380023667@ticds.com>",
+   "huella_cuerpo": "377c43e1eebb48a5eace35ee428df97846fab7f3f5b5e434a76111f2590ea2c0",
+   "historial": [
+    {
+     "fecha": "2026-10-28T13:55:37-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T13:55:39-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

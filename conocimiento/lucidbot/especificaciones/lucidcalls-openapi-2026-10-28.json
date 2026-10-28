@@ -1,0 +1,1943 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "operationId": "AuthController_createUser",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuario creado exitosamente"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "409": {
+            "description": "El email ya está registrado"
+          }
+        },
+        "summary": "Registrar nuevo usuario",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "AuthController_loginUser",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login exitoso, retorna JWT token"
+          },
+          "401": {
+            "description": "Credenciales inválidas"
+          }
+        },
+        "summary": "Iniciar sesión",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/check-status": {
+      "get": {
+        "operationId": "AuthController_checkAuthStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Token válido, retorna datos del usuario"
+          },
+          "401": {
+            "description": "Token inválido o expirado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Verificar estado de autenticación",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/lucidbot-connection": {
+      "get": {
+        "operationId": "AuthController_getLucidbotConnection",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Estado de conexión"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener estado de conexión con Lucidbot",
+        "tags": [
+          "auth"
+        ]
+      },
+      "patch": {
+        "operationId": "AuthController_updateLucidbotApiKey",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLucidbotKeyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "API Key actualizada"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Actualizar API Key de Lucidbot",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/send-email-verification-code": {
+      "post": {
+        "operationId": "AuthController_sendVerificationCode",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendVerificationCodeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Código de verificación enviado (si el email existe)"
+          },
+          "400": {
+            "description": "Datos inválidos o email ya verificado"
+          }
+        },
+        "summary": "Enviar código de verificación de email",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/verify-email": {
+      "post": {
+        "operationId": "AuthController_verifyEmail",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Correo verificado correctamente, retorna JWT token"
+          },
+          "400": {
+            "description": "Código inválido o email ya verificado"
+          }
+        },
+        "summary": "Verificar correo electrónico con código",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/send-email-reset-password": {
+      "post": {
+        "operationId": "AuthController_requestResetPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Correo de recuperación enviado (si el email existe)"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          }
+        },
+        "summary": "Solicitar recuperación de contraseña",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "operationId": "AuthController_createResetPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contraseña actualizada"
+          },
+          "400": {
+            "description": "Token inválido o expirado"
+          }
+        },
+        "summary": "Restablecer contraseña con token",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/phone-numbers/verify": {
+      "post": {
+        "operationId": "PhoneNumbersController_verifyNumber",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyNumberDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Verificacion iniciada, se enviara codigo"
+          },
+          "400": {
+            "description": "Datos invalidos"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Iniciar verificacion de numero propio",
+        "tags": [
+          "phone-numbers"
+        ]
+      }
+    },
+    "/api/phone-numbers/verify/confirm": {
+      "post": {
+        "operationId": "PhoneNumbersController_confirmVerification",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckVerificationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Numero verificado exitosamente"
+          },
+          "400": {
+            "description": "Codigo invalido"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Confirmar codigo de verificacion SMS",
+        "tags": [
+          "phone-numbers"
+        ]
+      }
+    },
+    "/api/phone-numbers/verify-status": {
+      "get": {
+        "operationId": "PhoneNumbersController_checkVerificationStatus",
+        "parameters": [
+          {
+            "name": "phone",
+            "required": true,
+            "in": "query",
+            "description": "Numero de telefono a verificar",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estado de verificacion"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Verificar estado de validacion de numero",
+        "tags": [
+          "phone-numbers"
+        ]
+      }
+    },
+    "/api/phone-numbers/{id}/default": {
+      "patch": {
+        "operationId": "PhoneNumbersController_setDefaultNumber",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID del numero",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Numero establecido como predeterminado"
+          },
+          "404": {
+            "description": "Numero no encontrado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Establecer numero como predeterminado",
+        "tags": [
+          "phone-numbers"
+        ]
+      }
+    },
+    "/api/phone-numbers": {
+      "get": {
+        "operationId": "PhoneNumbersController_getUserNumbers",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Numero de pagina",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Cantidad de elementos por pagina",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista paginada de numeros del usuario"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener numeros del usuario con paginacion",
+        "tags": [
+          "phone-numbers"
+        ]
+      }
+    },
+    "/api/phone-numbers/{id}": {
+      "get": {
+        "operationId": "PhoneNumbersController_getNumber",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID del numero",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Datos del numero"
+          },
+          "404": {
+            "description": "Numero no encontrado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener un numero por ID",
+        "tags": [
+          "phone-numbers"
+        ]
+      },
+      "delete": {
+        "operationId": "PhoneNumbersController_deleteNumber",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID del numero",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Numero eliminado"
+          },
+          "404": {
+            "description": "Numero no encontrado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Eliminar un numero",
+        "tags": [
+          "phone-numbers"
+        ]
+      }
+    },
+    "/api/agents": {
+      "post": {
+        "operationId": "AgentsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Agente creado exitosamente"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "401": {
+            "description": "No autorizado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Crear nuevo agente de IA",
+        "tags": [
+          "agents"
+        ]
+      },
+      "get": {
+        "operationId": "AgentsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Numero de pagina",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Cantidad de elementos por pagina",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de agentes paginada"
+          },
+          "401": {
+            "description": "No autorizado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener todos los agentes del usuario",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/api/agents/{id}": {
+      "get": {
+        "operationId": "AgentsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID del agente",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Datos del agente"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "404": {
+            "description": "Agente no encontrado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener un agente por ID",
+        "tags": [
+          "agents"
+        ]
+      },
+      "patch": {
+        "operationId": "AgentsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID del agente",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAgentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Agente actualizado"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "404": {
+            "description": "Agente no encontrado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Actualizar un agente",
+        "tags": [
+          "agents"
+        ]
+      },
+      "delete": {
+        "operationId": "AgentsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID del agente",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agente eliminado"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "404": {
+            "description": "Agente no encontrado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Eliminar un agente",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/api/agent-templates": {
+      "get": {
+        "operationId": "AgentTemplatesController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Numero de pagina",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Cantidad de elementos por pagina",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de plantillas paginada"
+          },
+          "401": {
+            "description": "No autorizado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener todas las plantillas de agentes",
+        "tags": [
+          "agent-templates"
+        ]
+      }
+    },
+    "/api/agent-templates/{id}": {
+      "get": {
+        "operationId": "AgentTemplatesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID de la plantilla",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Datos de la plantilla"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "404": {
+            "description": "Plantilla no encontrada"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener una plantilla de agente por ID",
+        "tags": [
+          "agent-templates"
+        ]
+      }
+    },
+    "/api/agent-templates/{id}/clone": {
+      "post": {
+        "operationId": "AgentTemplatesController_cloneAsAgent",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID de la plantilla a clonar",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloneAgentTemplateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Agente creado desde la plantilla"
+          },
+          "400": {
+            "description": "Plantilla inactiva"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "404": {
+            "description": "Plantilla no encontrada"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Clonar una plantilla como agente propio",
+        "tags": [
+          "agent-templates"
+        ]
+      }
+    },
+    "/api/calls": {
+      "post": {
+        "operationId": "CallsController_makeCall",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "required": true,
+            "in": "header",
+            "description": "API Key del usuario",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MakeCallDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Llamada iniciada exitosamente"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "401": {
+            "description": "API Key inválida"
+          },
+          "402": {
+            "description": "Créditos insuficientes"
+          }
+        },
+        "summary": "Iniciar una llamada",
+        "tags": [
+          "calls"
+        ]
+      },
+      "get": {
+        "operationId": "CallsController_getCallHistory",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Límite de resultados",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Historial de llamadas"
+          },
+          "401": {
+            "description": "No autorizado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener historial de llamadas",
+        "tags": [
+          "calls"
+        ]
+      }
+    },
+    "/api/calls/history": {
+      "get": {
+        "description": "Retorna el historial de llamadas con soporte para filtros por tipo, fechas, búsqueda textual, agente, motivo de desconexión y duración",
+        "operationId": "CallsController_getCallHistoryWithAgents",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Número de página",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Elementos por página",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "example": 50,
+              "type": "number"
+            }
+          },
+          {
+            "name": "callType",
+            "required": false,
+            "in": "query",
+            "description": "Tipo de llamada outbound o inbound",
+            "schema": {
+              "example": "outbound",
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromDate",
+            "required": false,
+            "in": "query",
+            "description": "Fecha de inicio (ISO 8601)",
+            "schema": {
+              "example": "2024-01-01T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "toDate",
+            "required": false,
+            "in": "query",
+            "description": "Fecha de fin (ISO 8601)",
+            "schema": {
+              "example": "2024-12-31T23:59:59.999Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Búsqueda en transcripción, número de teléfono y agente",
+            "schema": {
+              "minLength": 1,
+              "example": "consulta",
+              "type": "string"
+            }
+          },
+          {
+            "name": "agentId",
+            "required": false,
+            "in": "query",
+            "description": "Filtrar por ID del agente",
+            "schema": {
+              "example": "agent_123abc456def",
+              "type": "string"
+            }
+          },
+          {
+            "name": "disconnectionReason",
+            "required": false,
+            "in": "query",
+            "description": "Motivo de desconexión user_hangup, etc",
+            "schema": {
+              "example": "user_hangup",
+              "type": "string"
+            }
+          },
+          {
+            "name": "durationRange",
+            "required": false,
+            "in": "query",
+            "description": "Rango de duración: short (<=60s), medium (61-180s), long (181-300s), very_long (>300s)",
+            "schema": {
+              "enum": [
+                "short",
+                "medium",
+                "long",
+                "very_long"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Historial de llamadas paginado con filtros aplicados"
+          },
+          "400": {
+            "description": "Parámetros de filtro inválidos"
+          },
+          "401": {
+            "description": "No autorizado"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener historial de llamadas con filtros avanzados",
+        "tags": [
+          "calls"
+        ]
+      }
+    },
+    "/api/calls/{id}": {
+      "get": {
+        "operationId": "CallsController_getCall",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "UUID de la llamada",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalles de la llamada"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "404": {
+            "description": "Llamada no encontrada"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Obtener detalles de una llamada",
+        "tags": [
+          "calls"
+        ]
+      }
+    },
+    "/api/dashboard/resume": {
+      "get": {
+        "description": "Consolidates dashboard information in a single call: credits, active agents, recent calls, period statistics and latest transactions. Use the period filter (7d, 30d, 90d) to adjust the activity window.",
+        "operationId": "DashboardController_getDashboardResume",
+        "parameters": [
+          {
+            "name": "period",
+            "required": false,
+            "in": "query",
+            "description": "Time period for activity summary (default: 30d)",
+            "schema": {
+              "default": "30d",
+              "example": "30d",
+              "type": "string",
+              "enum": [
+                "7d",
+                "30d",
+                "90d"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dashboard resume retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardResumeResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - JWT token missing or invalid"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Get dashboard resume",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/api/metrics/dashboard": {
+      "get": {
+        "operationId": "MetricsController_getDashboard",
+        "parameters": [
+          {
+            "name": "startDate",
+            "required": false,
+            "in": "query",
+            "description": "Start date in ISO format (default: 30 days ago)",
+            "schema": {
+              "example": "2026-01-01T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": false,
+            "in": "query",
+            "description": "End date in ISO format (default: today)",
+            "schema": {
+              "example": "2026-02-17T23:59:59.999Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "agentId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by agent UUID",
+            "schema": {
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "type": "string"
+            }
+          },
+          {
+            "name": "disconnectionReason",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Retell disconnection reason",
+            "schema": {
+              "example": "user_hangup",
+              "type": "string"
+            }
+          },
+          {
+            "name": "callType",
+            "required": false,
+            "in": "query",
+            "description": "Filter by call type",
+            "schema": {
+              "example": "outbound",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Metrics dashboard data"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "JWT-auth": []
+          }
+        ],
+        "summary": "Get metrics dashboard with call statistics",
+        "tags": [
+          "metrics"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "LucidBot Calls API",
+    "description": "API para gestión de llamadas automatizadas con IA",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "auth",
+      "description": "Autenticación y gestión de usuarios"
+    },
+    {
+      "name": "agents",
+      "description": "Gestión de agentes de IA"
+    },
+    {
+      "name": "calls",
+      "description": "Gestión de llamadas"
+    },
+    {
+      "name": "phone-numbers",
+      "description": "Gestión de números telefónicos"
+    },
+    {
+      "name": "agent-templates",
+      "description": "Plantillas de agentes de IA"
+    },
+    {
+      "name": "dashboard",
+      "description": "Resumen y estadísticas del dashboard"
+    },
+    {
+      "name": "metrics",
+      "description": "Métricas de llamadas y agentes"
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "JWT-auth": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "name": "JWT",
+        "description": "Enter JWT token",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "CreateUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "Email del usuario"
+          },
+          "password": {
+            "type": "string",
+            "example": "Abc123!",
+            "description": "Contraseña (mínimo 6 caracteres, debe incluir mayúscula, minúscula y número)"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Juan Pérez",
+            "description": "Nombre completo"
+          },
+          "businessName": {
+            "type": "string",
+            "example": "Mi Empresa S.A.",
+            "description": "Nombre del negocio"
+          },
+          "country": {
+            "type": "string",
+            "example": "MX",
+            "description": "Código de país (ISO 3166-1)"
+          },
+          "lucidbotApiKey": {
+            "type": "string",
+            "example": "lb_xxxxxxxxxxxx",
+            "description": "API Key de Lucidbot"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "fullName",
+          "businessName",
+          "lucidbotApiKey"
+        ]
+      },
+      "LoginUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "Email del usuario"
+          },
+          "password": {
+            "type": "string",
+            "example": "Abc123!",
+            "description": "Contraseña del usuario"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "UpdateLucidbotKeyDto": {
+        "type": "object",
+        "properties": {
+          "lucidbotApiKey": {
+            "type": "string",
+            "description": "API Key de Lucidbot",
+            "example": "sk_live_xxxxxxxxxxxxx"
+          }
+        },
+        "required": [
+          "lucidbotApiKey"
+        ]
+      },
+      "SendVerificationCodeDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "Email del usuario"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "VerifyEmailDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "Email del usuario"
+          },
+          "code": {
+            "type": "string",
+            "example": "12345",
+            "description": "Código de verificación de 5 dígitos"
+          }
+        },
+        "required": [
+          "email",
+          "code"
+        ]
+      },
+      "ForgotPasswordDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "Email del usuario"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "ResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "example": "abc123def456...",
+            "description": "Token de recuperación recibido por email"
+          },
+          "password": {
+            "type": "string",
+            "example": "NewAbc123!",
+            "description": "Nueva contraseña (mínimo 6 caracteres, debe incluir mayúscula, minúscula y número)"
+          }
+        },
+        "required": [
+          "token",
+          "password"
+        ]
+      },
+      "SuperSsoTokenDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "Email del usuario de LucidCalls"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "VerifyNumberDto": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "Phone number in E.164 format",
+            "example": "+1234567890"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Juan Pérez",
+            "description": "Nombre completo"
+          }
+        },
+        "required": [
+          "phone",
+          "fullName"
+        ]
+      },
+      "CheckVerificationDto": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "Phone number in E.164 format",
+            "example": "+1234567890"
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      },
+      "PromptDataDto": {
+        "type": "object",
+        "properties": {
+          "identity": {
+            "type": "string",
+            "description": "Identidad del agente (nombre, rol, personalidad)"
+          },
+          "objectives": {
+            "type": "string",
+            "description": "Objetivos de la llamada"
+          },
+          "context": {
+            "type": "string",
+            "description": "Contexto del negocio y situación"
+          },
+          "instructions": {
+            "type": "string",
+            "description": "Instrucciones específicas para el agente"
+          },
+          "rulesConstraints": {
+            "type": "string",
+            "description": "Reglas y restricciones del agente"
+          },
+          "pronunciationStyle": {
+            "type": "string",
+            "description": "Estilo de pronunciación y tono"
+          },
+          "conversationFlow": {
+            "type": "string",
+            "description": "Flujo de la conversación"
+          },
+          "specialCases": {
+            "type": "string",
+            "description": "Casos especiales y excepciones"
+          }
+        },
+        "required": [
+          "identity",
+          "objectives",
+          "context",
+          "instructions",
+          "rulesConstraints",
+          "pronunciationStyle",
+          "conversationFlow",
+          "specialCases"
+        ]
+      },
+      "ExtractionFieldDto": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Campo destino en Lucidbot",
+            "example": "interest_level"
+          },
+          "description": {
+            "type": "string",
+            "description": "Descripción del dato a extraer",
+            "example": "Nivel de interés del cliente"
+          },
+          "type": {
+            "type": "number",
+            "description": "Tipo de campo en Lucidbot",
+            "example": 1
+          }
+        },
+        "required": [
+          "target",
+          "description",
+          "type"
+        ]
+      },
+      "CreateAgentDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Agente de Ventas",
+            "description": "Nombre del agente"
+          },
+          "voiceId": {
+            "type": "string",
+            "example": "11labs-Adrian",
+            "description": "ID de la voz a usar"
+          },
+          "llmModel": {
+            "type": "string",
+            "example": "gpt-4o",
+            "description": "Modelo LLM a usar"
+          },
+          "promptData": {
+            "description": "Datos del prompt del agente",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromptDataDto"
+              }
+            ]
+          },
+          "endCallAfterSilenceSec": {
+            "type": "number",
+            "example": 30,
+            "description": "Segundos de silencio antes de terminar llamada (10-120)"
+          },
+          "maxCallDurationMin": {
+            "type": "number",
+            "example": 15,
+            "description": "Duración máxima de llamada en minutos (1-60)"
+          },
+          "extractionFields": {
+            "description": "Campos a extraer de la conversación",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtractionFieldDto"
+            }
+          },
+          "lucidbotFlowId": {
+            "type": "string",
+            "example": "flow_123",
+            "description": "ID del flujo de Lucidbot a ejecutar post-llamada"
+          }
+        },
+        "required": [
+          "name",
+          "voiceId",
+          "promptData"
+        ]
+      },
+      "UpdateAgentDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CloneAgentTemplateDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Mi Agente de Ventas",
+            "description": "Nombre para el agente clonado"
+          },
+          "voiceId": {
+            "type": "string",
+            "example": "11labs-Adrian",
+            "description": "ID de la voz para el agente clonado"
+          }
+        },
+        "required": [
+          "name",
+          "voiceId"
+        ]
+      },
+      "MakeCallDto": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "example": "agent_xxxxxxxxx",
+            "description": "ID del agente de Retell"
+          },
+          "toNumber": {
+            "type": "string",
+            "example": "+521234567890",
+            "description": "Número destino (formato E.164)"
+          },
+          "fromNumber": {
+            "type": "string",
+            "example": "+11234567890",
+            "description": "Número origen (formato E.164)"
+          },
+          "userData": {
+            "type": "object",
+            "description": "Datos adicionales del usuario para la llamada"
+          },
+          "lucidbotUserId": {
+            "type": "string",
+            "example": "contact_123",
+            "description": "ID del contacto en Lucidbot"
+          }
+        },
+        "required": [
+          "agentId",
+          "toNumber",
+          "fromNumber"
+        ]
+      },
+      "UpdateAutoRechargeConfigDto": {
+        "type": "object",
+        "properties": {
+          "autoRechargeEnabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Habilitar auto-recarga"
+          },
+          "autoRechargeThreshold": {
+            "type": "number",
+            "example": 2000,
+            "description": "Umbral de créditos para activar auto-recarga (debe ser menor que autoRechargeAmount)",
+            "minimum": 0
+          },
+          "autoRechargeAmount": {
+            "type": "number",
+            "example": 5000,
+            "description": "Cantidad de créditos a recargar (el mínimo es determinado por el procesador de pagos, validado en el servidor)",
+            "minimum": 1
+          },
+          "autoRechargeMonthlyLimit": {
+            "type": "number",
+            "example": 50000,
+            "description": "Límite mensual de créditos que se pueden recargar automáticamente",
+            "minimum": 1000
+          },
+          "stripePaymentMethodId": {
+            "type": "string",
+            "example": "pm_1234567890",
+            "description": "ID del método de pago de Stripe"
+          }
+        }
+      },
+      "PurchaseCreditsDto": {
+        "type": "object",
+        "properties": {
+          "creditsAmount": {
+            "type": "number",
+            "example": 100,
+            "description": "Cantidad de créditos a comprar (mínimo 1)"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "example": "stripe",
+            "description": "Método de pago utilizado"
+          }
+        },
+        "required": [
+          "creditsAmount"
+        ]
+      },
+      "AddPromoCreditsDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "123e4567-e89b-12d3-a456-426614174000",
+            "description": "UUID del usuario que recibirá los créditos promocionales"
+          },
+          "amount": {
+            "type": "number",
+            "example": 5000,
+            "description": "Cantidad de créditos promocionales a otorgar (mínimo 1)",
+            "minimum": 1
+          },
+          "description": {
+            "type": "string",
+            "example": "Welcome bonus for new user",
+            "description": "Descripción del motivo de los créditos promocionales",
+            "maxLength": 255
+          }
+        },
+        "required": [
+          "userId",
+          "amount",
+          "description"
+        ]
+      },
+      "CreatePlanCheckoutDto": {
+        "type": "object",
+        "properties": {
+          "planPaymentId": {
+            "type": "string",
+            "description": "UUID del plan de pago",
+            "example": "123e4567-e89b-12d3-a456-426614174000",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "planPaymentId"
+        ]
+      },
+      "CreatePlanPaymentDto": {
+        "type": "object",
+        "properties": {
+          "stripeProductId": {
+            "type": "string",
+            "description": "ID del producto en Stripe",
+            "example": "prod_ABC123XYZ",
+            "maxLength": 255
+          },
+          "title": {
+            "type": "string",
+            "description": "Título del plan",
+            "example": "Plan Básico - 10,000 créditos",
+            "maxLength": 255
+          },
+          "amount": {
+            "type": "number",
+            "description": "Precio del plan en centavos de dólar",
+            "example": 10000,
+            "minimum": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Descripción del plan",
+            "example": "Plan ideal para pequeñas empresas con hasta 100 llamadas al mes",
+            "maxLength": 500
+          },
+          "credits": {
+            "type": "number",
+            "description": "Cantidad de créditos que otorga este plan",
+            "example": 10000,
+            "minimum": 0
+          }
+        },
+        "required": [
+          "stripeProductId",
+          "title",
+          "amount",
+          "credits"
+        ]
+      },
+      "UpdatePlanPaymentDto": {
+        "type": "object",
+        "properties": {
+          "stripeProductId": {
+            "type": "string",
+            "description": "ID del producto en Stripe",
+            "example": "prod_ABC123XYZ",
+            "maxLength": 255
+          },
+          "title": {
+            "type": "string",
+            "description": "Título del plan",
+            "example": "Plan Básico - 10,000 créditos",
+            "maxLength": 255
+          },
+          "amount": {
+            "type": "number",
+            "description": "Precio del plan en centavos de dólar",
+            "example": 10000,
+            "minimum": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Descripción del plan",
+            "example": "Plan ideal para pequeñas empresas con hasta 100 llamadas al mes",
+            "maxLength": 500
+          },
+          "credits": {
+            "type": "number",
+            "description": "Cantidad de créditos que otorga este plan",
+            "example": 10000,
+            "minimum": 0
+          }
+        }
+      },
+      "PeriodCallStatsDto": {
+        "type": "object",
+        "properties": {
+          "totalCalls": {
+            "type": "number"
+          },
+          "completedCalls": {
+            "type": "number"
+          },
+          "totalDurationSeconds": {
+            "type": "number"
+          },
+          "totalCreditsSpent": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "totalCalls",
+          "completedCalls",
+          "totalDurationSeconds",
+          "totalCreditsSpent"
+        ]
+      },
+      "RecentCallSummaryItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "toNumber": {
+            "type": "string"
+          },
+          "agentId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "durationSeconds": {
+            "type": "object",
+            "nullable": true
+          },
+          "creditsCost": {
+            "type": "object",
+            "nullable": true
+          },
+          "callSuccessful": {
+            "type": "object",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "toNumber",
+          "agentId",
+          "status",
+          "createdAt"
+        ]
+      },
+      "RecentTransactionItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "balanceAfter": {
+            "type": "number"
+          },
+          "description": {
+            "type": "object",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "amount",
+          "balanceAfter",
+          "createdAt"
+        ]
+      },
+      "ActiveAgentItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "llmModel": {
+            "type": "string"
+          },
+          "maxCallDurationMin": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "llmModel",
+          "maxCallDurationMin"
+        ]
+      },
+      "DashboardResumeResponseDto": {
+        "type": "object",
+        "properties": {
+          "credits": {
+            "type": "number"
+          },
+          "availableMinutes": {
+            "type": "number"
+          },
+          "isSystemOperational": {
+            "type": "boolean"
+          },
+          "activePhoneNumber": {
+            "type": "number"
+          },
+          "totalAgents": {
+            "type": "number"
+          },
+          "totalCalls": {
+            "type": "number"
+          },
+          "period": {
+            "type": "string",
+            "description": "Applied period filter",
+            "enum": [
+              "7d",
+              "30d",
+              "90d"
+            ]
+          },
+          "periodStats": {
+            "$ref": "#/components/schemas/PeriodCallStatsDto"
+          },
+          "recentCalls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentCallSummaryItemDto"
+            }
+          },
+          "recentTransactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentTransactionItemDto"
+            }
+          },
+          "activeAgents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActiveAgentItemDto"
+            }
+          }
+        },
+        "required": [
+          "credits",
+          "availableMinutes",
+          "isSystemOperational",
+          "activePhoneNumber",
+          "totalAgents",
+          "totalCalls",
+          "period",
+          "periodStats",
+          "recentCalls",
+          "recentTransactions",
+          "activeAgents"
+        ]
+      }
+    }
+  }
+}

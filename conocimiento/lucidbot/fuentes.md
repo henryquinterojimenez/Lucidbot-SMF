@@ -78,6 +78,14 @@ Todas leídas en copias de Wayback (capturas 2026-01-22 a 2026-06-13, la fecha d
 | R2-10 (8900901), R2-18 (9524820), R2-23 (9524993), R2-24 (9525000), R2-25 (9525024), R2-32 (9528238), R2-33 (9528253), R2-35 (9528271), R2-37 (9554734), R2-39 (8907785), R2-40 (8907827), R2-42 (8907869), R2-44 (8908167), R2-45 (8908179), R2-46 (8908241) | `https://ayuda.lucidbot.co/es/articles/<id>` | Localizada → Leída (archivo) | 2026-10-27 |
 | R1-04 (9882328), R1-21 (10571147), R1-05/R2-62 (10847173), R2-38 (11828347) | `https://ayuda.lucidbot.co/es/articles/<id>` | Siguen Parcialmente revisada (archivo): texto leído, ejemplos en imagen o contenido en video | 2026-10-27 |
 
+## Fuentes nuevas del 2026-10-28 (ecosistema Lucid, R-20261028-10)
+
+El detalle de cada fuente está en las fichas de `ecosistema/` (sección 10). Aquí solo se registra la especificación archivada.
+
+| ID | URL | Estado | Fecha consulta |
+|---|---|---|---|
+| E-LC-SPEC | `https://panel.lucidcalls.co/api/swagger/swagger-ui-init.js` → `especificaciones/lucidcalls-openapi-2026-10-28.json` (SHA-256 del JSON `67360241219f18cf78cd549e184696bc943a9aec0f47eb7cdfc0b6407eb1ccf7`) | Leída (especificación; capacidad comprobada: no) | 2026-10-28 |
+
 ## Advertencias de calidad
 1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`). Reintentado el 2026-10-25 (dos intentos; un tercero en T-30 con curl, mismo error `SEC_E_ILLEGAL_MESSAGE`) y el 2026-10-27 (1 intento, mismo error): sigue caído. El selector de idioma de la copia de 2026-05-13 solo ofrece español; `/en/` y `/pt-BR/` dan 404 en Wayback.
 2. **Videos: solo análisis de transcripción, sin análisis visual.** Desde el 2026-10-24 hay 3 fichas y una síntesis (`videos/sintesis-2026-10-24.md`), hechas con Watch a partir de subtítulos automáticos; nada comprobado en LucidBot. Antes, YouTube no entregaba transcripciones sin sesión. Los demás videos siguen como *Localizada* (solo título y descripción). El CRM y Lucid Voice se explican casi solo en video.
