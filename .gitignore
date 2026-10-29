@@ -52,3 +52,7 @@ Thumbs.db
 tareas/supervisor/estado.lock
 tareas/supervisor/estado.tmp
 tareas/supervisor/avisos/
+
+# Material restringido del curso, fuera de Git (revisión de Git del 2026-10-29)
+conocimiento/lucidbot/skool/
+tareas/propuesta-material-curso-2026-10-28.md

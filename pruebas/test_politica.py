@@ -159,7 +159,7 @@ class AvisoCierreRonda(unittest.TestCase):
         def asunto_aviso(self, ronda):
             return self._asunto
 
-        def resumen(self, ronda):
+        def resumen_aviso(self, ronda):
             return self._cuerpo
 
     def permitir(self, m, politica=None, registro="por_defecto"):

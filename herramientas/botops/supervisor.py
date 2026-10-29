@@ -800,13 +800,78 @@ class Supervisor:
         # Los textos libres se redactan campo a campo con los ids de ronda y los nombres fechados protegidos.
         return "\n".join(l) + "\n"
 
+    # Aviso por correo (T-20261029-08): solo campos estructurados. Objetivos, motivos, evidencias,
+    # recomendaciones y nombres de evaluadores quedan en el resumen local, no en el correo.
+    _OMITIDO_AVISO = "(texto omitido en el aviso; ver el resumen local)"
+
+    @classmethod
+    def _campo_aviso(cls, valor) -> str:
+        """Un campo libre va al correo solo si la redacción no lo cambiaría; si no, se omite entero
+        (nunca se envía ni se envía redactado). Mismas comprobaciones que politica._validar_aviso()."""
+        from . import politica  # import diferido: politica no depende del supervisor
+        texto = " ".join(str(valor).split())
+        sin_ids = politica._PROTEGIDO.sub("", texto)
+        if (_redactar(texto) != texto or redactar(sin_ids) != sin_ids
+                or politica._PEGADO_A_FECHA.search(texto)):
+            return cls._OMITIDO_AVISO
+        return texto
+
     @staticmethod
-    def _texto_evaluacion(t: dict) -> str:
+    def _categoria_evaluacion(t: dict) -> str:
+        """Vocabulario cerrado, sin el nombre libre del evaluador."""
+        e = Supervisor._evaluaciones(t)[-1]
+        if not e.get("aprobado", True):
+            return "rechazada"
+        return "aprobada, evaluación independiente" if e["independiente"] else "aprobada, evaluación NO independiente"
+
+    def resumen_aviso(self, ronda_id: str) -> str:
+        r = next((x for x in self.d["rondas"] if x["id"] == ronda_id), None)
+        if not r:
+            raise ErrorSupervisor(f"ronda inexistente: {ronda_id}")
+        c = self._campo_aviso
+        tareas = self.d["tareas"].values()
+        hechas = [self.d["tareas"][t] for t in r["completadas"]]
+        tecnicos = [t for t in tareas if t["estado"] in ("bloqueada_tecnica", "lista", "pendiente",
+                                                          "en_ejecucion", "en_evaluacion")]
+        pendientes_h = [d for d in self.d["decisiones"].values() if d["estado"] != "respondida"]
+        lim = r["limites"]
+        l = [f"Aviso de cierre de la ronda {r['id']}", "",
+             f"- Estado: {c(r['estado'])}",
+             "- Resultado: " + (c(TEXTO_RESULTADO.get(r["resultado"], r["resultado"])) if r["resultado"] else "—"),
+             f"- Inicio: {c(r['inicio'])}",
+             f"- Fin: {c(r['fin'] or '—')}",
+             f"- Completadas: {len(r['completadas'])} de {int(lim['tareas_ronda'])}",
+             f"- Límite de tiempo: {int(lim['minutos_ronda'])} min",
+             f"- Exceso de tiempo: {int(r['exceso_min'] or 0)} min",
+             "", "Tareas completadas:"]
+        l += [f"- {c(t['id'])}: {self._categoria_evaluacion(t)}" for t in hechas] or ["- ninguna"]
+        l += ["", "Pendientes técnicos:"]
+        l += [f"- {c(t['id'])}: {c(t['estado'])}" for t in tecnicos] or ["- ninguno"]
+        l += ["", "Decisiones pendientes:"]
+        l += [f"- {c(d['id'])}: {c(d['titulo'])}" for d in pendientes_h] or ["- ninguna"]
+        ruta = (self.carpeta / "rondas" / f"{r['id']}.md")
+        try:
+            ruta = ruta.relative_to(self.raiz)
+        except ValueError:
+            pass
+        l += ["", f"Resumen completo (local): {c(ruta.as_posix())}",
+              "", "Siguiente paso:",
+              "- Responder las decisiones o escribir «continúa» para otra ronda dentro del mismo alcance."
+              if r["estado"] == "cerrada" else "- La ronda sigue abierta."]
+        return "\n".join(l) + "\n"
+
+    @staticmethod
+    def _evaluaciones(t: dict) -> list:
         evaluaciones = t.get("evaluaciones") or []
         if not evaluaciones:  # tareas anteriores al registro de evaluaciones: se deduce del historial
             notas = [h["nota"] for h in t["historial"] if h["a"] == "completada"]
             quien = notas[-1].replace("aprobada por ", "") if notas else "—"
             evaluaciones = [{"evaluador": quien, "independiente": _norm(quien) == EVALUADOR_INDEPENDIENTE}]
+        return evaluaciones
+
+    @staticmethod
+    def _texto_evaluacion(t: dict) -> str:
+        evaluaciones = Supervisor._evaluaciones(t)
         e = evaluaciones[-1]
         tipo = "independiente" if e["independiente"] else "NO independiente"
         veredicto = "aprobada" if e.get("aprobado", True) else "RECHAZADA"
@@ -849,7 +914,7 @@ class Supervisor:
             self._estado_aviso(a, "no_configurado", "sin transporte autorizado")
             return a
         asunto = self.asunto_aviso(ronda_id)
-        cuerpo = self.resumen(ronda_id)
+        cuerpo = self.resumen_aviso(ronda_id)  # solo campos estructurados; el detalle queda en local
         a["huella_cuerpo"] = huella_cuerpo(cuerpo)  # el transporte solo envía un cuerpo con esta huella
         limite = 1 + LIMITES["reintentos_aviso"]
         if max_intentos is not None:  # p. ej. la prueba única: un solo intento en esta llamada

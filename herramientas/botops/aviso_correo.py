@@ -200,7 +200,7 @@ class TransporteSMTP(TransporteAviso):
         ronda = m.group(1)
         try:
             aviso = self.s.d["avisos"][ronda]
-            esperado, asunto_esperado = self.s.resumen(ronda), self.s.asunto_aviso(ronda)
+            esperado, asunto_esperado = self.s.resumen_aviso(ronda), self.s.asunto_aviso(ronda)
         except (KeyError, ErrorSupervisor):
             raise AvisoNoPermitido("el supervisor no tiene ese aviso preparado") from None
         if asunto != asunto_esperado:
@@ -312,14 +312,14 @@ class _RegistroSimulado:
     def asunto_aviso(self, ronda):
         return self._s.asunto_aviso(ronda)
 
-    def resumen(self, ronda):
-        return self._s.resumen(ronda)
+    def resumen_aviso(self, ronda):
+        return self._s.resumen_aviso(ronda)
 
 
 def vista_previa(supervisor, ronda: str, remitente: str, destino: str, nombre: str = "") -> dict:
     """Asunto y cuerpo EXACTOS del aviso de prueba, su huella y la decisión de la política sobre el
     primer intento. No lee secretos, no conecta y no cambia el estado: las direcciones se pasan aquí."""
-    asunto, cuerpo = supervisor.asunto_aviso(ronda), supervisor.resumen(ronda)
+    asunto, cuerpo = supervisor.asunto_aviso(ronda), supervisor.resumen_aviso(ronda)
     decision = politica.permitir(politica.POLITICA_INTERNA, "aviso_cierre_ronda", mensaje={
         "remitente": remitente, "nombre_remitente": nombre, "destinatario": destino, "asunto": asunto,
         "cuerpo": cuerpo, "ronda": ronda, "intento": 1}, registro=_RegistroSimulado(supervisor, ronda))
@@ -386,7 +386,7 @@ def enviar_prueba_unica(supervisor, ronda: str, huella_aprobada: str, proveedor=
     aviso = supervisor.d["avisos"].get(ronda) or {"estado": "pendiente", "intentos": 0}
     if aviso.get("estado") not in ("pendiente", "no_configurado") or aviso.get("intentos", 0) != 0:
         raise ErrorSupervisor(f"la prueba única exige un aviso sin intentos previos (está «{aviso.get('estado')}»)")
-    if huella_cuerpo(supervisor.resumen(ronda)) != huella_aprobada:
+    if huella_cuerpo(supervisor.resumen_aviso(ronda)) != huella_aprobada:
         raise ErrorSupervisor("el cuerpo ya no es el aprobado (cambió la cola); hay que mostrarlo y aprobarlo otra vez")
     if proveedor is None:
         proveedor = proveedor_por_defecto()

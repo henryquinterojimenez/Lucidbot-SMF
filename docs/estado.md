@@ -60,6 +60,8 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 
 - **2026-10-29 (R-20261029-01, P61)**: evidencia de que los 12 casos se ejecutaron dentro de n8n; workflow HTTP con reintentos ejecutado en n8n con receptor simulado (aprobado en la reevaluación; no es integración real); propuesta de aprobación desde el celular (P14 abierto); preparación de U20 sin datos privados; diagnóstico de YouTube (H19).
 
+- **2026-10-29 (R-20261029-02, P62)**: aviso estructurado; clasificación local de errores para integraciones; diseño de la ruta A de aprobación (P14 abierto); YouTube a la espera del solucionador EJS (H20).
+
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):
 - FP-1 resuelto en el hook, con pruebas de regresión y sin excepciones para intérpretes ni scripts (T-01).

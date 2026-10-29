@@ -131,7 +131,7 @@ def _huella(direccion: str) -> str:
 
 def _contrastar_con_registro(m: dict, registro) -> str | None:
     """El aviso tiene que ser exactamente el que respalda el registro persistente del supervisor:
-    asunto y resumen generados desde la ronda, aviso en «enviando» (avisar() no lo pone así si ya se
+    asunto y aviso estructurado (resumen_aviso) generados desde la ronda, aviso en «enviando» (avisar() no lo pone así si ya se
     envió, falló o está por verificar) e intento igual al registrado. La marca atómica por intento la
     crea quien envía justo antes de conectar, porque una marca existente es un resultado incierto que
     no debe tratarse como rechazo."""
@@ -140,7 +140,7 @@ def _contrastar_con_registro(m: dict, registro) -> str | None:
     ronda = m["ronda"]
     try:
         aviso = registro.d["avisos"][ronda]
-        asunto, resumen = registro.asunto_aviso(ronda), registro.resumen(ronda)
+        asunto, resumen = registro.asunto_aviso(ronda), registro.resumen_aviso(ronda)
     except Exception:  # noqa: BLE001 - registro ausente o ilegible: no se envía
         return "el registro del supervisor no tiene ese aviso preparado"
     if aviso.get("estado") != "enviando":
@@ -150,7 +150,7 @@ def _contrastar_con_registro(m: dict, registro) -> str | None:
     if m["asunto"] != asunto:
         return "el asunto no es el que genera el supervisor para esa ronda"
     if m["cuerpo"].replace("\r\n", "\n").strip() != resumen.strip():
-        return "el cuerpo no es el resumen generado desde el registro de esa ronda"
+        return "el cuerpo no es el resumen generado desde el registro de esa ronda (resumen_aviso)"
     return None
 
 

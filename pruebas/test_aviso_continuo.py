@@ -28,7 +28,7 @@ class AvisoDeCierre(tc.CorreoBase):
         self.assertEqual((a["estado"], a["intentos"]), ("enviado", 1))
         (msg, de, para), = self.enviados()
         self.assertEqual((de, para), (tc.REMITENTE, [DESTINO]))
-        self.assertEqual(msg.get_content().strip(), self.s.resumen(rid).strip())
+        self.assertEqual(msg.get_content().strip(), self.s.resumen_aviso(rid).strip())
         self.assertEqual(a["huella_cuerpo"], ac.huella_cuerpo(msg.get_content()))
         self.assertIsNone(msg["Cc"])
         self.assertIsNone(msg["Bcc"])
@@ -88,7 +88,7 @@ class Integridad(tc.CorreoBase):
         aviso["huella_cuerpo"] = "0" * 64  # lo preparado no es lo que se intenta enviar
         self.s.d["avisos"][rid] = aviso
         with self.assertRaises(ac.AvisoNoPermitido):
-            self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO, ac.huella_cuerpo(self.s.resumen(rid)))
+            self.transporte()(self.s.asunto_aviso(rid), self.s.resumen_aviso(rid), DESTINO, ac.huella_cuerpo(self.s.resumen_aviso(rid)))
         self.assertEqual(ServidorSimulado.instancias, [])
         self.assertFalse((self.s.carpeta / "avisos").exists() and any((self.s.carpeta / "avisos").iterdir()))
 
@@ -98,7 +98,7 @@ class Integridad(tc.CorreoBase):
         del aviso["huella_cuerpo"]
         self.s.d["avisos"][rid] = aviso
         with self.assertRaises(ac.AvisoNoPermitido):
-            self.transporte()(self.s.asunto_aviso(rid), self.s.resumen(rid), DESTINO, ac.huella_cuerpo(self.s.resumen(rid)))
+            self.transporte()(self.s.asunto_aviso(rid), self.s.resumen_aviso(rid), DESTINO, ac.huella_cuerpo(self.s.resumen_aviso(rid)))
         self.assertEqual(ServidorSimulado.instancias, [])
 
 

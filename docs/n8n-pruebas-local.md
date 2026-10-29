@@ -201,3 +201,20 @@ Comprobadas el 2026-10-29 leyendo la base en solo lectura (`execution_entity` y 
 
 ### Procesos
 Receptores lanzados con `run_in_background` y detenidos por PID: 14000 (prueba de arranque), 9664 (contraste en lote), 18108 (variante regular), 23256 (contraste con un evento) y 16708 (repetición de la regular). Ningún proceso de n8n quedó en marcha. Al final no hay nada a la escucha en 18765, 5678 ni 5679.
+
+## 13. Qué probó §12 sobre reintentos y qué debe decidirse antes de producción (T-20261029-09, 2026-10-29)
+**Es una prueba local, no una integración real.** Lo de abajo separa lo comprobado de lo recomendado.
+
+**Comprobado (n8n 2.45.5 local, receptor simulado en 127.0.0.1, §12):** con `retryOnFail` y `maxTries` 3, el nodo HTTP reintentó **cualquier** error, también un 404 (3 solicitudes con 404) y un tiempo agotado. El mecanismo no distingue estados. Eso demuestra cómo se comporta, **no** que sea apropiado para producción: un 4xx permanente no se arregla repitiéndolo, y repetir un POST cuyo resultado es incierto puede duplicar un efecto.
+
+**Recomendación (no probada en n8n):** en producción, la clasificación decide antes si se reintenta; por ejemplo, una rama IF por código de estado después del nodo HTTP (sin `retryOnFail` ciego) que solo vuelva a llamar en errores transitorios y con tope. La lógica de referencia, en Python y con transporte inyectable, está en `herramientas/botops/errores_integracion.py` (pruebas: `pruebas/test_errores_integracion.py`). No se construyó ni ejecutó ese workflow.
+
+| Clase | Casos | Qué se hace |
+|---|---|---|
+| TRANSITORIO | 408, 425, 429, 500, 502, 503, 504; conexión rechazada (`ConnectionRefusedError`) y fallo de DNS (también dentro de `URLError.reason`), errores claramente previos al envío | Reintentar con máximo de intentos (3) y espera exponencial con tope (0,5 s ×2, tope 30 s). Si viene `Retry-After`, se respeta; si supera el tope de 60 s no se adelanta el reintento: la decisión es «no_reintentar» con la espera pedida en `espera_s`, para que lo decida quien orquesta. 500/502/503/504 en operación **no idempotente** pasan a INCIERTO |
+| PERMANENTE | 400, 401, 403, 404, 405, 409, 410, 413, 415, 422 y otros 4xx; URL inválida y certificado SSL inválido (no se pueden enviar tal cual) | No se reintenta. Solo una excepción declarada por la operación (p. ej. 409 de bloqueo optimista) con su motivo, y también con tope |
+| INCIERTO | Tiempo agotado, conexión reiniciada o cortada (`ConnectionResetError`, incluido `http.client.RemoteDisconnected`: no se sabe si fue antes o después de aplicar el efecto), otros 5xx, 5xx en no idempotentes | No se reintenta a ciegas. Idempotente (GET, o clave aceptada por el destino): se reintenta con la **misma** clave y con tope. No idempotente sin clave: **verificar** (conciliar antes de repetir) |
+
+Con `urllib.request.urlopen`, un `HTTPError` es una respuesta HTTP completa y se clasifica por su código y su `Retry-After`, igual que cualquier otro estado (probado contra un receptor en 127.0.0.1: un 404 en GET da 1 solicitud y un 400 en POST no queda en «verificar»). Idempotencia: GET, HEAD y OPTIONS lo son; un POST no, salvo que lleve clave y el destino la acepte. PUT, PATCH y DELETE se tratan como no idempotentes por prudencia (en teoría PUT y DELETE lo son, pero no se supone del destino). La clave es determinista por evento (sha256 de cliente + acción + id de evento) y un registro de claves completadas evita reenviar un evento ya hecho. Vocabulario alineado con el supervisor: «verificar» coincide con el estado de aviso del mismo nombre; PERMANENTE con `requiere_correccion`; TRANSITORIO con `EnvioNoRealizado`.
+
+**Sin probar en n8n:** la rama IF por código de estado, la lectura de `Retry-After` desde el nodo, enviar una clave de idempotencia y que un destino real la honre, 429 y otros 5xx, y cualquier servicio real.

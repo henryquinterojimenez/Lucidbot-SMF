@@ -71,7 +71,7 @@ class Contrato(Cerrada):
     def test_transporte_conforme_entrega_y_guarda_la_huella(self):
         a = self.s.avisar(self.rid, DESTINO, TF(lambda *_: "m"))
         self.assertEqual(a["estado"], "enviado")
-        self.assertEqual(a["huella_cuerpo"], ac.huella_cuerpo(self.s.resumen(self.rid)))
+        self.assertEqual(a["huella_cuerpo"], ac.huella_cuerpo(self.s.resumen_aviso(self.rid)))
 
 
 class AutorizacionDeclarada(Cerrada):
