@@ -80,3 +80,22 @@ Las protecciones siguen vigentes: los `deny` de `git push` y `git remote add` en
 
 ## 4. Lo que no se hace
 El agente no crea repositorios, no añade remotos, no hace push, no cambia la visibilidad y no retira protecciones. Que exista el remoto no significa que el trabajo local esté sincronizado: se comprueba cada vez comparando `git rev-parse HEAD` con `git ls-remote origin main` y revisando `git status`.
+
+## 5. Qué bloquea la publicación desde un agente y cómo se publica (2026-10-29, T-20261029-22)
+El 2026-10-29, Henry autorizó en el chat publicar `5f5800d`. El intento del agente se bloqueó con el mensaje «publicar en servicios externos (git push) no está autorizado en esta etapa». La autorización escrita en el chat no basta, porque el bloqueo tiene dos capas de configuración, independientes entre sí, y ninguna de las dos la cambia el agente:
+
+| Capa | Dónde | Qué hace |
+|---|---|---|
+| Permisos de Claude Code | `.claude/settings.json`, `permissions.deny`: `Bash(git push *)`, `Bash(git push)` y `Bash(gh *)` | Claude Code rechaza la herramienta antes de ejecutarla. Un `deny` prevalece sobre cualquier `allow`, también sobre la aprobación que da la persona en el diálogo |
+| Hook de protección | `herramientas/hooks/proteger.py`: patrón `_GIT_PUSH` (línea 63, también con `git -C` o `-c` delante) y su mensaje de rechazo (línea 295). Lo llama `PreToolUse` sobre Bash y PowerShell | Bloquea cualquier comando de shell que contenga un `git push` fuera de comillas (antes quita el texto citado con `_sin_texto_citado`), incluido el cuerpo de un heredoc o de un programa en línea. Ese fue el origen de los dos falsos positivos de esta sesión |
+
+Además, la regla de procedimiento (§3, §4 y H12) reserva la publicación a Henry.
+
+**Procedimiento autorizado (vigente):**
+1. El agente hace el commit en local, con una lista explícita de archivos, y pide la revisión independiente **solo de los commits nuevos** desde el último hash revisado.
+2. El agente entrega un único hash aprobado y el comando exacto. Henry lo ejecuta **en su propia terminal**, fuera de una sesión de Claude Code: `git push origin <hash>:refs/heads/main`, sin `--force`.
+3. Henry, o el agente, comprueba el remoto con `git ls-remote origin refs/heads/main`. Solo con esa salida se registra como publicado. El reflog local no basta.
+
+**Cambiarlo (no propuesto).** Para que un agente publicara habría que cambiar las dos capas: quitar los `deny` de `settings.json` y la regla del hook. Además haría falta una decisión registrada (revisar H12) y una prueba de que el cambio no abre otras publicaciones. Solo puede hacerlo Henry, y no se recomienda mientras P14 siga abierto.
+
+**Pendiente de publicación (2026-10-29)**: `696c26c267af344024399718e9a2a89e07b1a0a1`, aprobado en la revisión incremental. Incluye `5f5800d` y avanza sobre `72b10af`, que es lo que hoy está en el remoto (comprobado con `git ls-remote`). No se registra como publicado hasta verlo en el remoto.

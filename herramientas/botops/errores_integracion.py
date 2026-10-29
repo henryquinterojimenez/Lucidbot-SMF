@@ -68,6 +68,10 @@ Reintento manual (`RegistroClaves` + `ejecutar(..., registro=...)`, solo operaci
 - `RegistroClavesDisco(carpeta, abandono_s)`: mismo contrato, persistente y coordinado entre procesos del mismo
   equipo. Una reserva en vuelo más antigua que `abandono_s` (proceso muerto) pasa a «verificar», nunca a libre.
   Archivos incoherentes o con historial que no coincide con el estado: «verificar» (T-20261029-19, §13.6).
+  Historial con transiciones inválidas o que no coincide con su ancla aparte, y `c-` ilegible: «verificar»;
+  solo `conciliar` reconstruye, de forma acumulativa, y `conciliar(False)` sobre una clave que estuvo completada
+  exige `confirmar_reversion` (T-20261029-21, §13.7). Para que el agente no pueda escribir el registro: el
+  servicio de `registro_servicio.py` (§13.7.2).
 - El reintento manual tras «no ocurrido» usa la MISMA clave e id de operación (el registro los fija la
   primera vez). Reenviar el mismo evento (cliente + acción + id_evento, ver `Evento`) con otra clave se
   rechaza con ErrorIntegracion, salvo `autorizar_clave_nueva` con motivo escrito, y solo si la clave anterior
@@ -547,6 +551,85 @@ def _hash_entrada(entrada: dict) -> str:
     return hashlib.sha256(json.dumps(base, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+class _Ilegible:
+    """Lo que devuelve la lectura de un archivo que existe pero no es JSON legible. Es falsy. Conserva la
+    huella y el comienzo del contenido para archivarlos si el registro se reconstruye (T-20261029-21)."""
+
+    def __init__(self, crudo: bytes):
+        self.sha256 = hashlib.sha256(crudo).hexdigest()
+        self.bytes = len(crudo)
+        self._inicio = crudo[:2000].decode("utf-8", "replace")
+
+    def __bool__(self) -> bool:
+        return False
+
+    def resumen(self) -> dict:
+        return {"sha256": self.sha256, "bytes": self.bytes, "inicio": redactar(self._inicio)}
+
+
+# Transiciones válidas de un historial: acción -> (estados previos admitidos, estados nuevos admitidos).
+# «identidad_fijada» no cambia de estado. Un historial que contenga otra cosa (p. ej. completada -> libre sin
+# pasar por «conciliada») no es coherente.
+_TRANSICIONES = {
+    "reservada": (("libre",), ("en_vuelo",)),
+    "finalizada": (("en_vuelo",), ("completada", "libre", "verificar")),
+    "reserva_vencida": (("en_vuelo",), ("verificar",)),
+    "incoherencia": (("libre", "en_vuelo", "completada"), ("verificar",)),
+    "conciliada": (("verificar",), ("completada", "libre")),
+}
+_GENESIS = {"creada": "libre", "reconstruida": "verificar"}
+
+
+def _motivo_transiciones(h: list) -> Optional[str]:
+    """Motivo si el historial no es completo y coherente DESDE «libre» (o desde una reconstrucción en
+    «verificar») hasta su último estado; None si cada eslabón es una transición permitida."""
+    if _GENESIS.get(h[0].get("accion")) != h[0].get("estado"):
+        return "genesis del historial inválida"
+    prev = h[0]["estado"]
+    for e in h[1:]:
+        accion, nuevo = e.get("accion"), e.get("estado")
+        if accion == "identidad_fijada":
+            if nuevo != prev:
+                return "transición inválida en el historial (identidad_fijada cambia el estado)"
+        else:
+            regla = _TRANSICIONES.get(accion)
+            if regla is None or prev not in regla[0] or nuevo not in regla[1]:
+                return f"transición inválida en el historial ({prev} -> {nuevo} por «{accion}»)"
+            if accion == "reservada" and (not isinstance(e.get("token"), str) or "reservada_en" not in e):
+                return "reserva sin token o sin fecha en el historial"
+            if accion == "conciliada":
+                ev = e.get("evidencia")
+                if not isinstance(e.get("efecto_ocurrio"), bool) or (nuevo == "completada") != e["efecto_ocurrio"] \
+                        or not isinstance(ev, dict) or set(ev) != {"donde", "quien", "cuando"}:
+                    return "conciliación sin resultado coherente o sin evidencia en el historial"
+        prev = nuevo
+    return None
+
+
+def _tiene_completada(rec: dict) -> bool:
+    """True si el historial (o un historial archivado, o la huella conservada) muestra que la clave estuvo
+    «completada» alguna vez."""
+    def en(h):
+        return isinstance(h, list) and any(isinstance(e, dict) and e.get("estado") == "completada" for e in h)
+    if rec.get("completada_previa") or en(rec.get("historial")):
+        return True
+    previos = rec.get("historiales_previos")
+    return isinstance(previos, list) and any(
+        isinstance(p, dict) and (p.get("completada_previa") or en(p.get("historial"))) for p in previos)
+
+
+def _hash_previos(previos) -> str:
+    return hashlib.sha256(json.dumps(previos, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _ancla_de(rec: dict) -> dict:
+    """Huella del estado del historial: longitud y último hash del historial vigente, cantidad y hash de los
+    historiales archivados y si alguna vez estuvo completada. Se guarda APARTE del archivo de la clave."""
+    previos = rec.get("historiales_previos") or []
+    return {"clave": rec["clave"], "n": len(rec["historial"]), "head": rec["historial"][-1]["hash"],
+            "np": len(previos), "hp": _hash_previos(previos), "completada": _tiene_completada(rec)}
+
+
 class _RegistroBase:
     """Lógica común del registro de claves; solo cambia dónde se guarda y cómo se bloquea.
 
@@ -561,10 +644,15 @@ class _RegistroBase:
       no puede cerrar una reserva ajena.
     - `conciliar`: la ÚNICA salida de «verificar»; exige `efecto_ocurrio` booleano y una `Evidencia`.
 
-    Integridad: cada clave guarda un historial de solo anexado; cada transición lleva el hash de la anterior. Si
-    el estado guardado no coincide con su historial (edición a mano, archivo truncado), la clave cuenta como
-    «verificar». Detecta ediciones accidentales o ingenuas; NO protege contra quien tenga acceso de escritura a
-    la carpeta y reescriba todo de forma coherente (eso exige permisos del sistema operativo)."""
+    Integridad: cada clave guarda un historial de solo anexado; cada transición lleva el hash de la anterior y
+    debe ser una transición permitida desde «libre» (p. ej. «completada» nunca vuelve a «libre» sin pasar por
+    `conciliar`). Si el estado guardado no coincide con su historial (edición a mano, archivo truncado), la clave
+    cuenta como «verificar». En disco, además, un ANCLA aparte (`a-<sha>.json`: longitud, último hash y
+    historiales archivados) detecta que se recortó o sustituyó el historial entero. Detecta ediciones accidentales
+    o ingenuas; NO protege contra quien tenga acceso de escritura a la carpeta y reescriba todo (clave y ancla)
+    de forma coherente: eso exige permisos del sistema operativo y el servicio de `registro_servicio`."""
+
+    _usa_ancla = False
 
     def __init__(self, abandono_s: Optional[float] = None, ahora: Callable[[], float] = time.time):
         if abandono_s is not None and (isinstance(abandono_s, bool) or not isinstance(abandono_s, (int, float))
@@ -596,6 +684,14 @@ class _RegistroBase:
 
     def _guardar_evento(self, evento: Evento, clave: str) -> None:
         raise NotImplementedError
+
+    def _leer_ancla(self, clave: str):
+        """None si no existe; el dict guardado, o algo que no es un dict si es ilegible. Solo con `_usa_ancla`."""
+        return None
+
+    def _leer_previos(self, clave: str):
+        """Copia aparte de `historiales_previos` (lista) o None. Solo con `_usa_ancla`."""
+        return None
 
     # -- comunes --
     @contextlib.contextmanager
@@ -630,7 +726,11 @@ class _RegistroBase:
             return "genesis del historial inválida"
         if raw["estado"] != u.get("estado"):
             return "el estado guardado no coincide con el historial"
-        if raw.get("evento") != g.get("evento") or raw.get("id_operacion") != g.get("id_operacion"):
+        fijada = g                                   # la identidad vigente: la última fijada en el historial
+        for e in h:
+            if e.get("accion") == "identidad_fijada":
+                fijada = e
+        if raw.get("evento") != fijada.get("evento") or raw.get("id_operacion") != fijada.get("id_operacion"):
             return "la identidad guardada no coincide con el historial"
         if raw["estado"] == "en_vuelo":
             if u.get("accion") != "reservada" or raw.get("token") != u.get("token") \
@@ -638,25 +738,71 @@ class _RegistroBase:
                 return "la reserva en vuelo no coincide con el historial"
         elif "token" in raw:
             return "token presente fuera de «en_vuelo»"
+        motivo = _motivo_transiciones(h)
+        if motivo is not None:
+            return motivo
+        return self._motivo_ancla(clave, raw)
+
+    def _motivo_ancla(self, clave: str, raw: dict) -> Optional[str]:
+        if not self._usa_ancla:
+            return None
+        anc = self._leer_ancla(clave)
+        if anc is None:
+            return "falta el ancla del historial (borrada, o el proceso murió entre guardar la clave y su ancla)"
+        if not isinstance(anc, dict):
+            return "el ancla del historial está ilegible"
+        previos = raw.get("historiales_previos")
+        if previos is not None and not isinstance(previos, list):
+            return "historiales_previos no es una lista"
+        esperado = _ancla_de(raw)
+        if any(anc.get(k) != v for k, v in esperado.items()):
+            return ("el historial no coincide con su ancla (recortado, sustituido, o con historiales archivados "
+                    "perdidos)")
         return None
 
     def _leer(self, clave: str) -> Optional[dict]:
         """El registro verificado; si no es íntegro, uno sintético «verificar» con `integridad` (motivo)."""
         raw = self._leer_crudo(clave)
         if raw is None:
-            return None
+            anc = self._leer_ancla(clave) if self._usa_ancla else None
+            if anc is None:
+                return None
+            # el archivo de la clave desapareció pero su ancla sigue ahí: no es una clave nunca enviada
+            return {"clave": clave, "estado": "verificar", "historial": [],
+                    "integridad": "incoherencia: falta el archivo de la clave pero su ancla existe (borrado o "
+                                  "movido)",
+                    "completada_previa": isinstance(anc, dict) and anc.get("completada") is True}
         motivo = self._incoherencia(clave, raw)
         if motivo is None:
             return raw
         rec = {"clave": clave, "estado": "verificar", "integridad": motivo, "historial": []}
+        if isinstance(raw, _Ilegible):
+            rec["ilegible"] = raw.resumen()
+        elif not isinstance(raw, dict):
+            rec["ilegible"] = {"tipo": type(raw).__name__, "valor": redactar(repr(raw)[:500])}
+        copia = self._leer_previos(clave) if self._usa_ancla else None
+        if not isinstance(raw, dict) and self._usa_ancla:
+            anc = self._leer_ancla(clave)
+            rec["completada_previa"] = isinstance(anc, dict) and anc.get("completada") is True
+            if isinstance(copia, list):
+                rec["historiales_previos"] = copia      # archivo ilegible: lo archivado antes sale de la copia
         if isinstance(raw, dict):
+            previos = raw.get("historiales_previos")      # el archivo es acumulativo: se conserva todo
+            if isinstance(copia, list) and (not isinstance(previos, list) or len(copia) > len(previos)):
+                rec["historiales_previos"] = copia      # recortado en la clave: se recupera de la copia aparte
+            elif isinstance(previos, list):
+                rec["historiales_previos"] = previos
+            elif previos is not None:
+                rec["historiales_previos"] = [{"motivo": "historiales_previos no era una lista",
+                                               "historial": None, "valor": redactar(repr(previos)[:500])}]
+            if raw.get("completada_previa"):
+                rec["completada_previa"] = True
             h = raw.get("historial")
             if isinstance(h, list):
                 rec["historial"] = h
             g = h[0] if isinstance(h, list) and h and isinstance(h[0], dict) else {}
             for fuente in (g, raw):
-                if "id_operacion" in fuente and _lista_evento_valida(fuente.get("evento")) \
-                        and (fuente["id_operacion"] is None or isinstance(fuente["id_operacion"], str)):
+                if isinstance(fuente.get("id_operacion"), str) and _lista_evento_valida(fuente.get("evento")):
                     rec["evento"], rec["id_operacion"] = fuente.get("evento"), fuente["id_operacion"]
                     break
         return rec
@@ -672,7 +818,14 @@ class _RegistroBase:
         reconstruye aquí: el historial anterior se archiva y arranca una cadena nueva en «verificar»."""
         if "integridad" in rec:
             motivo = rec.pop("integridad")
-            rec.setdefault("historiales_previos", []).append({"motivo": motivo, "historial": rec.get("historial")})
+            archivo = {"motivo": motivo, "historial": rec.get("historial")}
+            if rec.get("ilegible"):
+                archivo["contenido_ilegible"] = rec.pop("ilegible")
+            rec.pop("ilegible", None)
+            if rec.pop("completada_previa", False) or _tiene_completada(rec):
+                archivo["completada_previa"] = True
+            # de solo anexado: lo archivado antes se conserva y esto se añade al final
+            rec.setdefault("historiales_previos", []).append(archivo)
             rec["historial"] = []
             rec["estado"] = "verificar"
             rec.pop("token", None)
@@ -832,9 +985,14 @@ class _RegistroBase:
             if detalle:
                 self._anotar(rec, "incoherencia", "verificar", motivo=detalle)
             self._guardar(clave, rec)
-        elif "id_operacion" not in rec:          # registro sin identidad recuperable: se fija
+        elif "integridad" in rec:
+            # Registro sin integridad (ilegible, ancla que no coincide, historial incoherente): NO se toca ni se
+            # reconstruye aquí; queda en «verificar» tal cual y solo `conciliar` con evidencia lo reconstruye.
+            detalle = detalle or f"integridad: {rec['integridad']}"
+        elif "id_operacion" not in rec:        # registro sin identidad recuperable: se fija
             rec["evento"], rec["id_operacion"] = _lista_evento(operacion.evento), operacion.id_operacion
-            self._anotar(rec, "identidad_fijada", rec["estado"])
+            self._anotar(rec, "identidad_fijada", rec["estado"], evento=rec["evento"],
+                         id_operacion=rec["id_operacion"])
             self._guardar(clave, rec)
         elif detalle and rec["estado"] != "verificar":
             rec.pop("token", None)
@@ -845,13 +1003,20 @@ class _RegistroBase:
             self._guardar_evento(operacion.evento, clave)
         return detalle
 
-    def conciliar(self, clave: str, efecto_ocurrio=_FALTA, evidencia=None, *, ocurrio=_FALTA) -> None:
+    def conciliar(self, clave: str, efecto_ocurrio=_FALTA, evidencia=None, *, ocurrio=_FALTA,
+                  confirmar_reversion: Optional[str] = None) -> None:
         """Decisión humana tras comprobar el destino; la ÚNICA salida de «verificar». Exige `efecto_ocurrio`
         (alias `ocurrio`) booleano estricto y una `Evidencia` (dónde, quién, cuándo) no vacía, que queda
         registrada. Con efecto: completada. Sin efecto: libre, conservando la identidad, de modo que el
         reintento manual usa la misma clave e id de operación (una sola reserva nueva; si vuelve a fallar,
-        otra conciliación). Una clave en vuelo y no vencida no se puede conciliar. Un registro que perdió la
-        integridad se reconstruye aquí, archivando el historial anterior."""
+        otra conciliación). Una clave en vuelo y no vencida no se puede conciliar, ni una reserva cuya fecha
+        está en el FUTURO respecto al reloj actual (reloj retrocedido: la reserva puede seguir viva; se espera
+        a que el reloj la alcance y pase `abandono_s`). Un registro que perdió la integridad se reconstruye
+        aquí (y solo aquí), archivando de forma acumulativa el historial anterior.
+
+        `efecto_ocurrio=False` sobre una clave cuyo historial (vigente o archivado, o la huella conservada) muestra
+        que estuvo «completada» se RECHAZA salvo `confirmar_reversion="motivo escrito"` (10+ caracteres), que
+        queda registrado en la conciliación: sería reabrir un efecto que el registro dio por hecho."""
         if efecto_ocurrio is not _FALTA and ocurrio is not _FALTA:
             raise TypeError("indica efecto_ocurrio u ocurrio, no ambos")
         valor = efecto_ocurrio if efecto_ocurrio is not _FALTA else ocurrio
@@ -861,18 +1026,33 @@ class _RegistroBase:
             raise ErrorIntegracion("conciliar exige indicar si el efecto ocurrió: True (confirmado) o False "
                                    "(no ocurrido)")
         prueba = _evidencia(evidencia)
+        if confirmar_reversion is not None and (not isinstance(confirmar_reversion, str)
+                                                or len(confirmar_reversion.strip()) < 10):
+            raise ErrorIntegracion("confirmar_reversion exige un motivo escrito (10+ caracteres)")
         with self._bloqueo():
             rec = self._leer(clave)
             est = self._efectivo(rec)
             if est != "verificar":
                 raise ErrorIntegracion("esa clave no está pendiente de verificación"
                                        + (" (sigue en vuelo: aún no venció)" if est == "en_vuelo" else ""))
+            if rec["estado"] == "en_vuelo":
+                t = rec.get("reservada_en")
+                if isinstance(t, (int, float)) and not isinstance(t, bool) and math.isfinite(t) \
+                        and t > self._ahora():
+                    raise ErrorIntegracion("la reserva tiene fecha futura respecto al reloj actual (el reloj "
+                                           "retrocedió): puede seguir viva y no se concilia; se espera a que el "
+                                           "reloj la alcance y venza `abandono_s`")
+            if valor is False and _tiene_completada(rec) and confirmar_reversion is None:
+                raise ErrorIntegracion("el historial de esa clave muestra que estuvo «completada»: conciliar «no "
+                                       "ocurrió» reabriría un efecto dado por hecho; si de verdad lo es, repite "
+                                       "con confirmar_reversion=\"motivo escrito\" (queda registrado)")
             if rec["estado"] == "en_vuelo":                  # vencida: primero se deja constancia
                 self._anotar(rec, "reserva_vencida", "verificar")
             rec.pop("token", None)
             rec.pop("reservada_en", None)
+            extra = {} if confirmar_reversion is None else {"reversion_confirmada": redactar(confirmar_reversion)}
             self._anotar(rec, "conciliada", "completada" if valor else "libre", efecto_ocurrio=valor,
-                         evidencia=prueba.registrable())
+                         evidencia=prueba.registrable(), **extra)
             self._guardar(clave, rec)
 
     def autorizar_clave_nueva(self, evento: Evento, clave_nueva: str, motivo: str) -> None:
@@ -952,7 +1132,15 @@ class RegistroClavesDisco(_RegistroBase):
 
     Límites: disco LOCAL (en un recurso de red los bloqueos no son fiables: no usar); si se borra la carpeta
     se pierde TODA la memoria; ruta de la carpeta corta (MAX_PATH en Windows); un corte de luz puede perder la
-    última transición si el sistema no confirma el fsync."""
+    última transición si el sistema no confirma el fsync.
+
+    Ancla (T-20261029-21): junto a cada `c-<sha>.json` hay un `a-<sha>.json` con la longitud y el último hash del
+    historial, la cantidad y el hash de los historiales archivados y si alguna vez estuvo «completada». Si no
+    coincide (historial recortado hasta el primer eslabón con el estado puesto en «libre», historiales archivados
+    perdidos, ancla borrada) la clave cuenta como «verificar»; si falta el `c-` pero queda su ancla, también.
+    NO protege contra quien reescriba a la vez la clave y su ancla: para eso, `registro_servicio`."""
+
+    _usa_ancla = True
 
     def __init__(self, carpeta, abandono_s: float, ahora: Callable[[], float] = time.time,
                  espera_bloqueo_s: float = 10.0, abandono_minimo_s: float = ABANDONO_MINIMO_S):
@@ -1063,25 +1251,44 @@ class RegistroClavesDisco(_RegistroBase):
                 os.remove(tmp)
 
     def _cargar(self, ruta: str):
+        """None si no existe; el JSON si se lee; un `_Ilegible` (falsy, con huella y comienzo) si no."""
         try:
             with open(ruta, "rb") as f:
-                return json.loads(f.read().decode("utf-8"))
+                crudo = f.read()
         except FileNotFoundError:
             return None
-        except (ValueError, OSError):
-            return False                           # ilegible
+        except OSError:
+            return _Ilegible(b"")
+        try:
+            return json.loads(crudo.decode("utf-8"))
+        except ValueError:
+            return _Ilegible(crudo)
 
     def _leer_crudo(self, clave):
         return self._cargar(self._ruta("c", hashlib.sha256(clave.encode("utf-8")).hexdigest()))
 
     def _guardar(self, clave, rec):
-        self._escribir(self._ruta("c", hashlib.sha256(clave.encode("utf-8")).hexdigest()), rec)
+        # primero la clave y luego su ancla: si el proceso muere en medio, no coinciden y la clave queda en
+        # «verificar» (cierra hacia el lado seguro); `conciliar` la reconstruye
+        sha = hashlib.sha256(clave.encode("utf-8")).hexdigest()
+        self._escribir(self._ruta("c", sha), rec)
+        previos = rec.get("historiales_previos")
+        if previos:                                    # copia aparte: sobrevive si el archivo de la clave se pierde
+            self._escribir(self._ruta("h", sha), previos)
+        self._escribir(self._ruta("a", sha), _ancla_de(rec))
+
+    def _leer_previos(self, clave):
+        datos = self._cargar(self._ruta("h", hashlib.sha256(clave.encode("utf-8")).hexdigest()))
+        return datos if isinstance(datos, list) else None
+
+    def _leer_ancla(self, clave):
+        return self._cargar(self._ruta("a", hashlib.sha256(clave.encode("utf-8")).hexdigest()))
 
     def _leer_evento(self, evento):
         datos = self._cargar(self._ruta("e", evento.clave))
         if datos is None:
             return None
-        if datos is False or not isinstance(datos, dict) or not isinstance(datos.get("clave"), str):
+        if not isinstance(datos, dict) or not isinstance(datos.get("clave"), str):
             raise ErrorIntegracion("el archivo del evento está ilegible: no se envía nada; revisar a mano")
         return datos["clave"]
 
@@ -1237,7 +1444,8 @@ def ejecutar(enviar: Callable[[Operacion, int], Resultado], operacion: Operacion
             # la reserva dejó de estar en vuelo (venció `abandono_s`): no se puede cerrar sola; queda por
             # verificar y solo `conciliar` con evidencia la saca de ahí
             informe.accion = "verificar"
-            informe.motivo += "; la reserva ya no estaba en vuelo (venció): la clave queda por verificar y solo "                               "conciliar con evidencia la libera"
+            informe.motivo += ("; la reserva ya no estaba en vuelo (venció) o el registro no respondió: la clave queda "
+                               "por verificar y solo conciliar con evidencia la libera")
             return informe
         # exito: completada. no_reintentar con todo sin efecto demostrado: libre. Lo demás sigue por verificar.
         if informe.accion == "no_reintentar" and not todos_sin_efecto:

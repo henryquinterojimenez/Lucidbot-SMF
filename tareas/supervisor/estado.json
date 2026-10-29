@@ -18112,6 +18112,494 @@
      "hallazgo": "APROBADO: token por intento, incoherencia c-/e- y edicion a libre quedan en verificar (1 efecto); 16 procesos 1 efecto 5/5; procesos muertos sin reenvio; MAX_PATH, abandono minimo y reservada_en validados; 595 OK dos veces. Media: recortar el historial al primer eslabon y poner libre no se detecta (§13.6 exagera); bajas: archivado no acumulativo, c- ilegible reconstruido sin conciliar, conciliar(False) sin aviso con historial completada, reloj atrasado mas de 5 s, Reserva verdadera con pendiente"
     }
    ]
+  },
+  "T-20261029-20": {
+   "id": "T-20261029-20",
+   "cliente": "comun",
+   "objetivo": "Git: revision independiente solo del commit de R-20261029-04 sobre 5f5800d; un unico hash final y su comando manual",
+   "criterio": "sin push ni reescritura; revisiones previas conservadas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "Git",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [
+    "Commit 696c26c sobre 5f5800d",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO 696c26c267af344024399718e9a2a89e07b1a0a1 (solo 5f5800d..696c26c): 11 archivos coherentes; 0 secretos y 0 datos personales en lineas anadidas; material restringido excluido; fast-forward sobre 72b10af; clon con 595 OK",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T12:36:35-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T12:36:35-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T12:36:36-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T12:39:45-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-04",
+   "entrega": {
+    "fecha": "2026-10-29T12:36:36-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T12:39:45-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO 696c26c267af344024399718e9a2a89e07b1a0a1 (solo 5f5800d..696c26c): 11 archivos coherentes; 0 secretos y 0 datos personales en lineas anadidas; material restringido excluido; fast-forward sobre 72b10af; clon con 595 OK"
+    }
+   ]
+  },
+  "T-20261029-21": {
+   "id": "T-20261029-21",
+   "cliente": "comun",
+   "objetivo": "errores_integracion: cerrar las 5 bajas de §13.6 y separar el registro del agente: servicio local de registro dueno de la carpeta, el agente solo pide operaciones por un canal local autenticado sin acceso de escritura a los archivos; pruebas locales",
+   "criterio": "pruebas locales y multiproceso; limites de aislamiento en el mismo usuario de Windows documentados; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "herramientas/botops, pruebas, docs",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/botops/errores_integracion.py",
+    "herramientas/botops/registro_servicio.py",
+    "pruebas/test_errores_integracion.py",
+    "pruebas/test_registro_servicio.py",
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [
+    "5 bajas de §13.6 cerradas (ancla a-, historiales acumulativos, c- ilegible sin reconstruir en reservar, reversion con motivo, fecha futura rechazada); registro_servicio.py con canal TCP 127.0.0.1, HMAC, secretos de agente y operador, 16 procesos 1 efecto; limite en el mismo usuario documentado; pasos de Henry §13.7.2; 688 OK",
+    "pruebas ejecutadas al entregar: Ran 688 tests in 68.144s · OK (skipped=1)",
+    "revisión entregada: huella 7566a39d50af477e"
+   ],
+   "estimacion_min": 45,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "d0017512117c",
+     "evidencias": "1f0aeae7bd04",
+     "hallazgo": "Aprobacion formal rechazada por el control de huella: despues de la entrega cambiaron pruebas de otra tarea (tres pruebas anadidas a test_verificador_github.py, T-24). Los archivos de T-21 no cambiaron y la evaluacion independiente los APROBO (2 medias y 3 bajas que van a T-26). Hay que volver a entregar",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "Volver a entregar y aprobar reutilizando la evaluacion APROBADA de sus archivos sin cambios; su estimacion (45 min) supera el tiempo restante de la ronda",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T12:57:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T12:57:55-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T13:19:06-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T13:28:12-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T13:28:13-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Volver a entregar y aprobar reutilizando la evaluacion APROBADA de sus archivos sin cambios; su estimacion (45 min) supera el tiempo restante de la ronda"
+    }
+   ],
+   "ronda": "R-20261029-05",
+   "entrega": {
+    "fecha": "2026-10-29T13:17:57-05:00",
+    "pruebas": "Ran 688 tests in 68.144s · OK (skipped=1)",
+    "huella": "7566a39d50af477e"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T13:28:12-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Aprobacion formal rechazada por el control de huella: despues de la entrega cambiaron pruebas de otra tarea (tres pruebas anadidas a test_verificador_github.py, T-24). Los archivos de T-21 no cambiaron y la evaluacion independiente los APROBO (2 medias y 3 bajas que van a T-26). Hay que volver a entregar"
+    }
+   ]
+  },
+  "T-20261029-22": {
+   "id": "T-20261029-22",
+   "cliente": "comun",
+   "objetivo": "Publicacion en GitHub: identificar la configuracion que bloquea el push (hook y permisos) y documentar el procedimiento autorizado para resolverlo sin modificar la politica; 696c26c pendiente de publicacion",
+   "criterio": "sin cambiar el hook ni settings; sin push; evidencia por lineas de codigo y configuracion",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "docs",
+   "responsable": "coordinador",
+   "archivos": [
+    "docs/propuestas/github-publicacion.md"
+   ],
+   "evidencias": [
+    "docs/propuestas/github-publicacion.md §5: dos capas (deny de settings.json y regla _GIT_PUSH del hook proteger.py, lineas 63 y 295), procedimiento autorizado y 696c26c pendiente; ls-remote muestra 72b10af",
+    "revisión entregada: huella 1244e5439bdb5a5e"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: deny en settings.json (lineas 16, 17 y 39), regla del hook (lineas 63, 88 y 295) y remoto 72b10af comprobados; procedimiento correcto; no propone quitar protecciones. Bajas: precision sobre heredoc, enlazar la revision de secretos",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T12:57:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T12:57:55-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T12:59:15-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T13:03:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-05",
+   "entrega": {
+    "fecha": "2026-10-29T12:59:15-05:00",
+    "huella": "1244e5439bdb5a5e"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T13:03:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: deny en settings.json (lineas 16, 17 y 39), regla del hook (lineas 63, 88 y 295) y remoto 72b10af comprobados; procedimiento correcto; no propone quitar protecciones. Bajas: precision sobre heredoc, enlazar la revision de secretos"
+    }
+   ]
+  },
+  "T-20261029-23": {
+   "id": "T-20261029-23",
+   "cliente": "comun",
+   "objetivo": "Ruta A: inventario de conectores y permisos consultables con los accesos actuales (sin extraer credenciales ni contenido de correos) y lista de pasos de la §15 que requieren a Henry, con donde se ejecutan y como verificarlos",
+   "criterio": "solo metadatos de configuracion; nada de contenido ni secretos; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "docs",
+   "responsable": "coordinador",
+   "archivos": [
+    "docs/inventario-conectores-2026-10-29.md"
+   ],
+   "evidencias": [
+    "docs/inventario-conectores-2026-10-29.md: 6 conectores de la sesion y credenciales de GitHub del equipo (solo metadatos); dos vias de identidad de Henry al alcance de los agentes (Credential Manager y Chrome); 5 comprobaciones para Henry",
+    "revisión entregada: huella 9a3acb2f36b1b152"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: sin secretos; credential helper, destinos de GitHub, sin gh ni tokens de entorno ni claves SSH comprobados; conclusiones coherentes con §7, §11 y §15. Media: Gmail si expone envio (denegado por settings y hook); bajas: Sheets/spam/papelera bloqueados por el hook, GIT_ASKPASS lo pone VS Code, known_hosts.old",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T12:57:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T12:59:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T13:00:42-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T13:03:25-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-05",
+   "entrega": {
+    "fecha": "2026-10-29T13:00:42-05:00",
+    "huella": "9a3acb2f36b1b152"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T13:03:25-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: sin secretos; credential helper, destinos de GitHub, sin gh ni tokens de entorno ni claves SSH comprobados; conclusiones coherentes con §7, §11 y §15. Media: Gmail si expone envio (denegado por settings y hook); bajas: Sheets/spam/papelera bloqueados por el hook, GIT_ASKPASS lo pone VS Code, known_hosts.old"
+    }
+   ]
+  },
+  "T-20261029-24": {
+   "id": "T-20261029-24",
+   "cliente": "comun",
+   "objetivo": "Preparacion local del verificador de la ruta A sin servidor: modulo con respuestas simuladas de la API de GitHub y pruebas de rechazo de la §9; sin red real",
+   "criterio": "biblioteca estandar; pruebas sinteticas; no habilitado; P14 abierto; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "herramientas/botops, pruebas",
+   "responsable": "implementador-verificador",
+   "archivos": [
+    "herramientas/botops/verificador_github.py",
+    "pruebas/test_verificador_github.py"
+   ],
+   "evidencias": [
+    "Prototipo del verificador con correcciones de la primera evaluacion (no registrada formalmente por la suite en rojo de T-21): revision por id mayor, configuracion validada, vigencia acotada por la constante, mutaciones muertas; 69 pruebas",
+    "pruebas ejecutadas al entregar: Ran 688 tests in 69.326s · OK (skipped=1)",
+    "revisión entregada: huella f5155ab6894738ec"
+   ],
+   "estimacion_min": 50,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Primera evaluacion NO APROBADO (revision por posicion y no por id; configuracion sin validar; mutaciones vivas), registrada aqui porque se hizo antes de la entrega formal. Reevaluacion APROBADO: revision por id mayor, configuracion validada, vigencia acotada, manifiesto estricto; 69 y 52 OK; 60 de 63 mutantes muertas; las dos comprobaciones quitadas no abren caminos. Media: ninguna prueba mata la mutante que quita la relectura del PR en la comprobacion final; bajas: mutantes vivas del manifiesto para symlinks y archivos especiales",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T12:57:54-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T12:57:55-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T13:20:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T13:20:59-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-05",
+   "entrega": {
+    "fecha": "2026-10-29T13:19:07-05:00",
+    "pruebas": "Ran 688 tests in 69.326s · OK (skipped=1)",
+    "huella": "f5155ab6894738ec"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T13:20:59-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Primera evaluacion NO APROBADO (revision por posicion y no por id; configuracion sin validar; mutaciones vivas), registrada aqui porque se hizo antes de la entrega formal. Reevaluacion APROBADO: revision por id mayor, configuracion validada, vigencia acotada, manifiesto estricto; 69 y 52 OK; 60 de 63 mutantes muertas; las dos comprobaciones quitadas no abren caminos. Media: ninguna prueba mata la mutante que quita la relectura del PR en la comprobacion final; bajas: mutantes vivas del manifiesto para symlinks y archivos especiales"
+    }
+   ]
+  },
+  "T-20261029-25": {
+   "id": "T-20261029-25",
+   "cliente": "comun",
+   "objetivo": "YouTube: registrar 91 pendientes como cifra corregida y propuesta de reanudacion conservadora (una solicitud de prueba y parada inmediata ante 429), sin solicitudes",
+   "criterio": "sin solicitudes a YouTube",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "fuera de Git y docs",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [
+    "91 pendientes registrados como cifra corregida; propuesta estudio-videos/PROPUESTA-REANUDACION-20261029.md (espera de 24 h, una solicitud con un video distinto de ycYLwQCq6E4, parada ante 429; ycYLwQCq6E4 al final); sin solicitudes",
+    "revisión entregada: huella e3b0c44298fc1c14",
+    "Correccion: los 429 de ycYLwQCq6E4 descritos con exactitud (intento 12 el 2026-10-28, tercero el 2026-10-29; el del 2026-10-27 solo en un .err); 91 pendientes; sin solicitudes"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "2ae1001b2124",
+     "evidencias": "162969fef3a7",
+     "hallazgo": "NO APROBADO: alta, es falso que el 429 de ycYLwQCq6E4 ocurriera siempre en el primer o segundo intento (2026-10-28 fue el intento 12, 2026-10-29 el tercero); baja: el registro solo tiene dos 429 de ese video, el del 2026-10-27 esta en un .err",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO: patron de los 429 exacto segun registro y .err; pausa activa; 91 pendientes; una sola solicitud de prueba con parada ante 429; sin solicitudes despues de las 11:28:27",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T12:57:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T12:59:23-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T12:59:46-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T13:03:25-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T13:03:26-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-29T13:03:38-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T13:03:56-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-05",
+   "entrega": {
+    "fecha": "2026-10-29T13:03:38-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T13:03:25-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, es falso que el 429 de ycYLwQCq6E4 ocurriera siempre en el primer o segundo intento (2026-10-28 fue el intento 12, 2026-10-29 el tercero); baja: el registro solo tiene dos 429 de ese video, el del 2026-10-27 esta en un .err"
+    },
+    {
+     "fecha": "2026-10-29T13:03:56-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO: patron de los 429 exacto segun registro y .err; pausa activa; 91 pendientes; una sola solicitud de prueba con parada ante 429; sin solicitudes despues de las 11:28:27"
+    }
+   ]
+  },
+  "T-20261029-26": {
+   "id": "T-20261029-26",
+   "cliente": "comun",
+   "objetivo": "registro_servicio: limite de tiempo por conexion y documentacion del DoS local; autenticacion del servidor al cliente; conciliar(False) consulta el ancla; pasos §13.7.2 corregidos (codigo del servicio fuera del alcance del agente, ACL explicitas de cada secreto, prueba negativa de borrar y renombrar, inicio interactivo)",
+   "criterio": "pruebas locales; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "herramientas/botops, pruebas, docs",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/botops/registro_servicio.py",
+    "herramientas/botops/errores_integracion.py",
+    "pruebas/test_registro_servicio.py",
+    "pruebas/test_errores_integracion.py",
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 30,
+   "estado": "bloqueada_tecnica",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Estimacion igual al tiempo restante de la ronda; pasa a la siguiente",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T13:27:56-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T13:28:13-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Estimacion igual al tiempo restante de la ronda; pasa a la siguiente"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -19322,15 +19810,35 @@
   {
    "id": "R-20261029-04",
    "inicio": "2026-10-29T11:59:09-05:00",
+   "fin": "2026-10-29T12:39:45-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [
+    "T-20261029-18",
+    "T-20261029-17",
+    "T-20261029-19",
+    "T-20261029-20"
+   ],
+   "autorizacion": "Henry 2026-10-29: verificar Git y push autorizado (bloqueado por el hook); cerrar la duplicacion de efectos (finalizar sin conciliacion y coordinacion entre procesos); ruta A: A1 aceptada, vigencia 1 h por defecto y 24 h maximo, revisar H12 y P14, pasos para cuenta de maquina, usuario de Windows y GitHub App, sin compras; YouTube parado",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261029-05",
+   "inicio": "2026-10-29T12:57:53-05:00",
    "fin": null,
    "estado": "abierta",
    "resultado": null,
    "completadas": [
-    "T-20261029-18",
-    "T-20261029-17",
-    "T-20261029-19"
+    "T-20261029-22",
+    "T-20261029-23",
+    "T-20261029-25",
+    "T-20261029-24"
    ],
-   "autorizacion": "Henry 2026-10-29: verificar Git y push autorizado (bloqueado por el hook); cerrar la duplicacion de efectos (finalizar sin conciliacion y coordinacion entre procesos); ruta A: A1 aceptada, vigencia 1 h por defecto y 24 h maximo, revisar H12 y P14, pasos para cuenta de maquina, usuario de Windows y GitHub App, sin compras; YouTube parado",
+   "autorizacion": "Henry 2026-10-29: cerrar bajas §13.6 y separar el registro del agente; documentar el bloqueo de publicacion sin cambiarlo; inventario de conectores consultable y pasos §15; preparacion local del servidor; propuesta de reanudacion de YouTube sin solicitudes; inventario consolidado por fuente al cierre",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -20148,6 +20656,29 @@
     },
     {
      "fecha": "2026-10-29T11:53:44-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261029-04": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179329558588.26980.12648132437214783614@ticds.com>",
+   "huella_cuerpo": "d6b6230d61ada7b18c8281ac3285ea2c999dd7ac44cd896b10acfd5cdc3250fb",
+   "historial": [
+    {
+     "fecha": "2026-10-29T12:39:45-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T12:39:48-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

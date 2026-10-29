@@ -1208,6 +1208,9 @@ class ContratoRegistroDisco(ContratoRegistro, unittest.TestCase):
     def _ruta_c(self, carpeta, clave):
         return os.path.join(carpeta, "c-" + hashlib.sha256(clave.encode("utf-8")).hexdigest() + ".json")
 
+    def _ruta_a(self, carpeta, clave):
+        return os.path.join(carpeta, "a-" + hashlib.sha256(clave.encode("utf-8")).hexdigest() + ".json")
+
     def _editar(self, carpeta, clave, cambio, rehacer=False):
         ruta = self._ruta_c(carpeta, clave)
         with open(ruta, encoding="utf-8") as f:
@@ -1218,7 +1221,7 @@ class ContratoRegistroDisco(ContratoRegistro, unittest.TestCase):
         with open(ruta, "w", encoding="utf-8") as f:
             json.dump(rec, f)
 
-    def _verificar_y_resolver(self, reg, op, esperado):
+    def _verificar_y_resolver(self, reg, op, esperado, era_completada=False):
         """Estado «verificar», no se envía, el informe lo explica y solo conciliar con evidencia lo resuelve."""
         self.assertEqual(reg.estado(op.clave), "verificar")
         envio = secuencia(Resultado(estado=201))
@@ -1227,7 +1230,13 @@ class ContratoRegistroDisco(ContratoRegistro, unittest.TestCase):
         self.assertIn(esperado, inf.motivo)
         with self.assertRaises(ErrorIntegracion):
             reg.conciliar(op.clave, efecto_ocurrio=False)
-        reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
+        if era_completada:                      # T-20261029-21: «no ocurrió» sobre algo completado exige confirmar
+            with self.assertRaises(ErrorIntegracion):
+                reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
+            reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID,
+                          confirmar_reversion="se comprobó en el panel del destino sintético")
+        else:
+            reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
         self.assertEqual(reg.reservar(op), "reservada")
 
     def test_falta_el_archivo_de_la_clave_pero_queda_el_del_evento(self):
@@ -1240,7 +1249,7 @@ class ContratoRegistroDisco(ContratoRegistro, unittest.TestCase):
         self.assertTrue(any(f.startswith("e-") for f in os.listdir(carpeta)))
         nuevo = RegistroClavesDisco(carpeta, abandono_s=60)
         self.assertEqual(nuevo.reservar(op), "pendiente")                       # antes: reenviaba
-        self._verificar_y_resolver(nuevo, op, "incoherencia")
+        self._verificar_y_resolver(nuevo, op, "incoherencia", era_completada=True)
 
     def test_falta_el_archivo_del_evento_pero_queda_el_de_la_clave(self):
         carpeta = _dir_temporal(self)
@@ -1252,7 +1261,7 @@ class ContratoRegistroDisco(ContratoRegistro, unittest.TestCase):
         self.assertEqual(reg.reservar(op), "pendiente")                         # antes: reenviaba
         self.assertEqual(reg.estado(op.clave), "verificar")                     # incluso una completada
         self.assertTrue(any(f.startswith("e-") for f in os.listdir(carpeta)))   # el archivo del evento se rehace
-        self._verificar_y_resolver(reg, op, "incoherencia")
+        self._verificar_y_resolver(reg, op, "incoherencia", era_completada=True)
 
     def test_editar_a_mano_el_estado_a_libre_cuenta_como_verificar(self):
         for nombre, cambio in (("libre", lambda r: r.update(estado="libre")),
@@ -1284,9 +1293,10 @@ class ContratoRegistroDisco(ContratoRegistro, unittest.TestCase):
         self.assertEqual(reg.identidad(op.clave), (op.evento, op.id_operacion))
         self.assertEqual(reg.reservar(op), "reservada")
 
-    def test_limite_honesto_una_reescritura_coherente_no_se_detecta(self):
-        # Quien reescribe estado e historial de forma coherente (y recalcula los hash) NO se detecta: la
-        # protección real es el permiso del sistema operativo sobre la carpeta (§13.5).
+    def test_limite_honesto_reescribir_clave_y_ancla_a_la_vez_no_se_detecta(self):
+        # Quien reescribe estado e historial de forma coherente (hash recalculados) Y su ancla NO se detecta: la
+        # protección real es el permiso del sistema operativo / registro_servicio (§13.5, §13.7). Solo la
+        # clave (sin tocar el ancla) YA se detecta (T-20261029-21).
         carpeta = _dir_temporal(self)
         reg, op = RegistroClavesDisco(carpeta, abandono_s=60), Operacion("POST", evento=ev("coherente"))
         ejecutar(secuencia(TimeoutError()), op, reg)
@@ -1295,7 +1305,12 @@ class ContratoRegistroDisco(ContratoRegistro, unittest.TestCase):
             r["estado"] = "libre"
             r["historial"][-1]["estado"] = "libre"
         self._editar(carpeta, op.clave, liberar, rehacer=True)
-        self.assertEqual(reg.estado(op.clave), "libre")
+        self.assertEqual(reg.estado(op.clave), "verificar")                      # solo la clave: se detecta
+        with open(self._ruta_c(carpeta, op.clave), encoding="utf-8") as f:
+            rec = json.load(f)
+        with open(self._ruta_a(carpeta, op.clave), "w", encoding="utf-8") as f:   # y ahora también el ancla
+            json.dump(modulo._ancla_de(rec), f)
+        self.assertEqual(reg.estado(op.clave), "libre")                          # límite honesto: no se detecta
 
     def test_fecha_de_reserva_no_valida_es_verificar_nunca_typeerror(self):
         for valor in ("ayer", None, True, [1], float("nan"), float("inf"), -float("inf")):
@@ -1322,6 +1337,167 @@ class ContratoRegistroDisco(ContratoRegistro, unittest.TestCase):
         self.assertEqual(reg.estado(op.clave), "en_vuelo")
         t[0] = 1000.0 - modulo.TOLERANCIA_RELOJ_S - 1                          # el reloj retrocedió demasiado
         self.assertEqual(reg.estado(op.clave), "verificar")                    # no queda en vuelo para siempre
+
+    # -- T-20261029-21: cierre de las 5 bajas de §13.6 --
+    def _bytes(self, ruta):
+        with open(ruta, "rb") as f:
+            return f.read()
+
+    def _leer_json(self, ruta):
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_21_1_historial_recortado_al_primer_eslabon_con_estado_libre_se_detecta(self):
+        carpeta = _dir_temporal(self)
+        reg, op = RegistroClavesDisco(carpeta, abandono_s=60), Operacion("POST", evento=ev("recorte"))
+        efectos = secuencia(Resultado(estado=201))
+        self.assertEqual(ejecutar(efectos, op, reg).accion, "exito")                  # completada
+
+        def recortar(r):                                   # el hallazgo: primer eslabón («creada», libre) + libre
+            r["historial"] = r["historial"][:1]
+            r["estado"] = "libre"
+        self._editar(carpeta, op.clave, recortar)          # no exige ningún hash: el primer eslabón es válido
+        self.assertEqual(reg.estado(op.clave), "verificar")
+        otro = secuencia(Resultado(estado=201))
+        inf = ejecutar(otro, op, reg)
+        self.assertEqual((inf.accion, inf.intentos, otro.llamadas), ("verificar", 0, []))   # antes: 2.º efecto
+        self.assertIn("ancla", inf.motivo)
+        # además de recortar, también se recalcula la cadena: el ancla sigue sin coincidir
+        self._editar(carpeta, op.clave, lambda r: None, rehacer=True)
+        self.assertEqual(reg.estado(op.clave), "verificar")
+
+    def test_21_1_completada_no_vuelve_a_libre_sin_conciliar_aunque_la_cadena_sea_coherente(self):
+        # ni siquiera reescribiendo clave Y ancla: la máquina de estados del historial lo impide
+        carpeta = _dir_temporal(self)
+        reg, op = RegistroClavesDisco(carpeta, abandono_s=60), Operacion("POST", evento=ev("maquina"))
+        ejecutar(secuencia(Resultado(estado=201)), op, reg)
+
+        def falsa(r):
+            r["historial"].append({"accion": "finalizada", "estado": "libre", "en": "2026-10-29T00:00:00+00:00",
+                                   "previo": r["historial"][-1]["hash"]})
+            r["estado"] = "libre"
+        self._editar(carpeta, op.clave, falsa, rehacer=True)
+        with open(self._ruta_a(carpeta, op.clave), "w", encoding="utf-8") as f:
+            json.dump(modulo._ancla_de(self._leer_json(self._ruta_c(carpeta, op.clave))), f)
+        self.assertEqual(reg.estado(op.clave), "verificar")
+        self.assertIn("transición inválida", reg._leer(op.clave)["integridad"])
+        for malo in ("conciliada", "reservada"):                  # tampoco con otra acción de nombre válido
+            self.assertIsNotNone(modulo._motivo_transiciones([
+                {"accion": "creada", "estado": "libre"}, {"accion": "finalizada", "estado": "completada"},
+                {"accion": malo, "estado": "libre"}]))
+
+    def test_21_1_ancla_borrada_o_clave_borrada_con_ancla_no_libera(self):
+        for que in ("ancla", "clave"):
+            carpeta = _dir_temporal(self)
+            reg, op = RegistroClavesDisco(carpeta, abandono_s=60), Operacion("POST", evento=ev("ancla-" + que))
+            ejecutar(secuencia(Resultado(estado=201)), op, reg)
+            os.remove(self._ruta_a(carpeta, op.clave) if que == "ancla" else self._ruta_c(carpeta, op.clave))
+            self.assertEqual(reg.estado(op.clave), "verificar", que)
+            otro = secuencia(Resultado(estado=201))
+            self.assertEqual((ejecutar(otro, op, reg).intentos, otro.llamadas), (0, []), que)
+            with self.assertRaises(ErrorIntegracion):             # estuvo completada: no se reabre sin confirmar
+                reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
+            reg.conciliar(op.clave, efecto_ocurrio=True, evidencia=EVID)
+            self.assertTrue(reg.completada(op.clave), que)
+            self.assertTrue(RegistroClavesDisco(carpeta, abandono_s=60).completada(op.clave), que)
+
+    def test_21_2_historiales_previos_se_acumulan_de_solo_anexado(self):
+        carpeta = _dir_temporal(self)
+        reg, op = RegistroClavesDisco(carpeta, abandono_s=60), Operacion("POST", evento=ev("acumula"))
+        motivos = []
+        for vez in range(3):
+            ejecutar(secuencia(TimeoutError()), op, reg)                           # verificar (historial propio)
+            self._editar(carpeta, op.clave, lambda r: r.update(estado="libre"))    # alteración a mano
+            motivos.append(reg._leer(op.clave)["integridad"])
+            reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
+            previos = self._leer_json(self._ruta_c(carpeta, op.clave))["historiales_previos"]
+            self.assertEqual(len(previos), vez + 1)                                # antes: siempre 1
+            self.assertEqual([p["motivo"] for p in previos], motivos)             # en orden, sin perder ninguno
+        primero = previos[0]["historial"]
+        self.assertTrue(primero and primero[-1]["estado"] == "verificar")
+        # quitar uno de los archivados a mano también se detecta (el ancla recuerda cuántos hay)
+        self._editar(carpeta, op.clave, lambda r: r["historiales_previos"].pop(0))
+        self.assertEqual(reg.estado(op.clave), "verificar")
+        self.assertIn("ancla", reg._leer(op.clave)["integridad"])
+
+    def test_21_2_un_archivo_ilegible_archiva_su_huella_y_no_pierde_lo_anterior(self):
+        carpeta = _dir_temporal(self)
+        reg, op = RegistroClavesDisco(carpeta, abandono_s=60), Operacion("POST", evento=ev("ilegible-acumula"))
+        ejecutar(secuencia(TimeoutError()), op, reg)
+        self._editar(carpeta, op.clave, lambda r: r.update(estado="libre"))
+        reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)                # 1.ª reconstrucción
+        ruta = self._ruta_c(carpeta, op.clave)
+        with open(ruta, "wb") as f:
+            f.write(b"{ no es json")
+        reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)                # 2.ª: archivo ilegible
+        previos = self._leer_json(ruta)["historiales_previos"]
+        self.assertEqual(len(previos), 2)
+        self.assertEqual(previos[1]["contenido_ilegible"]["sha256"], hashlib.sha256(b"{ no es json").hexdigest())
+
+    def test_21_3_c_ilegible_no_se_reconstruye_en_reservar(self):
+        carpeta = _dir_temporal(self)
+        reg, op = RegistroClavesDisco(carpeta, abandono_s=60), Operacion("POST", evento=ev("ilegible-reservar"))
+        r = reg.reservar(op)
+        reg.finalizar(op.clave, exito=False, sin_efecto=True, token=r.token)
+        ruta = self._ruta_c(carpeta, op.clave)
+        with open(ruta, "wb") as f:
+            f.write(b"\xff\xfe basura")
+        antes = self._bytes(ruta)
+        envio = secuencia(Resultado(estado=201))
+        for _ in range(3):
+            inf = ejecutar(envio, op, reg)
+            self.assertEqual((inf.accion, inf.intentos, inf.fase), ("verificar", 0, "registro"))
+            self.assertEqual(reg.reservar(op), "pendiente")
+        self.assertEqual(envio.llamadas, [])
+        self.assertEqual(self._bytes(ruta), antes)           # intacto: reservar no lo reconstruyó (antes sí)
+        self.assertEqual(reg.estado(op.clave), "verificar")
+        reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)   # solo conciliar lo reconstruye
+        self.assertEqual(self._leer_json(ruta)["historial"][0]["accion"], "reconstruida")
+        self.assertEqual(reg.reservar(op), "reservada")
+
+    def test_21_4_conciliar_no_ocurrio_sobre_completada_exige_confirmacion_registrada(self):
+        carpeta = _dir_temporal(self)
+        reg, op = RegistroClavesDisco(carpeta, abandono_s=60), Operacion("POST", evento=ev("completada-false"))
+        ejecutar(secuencia(Resultado(estado=201)), op, reg)
+        self._editar(carpeta, op.clave, lambda r: r.update(estado="libre"))       # el historial dice «completada»
+        self.assertEqual(reg.estado(op.clave), "verificar")
+        with self.assertRaises(ErrorIntegracion) as cm:
+            reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
+        self.assertIn("completada", str(cm.exception))
+        for malo in ("", "corto", 5, "   x   "):
+            with self.assertRaises(ErrorIntegracion, msg=repr(malo)):
+                reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID, confirmar_reversion=malo)
+        self.assertEqual(reg.estado(op.clave), "verificar")                       # nada cambió
+        reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID,
+                      confirmar_reversion="el destino no tiene el registro; se comprobó en su panel")
+        hecho = reg.conciliaciones(op.clave)
+        self.assertEqual(len(hecho), 1)
+        self.assertIn("se comprobó en su panel", hecho[0]["reversion_confirmada"])
+        self.assertEqual(reg.estado(op.clave), "libre")
+        # una clave que nunca estuvo completada no necesita confirmación
+        otra = Operacion("POST", evento=ev("nunca-completada"))
+        ejecutar(secuencia(TimeoutError()), otra, reg)
+        reg.conciliar(otra.clave, efecto_ocurrio=False, evidencia=EVID)
+
+    def test_21_5_reloj_retrocedido_no_permite_conciliar_una_reserva_viva(self):
+        carpeta, t = _dir_temporal(self), [1000.0]
+        reg = RegistroClavesDisco(carpeta, abandono_s=60, ahora=lambda: t[0])
+        op = Operacion("POST", evento=ev("reloj"))
+        r = reg.reservar(op)
+        self.assertEqual(r, "reservada")
+        t[0] = 1000.0 - 100                                     # el reloj retrocede más de la tolerancia
+        self.assertEqual(reg.estado(op.clave), "verificar")      # antes: ya se podía conciliar «no ocurrió»
+        with self.assertRaises(ErrorIntegracion) as cm:
+            reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
+        self.assertIn("futura", str(cm.exception))
+        self.assertEqual(reg.reservar(op), "pendiente")
+        t[0] = 1000.0 + 59                                       # alcanza al reloj, pero aún no vence abandono_s
+        self.assertEqual(reg.estado(op.clave), "en_vuelo")
+        with self.assertRaises(ErrorIntegracion):
+            reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
+        t[0] = 1000.0 + 61                                       # vencida de verdad: ahora sí, con evidencia
+        reg.conciliar(op.clave, efecto_ocurrio=False, evidencia=EVID)
+        self.assertEqual(reg.reservar(op), "reservada")
 
     def test_carpeta_demasiado_larga_error_claro(self):
         larga = os.path.join(os.path.abspath(os.sep), "a" * (modulo.LIMITE_RUTA - modulo._LARGO_NOMBRE_MAX + 5))
