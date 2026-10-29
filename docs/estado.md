@@ -61,6 +61,7 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 - **2026-10-29 (R-20261029-01, P61)**: evidencia de que los 12 casos se ejecutaron dentro de n8n; workflow HTTP con reintentos ejecutado en n8n con receptor simulado (aprobado en la reevaluación; no es integración real); propuesta de aprobación desde el celular (P14 abierto); preparación de U20 sin datos privados; diagnóstico de YouTube (H19).
 
 - **2026-10-29 (R-20261029-02, P62)**: aviso estructurado; clasificación local de errores para integraciones; diseño de la ruta A de aprobación (P14 abierto); YouTube a la espera del solucionador EJS (H20).
+- **2026-10-29 (R-20261029-03, P63)**: el descargador de YouTube tiene ya el solucionador EJS fijado (1 video con subtítulos válidos y luego un 429 real, parada); errores_integracion sin reintento automático de no idempotentes sin garantía (prueba local); ruta A con recomendaciones y controles (P14 abierto).
 
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):

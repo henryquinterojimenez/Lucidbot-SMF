@@ -13,7 +13,7 @@
 |---|---|---|
 | `main` y demás ramas del repositorio | GitHub impide escribir en ellas | Sin barrera. En privado con Free no hay ramas protegidas ni *rulesets* (comprobado), así que la cuenta puede hacer push, push forzado y borrado en `main`, fusionar sus PR y descartar revisiones (comprobado: *dismiss* con *Write*). «Solo `solicitud/*`» queda en el `deny` local y en la detección |
 | Requisitos | Permitir en la organización el fork de repositorios privados (comprobado que existe, y que con *Read* se puede hacer fork si la organización lo permite). Dos tokens (ver abajo) | Un token |
-| Riesgo propio | **Una copia completa del repositorio**, con historial y datos de clientes (H12), queda en la cuenta personal de máquina. Además, el permiso de hacer fork es un cambio de política de la organización. Que el fork se borre al retirar el acceso es [PC]. El entorno del agente ya tiene un clon completo; lo nuevo es la copia en GitHub | La integridad de `main` depende de que alguien detecte los cambios: Henry compara `main` con su copia antes de cada push |
+| Riesgo propio | **Una copia completa del repositorio**, con historial y datos de clientes (H12), queda en la cuenta personal de máquina. Además, el permiso de hacer fork es un cambio de política de la organización. El fork privado se borra al retirar el acceso (comprobado, ver §10.1). El entorno del agente ya tiene un clon completo; lo nuevo es la copia en GitHub | La integridad de `main` depende de que alguien detecte los cambios: Henry compara `main` con su copia antes de cada push |
 
 - **Credenciales**: un token de grano fino tiene **un solo propietario** de recursos (una cuenta o la organización).
   - **A2**: un único token, cuyo propietario de recursos es la organización. Solo sobre `TICDS-BotOps`, con *Contents* y *Pull requests* de escritura y *Metadata* de lectura.
@@ -79,10 +79,10 @@ clientes/<cliente>/versiones/solicitudes/<nonce>/artefacto
 - **Un PR fusionado** tampoco basta. En Free y con A2, la cuenta de máquina puede fusionar su propio PR. Fusionar no está ligado a una revisión de Henry, y el commit de fusión no es el commit revisado. Las solicitudes **no se fusionan**: se cierran después de ejecutarlas.
 
 ## 5. Prevención de reutilización
-- **Nonce**: el servidor lo consume con `_consumir()` (`O_CREAT|O_EXCL`, un archivo por nonce, solo anexar) justo antes de ejecutar. En la misma carpeta se crea además un archivo `revision-<id>` con creación exclusiva, para que una revisión sirva una sola vez aunque cambie el nonce. Cada registro guarda el PR, el id de la revisión, `commit_id`, el hash, el cliente, la acción y la hora.
+- **Nonce** (hoy `_consumir()` solo crea el archivo del nonce: guardar el PR, la revisión y `commit_id` en el registro exige código nuevo en el verificador): el servidor lo consume con `_consumir()` (`O_CREAT|O_EXCL`, un archivo por nonce, solo anexar) justo antes de ejecutar. En la misma carpeta se crea además un archivo `revision-<id>` con creación exclusiva, para que una revisión sirva una sola vez aunque cambie el nonce. Cada registro guarda el PR, el id de la revisión, `commit_id`, el hash, el cliente, la acción y la hora.
 - **Mismo PR otra vez**: se rechaza porque el nonce ya está consumido. Para cambiar el nonce hace falta un commit nuevo, y por tanto una revisión nueva.
 - **Mismo hash con otro nonce y otro PR**: es una ejecución nueva y solo vale con una revisión nueva de Henry. El hash solo garantiza que lo ejecutado es lo aprobado; no limita cuántas veces se aprueba.
-- **Respaldo del registro**: una copia diaria fuera del servidor. Si se restaura un respaldo, los consumos posteriores a esa copia se pierden. Por eso el verificador anota el momento de la restauración y rechaza para siempre toda solicitud con `emitida_en` **anterior** a ese momento. Las solicitudes emitidas después funcionan con normalidad. Como la vigencia máxima es de 24 h, solo se pierden las solicitudes que estaban vigentes al restaurar, y bastan solicitudes nuevas.
+- **Respaldo del registro**: una copia diaria fuera del servidor. Si se restaura un respaldo, los consumos posteriores a esa copia se pierden. Por eso Henry, como `root` y al restaurar, anota el momento de la restauración en `/etc/botops-verificador/restaurado_en` (§11). El verificador solo lee esa marca y rechaza para siempre toda solicitud con `emitida_en` **anterior** a ese momento. Las solicitudes emitidas después funcionan con normalidad. Como la vigencia máxima es de 24 h, solo se pierden las solicitudes que estaban vigentes al restaurar, y bastan solicitudes nuevas.
 
 ## 6. Aislamiento del verificador
 | Pieza | Dónde vive | Quién la escribe | Por qué el agente no puede cambiarla |
@@ -182,12 +182,123 @@ Pruebas de rechazo:
 
 Estas pruebas demuestran la lógica, no la seguridad. Mientras el verificador corra en el mismo equipo y con el mismo usuario que el agente, rige el **límite 0 de ADR 0016**: el agente puede alterar el código, la configuración y el registro. La garantía solo existe con el verificador instalado fuera de su alcance (§6).
 
-## 10. Decisiones pendientes de Henry
-1. **Variante del agente**: A1 (*Read* y fork; GitHub impide escribir en `main`, pero deja una copia del repositorio en la cuenta de máquina y exige permitir forks privados) o A2 (*Write*; `main` sin barrera). Va junto con revisar H12: el PR lo abre la cuenta de máquina.
-2. **Políticas de la organización**: permiso base «No permission», sin creación de repositorios por los miembros, aprobación obligatoria de tokens de grano fino y caducidad máxima de los tokens (se proponen 90 días).
-3. **Aplicaciones y conectores de su cuenta** con alcance sobre este repositorio: qué se limita, qué se revoca y qué se acepta como riesgo (§7).
-4. **Separación de entornos**: usuario de Windows propio para los agentes (recomendado), con paso de los commits por `git bundle`, o un solo usuario con la retirada acotada de la §7.
-5. **Servidor**: proveedor, región, presupuesto y suplente de administración (cierra P25 y necesita U5), o el tercer usuario de Windows como paso intermedio.
-6. **Identidad de lectura del verificador**: GitHub App (recomendada).
-7. **Quién revisa el código del verificador** antes de instalarlo.
-8. **Límites**: vigencia predeterminada de 1 h y máxima de 24 h (ADR 0016, pendiente 6), y tamaño máximo del artefacto de 256 KB.
+## 10. Recomendaciones y decisiones técnicas (T-20261029-14)
+Revisión del 2026-10-29. Lo marcado **«Decidido (técnico, reversible)»** no crea cuentas, no contrata nada, no cambia permisos reales ni habilita producción: es un valor de diseño o de configuración que se cambia editando este documento o el verificador. Las fuentes web se consultaron el 2026-10-29. Las decisiones que siguen en manos de Henry están en la §12.
+
+### 10.1 Variante: **A1 (fork y rol *Read*)**
+Recomendada. En A1 la protección de `main` la impone GitHub; en A2 depende de que alguien detecte los cambios (§1). La copia en la cuenta de máquina es el coste de A1, y queda acotada: «si se retira el acceso de una persona a un repositorio privado, sus forks de ese repositorio se borran» (comprobado: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-an-individuals-access-to-an-organization-repository). Así queda resuelto el [PC] de la §1. Las organizaciones nuevas no permiten forks de repositorios privados por defecto. El ajuste está en *Settings → Member privileges → Allow forking of private repositories* (comprobado: https://docs.github.com/en/organizations/managing-organization-settings/managing-the-forking-policy-for-your-organization). Limitarlo a `TICDS-BotOps` con el ajuste por repositorio es [PC] en Free.
+
+Permisos efectivos de la cuenta de máquina en A1. **Decidido (técnico, reversible)**, a falta de que Henry los aplique:
+
+| Ámbito | Valor | Efecto |
+|---|---|---|
+| Organización | *Member*; permiso base *No permission*; sin creación de repositorios | Solo ve `TICDS-BotOps` |
+| Repositorio base | *Read* | Lee, abre PR desde el fork, comenta y cierra sus propios PR. No hace push, no fusiona, no aprueba lo suyo y no administra |
+| Token 1 (propietario: cuenta de máquina) | Solo el fork: *Contents* lectura y escritura; *Metadata* lectura; caducidad de 90 días | Push solo al fork |
+| Token 2 (propietario: organización) | Solo `TICDS-BotOps`: *Pull requests* lectura y escritura; *Metadata* lectura; caducidad de 90 días | El permiso efectivo es la intersección con *Read*. Abrir el PR desde el fork por la API sigue siendo [PC] |
+
+### 10.2 Usuario estándar de Windows separado: **sí**
+Se recomienda un usuario local estándar para los agentes (p. ej. `botops-agente`), fuera del grupo *Administradores*, con el clon del agente en su perfil y una carpeta de intercambio (`C:\BotOps-intercambio`) en la que escribe el agente y solo lee Henry. Así se separan el Administrador de credenciales, DPAPI, `HKCU` y los perfiles (§7). Que las ACL de `C:\Users\<henry>` nieguen el acceso sigue siendo [PC] y se comprueba con `icacls` y con un intento de lectura desde el usuario del agente. Las ACL de la carpeta de intercambio quedan **Decidido (técnico, reversible)**. Crear el usuario es tarea de Henry (§12).
+
+### 10.3 Servidor: **DigitalOcean, Droplet Basic de 1 vCPU, 1 GiB y 25 GiB, región `nyc3` o `atl1`**
+| Opción | Tamaño | Precio comprobado (2026-10-29) | Fuente |
+|---|---|---|---|
+| **DigitalOcean Basic** (recomendada) | 1 vCPU, 1 GiB, 25 GiB SSD y 1.000 GiB de tráfico | **USD 6 al mes**. Copia diaria: +30 % (USD 1,80); semanal: +20 %. **Total: USD 7,80 al mes** | https://www.digitalocean.com/pricing/droplets |
+| Hetzner, EE. UU. (Ashburn o Hillsboro) | CPX11: 2 vCPU, 2 GB, 40 GB y 1 TB de tráfico | 17,99 € al mes sin IVA, con IPv4 incluida. El CPX02 de 6,49 € solo está en la UE | https://www.hetzner.com/cloud/regular-performance/ |
+| Instancia aparte en el proveedor del VPS actual | Equivalente | [PC] (depende de U5) | — |
+
+Región: este de EE. UU. (`nyc3` o `atl1`; las regiones están comprobadas en https://docs.digitalocean.com/platform/regional-availability/). Que el precio sea igual en todas las regiones es [PC]. El verificador solo consulta GitHub, así que la latencia no importa. La región se elige por la administración desde Colombia. Que el artefacto pase por un servidor en EE. UU. y lo que eso implica para la transferencia internacional de datos de clientes es [PC] y lo revisa Henry. 1 GiB basta para el verificador; el ejecutor futuro se dimensiona aparte. El sistema y el NTP siguen como en la §8.
+
+### 10.4 GitHub App del verificador: permisos mínimos exactos
+**Decidido (técnico, reversible)**: la configuración. Crear la App es tarea de Henry.
+
+| Ajuste | Valor |
+|---|---|
+| *Repository permissions* | **Contents: Read-only** · **Pull requests: Read-only** · **Metadata: Read-only** (obligatorio: GitHub lo vuelve a fijar en *Read-only* si otro permiso requiere acceso al repositorio). Todos los demás: *No access* |
+| *Organization permissions* y *Account permissions* | Ninguno |
+| Webhook | Inactivo: el verificador consulta, no escucha. Sin URL de devolución |
+| Instalación | *Only on this account* (la organización) y *Only select repositories*: `TICDS-BotOps` |
+| Token de instalación | Se pide con `repository_ids=[<id>]` y `permissions={"contents":"read","pull_requests":"read","metadata":"read"}`. Caduca en 1 h |
+
+Endpoints que usa el verificador y lo que exigen (comprobado: https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps):
+- `GET /pulls/{n}`: *Pull requests* de lectura. La documentación cita también *Contents* como permiso adicional, y ya está concedido;
+- `/reviews` y `/files`: *Pull requests* de lectura;
+- `git/trees` y `git/blobs`: *Contents* de lectura.
+
+Lo del token de instalación está comprobado en https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app. Que *Metadata* sea obligatorio procede del resumen de una búsqueda en docs.github.com: se confirma al registrar la App [PC].
+
+### 10.5 Revisión independiente del verificador
+**Decidido (técnico, reversible)**: el código del verificador llega por el mismo mecanismo que aprueba.
+1. La cuenta de máquina abre un PR que cambia solo `herramientas/verificador/` (un archivo, biblioteca estándar, sin dependencias).
+2. El agente `evaluador-independiente`, en una sesión nueva, ejecuta las pruebas de rechazo de la §9 y busca caminos de aceptación. Es necesario, pero **no basta**, porque también es un agente.
+3. Henry lee el diff completo en GitHub y aprueba ese commit.
+4. Henry instala en el servidor sin tomar ningún hash de un texto escrito por el agente:
+   - lee en GitHub el SHA del commit que aprobó en su revisión;
+   - en el servidor hace `git fetch` y `git checkout <sha>` con ese valor, y comprueba que `git rev-parse HEAD` lo devuelve;
+   - calcula allí el SHA-256 del paquete, que pasa a ser la referencia de la instalación;
+   - compara el SHA del commit que el servidor sacó (`git rev-parse HEAD`) con el del commit aprobado que muestra GitHub, y anota el SHA-256 del paquete calculado en el servidor;
+   - instala en `/opt/botops-verificador/<sha>/`.
+
+Ningún paso usa el clon del agente. Si además revisa un tercero, es decisión de Henry (§12).
+
+### 10.6 Vigencia
+**Recomendación, no decisión.** El pendiente 6 de ADR 0016 exige confirmarla con Henry, así que va a la §12. La propuesta:
+- solicitud: 1 h por defecto y 24 h como máximo;
+- la ventana de la revisión, la misma de la §3: `submitted_at` dentro de [`emitida_en` − 2 min, `vence_en`];
+- la ejecución, solo si `ahora < vence_en`.
+
+Para que el servidor pueda fijar un máximo **menor** hace falta código nuevo: hoy `VIGENCIA_MAXIMA` es una constante de `aprobacion.py`. El verificador tendría que aceptar un parámetro de configuración `vigencia_maxima_horas` con valor de 1 a 24 y rechazar cualquier valor mayor.
+
+**Decidido (técnico, reversible)**: el artefacto ocupa como máximo 256 KB.
+
+## 11. Qué no pueden modificar los agentes
+Tipo de control: **T** = técnico (lo impide GitHub, el sistema operativo o la falta de credencial); **P** = de procedimiento (depende de que Henry lo cumpla).
+
+| Pieza | Dónde vive | Quién la escribe | Qué lo impide | Tipo |
+|---|---|---|---|---|
+| Código del verificador | `/opt/botops-verificador/<commit>/`, `root:root`, archivos `0644` | Henry, como `root`, por la consola del proveedor con 2FA | El entorno de los agentes no tiene credenciales del servidor: ni clave SSH ni cuenta del proveedor. El servicio corre como `verificador`, sin `sudo` y con `ProtectSystem=strict`, así que ni el propio servicio puede reescribirse. No lee el repositorio al ejecutar. La copia del repositorio sí la escriben los agentes, y por eso solo se instala tras la §10.5 | T (permisos y ausencia de credencial) + P (revisión) |
+| Configuración | `/etc/botops-verificador/config.json`, `root:verificador` `0640` | Henry | Igual que la fila anterior. El servicio solo la lee | T |
+| Id de Henry | Dentro de esa configuración | Henry, que lo obtiene él mismo del endpoint público (§2) | Igual que la fila anterior. Además, el id numérico lo asigna GitHub y no cambia aunque se renombre el login. El agente no lo propone | T + P (Henry no copia un valor que le dé el agente) |
+| Clave de la GitHub App | `/etc/botops-verificador/app.pem`, `root:verificador` `0640`, sin copia en el repositorio ni en el equipo | Henry. La genera en GitHub y la descarga en un dispositivo sin agentes | Generar o borrar claves y cambiar permisos de la App corresponde a los *owners* y gestores de la App, y la cuenta de máquina no es ninguno de los dos | T (GitHub) + P (descarga y borrado de la copia local) |
+| Registro de consumos: `<nonce>.json` y `revision-<id>` (§5) | `/var/lib/botops-verificador/consumos/`, `verificador:verificador` `0700`; creación con `O_EXCL` y `chattr +a` en la carpeta [PC]. Bajo `ProtectSystem=strict`, la unidad declara `ReadWritePaths=/var/lib/botops-verificador/consumos` y ninguna otra ruta escribible | Solo el servicio | El agente no tiene acceso. Con `chattr +a`, ni el propio servicio puede borrar ni renombrar entradas; solo puede `root` (Henry) | T |
+| Marca de restauración (§5) | `/etc/botops-verificador/restaurado_en`, `root:verificador` `0640` | Henry, como `root`, al restaurar un respaldo | Fuera de `ReadWritePaths`: el servicio solo la lee y el agente no tiene acceso | T + P (Henry la actualiza al restaurar) |
+| Correo de recuperación y 2FA de las cuentas de GitHub y del proveedor de Henry | Buzón de recuperación y aplicación de autenticación de Henry | Henry | Si los agentes llegan al buzón (por ejemplo, con un conector de Gmail en la sesión), podrían restablecer la cuenta y quedarse con la sesión de aprobación, el servidor, la configuración o el registro. **Requisito**: buzón de recuperación y 2FA fuera del alcance de cualquier agente o conector, y 2FA por aplicación o llave, nunca por correo | P |
+
+**Lo que una filtración no permite.** Si la clave de la App se filtra, da **lectura** del repositorio: es un riesgo de confidencialidad, pero no permite aprobar, porque aprobar exige una revisión con el `user.id` de Henry. Lo único que aprueba es la sesión de Henry en GitHub.
+
+**Controles técnicos que ya existen al desplegar:**
+- el autor de un PR no puede aprobarlo;
+- con *Read*, la cuenta de máquina no puede escribir en el repositorio base;
+- solo los *owners* administran la App;
+- los permisos Unix del servidor;
+- el filtro por `user.id` del verificador.
+
+**Controles de procedimiento:**
+- que Henry no inicie sesión en GitHub dentro del usuario del agente;
+- que no ejecute código del agente en su usuario (§7);
+- el inventario de aplicaciones OAuth y conectores, **incluidos los de correo** (Gmail u otros), que en esta sesión existen;
+- que el correo de recuperación y el 2FA de GitHub y del proveedor queden fuera del alcance de los agentes;
+- la revisión del código del verificador;
+- la descarga del `.pem` en un dispositivo sin agentes;
+- el 2FA de la consola del proveedor.
+
+**Sin probar hasta el despliegue:**
+- que el entorno del agente no tenga ninguna vía al servidor;
+- las ACL de Windows;
+- `chattr +a` y `ProtectSystem` en el Droplet;
+- la comprobación del NTP;
+- abrir el PR desde el fork con un token de grano fino;
+- leer por la base el árbol de un commit del fork;
+- el botón «Approve» de GitHub Mobile;
+- el borrado del fork al retirar el acceso.
+
+P14 sigue abierto hasta probar todo esto de punta a punta con datos sintéticos.
+
+## 12. Decisiones humanas restantes
+1. Aceptar A1 y revisar H12, porque el PR lo abre la cuenta de máquina. Crear esa cuenta y aplicar las políticas de la organización de la §10.1, incluida la aprobación obligatoria de los tokens de grano fino y su caducidad máxima.
+2. Crear el usuario de Windows `botops-agente` (§10.2).
+3. Contratar el servidor (DigitalOcean, USD 7,80 al mes con copia diaria, o el proveedor de U5) y designar un suplente de administración. Cierra P25.
+4. Crear e instalar la GitHub App con los permisos de la §10.4.
+5. Decidir si además de Henry revisa el verificador un tercero.
+6. Inventariar y limitar aplicaciones y conectores (§7), **también los de correo**. Además, sacar del alcance de los agentes el correo de recuperación y el 2FA de sus cuentas de GitHub y del proveedor (§11).
+7. Confirmar la vigencia (pendiente 6 de ADR 0016). Se recomienda 1 h por defecto y 24 h como máximo, con un máximo menor configurable en el servidor (§10.6).

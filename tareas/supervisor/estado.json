@@ -15952,13 +15952,16 @@
    "alcance": "",
    "responsable": "coordinador",
    "archivos": [],
-   "evidencias": [],
+   "evidencias": [
+    "yt-dlp-ejs 0.8.0 instalado con hash en el .venv del descargador (REVERTIR-EJS.md fuera de Git); prueba unica por Watch: pLRhzY_WRuc con 65 segmentos validos; lote siguiente: kmiTBXhYt3k saltado (individual ya registrado), 429 real en ycYLwQCq6E4 -> parada y marca activa; 90 pendientes",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
    "estimacion_min": 10,
-   "estado": "bloqueada_humano",
-   "intentos": 2,
+   "estado": "completada",
+   "intentos": 3,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "APROBADO: SHA-256 y licencia coinciden con PyPI; atestacion de yt-dlp/ejs release.yml; RECORD coincide; solo en .venv; sin componentes remotos ni config global; pLRhzY_WRuc ok 65 con texto valido; 429 real y parada. Bajas: kmiTBXhYt3k consumio una solicitud por error de cola; firmas de la atestacion no verificadas aparte; deno tambien detectado (se usa node)",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -16034,9 +16037,52 @@
      "de": "bloqueada_humano",
      "a": "bloqueada_humano",
      "nota": "espera H20"
+    },
+    {
+     "fecha": "2026-10-29T11:25:32-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-10-29T11:25:32-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T11:25:34-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-29T11:28:43-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:29:57-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261029-01"
+   "ronda": "R-20261029-03",
+   "entrega": {
+    "fecha": "2026-10-29T11:28:43-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T11:29:57-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: SHA-256 y licencia coinciden con PyPI; atestacion de yt-dlp/ejs release.yml; RECORD coincide; solo en .venv; sin componentes remotos ni config global; pLRhzY_WRuc ok 65 con texto valido; 429 real y parada. Bajas: kmiTBXhYt3k consumio una solicitud por error de cola; firmas de la atestacion no verificadas aparte; deno tambien detectado (se usa node)"
+    }
+   ]
   },
   "T-20261028-34": {
    "id": "T-20261028-34",
@@ -17362,13 +17408,16 @@
    "archivos": [
     ".gitignore"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "Commit 72b10af con .gitignore y los cambios aprobados de la ronda",
+    "revisión entregada: huella dde24ea255e91f36"
+   ],
    "estimacion_min": 15,
-   "estado": "lista",
-   "intentos": 0,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "APROBADO 72b10afdd22b4244fcb6b9d9658e9c3a116fce52 (solo a1aa00d..72b10af; la revision previa de los 8 commits se conserva): 19 archivos coherentes con el mensaje; 0 rutas sensibles, 0 credenciales reales, 0 correos ni telefonos reales nuevos; .gitignore excluye skool/ y propuesta-material (0 commits en todas las ramas); arbol sin binarios ni material del curso; fast-forward sobre 3df708d; clon con 526 OK. Bajas: redaccion de mas en un traspaso, metadatos de Skool sin contenido, archivo temporal del revisor fuera del repo",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -17378,6 +17427,38 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T11:17:45-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T11:17:46-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:21:26-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-02",
+   "entrega": {
+    "fecha": "2026-10-29T11:17:46-05:00",
+    "huella": "dde24ea255e91f36"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T11:21:26-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO 72b10afdd22b4244fcb6b9d9658e9c3a116fce52 (solo a1aa00d..72b10af; la revision previa de los 8 commits se conserva): 19 archivos coherentes con el mensaje; 0 rutas sensibles, 0 credenciales reales, 0 correos ni telefonos reales nuevos; .gitignore excluye skool/ y propuesta-material (0 commits en todas las ramas); arbol sin binarios ni material del curso; fast-forward sobre 3df708d; clon con 526 OK. Bajas: redaccion de mas en un traspaso, metadatos de Skool sin contenido, archivo temporal del revisor fuera del repo"
     }
    ]
   },
@@ -17449,6 +17530,281 @@
      "aprobado": true,
      "independiente": true,
      "hallazgo": "APROBADO: redactar() y _validar_aviso sin cambios; campos libres que la redaccion cambiaria se omiten enteros; huella y TransporteAviso intactos; la politica rechaza un cuerpo distinto de resumen_aviso(); _comprobar antes de conectar y sin marca de intento: R-20261029-01 no se transmitio; 516 OK. Bajas: nombres propios en titulos, docstring de proteger.py desfasado (falla cerrada), cola actual en el aviso, dependencia de privados de politica"
+    }
+   ]
+  },
+  "T-20261029-13": {
+   "id": "T-20261029-13",
+   "cliente": "comun",
+   "objetivo": "Corregir en errores_integracion.py la duplicacion de efectos: un error posterior al efecto conserva la incertidumbre y no repite una accion no idempotente; reintento manual sin perder la identidad de la operacion; documentar cuando el receptor aplica de verdad la clave de idempotencia",
+   "criterio": "reproduccion sintetica del efecto seguido de error; pruebas; sin produccion; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "herramientas/botops, pruebas, docs/n8n-pruebas-local.md",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/botops/errores_integracion.py",
+    "pruebas/test_errores_integracion.py",
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [
+    "Dos fases (validar antes de enviar = permanente; todo error tras iniciar el envio = incierto); GarantiaClave declarada por integracion; clave por verificar antes de enviar; conciliar exige booleano; reintento manual con la misma clave e id; otra clave para el mismo evento rechazada; 546 OK",
+    "pruebas ejecutadas al entregar: Ran 546 tests in 45.306s · OK (skipped=1)",
+    "revisión entregada: huella d012b4f456009072",
+    "Correccion: ventana aplicada a todo reintento tras posible efecto (5xx, 429, incierto); evento obligatorio con registro y clave nueva autorizada unica; solo liberan la clave los rechazos que demuestran ausencia de efecto (declarados por integracion); RLock y reserva atomica; 549 OK",
+    "pruebas ejecutadas al entregar: Ran 549 tests in 37.407s · OK (skipped=1)",
+    "revisión entregada: huella 83c3d0cee026e714"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "c64005066d76",
+     "evidencias": "8278bff9e4e5",
+     "hallazgo": "NO APROBADO: corregido el efecto seguido de error (1 efecto, verificar). Alta: la ventana de GarantiaClave no se aplica a los 5xx transitorios (reintento fuera de ventana, 2 envios); medias: sin evento, otra clave para el mismo evento pasa sin control y autorizar_clave_nueva no obliga a usarla; cualquier 4xx libera la clave aunque el efecto pudo aplicarse (409 tras efecto, 2 efectos); baja: RegistroClaves sin bloqueo para hilos",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO: ventana aplicada a 503/429 (1 envio y verificar), evento obligatorio, clave nueva unica, 409 tras efecto 1 envio, 8 hilos 1 envio; correcciones anteriores en pie; 549 OK. Medias abiertas: POST sin garantia con 429 repetido se reintenta (3 envios); excepciones_reintento={409} reintenta un POST sin GarantiaClave (2 envios). Bajas: liberar y marcar_completada publicos sin comprobacion, normalizacion de accion; sin coordinacion entre procesos (documentado)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T11:25:33-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T11:25:34-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T11:32:59-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:35:11-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T11:35:12-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-29T11:40:13-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:43:40-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-03",
+   "entrega": {
+    "fecha": "2026-10-29T11:39:36-05:00",
+    "pruebas": "Ran 549 tests in 37.407s · OK (skipped=1)",
+    "huella": "83c3d0cee026e714"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T11:35:11-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: corregido el efecto seguido de error (1 efecto, verificar). Alta: la ventana de GarantiaClave no se aplica a los 5xx transitorios (reintento fuera de ventana, 2 envios); medias: sin evento, otra clave para el mismo evento pasa sin control y autorizar_clave_nueva no obliga a usarla; cualquier 4xx libera la clave aunque el efecto pudo aplicarse (409 tras efecto, 2 efectos); baja: RegistroClaves sin bloqueo para hilos"
+    },
+    {
+     "fecha": "2026-10-29T11:43:40-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO: ventana aplicada a 503/429 (1 envio y verificar), evento obligatorio, clave nueva unica, 409 tras efecto 1 envio, 8 hilos 1 envio; correcciones anteriores en pie; 549 OK. Medias abiertas: POST sin garantia con 429 repetido se reintenta (3 envios); excepciones_reintento={409} reintenta un POST sin GarantiaClave (2 envios). Bajas: liberar y marcar_completada publicos sin comprobacion, normalizacion de accion; sin coordinacion entre procesos (documentado)"
+    }
+   ]
+  },
+  "T-20261029-14": {
+   "id": "T-20261029-14",
+   "cliente": "comun",
+   "objetivo": "Ruta A: recomendacion concreta del §10 (fork o ramas y permisos efectivos, usuario estandar de Windows, servidor y coste, GitHub App y permisos minimos, revision independiente del verificador, vigencias); resolver las decisiones tecnicas reversibles; agrupar solo las humanas; comprobar que los agentes no pueden modificar el verificador, su configuracion, la identidad autorizada ni el registro de consumos",
+   "criterio": "sin crear cuentas, contratar, cambiar permisos reales ni desplegar; P14 abierto; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "solo documentacion",
+   "responsable": "director",
+   "archivos": [
+    "docs/diseno-aprobacion-ruta-a.md"
+   ],
+   "evidencias": [
+    "docs/diseno-aprobacion-ruta-a.md §10-12: recomendaciones (A1, usuario estandar, DigitalOcean USD 6-7,80, GitHub App de solo lectura), decisiones tecnicas reversibles tomadas, decisiones humanas agrupadas, que no pueden modificar los agentes",
+    "revisión entregada: huella a8304d4348e977ef",
+    "Correcciones: recuperacion de cuentas y conectores de correo (control P, §11 y §12.6); vigencia pasa a decision de Henry (§12.7); SHA-256 anclado al commit aprobado con checkout en el servidor; ventana unificada; permisos de GET pulls; §11 completada y §5 alineada (marca de restauracion la escribe Henry como root)",
+    "revisión entregada: huella 51fb164354568d36"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "bb9c5d69be23",
+     "evidencias": "ed2f70e966b6",
+     "hallazgo": "NO APROBADO: medias: §11 no cubre la recuperacion de cuentas por correo (conectores de Gmail en las sesiones), §10.6 cierra como tecnico el pendiente 6 de ADR 0016 que dice confirmar con Henry, §10.5 referencia del SHA-256 circular si la escribe el agente; bajas: ventana de revision cerrada vs semiabierta y VIGENCIA_MAXIMA constante, permisos de GET pulls, faltan revision-<id>, marca de restauracion y ReadWritePaths en §11",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO: los 6 hallazgos corregidos; §5 y §11 coherentes; ninguna decision tecnica crea cuentas ni cambia permisos; sin contradicciones con ADR 0007/0010/0016; P14 abierto; 546 OK. Bajas: [PC] del borrado del fork en §1, se perdio la aprobacion obligatoria de tokens en §12, _consumir() necesita codigo nuevo para guardar PR y revision, redaccion de 'ese SHA' en §10.5",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T11:25:33-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T11:25:34-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T11:29:15-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:30:45-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T11:30:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-29T11:31:43-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:33:27-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-03",
+   "entrega": {
+    "fecha": "2026-10-29T11:31:43-05:00",
+    "huella": "51fb164354568d36"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T11:30:45-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: medias: §11 no cubre la recuperacion de cuentas por correo (conectores de Gmail en las sesiones), §10.6 cierra como tecnico el pendiente 6 de ADR 0016 que dice confirmar con Henry, §10.5 referencia del SHA-256 circular si la escribe el agente; bajas: ventana de revision cerrada vs semiabierta y VIGENCIA_MAXIMA constante, permisos de GET pulls, faltan revision-<id>, marca de restauracion y ReadWritePaths en §11"
+    },
+    {
+     "fecha": "2026-10-29T11:33:27-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO: los 6 hallazgos corregidos; §5 y §11 coherentes; ninguna decision tecnica crea cuentas ni cambia permisos; sin contradicciones con ADR 0007/0010/0016; P14 abierto; 546 OK. Bajas: [PC] del borrado del fork en §1, se perdio la aprobacion obligatoria de tokens en §12, _consumir() necesita codigo nuevo para guardar PR y revision, redaccion de 'ese SHA' en §10.5"
+    }
+   ]
+  },
+  "T-20261029-15": {
+   "id": "T-20261029-15",
+   "cliente": "comun",
+   "objetivo": "errores_integracion.py: cerrar los dos caminos de reintento automatico que quedan en POST no idempotentes (429 sin GarantiaClave y excepciones_reintento sin garantia) y las bajas (liberar y marcar_completada con comprobaciones, normalizacion de accion)",
+   "criterio": "ningun reintento automatico de una operacion no idempotente sin GarantiaClave y dentro de su ventana; pruebas; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "herramientas/botops, pruebas, docs",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/botops/errores_integracion.py",
+    "pruebas/test_errores_integracion.py",
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [
+    "429/5xx/408/425 transitorios solo en idempotentes, inciertos en POST sin garantia; excepciones_reintento rechazadas sin garantia; metodos de cambio de estado privados; normalizacion de cliente y accion; 558 OK",
+    "pruebas ejecutadas al entregar: Ran 558 tests in 35.346s · OK (skipped=1)",
+    "revisión entregada: huella 815133d452a5ee75"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: 429/408/425/5xx en no idempotentes sin garantia 1 envio y verificar; excepciones sin garantia rechazadas; barrido 100-599: sin reintento automatico salvo conexion rechazada o DNS (antes de enviar); 558 OK. Media abierta (no automatica): finalizar(exito=False, sin_efecto=True) puede liberar una clave por verificar sin conciliar; baja: admitir sigue publico",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T11:43:40-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T11:43:41-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T11:47:30-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:49:15-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-03",
+   "entrega": {
+    "fecha": "2026-10-29T11:46:54-05:00",
+    "pruebas": "Ran 558 tests in 35.346s · OK (skipped=1)",
+    "huella": "815133d452a5ee75"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T11:49:15-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 429/408/425/5xx en no idempotentes sin garantia 1 envio y verificar; excepciones sin garantia rechazadas; barrido 100-599: sin reintento automatico salvo conexion rechazada o DNS (antes de enviar); 558 OK. Media abierta (no automatica): finalizar(exito=False, sin_efecto=True) puede liberar una clave por verificar sin conciliar; baja: admitir sigue publico"
     }
    ]
   }
@@ -17836,9 +18192,9 @@
    "tareas": [
     "T-20261028-33"
    ],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null
+   "estado": "respondida",
+   "respuesta": "opcion A, instalar el solucionador EJS en version fija solo en el entorno aislado del descargador tras verificar en la documentacion oficial paquete, compatibilidad, procedencia, licencia e integridad",
+   "fecha_respuesta": "2026-10-29T11:25:32-05:00"
   }
  },
  "rondas": [
@@ -18620,17 +18976,37 @@
   {
    "id": "R-20261029-02",
    "inicio": "2026-10-29T10:53:24-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-29T11:21:32-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [
     "T-20261029-02",
     "T-20261029-08",
     "T-20261029-12",
     "T-20261029-10",
-    "T-20261029-09"
+    "T-20261029-09",
+    "T-20261029-11"
    ],
    "autorizacion": "Henry 2026-10-29: H19 una solicitud con node; corregir el falso positivo y enviar una vez el aviso de R-20261029-01; commit de .gitignore y revision solo de los cambios posteriores; aprobacion formal de T-02 y clasificacion de errores n8n en local; diseño de la ruta A sin crear cuentas ni desplegar",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261029-03",
+   "inicio": "2026-10-29T11:25:33-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261028-33",
+    "T-20261029-14",
+    "T-20261029-13",
+    "T-20261029-15"
+   ],
+   "autorizacion": "Henry 2026-10-29: H20 opcion A; corregir la duplicacion de efectos en errores_integracion.py; ruta A: recomendacion del §10 y comprobacion de que los agentes no pueden modificar el verificador; sin ampliar el supervisor para el aviso antiguo",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -19406,6 +19782,29 @@
      "a": "requiere_correccion",
      "intento": 1,
      "nota": "no salió; requiere corrección: política del aviso de ronda: el cuerpo contiene datos que la redacción ocultaría (secretos, correos o teléfonos); no se envía"
+    }
+   ]
+  },
+  "R-20261029-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179329089205.13212.6809863367617614843@ticds.com>",
+   "huella_cuerpo": "cd3d32580f4f339a52918eff222117b211699e1317103f6bff85a984bd81df6e",
+   "historial": [
+    {
+     "fecha": "2026-10-29T11:21:32-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:21:34-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
     }
    ]
   }
