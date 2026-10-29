@@ -99,4 +99,4 @@ Todo en **su** terminal, no en la del agente.
 3. **Accesos**: quién custodia la clave de respaldo y qué pasa si Henry no está; cuándo se admiten más aprobadores (`colaborador-ticds`, `responsable-cliente`, ADR 0007) y si alguna acción exige dos firmas (hoy una sola).
 4. **Ruta de aprobación desde el celular** (preferencia de ADR 0007): sigue abierta. Habría que evaluar un servicio autenticado que muestre cliente, acción y artefacto y firme con una clave que no esté en el equipo del agente; si se adopta, reutilizaría este documento y esta verificación.
 5. **Integración y evaluación independiente** del párrafo anterior, y el cambio del hook.
-6. Confirmar con Henry la vigencia máxima (24 h) y la predeterminada (1 h).
+6. ~~Confirmar con Henry la vigencia máxima (24 h) y la predeterminada (1 h).~~ **Confirmada por Henry el 2026-10-29**: 1 h por defecto y 24 h como máximo (T-20261029-18; `docs/diseno-aprobacion-ruta-a.md` §10.6 y §12).

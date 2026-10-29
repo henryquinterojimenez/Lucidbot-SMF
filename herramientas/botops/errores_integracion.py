@@ -55,13 +55,19 @@ Clave local NO es garantía del proveedor
 Reintento manual (`RegistroClaves` + `ejecutar(..., registro=...)`, solo operaciones con efecto)
 - Con registro, una operación con efecto EXIGE `evento` (sin él no se puede detectar el mismo evento con otra
   clave); si no, ErrorIntegracion y no se envía.
-- La clave se marca «por verificar» ANTES de enviar (comprobar y marcar es atómico: `reservar`, bajo bloqueo
-  entre hilos de un proceso) y solo se libera si TODO lo observado demuestra que no hubo efecto: conexión
+- La clave se marca «en vuelo» ANTES de enviar (comprobar y marcar es atómico: `reservar`, bajo bloqueo entre
+  hilos y, con `RegistroClavesDisco`, entre procesos) y `finalizar` (solo con el token único de esa reserva,
+  sobre una clave en vuelo) solo la libera si TODO lo observado demuestra que no hubo efecto: conexión
   rechazada, DNS, certificado, o un 4xx de {400, 401, 403, 404, 405, 413, 415, 422} que la integración declaró
   en `Operacion.rechazos_sin_efecto`. 409, 410, 412, 429, otros 4xx y 5xx no liberan (pudieron responderse tras
   aplicar algo): el informe queda en «verificar». Un fallo del propio proceso a mitad deja la clave pendiente.
-- Una clave «por verificar» no se reenvía hasta `conciliar(clave, efecto_ocurrio=True|False)`; el booleano
-  es obligatorio y estricto. Con True queda completada; con False se libera conservando su identidad.
+- Una clave «por verificar» no se reenvía hasta `conciliar(clave, efecto_ocurrio=True|False, evidencia=...)`,
+  la ÚNICA salida de ese estado (`finalizar` ya no puede liberarla: T-20261029-17). El booleano es obligatorio
+  y estricto y la `Evidencia` (dónde se comprobó, quién y cuándo) es obligatoria y queda registrada. Con True
+  queda completada; con False se libera conservando su identidad (un reintento, con la misma clave).
+- `RegistroClavesDisco(carpeta, abandono_s)`: mismo contrato, persistente y coordinado entre procesos del mismo
+  equipo. Una reserva en vuelo más antigua que `abandono_s` (proceso muerto) pasa a «verificar», nunca a libre.
+  Archivos incoherentes o con historial que no coincide con el estado: «verificar» (T-20261029-19, §13.6).
 - El reintento manual tras «no ocurrido» usa la MISMA clave e id de operación (el registro los fija la
   primera vez). Reenviar el mismo evento (cliente + acción + id_evento, ver `Evento`) con otra clave se
   rechaza con ErrorIntegracion, salvo `autorizar_clave_nueva` con motivo escrito, y solo si la clave anterior
@@ -76,20 +82,34 @@ Este módulo no importa el supervisor ni cambia su comportamiento.
 """
 from __future__ import annotations
 
+import contextlib
+import copy
 import enum
 import hashlib
 import http.client
+import json
 import math
+import os
 import socket
 import ssl
 import threading
 import time
 import urllib.error
 import urllib.parse
+import uuid
 from dataclasses import dataclass, field
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 from typing import Callable, Mapping, Optional
+
+from .redaccion import redactar
+
+try:                      # bloqueo de archivo portable: Windows (msvcrt) o POSIX (fcntl)
+    import msvcrt as _msvcrt
+    _fcntl = None
+except ImportError:       # pragma: no cover - según la plataforma
+    _msvcrt = None
+    import fcntl as _fcntl
 
 # --- Vocabulario -------------------------------------------------------------------------------------------
 
@@ -443,129 +463,630 @@ def clave_idempotencia(cliente: str, accion: str, id_evento: str) -> str:
     return hashlib.sha256("|".join(partes).encode("utf-8")).hexdigest()
 
 
-class RegistroClaves:
-    """Claves completadas (efecto confirmado), por verificar (en vuelo o inciertas) e identidad de cada una
-    (evento + id de operación). En memoria: una integración real necesitaría persistirlo; aquí solo se prueba
-    la lógica. Seguro entre hilos de UN proceso (un RLock cubre comprobar y marcar, ver `reservar`); no
-    coordina varios procesos: eso exigiría persistencia con bloqueo."""
+@dataclass(frozen=True)
+class Evidencia:
+    """Prueba de una conciliación: DÓNDE se comprobó el estado real (sistema, consulta, panel), QUIÉN lo
+    comprobó y CUÁNDO (fecha u hora ISO 8601). Las tres partes son obligatorias: una conciliación sin ellas
+    se rechaza. `donde` y `quien` pasan por `redactar()` al registrarse."""
+    donde: str
+    quien: str
+    cuando: str
 
-    def __init__(self):
-        self._lock = threading.RLock()
-        self._completadas: dict[str, str] = {}
-        self._por_verificar: set[str] = set()
-        self._identidad: dict[str, tuple] = {}      # clave -> (evento, id_operacion), fijada en el primer envío
-        self._evento_clave: dict[Evento, str] = {}  # evento -> la única clave con la que se envía
+    def __post_init__(self):
+        for nombre in ("donde", "quien", "cuando"):
+            v = getattr(self, nombre)
+            if not isinstance(v, str) or len(v.strip()) < 3:
+                raise ErrorIntegracion(f"la evidencia exige `{nombre}` como texto no vacío (3+ caracteres)")
+            object.__setattr__(self, nombre, v.strip())
+        try:
+            datetime.fromisoformat(self.cuando)
+        except ValueError as exc:
+            raise ErrorIntegracion("la evidencia exige `cuando` como fecha u hora ISO 8601") from exc
+
+    def registrable(self) -> dict:
+        return {"donde": redactar(self.donde), "quien": redactar(self.quien), "cuando": self.cuando}
+
+
+def _evidencia(valor) -> Evidencia:
+    if isinstance(valor, Evidencia):
+        return valor
+    if isinstance(valor, Mapping) and set(valor) == {"donde", "quien", "cuando"}:
+        return Evidencia(**valor)
+    raise ErrorIntegracion("conciliar exige evidencia: Evidencia(donde, quien, cuando) no vacía; un texto suelto "
+                           "o su ausencia se rechaza")
+
+
+_FALTA = object()
+ESTADOS_CLAVE = ("libre", "en_vuelo", "verificar", "completada")
+# Una reserva «en vuelo» con fecha futura más allá de esta tolerancia no es creíble: cuenta como «verificar».
+TOLERANCIA_RELOJ_S = 5.0
+# Mínimo razonable de `abandono_s` en disco. Más corto, una reserva viva puede darse por abandonada y una persona
+# podría conciliar («no ocurrió») una operación que sigue enviándose. Las pruebas lo bajan de forma explícita.
+ABANDONO_MINIMO_S = 60.0
+# Nombres más largos del registro: «c-» + sha256 (64) + «.json» y su temporal «.<pid>.<8>.tmp»; + separador.
+_LARGO_NOMBRE_MAX = 110
+LIMITE_RUTA = 259 if os.name == "nt" else 4000     # MAX_PATH en Windows (sin prefijo de ruta larga)
+
+
+class Reserva(str):
+    """Lo que devuelve `reservar`. Compara igual que el texto «reservada», «pendiente» o «completada». Solo la
+    reserva «reservada» lleva `token`: único por intento (uuid4), es lo que `finalizar` exige. En «pendiente`,
+    `detalle` explica una incoherencia o pérdida de integridad detectada, si la hay."""
+
+    def __new__(cls, valor: str, token: Optional[str] = None, detalle: str = ""):
+        obj = super().__new__(cls, valor)
+        obj.token, obj.detalle = token, detalle
+        return obj
+
+
+def abandono_recomendado_s(politica: "Politica" = None, timeout_envio_s: float = 30.0) -> float:
+    """`abandono_s` prudente para `RegistroClavesDisco`: el doble del peor caso de `ejecutar` (esperas máximas
+    entre intentos más el tiempo límite de cada envío), nunca menos de `ABANDONO_MINIMO_S`."""
+    politica = politica or POLITICA_POR_DEFECTO
+    if isinstance(timeout_envio_s, bool) or not isinstance(timeout_envio_s, (int, float)) \
+            or not 0 < timeout_envio_s < math.inf:
+        raise ErrorIntegracion("timeout_envio_s debe ser un número finito > 0")
+    esperas = (politica.max_intentos - 1) * max(politica.espera_tope_s, politica.retry_after_tope_s)
+    return max(ABANDONO_MINIMO_S, 2.0 * (esperas + politica.max_intentos * timeout_envio_s))
+
+
+def _lista_evento(evento: Optional[Evento]):
+    return None if evento is None else [evento.cliente, evento.accion, evento.id_evento]
+
+
+def _evento_de(lista) -> Optional[Evento]:
+    return None if lista is None else Evento(*lista)
+
+
+def _lista_evento_valida(v) -> bool:
+    return v is None or (isinstance(v, list) and len(v) == 3 and all(isinstance(x, str) and x.strip() for x in v))
+
+
+def _hash_entrada(entrada: dict) -> str:
+    base = {k: v for k, v in entrada.items() if k != "hash"}
+    return hashlib.sha256(json.dumps(base, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+class _RegistroBase:
+    """Lógica común del registro de claves; solo cambia dónde se guarda y cómo se bloquea.
+
+    Estados de una clave: «libre» (nunca enviada o liberada con prueba de que no hubo efecto), «en_vuelo»
+    (reservada por UN intento que aún no tiene resultado), «verificar» (resultado incierto, reserva abandonada,
+    incoherencia o pérdida de integridad: no se reenvía) y «completada» (efecto confirmado).
+
+    Quién cambia el estado (no hay otras vías):
+    - `reservar`: libre -> en_vuelo (atómico) y devuelve un token ÚNICO por intento. Nunca saca de «verificar».
+    - `finalizar`: SOLO con el token exacto de una clave en vuelo. Cierra con éxito (completada), con ausencia de
+      efecto demostrada (libre) o con incertidumbre (verificar). Otro hilo o proceso, aunque comparta el objeto,
+      no puede cerrar una reserva ajena.
+    - `conciliar`: la ÚNICA salida de «verificar»; exige `efecto_ocurrio` booleano y una `Evidencia`.
+
+    Integridad: cada clave guarda un historial de solo anexado; cada transición lleva el hash de la anterior. Si
+    el estado guardado no coincide con su historial (edición a mano, archivo truncado), la clave cuenta como
+    «verificar». Detecta ediciones accidentales o ingenuas; NO protege contra quien tenga acceso de escritura a
+    la carpeta y reescriba todo de forma coherente (eso exige permisos del sistema operativo)."""
+
+    def __init__(self, abandono_s: Optional[float] = None, ahora: Callable[[], float] = time.time):
+        if abandono_s is not None and (isinstance(abandono_s, bool) or not isinstance(abandono_s, (int, float))
+                                       or math.isnan(abandono_s) or math.isinf(abandono_s) or abandono_s <= 0):
+            raise ErrorIntegracion("abandono_s debe ser un número finito > 0 (segundos) o None")
+        if not callable(ahora):
+            raise ErrorIntegracion("ahora debe ser invocable")
+        self._abandono_s = abandono_s
+        self._ahora = ahora
+        self._hilos = threading.RLock()
+        self._prof = 0
+
+    # -- almacenamiento (lo define cada variante) --
+    def _adquirir(self) -> None:
+        raise NotImplementedError
+
+    def _liberar(self) -> None:
+        raise NotImplementedError
+
+    def _leer_crudo(self, clave: str):
+        """None si no existe; False si es ilegible; si no, el dict guardado."""
+        raise NotImplementedError
+
+    def _guardar(self, clave: str, rec: dict) -> None:
+        raise NotImplementedError
+
+    def _leer_evento(self, evento: Evento) -> Optional[str]:
+        raise NotImplementedError
+
+    def _guardar_evento(self, evento: Evento, clave: str) -> None:
+        raise NotImplementedError
+
+    # -- comunes --
+    @contextlib.contextmanager
+    def _bloqueo(self):
+        with self._hilos:
+            if self._prof == 0:
+                self._adquirir()
+            self._prof += 1
+            try:
+                yield
+            finally:
+                self._prof -= 1
+                if self._prof == 0:
+                    self._liberar()
+
+    def _incoherencia(self, clave: str, raw) -> Optional[str]:
+        """Motivo si el registro guardado no es íntegro; None si el estado coincide con su historial."""
+        if not isinstance(raw, dict):
+            return "archivo ilegible"
+        if raw.get("estado") not in ESTADOS_CLAVE or raw.get("clave") != clave:
+            return "estado o clave desconocidos"
+        h = raw.get("historial")
+        if not isinstance(h, list) or not h or not all(isinstance(e, dict) for e in h):
+            return "historial ausente"
+        previo = ""
+        for e in h:
+            if e.get("previo") != previo or e.get("hash") != _hash_entrada(e):
+                return "cadena de historial rota"
+            previo = e["hash"]
+        g, u = h[0], h[-1]
+        if g.get("accion") not in ("creada", "reconstruida") or g.get("clave") != clave:
+            return "genesis del historial inválida"
+        if raw["estado"] != u.get("estado"):
+            return "el estado guardado no coincide con el historial"
+        if raw.get("evento") != g.get("evento") or raw.get("id_operacion") != g.get("id_operacion"):
+            return "la identidad guardada no coincide con el historial"
+        if raw["estado"] == "en_vuelo":
+            if u.get("accion") != "reservada" or raw.get("token") != u.get("token") \
+                    or raw.get("reservada_en") != u.get("reservada_en"):
+                return "la reserva en vuelo no coincide con el historial"
+        elif "token" in raw:
+            return "token presente fuera de «en_vuelo»"
+        return None
+
+    def _leer(self, clave: str) -> Optional[dict]:
+        """El registro verificado; si no es íntegro, uno sintético «verificar» con `integridad` (motivo)."""
+        raw = self._leer_crudo(clave)
+        if raw is None:
+            return None
+        motivo = self._incoherencia(clave, raw)
+        if motivo is None:
+            return raw
+        rec = {"clave": clave, "estado": "verificar", "integridad": motivo, "historial": []}
+        if isinstance(raw, dict):
+            h = raw.get("historial")
+            if isinstance(h, list):
+                rec["historial"] = h
+            g = h[0] if isinstance(h, list) and h and isinstance(h[0], dict) else {}
+            for fuente in (g, raw):
+                if "id_operacion" in fuente and _lista_evento_valida(fuente.get("evento")) \
+                        and (fuente["id_operacion"] is None or isinstance(fuente["id_operacion"], str)):
+                    rec["evento"], rec["id_operacion"] = fuente.get("evento"), fuente["id_operacion"]
+                    break
+        return rec
+
+    def _nuevo(self, clave: str, evento: Optional[Evento], id_operacion: Optional[str]) -> dict:
+        rec = {"clave": clave, "estado": "libre", "evento": _lista_evento(evento), "id_operacion": id_operacion,
+               "historial": []}
+        self._anotar(rec, "creada", "libre", clave=clave, evento=rec["evento"], id_operacion=id_operacion)
+        return rec
+
+    def _anotar(self, rec: dict, accion: str, estado: str, **extra) -> None:
+        """Anexa una transición encadenada por hash y fija el estado. Un registro que perdió la integridad se
+        reconstruye aquí: el historial anterior se archiva y arranca una cadena nueva en «verificar»."""
+        if "integridad" in rec:
+            motivo = rec.pop("integridad")
+            rec.setdefault("historiales_previos", []).append({"motivo": motivo, "historial": rec.get("historial")})
+            rec["historial"] = []
+            rec["estado"] = "verificar"
+            rec.pop("token", None)
+            rec.pop("reservada_en", None)
+            genesis = {"accion": "reconstruida", "estado": "verificar", "en": self._marca(), "previo": "",
+                       "clave": rec["clave"], "evento": rec.get("evento"), "id_operacion": rec.get("id_operacion"),
+                       "motivo": motivo}
+            genesis["hash"] = _hash_entrada(genesis)
+            rec["historial"].append(genesis)
+        hist = rec["historial"]
+        entrada = {"accion": accion, "estado": estado, "en": self._marca(),
+                   "previo": hist[-1]["hash"] if hist else "", **extra}
+        entrada["hash"] = _hash_entrada(entrada)
+        hist.append(entrada)
+        rec["estado"] = estado
+
+    def _efectivo(self, rec: Optional[dict]) -> str:
+        """Estado real: una reserva en vuelo vieja, o con una fecha no creíble, cuenta como «verificar»."""
+        if rec is None:
+            return "libre"
+        if rec["estado"] != "en_vuelo":
+            return rec["estado"]
+        t = rec.get("reservada_en")
+        if isinstance(t, bool) or not isinstance(t, (int, float)) or math.isnan(t) or math.isinf(t):
+            return "verificar"
+        ahora = self._ahora()
+        if t > ahora + TOLERANCIA_RELOJ_S:
+            return "verificar"
+        if self._abandono_s is not None and ahora - t >= self._abandono_s:
+            return "verificar"
+        return "en_vuelo"
+
+    def _marca(self) -> str:
+        return datetime.fromtimestamp(self._ahora(), timezone.utc).isoformat(timespec="seconds")
+
+    def estado(self, clave: str) -> str:
+        """«libre», «en_vuelo», «verificar» o «completada» (una reserva abandonada ya cuenta como «verificar»)."""
+        with self._bloqueo():
+            return self._efectivo(self._leer(clave))
 
     def completada(self, clave: str) -> bool:
-        return clave in self._completadas
+        return self.estado(clave) == "completada"
 
     def por_verificar(self, clave: str) -> bool:
-        return clave in self._por_verificar
+        """True si la clave NO se puede reenviar por estar en vuelo o por verificar."""
+        return self.estado(clave) in ("en_vuelo", "verificar")
 
     def identidad(self, clave: str):
         """(evento, id_operacion) fijados para la clave, o None si nunca se envió."""
-        return self._identidad.get(clave)
+        with self._bloqueo():
+            rec = self._leer(clave)
+            if rec is None or "id_operacion" not in rec:
+                return None
+            return (_evento_de(rec.get("evento")), rec["id_operacion"])
 
-    def _marcar_completada(self, clave: str, referencia: str = "") -> None:
-        with self._lock:
-            self._completadas[clave] = referencia
-            self._por_verificar.discard(clave)
+    def conciliaciones(self, clave: str) -> list:
+        """Conciliaciones registradas de la clave: resultado y evidencia (dónde, quién, cuándo)."""
+        with self._bloqueo():
+            rec = self._leer(clave)
+            return [dict(h) for h in (rec or {}).get("historial", [])
+                    if isinstance(h, dict) and h.get("accion") == "conciliada"]
 
-    def finalizar(self, clave: str, exito: bool, sin_efecto: bool) -> None:
-        """Cierre de una operación que `reservar` dejó en vuelo. Exige que la clave esté «por verificar» (en
-        vuelo) y no completada; si no, ErrorIntegracion. `exito`: queda completada. `sin_efecto` (demostrado):
-        se libera. Cualquier otro caso queda por verificar hasta `conciliar`. No hay otra forma pública de
-        completar o liberar una clave."""
+    def finalizar(self, clave: str, exito: bool, sin_efecto: bool, token) -> None:
+        """Cierre de la operación que `reservar` dejó en vuelo, con el `token` EXACTO de esa reserva (único por
+        intento: otro hilo o proceso no puede cerrar una reserva ajena aunque comparta el objeto). Una clave por
+        verificar (incierta, abandonada o incoherente), completada, libre o con otro token se rechaza con
+        ErrorIntegracion: de «verificar» solo sale `conciliar` con evidencia. `exito`: completada. `sin_efecto`
+        (demostrado): libre. Ninguno: verificar."""
         if not isinstance(exito, bool) or not isinstance(sin_efecto, bool) or (exito and sin_efecto):
             raise ErrorIntegracion("finalizar exige exito y sin_efecto booleanos y no simultáneos")
-        with self._lock:
-            if clave in self._completadas or clave not in self._por_verificar:
-                raise ErrorIntegracion("la clave no está en vuelo (reservada): no se puede finalizar")
-            if exito:
-                self._marcar_completada(clave)
-            elif sin_efecto:
-                self._por_verificar.discard(clave)
+        if not isinstance(token, str) or not token:
+            raise ErrorIntegracion("finalizar exige el token de la reserva que devolvió `reservar`")
+        with self._bloqueo():
+            rec = self._leer(clave)
+            if rec is None or rec["estado"] != "en_vuelo" or rec.get("token") != token:
+                raise ErrorIntegracion("la clave no está en vuelo con ese token (reservada por este intento y "
+                                       "sin resultado): no se puede finalizar; una clave por verificar solo sale "
+                                       "con conciliar y evidencia")
+            if self._efectivo(rec) != "en_vuelo":
+                self._anotar(rec, "reserva_vencida", "verificar")
+                rec.pop("token", None)
+                rec.pop("reservada_en", None)
+                self._guardar(clave, rec)
+                raise ErrorIntegracion("la reserva venció (abandono_s) o su fecha no es creíble antes de "
+                                       "cerrarse: la clave queda por verificar y solo sale con conciliar y "
+                                       "evidencia")
+            nuevo = "completada" if exito else ("libre" if sin_efecto else "verificar")
+            rec.pop("token", None)
+            rec.pop("reservada_en", None)
+            self._anotar(rec, "finalizada", nuevo)
+            self._guardar(clave, rec)
 
-    def reservar(self, operacion: Operacion) -> str:
-        """Atómico (bajo bloqueo): admite la identidad y, si la clave está libre, la marca «por verificar» ANTES
-        de enviar. Devuelve «completada», «pendiente» (por verificar o en vuelo: no se reenvía) o «reservada»
-        (esta llamada puede enviar). Si el proceso falla a mitad, la clave queda pendiente, nunca libre."""
-        with self._lock:
-            self.admitir(operacion)
-            if operacion.clave in self._completadas:
-                return "completada"
-            if operacion.clave in self._por_verificar:
-                return "pendiente"
-            self._por_verificar.add(operacion.clave)
-            return "reservada"
+    def reservar(self, operacion: Operacion) -> Reserva:
+        """Atómico (bajo bloqueo, entre hilos y, en disco, entre procesos): admite la identidad y, si la clave
+        está libre, la marca «en vuelo» ANTES de enviar. Devuelve «completada», «pendiente» (en vuelo, por
+        verificar o incoherente: no se reenvía) o «reservada» (esta llamada puede enviar; lleva el `token` único
+        de este intento). Si el proceso falla o muere a mitad, la clave queda pendiente, nunca libre."""
+        with self._bloqueo():
+            detalle = self._admitir(operacion)
+            clave = operacion.clave
+            rec = self._leer(clave)
+            est = self._efectivo(rec)
+            if est == "completada":
+                return Reserva("completada")
+            if est in ("en_vuelo", "verificar"):
+                if not detalle and rec.get("integridad"):
+                    detalle = f"integridad: {rec['integridad']}"
+                ultima = (rec.get("historial") or [{}])[-1]
+                if not detalle and isinstance(ultima, dict) and ultima.get("accion") == "incoherencia":
+                    detalle = str(ultima.get("motivo", ""))
+                return Reserva("pendiente", detalle=detalle)
+            token = uuid.uuid4().hex
+            tiempo = self._ahora()
+            rec["token"], rec["reservada_en"] = token, tiempo
+            self._anotar(rec, "reservada", "en_vuelo", token=token, reservada_en=tiempo)
+            self._guardar(clave, rec)
+            return Reserva("reservada", token=token)
 
     def operacion(self, evento: Evento, metodo: str, garantia_clave: Optional[GarantiaClave] = None,
                   rechazos_sin_efecto=()) -> Operacion:
         """Operación para `evento` con la clave ÚNICA vigente en el registro: la derivada del evento o, si hubo
         `autorizar_clave_nueva`, la autorizada. Es la forma de reintentar tras autorizar una clave nueva."""
-        with self._lock:
+        with self._bloqueo():
             op = Operacion(metodo, evento=evento, garantia_clave=garantia_clave,
                            rechazos_sin_efecto=rechazos_sin_efecto)
-            vigente = self._evento_clave.get(evento)
+            vigente = self._leer_evento(evento)
             if vigente is not None and vigente != op.clave:
                 object.__setattr__(op, "clave", vigente)
                 object.__setattr__(op, "id_operacion", "op-" + vigente[:16])
             return op
 
-    def admitir(self, operacion: Operacion) -> None:
-        """Comprueba (y fija la primera vez) la identidad de la operación; lanza ErrorIntegracion si cambia."""
-        with self._lock:
-            self._admitir(operacion)
-
-    def _admitir(self, operacion: Operacion) -> None:
+    def _admitir(self, operacion: Operacion) -> str:
+        """Interno (bajo bloqueo): comprueba y fija la identidad y la coherencia entre el archivo de la clave
+        y el de su evento. Devuelve un detalle si encontró una incoherencia (la clave queda en «verificar»).
+        No es público: no libera nada y solo `reservar` lo invoca."""
         clave, ident = operacion.clave, (operacion.evento, operacion.id_operacion)
-        previa = self._identidad.get(clave)
-        if previa is not None and previa != ident:
-            raise ErrorIntegracion("la clave ya se usó con otra identidad de operación (evento o id distintos): "
-                                   "se rechaza para no duplicar sin darse cuenta")
+        rec = self._leer(clave)
+        if rec is not None and "id_operacion" in rec:
+            previa = (_evento_de(rec.get("evento")), rec["id_operacion"])
+            if previa != ident:
+                raise ErrorIntegracion("la clave ya se usó con otra identidad de operación (evento o id "
+                                       "distintos): se rechaza para no duplicar sin darse cuenta")
+        otra, detalle = None, ""
         if operacion.evento is not None:
-            otra = self._evento_clave.get(operacion.evento)
+            otra = self._leer_evento(operacion.evento)
             if otra is not None and otra != clave:
                 raise ErrorIntegracion("ese evento ya se envió con otra clave: se rechaza; solo "
                                        "autorizar_clave_nueva (con motivo escrito) permite cambiarla")
-        self._identidad[clave] = ident
-        if operacion.evento is not None:
-            self._evento_clave[operacion.evento] = clave
+            if otra is not None and rec is None:
+                detalle = ("incoherencia: existe el archivo del evento pero falta el de la clave; se pasa a "
+                           "«verificar» y solo conciliar con evidencia lo resuelve")
+            elif otra is None and rec is not None and rec.get("evento") is not None:
+                detalle = ("incoherencia: existe el archivo de la clave pero falta el de su evento; se pasa a "
+                           "«verificar» y solo conciliar con evidencia lo resuelve")
+        if rec is None:
+            rec = self._nuevo(clave, operacion.evento, operacion.id_operacion)
+            if detalle:
+                self._anotar(rec, "incoherencia", "verificar", motivo=detalle)
+            self._guardar(clave, rec)
+        elif "id_operacion" not in rec:          # registro sin identidad recuperable: se fija
+            rec["evento"], rec["id_operacion"] = _lista_evento(operacion.evento), operacion.id_operacion
+            self._anotar(rec, "identidad_fijada", rec["estado"])
+            self._guardar(clave, rec)
+        elif detalle and rec["estado"] != "verificar":
+            rec.pop("token", None)
+            rec.pop("reservada_en", None)
+            self._anotar(rec, "incoherencia", "verificar", motivo=detalle)
+            self._guardar(clave, rec)
+        if operacion.evento is not None and otra is None:
+            self._guardar_evento(operacion.evento, clave)
+        return detalle
 
-    def conciliar(self, clave: str, efecto_ocurrio: bool, evidencia: str = "") -> None:
-        """Decisión humana tras comprobar el destino. `efecto_ocurrio` es obligatorio y debe ser True o False
-        (no un valor «parecido»): con efecto queda completada; sin efecto se libera conservando su identidad
-        para que el reintento manual use la misma clave e id de operación."""
-        if efecto_ocurrio is not True and efecto_ocurrio is not False:
+    def conciliar(self, clave: str, efecto_ocurrio=_FALTA, evidencia=None, *, ocurrio=_FALTA) -> None:
+        """Decisión humana tras comprobar el destino; la ÚNICA salida de «verificar». Exige `efecto_ocurrio`
+        (alias `ocurrio`) booleano estricto y una `Evidencia` (dónde, quién, cuándo) no vacía, que queda
+        registrada. Con efecto: completada. Sin efecto: libre, conservando la identidad, de modo que el
+        reintento manual usa la misma clave e id de operación (una sola reserva nueva; si vuelve a fallar,
+        otra conciliación). Una clave en vuelo y no vencida no se puede conciliar. Un registro que perdió la
+        integridad se reconstruye aquí, archivando el historial anterior."""
+        if efecto_ocurrio is not _FALTA and ocurrio is not _FALTA:
+            raise TypeError("indica efecto_ocurrio u ocurrio, no ambos")
+        valor = efecto_ocurrio if efecto_ocurrio is not _FALTA else ocurrio
+        if valor is _FALTA:
+            raise TypeError("conciliar exige efecto_ocurrio (ocurrio)")
+        if valor is not True and valor is not False:
             raise ErrorIntegracion("conciliar exige indicar si el efecto ocurrió: True (confirmado) o False "
                                    "(no ocurrido)")
-        with self._lock:
-            if clave not in self._por_verificar:
-                raise ErrorIntegracion("esa clave no está pendiente de verificación")
-            if efecto_ocurrio:
-                self._marcar_completada(clave, evidencia.strip() if isinstance(evidencia, str) and evidencia.strip()
-                                       else "conciliada")
-            else:
-                self._por_verificar.discard(clave)
+        prueba = _evidencia(evidencia)
+        with self._bloqueo():
+            rec = self._leer(clave)
+            est = self._efectivo(rec)
+            if est != "verificar":
+                raise ErrorIntegracion("esa clave no está pendiente de verificación"
+                                       + (" (sigue en vuelo: aún no venció)" if est == "en_vuelo" else ""))
+            if rec["estado"] == "en_vuelo":                  # vencida: primero se deja constancia
+                self._anotar(rec, "reserva_vencida", "verificar")
+            rec.pop("token", None)
+            rec.pop("reservada_en", None)
+            self._anotar(rec, "conciliada", "completada" if valor else "libre", efecto_ocurrio=valor,
+                         evidencia=prueba.registrable())
+            self._guardar(clave, rec)
 
     def autorizar_clave_nueva(self, evento: Evento, clave_nueva: str, motivo: str) -> None:
         """Confirmación explícita para enviar el MISMO evento con OTRA clave. Exige motivo escrito y que la
-        clave anterior no esté completada ni pendiente (conciliada antes como «no ocurrido»)."""
+        clave anterior esté libre (conciliada antes como «no ocurrido»)."""
         if not isinstance(evento, Evento) or not isinstance(clave_nueva, str) or not clave_nueva.strip():
             raise ErrorIntegracion("evento o clave nueva inválidos")
         if not isinstance(motivo, str) or len(motivo.strip()) < 10:
             raise ErrorIntegracion("cambiar la clave de un evento exige un motivo escrito (10+ caracteres)")
-        with self._lock:
-            anterior = self._evento_clave.get(evento)
+        with self._bloqueo():
+            anterior = self._leer_evento(evento)
             if anterior is None:
                 raise ErrorIntegracion("ese evento no se ha enviado: no hay clave que cambiar")
-            if anterior in self._completadas or anterior in self._por_verificar:
-                raise ErrorIntegracion("la clave anterior está completada o por verificar: concilíala antes")
-            if clave_nueva in self._identidad:
+            rec_anterior = self._leer(anterior)
+            if rec_anterior is None:
+                raise ErrorIntegracion("incoherencia: falta el archivo de la clave anterior; reintenta el envío "
+                                       "(quedará por verificar) y concílialo antes de cambiar la clave")
+            if self._efectivo(rec_anterior) != "libre":
+                raise ErrorIntegracion("la clave anterior está completada, en vuelo o por verificar: concilíala "
+                                       "antes")
+            if self._leer(clave_nueva) is not None:
                 raise ErrorIntegracion("esa clave ya se usó: debe ser una clave nueva")
-            # desde aquí es la ÚNICA clave aceptable para el evento (se obtiene con `RegistroClaves.operacion`)
-            self._evento_clave[evento] = clave_nueva
+            # la clave nueva nace con su archivo (misma identidad que construye `operacion`) y luego el evento
+            # pasa a apuntar a ella: así un evento nunca apunta a una clave sin archivo
+            self._guardar(clave_nueva, self._nuevo(clave_nueva, evento, "op-" + clave_nueva[:16]))
+            self._guardar_evento(evento, clave_nueva)
 
+
+class RegistroClaves(_RegistroBase):
+    """Registro EN MEMORIA: seguro entre hilos de UN proceso (un RLock cubre comprobar y marcar). No coordina
+    varios procesos ni sobrevive a un reinicio: para eso, `RegistroClavesDisco`."""
+
+    def __init__(self):
+        super().__init__(abandono_s=None)
+        self._claves: dict[str, dict] = {}
+        self._eventos: dict[Evento, str] = {}
+
+    def _adquirir(self) -> None:
+        pass
+
+    def _liberar(self) -> None:
+        pass
+
+    def _leer_crudo(self, clave):
+        rec = self._claves.get(clave)
+        return None if rec is None else copy.deepcopy(rec)
+
+    def _guardar(self, clave, rec):
+        self._claves[clave] = copy.deepcopy(rec)
+
+    def _leer_evento(self, evento):
+        return self._eventos.get(evento)
+
+    def _guardar_evento(self, evento, clave):
+        self._eventos[evento] = clave
+
+
+class RegistroClavesDisco(_RegistroBase):
+    """Registro PERSISTENTE en una carpeta, con coordinación entre procesos del MISMO equipo.
+
+    Diseño: un archivo JSON por clave (`c-<sha256 de la clave>.json`, con su historial encadenado por hash) y
+    uno por evento (`e-<clave del evento>.json`, con la clave vigente). Toda comprobación o transición ocurre
+    bajo un bloqueo de archivo del sistema operativo (`.bloqueo`: `msvcrt.locking` en Windows, `fcntl.flock` en
+    POSIX) que el sistema libera solo si el proceso muere. Los archivos nuevos se crean con `O_CREAT|O_EXCL`;
+    los cambios se escriben en un temporal y se publican con `os.replace` (atómico). Cada escritura hace
+    `fsync` del archivo y, en POSIX, de la carpeta (en Windows no se puede: ver §13.5).
+
+    `abandono_s` (obligatorio, declarado por quien lo usa; mínimo `abandono_minimo_s`, 60 s por defecto): una
+    reserva en vuelo más antigua pasa a «verificar» por sí sola, nunca a libre; debe superar con holgura el
+    tiempo máximo de `ejecutar` (ver `abandono_recomendado_s`). Si el proceso dueño termina después de vencer,
+    su `finalizar` se rechaza y la clave exige `conciliar`. Un reloj adelantado o un `abandono_s` corto permiten
+    conciliar una operación que sigue en vuelo.
+
+    Incoherencias (falta el archivo de la clave o el del evento, historial que no coincide con el estado,
+    archivo ilegible, fecha de reserva no creíble): la clave cuenta como «verificar», no se envía y solo
+    `conciliar` con evidencia la resuelve.
+
+    Límites: disco LOCAL (en un recurso de red los bloqueos no son fiables: no usar); si se borra la carpeta
+    se pierde TODA la memoria; ruta de la carpeta corta (MAX_PATH en Windows); un corte de luz puede perder la
+    última transición si el sistema no confirma el fsync."""
+
+    def __init__(self, carpeta, abandono_s: float, ahora: Callable[[], float] = time.time,
+                 espera_bloqueo_s: float = 10.0, abandono_minimo_s: float = ABANDONO_MINIMO_S):
+        if abandono_s is None:
+            raise ErrorIntegracion("RegistroClavesDisco exige declarar abandono_s")
+        super().__init__(abandono_s=abandono_s, ahora=ahora)
+        if isinstance(abandono_minimo_s, bool) or not isinstance(abandono_minimo_s, (int, float)) \
+                or not 0 < abandono_minimo_s < math.inf:
+            raise ErrorIntegracion("abandono_minimo_s debe ser un número finito > 0")
+        if abandono_s < abandono_minimo_s:
+            raise ErrorIntegracion(f"abandono_s={abandono_s:g} s es menor que el mínimo ({abandono_minimo_s:g} s): "
+                                   "una reserva viva podría darse por abandonada y conciliarse mientras se envía; "
+                                   "usa `abandono_recomendado_s(politica, timeout)`")
+        if isinstance(espera_bloqueo_s, bool) or not isinstance(espera_bloqueo_s, (int, float)) \
+                or not 0 < espera_bloqueo_s < math.inf:
+            raise ErrorIntegracion("espera_bloqueo_s debe ser un número finito > 0")
+        self._espera_bloqueo_s = float(espera_bloqueo_s)
+        self._carpeta = os.path.abspath(os.fspath(carpeta))
+        if len(self._carpeta) + 1 + _LARGO_NOMBRE_MAX > LIMITE_RUTA:
+            raise ErrorIntegracion(f"la carpeta del registro es demasiado larga ({len(self._carpeta)} caracteres): "
+                                   f"con los nombres de archivo del registro superaría el límite de {LIMITE_RUTA} "
+                                   "caracteres (MAX_PATH en Windows); usa una ruta más corta")
+        os.makedirs(self._carpeta, exist_ok=True)
+        self._fd: Optional[int] = None
+
+    @property
+    def carpeta(self) -> str:
+        return self._carpeta
+
+    def _ruta(self, prefijo: str, nombre: str) -> str:
+        return os.path.join(self._carpeta, f"{prefijo}-{nombre}.json")
+
+    def _adquirir(self) -> None:
+        fd = os.open(os.path.join(self._carpeta, ".bloqueo"), os.O_RDWR | os.O_CREAT, 0o600)
+        limite = time.monotonic() + self._espera_bloqueo_s
+        while True:
+            try:
+                if _msvcrt is not None:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    _msvcrt.locking(fd, _msvcrt.LK_NBLCK, 1)
+                else:
+                    _fcntl.flock(fd, _fcntl.LOCK_EX | _fcntl.LOCK_NB)
+                self._fd = fd
+                return
+            except OSError:
+                if time.monotonic() >= limite:
+                    os.close(fd)
+                    raise ErrorIntegracion("no se obtuvo el bloqueo del registro a tiempo: no se envía nada")
+                time.sleep(0.005)
+
+    def _liberar(self) -> None:
+        fd, self._fd = self._fd, None
+        if fd is None:
+            return
+        try:
+            if _msvcrt is not None:
+                os.lseek(fd, 0, os.SEEK_SET)
+                _msvcrt.locking(fd, _msvcrt.LK_UNLCK, 1)
+            else:
+                _fcntl.flock(fd, _fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
+
+    def _fsync_carpeta(self) -> None:
+        """fsync de la carpeta, para que la entrada del archivo también sobreviva a un corte. Windows no permite
+        abrir carpetas con os.open: allí no se hace (límite documentado)."""
+        if os.name == "nt":
+            return
+        try:
+            fd = os.open(self._carpeta, os.O_RDONLY)
+        except OSError:
+            return
+        try:
+            os.fsync(fd)
+        except OSError:
+            pass
+        finally:
+            os.close(fd)
+
+    def _escribir(self, ruta: str, datos: dict) -> None:
+        crudo = json.dumps(datos, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        if not os.path.exists(ruta):
+            fd = os.open(ruta, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_BINARY", 0), 0o600)
+            try:
+                os.write(fd, crudo)
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+            self._fsync_carpeta()
+            return
+        tmp = f"{ruta}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp"
+        try:
+            with open(tmp, "wb") as f:
+                f.write(crudo)
+                f.flush()
+                os.fsync(f.fileno())
+            for intento in range(20):
+                try:
+                    os.replace(tmp, ruta)       # en Windows puede fallar un instante si algo vigila el archivo
+                    break
+                except PermissionError:
+                    if intento == 19:
+                        raise
+                    time.sleep(0.02)
+            self._fsync_carpeta()
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+
+    def _cargar(self, ruta: str):
+        try:
+            with open(ruta, "rb") as f:
+                return json.loads(f.read().decode("utf-8"))
+        except FileNotFoundError:
+            return None
+        except (ValueError, OSError):
+            return False                           # ilegible
+
+    def _leer_crudo(self, clave):
+        return self._cargar(self._ruta("c", hashlib.sha256(clave.encode("utf-8")).hexdigest()))
+
+    def _guardar(self, clave, rec):
+        self._escribir(self._ruta("c", hashlib.sha256(clave.encode("utf-8")).hexdigest()), rec)
+
+    def _leer_evento(self, evento):
+        datos = self._cargar(self._ruta("e", evento.clave))
+        if datos is None:
+            return None
+        if datos is False or not isinstance(datos, dict) or not isinstance(datos.get("clave"), str):
+            raise ErrorIntegracion("el archivo del evento está ilegible: no se envía nada; revisar a mano")
+        return datos["clave"]
+
+    def _guardar_evento(self, evento, clave):
+        self._escribir(self._ruta("e", evento.clave), {"clave": clave, "evento": _lista_evento(evento)})
 
 # --- Ejecutor de prueba ------------------------------------------------------------------------------------
 
@@ -627,7 +1148,7 @@ def _sin_efecto(res: Resultado, operacion: Operacion) -> bool:
 
 
 def ejecutar(enviar: Callable[[Operacion, int], Resultado], operacion: Operacion,
-             registro: Optional[RegistroClaves] = None, dormir: Callable[[float], None] = lambda s: None,
+             registro: Optional[_RegistroBase] = None, dormir: Callable[[float], None] = lambda s: None,
              politica: Politica = POLITICA_POR_DEFECTO,
              validar: Optional[Callable[[Operacion], None]] = None,
              reloj: Callable[[], float] = time.monotonic) -> Informe:
@@ -660,51 +1181,67 @@ def ejecutar(enviar: Callable[[Operacion, int], Resultado], operacion: Operacion
             raise ErrorIntegracion("con registro de claves, una operación con efecto exige `evento` (cliente + "
                                    "acción + id_evento): sin él no se puede detectar el mismo evento con otra clave")
         estado = registro.reservar(operacion)   # atómico; ErrorIntegracion si cambia la identidad o la clave
+        token = getattr(estado, "token", None)  # único por intento: lo exige `finalizar`
         if estado == "completada":
             return Informe("exito", 0, "evento ya completado: no se reenvía", duplicado=True, fase="registro",
                            clave=clave, id_operacion=ident)
         if estado == "pendiente":
             return Informe("verificar", 0, "intento anterior incierto o en vuelo: conciliar (efecto confirmado "
-                           "o no ocurrido) antes de repetir; la clave local no garantiza nada en el destino",
+                           "o no ocurrido) antes de repetir; la clave local no garantiza nada en el destino"
+                           + (f"; {estado.detalle}" if getattr(estado, "detalle", "") else ""),
                            fase="registro", clave=clave, id_operacion=ident)
 
     informe = Informe("no_reintentar", 0, "", clave=clave, id_operacion=ident)
     todos_sin_efecto = True
     inicio = reloj()
-    for intento in range(1, politica.max_intentos + 1):
-        try:
-            res = enviar(operacion, intento)
-        except Exception as exc:  # noqa: BLE001 - toda excepción de envío se traduce; lo desconocido es incierto
-            res = resultado_de_excepcion(exc)
-        if not isinstance(res, Resultado):
-            res = Resultado(error="error_desconocido")   # el envío ya empezó: respuesta ilegible = incierto
-        sin_efecto = _sin_efecto(res, operacion)
-        todos_sin_efecto = todos_sin_efecto and sin_efecto
-        d = decidir(res, intento, operacion, politica)
-        # Todo reintento tras un posible efecto (incierto O 5xx transitorio con garantía) debe caer dentro de la
-        # ventana de retención declarada, contada desde el primer envío y con la espera pedida (Retry-After).
-        if (d.accion == "reintentar" and operacion.garantia_clave is not None and operacion.con_efecto
-                and not sin_efecto
-                and (reloj() - inicio) + d.espera_s >= operacion.garantia_clave.ventana_retencion_s):
-            d = Decision("verificar", 0.0, f"{res.estado or res.error}: el reintento (espera {d.espera_s:g}s) "
-                         "caería fuera de la ventana de retención declarada "
-                         f"({operacion.garantia_clave.ventana_retencion_s:g}s): conciliar antes de repetir",
-                         Clase.INCIERTO)
-        informe.intentos, informe.resultado, informe.motivo = intento, res, d.motivo
-        informe.decisiones.append(d)
-        if d.accion == "reintentar":
-            informe.esperas_s.append(d.espera_s)
-            dormir(d.espera_s)
-            continue
-        informe.accion = d.accion
-        break
+    try:
+        for intento in range(1, politica.max_intentos + 1):
+            try:
+                res = enviar(operacion, intento)
+            except Exception as exc:  # noqa: BLE001 - toda excepción de envío se traduce; lo desconocido es incierto
+                res = resultado_de_excepcion(exc)
+            if not isinstance(res, Resultado):
+                res = Resultado(error="error_desconocido")   # el envío ya empezó: respuesta ilegible = incierto
+            sin_efecto = _sin_efecto(res, operacion)
+            todos_sin_efecto = todos_sin_efecto and sin_efecto
+            d = decidir(res, intento, operacion, politica)
+            # Todo reintento tras un posible efecto (incierto O 5xx transitorio con garantía) debe caer dentro de la
+            # ventana de retención declarada, contada desde el primer envío y con la espera pedida (Retry-After).
+            if (d.accion == "reintentar" and operacion.garantia_clave is not None and operacion.con_efecto
+                    and not sin_efecto
+                    and (reloj() - inicio) + d.espera_s >= operacion.garantia_clave.ventana_retencion_s):
+                d = Decision("verificar", 0.0, f"{res.estado or res.error}: el reintento (espera {d.espera_s:g}s) "
+                             "caería fuera de la ventana de retención declarada "
+                             f"({operacion.garantia_clave.ventana_retencion_s:g}s): conciliar antes de repetir",
+                             Clase.INCIERTO)
+            informe.intentos, informe.resultado, informe.motivo = intento, res, d.motivo
+            informe.decisiones.append(d)
+            if d.accion == "reintentar":
+                informe.esperas_s.append(d.espera_s)
+                dormir(d.espera_s)
+                continue
+            informe.accion = d.accion
+            break
+    except BaseException:
+        if rastrea:      # un fallo propio a mitad (p. ej. Ctrl+C): la clave queda por verificar, nunca libre
+            try:
+                registro.finalizar(clave, exito=False, sin_efecto=False, token=token)
+            except ErrorIntegracion:
+                pass
+        raise
     if rastrea:
-        registro.finalizar(clave, exito=informe.accion == "exito",
-                           sin_efecto=todos_sin_efecto and informe.accion == "no_reintentar")
-        # exito: completada. no_reintentar con todo sin efecto demostrado: liberada. Lo demás sigue pendiente.
+        try:
+            registro.finalizar(clave, exito=informe.accion == "exito",
+                               sin_efecto=todos_sin_efecto and informe.accion == "no_reintentar", token=token)
+        except ErrorIntegracion:
+            # la reserva dejó de estar en vuelo (venció `abandono_s`): no se puede cerrar sola; queda por
+            # verificar y solo `conciliar` con evidencia la saca de ahí
+            informe.accion = "verificar"
+            informe.motivo += "; la reserva ya no estaba en vuelo (venció): la clave queda por verificar y solo "                               "conciliar con evidencia la libera"
+            return informe
+        # exito: completada. no_reintentar con todo sin efecto demostrado: libre. Lo demás sigue por verificar.
         if informe.accion == "no_reintentar" and not todos_sin_efecto:
-            # un rechazo que no demuestra «sin efecto» (409, 429, 5xx agotados...) deja la clave pendiente
+            # un rechazo que no demuestra «sin efecto» (409, 429, 5xx agotados...) deja la clave por verificar
             informe.accion = "verificar"
             informe.motivo += "; la clave queda por verificar (no se demostró que no hubo efecto)"
-        # en cualquier caso no liberado, la clave queda por verificar hasta conciliar
     return informe

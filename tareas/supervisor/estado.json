@@ -17807,6 +17807,311 @@
      "hallazgo": "APROBADO: 429/408/425/5xx en no idempotentes sin garantia 1 envio y verificar; excepciones sin garantia rechazadas; barrido 100-599: sin reintento automatico salvo conexion rechazada o DNS (antes de enviar); 558 OK. Media abierta (no automatica): finalizar(exito=False, sin_efecto=True) puede liberar una clave por verificar sin conciliar; baja: admitir sigue publico"
     }
    ]
+  },
+  "T-20261029-16": {
+   "id": "T-20261029-16",
+   "cliente": "comun",
+   "objetivo": "Git: revision independiente solo del commit de la ronda R-20261029-03 sobre 72b10af; un unico hash final y su comando manual",
+   "criterio": "sin push ni reescritura; las revisiones previas se conservan; material restringido y secretos excluidos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "Git",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [
+    "Commit 5f5800d sobre 72b10af",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO 5f5800da5851441c60fa8f54c707d99d72044fa5 (solo 72b10af..5f5800d): 9 archivos coherentes; 0 secretos en lineas anadidas; 0 telefonos; material restringido ignorado y en 0 commits; sin binarios; fast-forward; clon con 558 OK",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T11:50:23-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T11:50:23-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T11:50:24-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:53:31-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-03",
+   "entrega": {
+    "fecha": "2026-10-29T11:50:24-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T11:53:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO 5f5800da5851441c60fa8f54c707d99d72044fa5 (solo 72b10af..5f5800d): 9 archivos coherentes; 0 secretos en lineas anadidas; 0 telefonos; material restringido ignorado y en 0 commits; sin binarios; fast-forward; clon con 558 OK"
+    }
+   ]
+  },
+  "T-20261029-17": {
+   "id": "T-20261029-17",
+   "cliente": "comun",
+   "objetivo": "errores_integracion: impedir que finalizar libere una operacion en verificar sin conciliacion y evidencia; coordinacion entre procesos (registro persistente con bloqueo de archivo o creacion exclusiva) con pruebas concurrentes multiproceso: un mismo evento no produce efectos duplicados",
+   "criterio": "solo local y simulado; pruebas concurrentes con varios procesos; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "herramientas/botops, pruebas, docs",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/botops/errores_integracion.py",
+    "pruebas/test_errores_integracion.py",
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [
+    "finalizar solo en vuelo con token propio; conciliar unica salida de verificar con booleano y Evidencia(donde, quien, cuando); _admitir privado; RegistroClavesDisco con O_EXCL, os.replace y bloqueo de archivo; abandono pasa a verificar; pruebas multiproceso: 8 procesos 1 efecto, proceso muerto sin reenvio, conciliacion con un solo reintento; 579 OK",
+    "pruebas ejecutadas al entregar: Ran 579 tests in 39.749s · OK (skipped=1)",
+    "revisión entregada: huella 1c742e3d9eaf1573"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: verificar solo sale por conciliar con evidencia; 16 procesos 1 efecto en 15/15 rondas; procesos muertos sin reenvio; bloqueo comprobado en Windows (sin el: 1-14 efectos); 579 OK dos veces. Medias: token de vuelo por instancia y no por intento (hilos compartidos liberan reserva ajena); borrar c- dejando e- reenvia; editar el JSON a libre libera sin evidencia. Bajas: §13.3 contradice §13.5, MAX_PATH, reservada_en invalido o futuro, corte de luz y reloj adelantado",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T11:59:10-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T11:59:10-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T12:09:19-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T12:17:40-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-04",
+   "entrega": {
+    "fecha": "2026-10-29T12:08:39-05:00",
+    "pruebas": "Ran 579 tests in 39.749s · OK (skipped=1)",
+    "huella": "1c742e3d9eaf1573"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T12:17:40-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: verificar solo sale por conciliar con evidencia; 16 procesos 1 efecto en 15/15 rondas; procesos muertos sin reenvio; bloqueo comprobado en Windows (sin el: 1-14 efectos); 579 OK dos veces. Medias: token de vuelo por instancia y no por intento (hilos compartidos liberan reserva ajena); borrar c- dejando e- reenvia; editar el JSON a libre libera sin evidencia. Bajas: §13.3 contradice §13.5, MAX_PATH, reservada_en invalido o futuro, corte de luz y reloj adelantado"
+    }
+   ]
+  },
+  "T-20261029-18": {
+   "id": "T-20261029-18",
+   "cliente": "comun",
+   "objetivo": "Ruta A: registrar A1 y la vigencia confirmadas por Henry; revisar H12 y P14; aclarar que identidad escribe en el fork y cual lee el repositorio principal; pasos concretos para crear la cuenta de maquina, el usuario de Windows y la GitHub App; procedimiento de inventario de conectores sin extraer credenciales ni contenido; recuperacion de cuentas y 2FA fuera del alcance de los agentes; revision independiente del verificador antes de habilitarlo",
+   "criterio": "solo documentacion; sin crear cuentas, comprar ni desplegar; P14 abierto; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "docs",
+   "responsable": "director",
+   "archivos": [
+    "docs/diseno-aprobacion-ruta-a.md",
+    "docs/decisiones/0016-aprobacion-verificable.md"
+   ],
+   "evidencias": [
+    "A1 y vigencia registradas (§12, ADR 0016 pendiente 6); §13 H12 y P14; §14 identidades; §15 pasos de Henry; §16 revision del verificador",
+    "revisión entregada: huella d3474c05f96835a2",
+    "Correcciones: icacls en cmd con comillas y usuario explicito; tokens clasicos restringidos y sin SSH en la cuenta de maquina; verificador ligado a commit_aprobado y sha256_paquete en /etc con comprobacion de root; role_name [PC]; Member justificado; 2FA obligatorio en la organizacion",
+    "revisión entregada: huella 2a760906544331e8"
+   ],
+   "estimacion_min": 35,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "c3c19dd8504b",
+     "evidencias": "1f8f7f47f140",
+     "hallazgo": "NO APROBADO: icacls en PowerShell falla sin comillas y <henry> es redireccion en cmd; falta restringir tokens clasicos en la organizacion (Active tokens solo ve grano fino; SSH del bot tampoco); habilitar el verificador solo por norma, sin ligar habilitado al SHA aprobado y al SHA-256 instalado; menores: role_name read [PC], Member frente a colaborador externo, exigir 2FA en la organizacion",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO: icacls en cmd con comillas, tokens clasicos restringidos y sin SSH, verificador ligado a commit_aprobado y sha256_paquete, 2FA obligatorio; coherente con aprobacion.py y ADR 0007/0016; P14 abierto; nada contratado. Media: el token OAuth que crea Git Credential Manager o gh en la cuenta de maquina no aparece en Active tokens; bajas: safe.directory en la carpeta de intercambio, como comprobar que lo instalado es commit_aprobado",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T11:59:10-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T11:59:11-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T12:03:31-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T12:05:19-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T12:05:20-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-29T12:06:27-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T12:07:23-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-04",
+   "entrega": {
+    "fecha": "2026-10-29T12:06:27-05:00",
+    "huella": "2a760906544331e8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T12:05:19-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: icacls en PowerShell falla sin comillas y <henry> es redireccion en cmd; falta restringir tokens clasicos en la organizacion (Active tokens solo ve grano fino; SSH del bot tampoco); habilitar el verificador solo por norma, sin ligar habilitado al SHA aprobado y al SHA-256 instalado; menores: role_name read [PC], Member frente a colaborador externo, exigir 2FA en la organizacion"
+    },
+    {
+     "fecha": "2026-10-29T12:07:23-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO: icacls en cmd con comillas, tokens clasicos restringidos y sin SSH, verificador ligado a commit_aprobado y sha256_paquete, 2FA obligatorio; coherente con aprobacion.py y ADR 0007/0016; P14 abierto; nada contratado. Media: el token OAuth que crea Git Credential Manager o gh en la cuenta de maquina no aparece en Active tokens; bajas: safe.directory en la carpeta de intercambio, como comprobar que lo instalado es commit_aprobado"
+    }
+   ]
+  },
+  "T-20261029-19": {
+   "id": "T-20261029-19",
+   "cliente": "comun",
+   "objetivo": "errores_integracion: cerrar las medias de T-17 (token de vuelo por intento, incoherencia c-/e- detectada y bloqueante, integridad de los JSON de estado) y las bajas (§13.3, MAX_PATH, reservada_en invalido o futuro, corte de luz y reloj documentados)",
+   "criterio": "pruebas locales y multiproceso; sin produccion; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "herramientas/botops, pruebas, docs",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/botops/errores_integracion.py",
+    "pruebas/test_errores_integracion.py",
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [
+    "Token uuid4 por intento exigido en finalizar; incoherencia c-/e- a verificar; historial encadenado por hash; MAX_PATH; reservada_en invalido o futuro a verificar; fsync; abandono_s minimo 60 s; §13.3/13.5/13.6; 595 OK",
+    "pruebas ejecutadas al entregar: Ran 595 tests in 45.125s · OK (skipped=1)",
+    "revisión entregada: huella 2d2ef7ca03cc4532"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: token por intento, incoherencia c-/e- y edicion a libre quedan en verificar (1 efecto); 16 procesos 1 efecto 5/5; procesos muertos sin reenvio; MAX_PATH, abandono minimo y reservada_en validados; 595 OK dos veces. Media: recortar el historial al primer eslabon y poner libre no se detecta (§13.6 exagera); bajas: archivado no acumulativo, c- ilegible reconstruido sin conciliar, conciliar(False) sin aviso con historial completada, reloj atrasado mas de 5 s, Reserva verdadera con pendiente",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T12:17:40-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T12:17:40-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T12:27:23-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T12:34:57-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-04",
+   "entrega": {
+    "fecha": "2026-10-29T12:26:37-05:00",
+    "pruebas": "Ran 595 tests in 45.125s · OK (skipped=1)",
+    "huella": "2d2ef7ca03cc4532"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T12:34:57-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: token por intento, incoherencia c-/e- y edicion a libre quedan en verificar (1 efecto); 16 procesos 1 efecto 5/5; procesos muertos sin reenvio; MAX_PATH, abandono minimo y reservada_en validados; 595 OK dos veces. Media: recortar el historial al primer eslabon y poner libre no se detecta (§13.6 exagera); bajas: archivado no acumulativo, c- ilegible reconstruido sin conciliar, conciliar(False) sin aviso con historial completada, reloj atrasado mas de 5 s, Reserva verdadera con pendiente"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -18997,16 +19302,35 @@
   {
    "id": "R-20261029-03",
    "inicio": "2026-10-29T11:25:33-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-29T11:53:42-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [
     "T-20261028-33",
     "T-20261029-14",
     "T-20261029-13",
-    "T-20261029-15"
+    "T-20261029-15",
+    "T-20261029-16"
    ],
    "autorizacion": "Henry 2026-10-29: H20 opcion A; corregir la duplicacion de efectos en errores_integracion.py; ruta A: recomendacion del §10 y comprobacion de que los agentes no pueden modificar el verificador; sin ampliar el supervisor para el aviso antiguo",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261029-04",
+   "inicio": "2026-10-29T11:59:09-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261029-18",
+    "T-20261029-17",
+    "T-20261029-19"
+   ],
+   "autorizacion": "Henry 2026-10-29: verificar Git y push autorizado (bloqueado por el hook); cerrar la duplicacion de efectos (finalizar sin conciliacion y coordinacion entre procesos); ruta A: A1 aceptada, vigencia 1 h por defecto y 24 h maximo, revisar H12 y P14, pasos para cuenta de maquina, usuario de Windows y GitHub App, sin compras; YouTube parado",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -19801,6 +20125,29 @@
     },
     {
      "fecha": "2026-10-29T11:21:34-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261029-03": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179329282225.25464.5959377807151491982@ticds.com>",
+   "huella_cuerpo": "ed32131832e1a93f0a68e1c05b9bf7aff1487a7b93dbe94ba8318beb08c1de67",
+   "historial": [
+    {
+     "fecha": "2026-10-29T11:53:42-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T11:53:44-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

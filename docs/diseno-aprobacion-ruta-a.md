@@ -1,6 +1,6 @@
 # Diseño de la ruta A: aprobación por revisión de PR y verificador en el servidor
 
-**Fecha**: 2026-10-29 · **Tarea**: T-20261029-10 · **Cliente**: comun · **Estado**: diseño previo a implementar. No se ha creado ninguna cuenta, token, aplicación ni servidor. P14 sigue **abierto**.
+**Fecha**: 2026-10-29 · **Tarea**: T-20261029-10 (ampliado en T-20261029-14 y T-20261029-18) · **Cliente**: comun · **Estado**: diseño previo a implementar. Henry aceptó A1 y la vigencia el 2026-10-29 (§12). No se ha creado ninguna cuenta, token, aplicación ni servidor. P14 sigue **abierto** (§13).
 
 **Punto de partida.** Henry eligió la ruta A de `docs/propuesta-aprobacion-celular.md` como base, con los controles pendientes de validar. El plan de GitHub de la organización es **Free** (E3) y no se vuelve a preguntar. Siguen vigentes ADR 0007 (requisitos 1-4), ADR 0016 (formato canónico, consumo y límite 0), ADR 0010 (el ejecutor verifica, separado del n8n de producción) y ADR 0003 (`ETAPA_NIVEL_MAXIMO = 2`). Lo que va marcado **[PC]** está por comprobar en la documentación oficial o con el proveedor.
 
@@ -186,7 +186,7 @@ Estas pruebas demuestran la lógica, no la seguridad. Mientras el verificador co
 Revisión del 2026-10-29. Lo marcado **«Decidido (técnico, reversible)»** no crea cuentas, no contrata nada, no cambia permisos reales ni habilita producción: es un valor de diseño o de configuración que se cambia editando este documento o el verificador. Las fuentes web se consultaron el 2026-10-29. Las decisiones que siguen en manos de Henry están en la §12.
 
 ### 10.1 Variante: **A1 (fork y rol *Read*)**
-Recomendada. En A1 la protección de `main` la impone GitHub; en A2 depende de que alguien detecte los cambios (§1). La copia en la cuenta de máquina es el coste de A1, y queda acotada: «si se retira el acceso de una persona a un repositorio privado, sus forks de ese repositorio se borran» (comprobado: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-an-individuals-access-to-an-organization-repository). Así queda resuelto el [PC] de la §1. Las organizaciones nuevas no permiten forks de repositorios privados por defecto. El ajuste está en *Settings → Member privileges → Allow forking of private repositories* (comprobado: https://docs.github.com/en/organizations/managing-organization-settings/managing-the-forking-policy-for-your-organization). Limitarlo a `TICDS-BotOps` con el ajuste por repositorio es [PC] en Free.
+Recomendada y **aceptada por Henry el 2026-10-29** (§12). En A1 la protección de `main` la impone GitHub; en A2 depende de que alguien detecte los cambios (§1). La copia en la cuenta de máquina es el coste de A1, y queda acotada: «si se retira el acceso de una persona a un repositorio privado, sus forks de ese repositorio se borran» (comprobado: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-an-individuals-access-to-an-organization-repository). Así queda resuelto el [PC] de la §1. Las organizaciones nuevas no permiten forks de repositorios privados por defecto. El ajuste está en *Settings → Member privileges → Allow forking of private repositories* (comprobado: https://docs.github.com/en/organizations/managing-organization-settings/managing-the-forking-policy-for-your-organization). Limitarlo a `TICDS-BotOps` con el ajuste por repositorio es [PC] en Free.
 
 Permisos efectivos de la cuenta de máquina en A1. **Decidido (técnico, reversible)**, a falta de que Henry los aplique:
 
@@ -242,12 +242,12 @@ Lo del token de instalación está comprobado en https://docs.github.com/en/apps
 Ningún paso usa el clon del agente. Si además revisa un tercero, es decisión de Henry (§12).
 
 ### 10.6 Vigencia
-**Recomendación, no decisión.** El pendiente 6 de ADR 0016 exige confirmarla con Henry, así que va a la §12. La propuesta:
+**Decidido por Henry el 2026-10-29** (§12, punto 7; pendiente 6 de ADR 0016):
 - solicitud: 1 h por defecto y 24 h como máximo;
 - la ventana de la revisión, la misma de la §3: `submitted_at` dentro de [`emitida_en` − 2 min, `vence_en`];
 - la ejecución, solo si `ahora < vence_en`.
 
-Para que el servidor pueda fijar un máximo **menor** hace falta código nuevo: hoy `VIGENCIA_MAXIMA` es una constante de `aprobacion.py`. El verificador tendría que aceptar un parámetro de configuración `vigencia_maxima_horas` con valor de 1 a 24 y rechazar cualquier valor mayor.
+Sigue como **Decidido (técnico, reversible)**, no como decisión de Henry, que el servidor pueda fijar un máximo **menor**. Para eso hace falta código nuevo: hoy `VIGENCIA_MAXIMA` es una constante de `aprobacion.py`. El verificador tendría que aceptar un parámetro de configuración `vigencia_maxima_horas` con valor de 1 a 24 y rechazar cualquier valor mayor.
 
 **Decidido (técnico, reversible)**: el artefacto ocupa como máximo 256 KB.
 
@@ -294,11 +294,146 @@ Tipo de control: **T** = técnico (lo impide GitHub, el sistema operativo o la f
 
 P14 sigue abierto hasta probar todo esto de punta a punta con datos sintéticos.
 
-## 12. Decisiones humanas restantes
-1. Aceptar A1 y revisar H12, porque el PR lo abre la cuenta de máquina. Crear esa cuenta y aplicar las políticas de la organización de la §10.1, incluida la aprobación obligatoria de los tokens de grano fino y su caducidad máxima.
-2. Crear el usuario de Windows `botops-agente` (§10.2).
-3. Contratar el servidor (DigitalOcean, USD 7,80 al mes con copia diaria, o el proveedor de U5) y designar un suplente de administración. Cierra P25.
-4. Crear e instalar la GitHub App con los permisos de la §10.4.
-5. Decidir si además de Henry revisa el verificador un tercero.
-6. Inventariar y limitar aplicaciones y conectores (§7), **también los de correo**. Además, sacar del alcance de los agentes el correo de recuperación y el 2FA de sus cuentas de GitHub y del proveedor (§11).
-7. Confirmar la vigencia (pendiente 6 de ADR 0016). Se recomienda 1 h por defecto y 24 h como máximo, con un máximo menor configurable en el servidor (§10.6).
+## 12. Decisiones humanas
+**Decididas por Henry el 2026-10-29:**
+- **1a. A1 (fork y rol *Read*)** como base del diseño (§10.1). Falta lo que depende de ella: revisar H12 (§13.1), crear la cuenta de máquina y aplicar las políticas de la organización (§15 a).
+- **7. Vigencia**: 1 h por defecto y 24 h como máximo (§10.6; registrada también en el pendiente 6 de ADR 0016).
+
+**Pendientes:**
+1. Revisar H12 (§13.1). Crear la cuenta de máquina y aplicar las políticas de la organización de la §10.1, incluida la aprobación obligatoria de los tokens de grano fino y su caducidad máxima (§15 a).
+2. Crear el usuario de Windows `botops-agente` (§10.2, §15 b).
+3. Contratar el servidor (DigitalOcean, USD 7,80 al mes con copia diaria, o el proveedor de U5) y designar un suplente de administración. **Queda pendiente de confirmación de Henry**; no se contrata nada hasta entonces. Cierra P25.
+4. Crear e instalar la GitHub App con los permisos de la §10.4 (§15 c).
+5. Decidir si además de Henry revisa el verificador un tercero (§16).
+6. Inventariar y limitar aplicaciones y conectores (§7), **también los de correo** (§15 d). Además, sacar del alcance de los agentes el correo de recuperación y el 2FA de sus cuentas de GitHub y del proveedor (§11, §15 e).
+
+**P14 sigue abierto** (§13.2).
+
+## 13. H12 y P14
+### 13.1 Qué cambia en H12 con A1
+H12 (respondida el 2026-10-25; `tareas/supervisor/estado.json` y `docs/propuestas/github-publicacion.md` §3) dice: el historial se publica **solo** en el repositorio privado de la organización, no se comparte, y el `remote add` y los push los hace Henry. Los agentes tienen negados `git push` y `gh`.
+
+Con A1:
+- **No cambia**: `main` de `TICDS-BotOps` solo lo actualiza Henry, desde su usuario, con el paquete de la §7. La cuenta de máquina no puede escribir en el repositorio base.
+- **Cambia (1), alcance de la copia**: existirá una segunda copia completa, con el historial y los identificadores y correos aceptados en H12, en el fork **privado** de la cuenta de máquina, fuera de la organización. H12 solo aceptó el repositorio de la organización, así que Henry tiene que aceptar esta copia de forma explícita. Al retirar el acceso de la cuenta, el fork se borra (§10.1).
+- **Cambia (2), quién hace push**: la cuenta de máquina hace push **a su fork** y abre los PR por la API. Para eso, en el usuario `botops-agente` hay que permitir el push al fork y la llamada a la API. Ese cambio en `.claude/settings.json` lo hace Henry, no un agente. En ese usuario el `deny` es una ayuda, no una barrera, porque el clon y su configuración son del agente. La barrera real es el rol *Read* (§14).
+- **Propuesta**: registrar una respuesta nueva que complete H12 (no reescribirla) con esos dos puntos. Mientras no exista, la ruta A no se usa.
+
+### 13.2 Qué falta para cerrar P14
+P14 (`tareas/registro.md`; ADR 0007 y 0016) exige una aprobación desde el celular, ligada a cliente, acción y hash, de un solo uso y verificada en `publicacion.py`, con el hook protegiendo `gobierno/`, `aprobadores.json` y el registro, y con pruebas de rechazo. Falta:
+1. Las decisiones pendientes de la §12 (cuenta, usuario de Windows, servidor, App, inventario, tercer revisor) y la respuesta que completa H12.
+2. El código: el verificador con lector de la API inyectado y las pruebas de rechazo de la §9; el registro de PR, revisión y `commit_id` en `_consumir()` (§5); el parámetro `vigencia_maxima_horas` (§10.6).
+3. La integración en `publicacion.py` y la protección del hook (ADR 0016, «Integración propuesta»).
+4. La revisión independiente y la instalación del verificador (§16).
+5. La prueba de punta a punta con datos sintéticos de todo lo «sin probar hasta el despliegue» (§11), con evidencia registrada.
+
+Cerrar P14 **no** sube `ETAPA_NIVEL_MAXIMO`: el nivel 3 requiere un ADR aparte (ADR 0003).
+
+## 14. Separación de identidades: quién escribe en el fork y quién solo lee
+Un fork, por sí solo, no separa nada: si la cuenta de máquina tuviera *Write* en el repositorio base, podría hacer push a `main` y el fork no serviría de nada. La separación sale de la combinación de rol, tokens y credenciales:
+
+| Identidad | Escribe en | Solo lee | Permiso efectivo |
+|---|---|---|---|
+| Cuenta de máquina, rol *Member* en la organización y *Read* en `TICDS-BotOps` | Su fork (es la propietaria y tiene *admin* sobre él) | `TICDS-BotOps` | En el base: leer, abrir PR desde el fork, comentar y cerrar sus PR. No hace push, no fusiona, no aprueba lo suyo |
+| Token 1 (propietario de recursos: la cuenta de máquina; solo el fork) | El fork: *Contents* escritura | — | Push al fork. No alcanza recursos de la organización |
+| Token 2 (propietario de recursos: la organización; solo `TICDS-BotOps`) | PR: *Pull requests* escritura | *Metadata* | Intersección con *Read*: abrir y cerrar PR; nada de contenido (abrir el PR desde el fork por la API sigue [PC]) |
+| GitHub App del verificador | Nada | `TICDS-BotOps`: *Contents*, *Pull requests*, *Metadata* | Tokens de instalación de 1 h, solo lectura |
+| Henry (`henryquinterojimenez`, *Owner*) | `main` (push desde su usuario) y la revisión «Approve» | — | Su sesión no existe en el usuario del agente (§7) |
+
+**Lo impone GitHub:** que *Read* no permita push al base; que el autor no apruebe su propio PR; que el permiso de un token de grano fino sea la intersección con el rol; que un token de propietario personal no alcance la organización; que la App solo vea los repositorios y permisos de su instalación; que el fork se borre al retirar el acceso.
+
+**Depende de configuración (la hace Henry y se comprueba):**
+- la política de forks privados de la organización (permitirla solo para esto; §10.1);
+- la creación de repositorios por los miembros, desactivada (los *owners* pueden crearlos siempre; https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization);
+- el permiso base de la organización en *No permission*;
+- la aprobación obligatoria de los tokens de grano fino y su caducidad máxima (afecta al token 2; el token 1 no toca la organización);
+- que la cuenta de máquina no tenga *Write* por ninguna vía: colaborador directo, equipo o permiso base, ni sea *Owner*;
+- que Henry no le dé *Write* por error al invitarla o después;
+- **tokens clásicos restringidos** en la organización («Restrict personal access tokens (classic) from accessing your organizations», en *Personal access tokens → Settings → Tokens (classic)*; comprobado: https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization). Un token clásico no aparece en *Active tokens* (solo lista los de grano fino) ni respeta el límite de «solo el fork»;
+- **sin claves SSH** en la cuenta de máquina, salvo decisión registrada: una clave SSH da el acceso completo de la cuenta (fork y lectura del base), no aparece en *Active tokens* y la política de tokens clásicos no la limita (misma fuente);
+- **2FA obligatorio** para toda la organización (*Settings → Authentication security*): quien no lo tenga sale de la organización.
+
+**Por qué *Member* y no colaboradora externa.** Como *Member*, a la cuenta le aplican el 2FA obligatorio de la organización y los privilegios de miembro (sin creación de repositorios), y el permiso base *No permission* le deja ver solo lo que se le asigne. Una colaboradora externa no recibe el permiso base y solo vería `TICDS-BotOps`, lo que también es válido; pero si le aplican la política de forks privados y el 2FA obligatorio es [PC]. Se mantiene *Member* porque sus controles están comprobados; cambiar a colaboradora externa exige comprobar antes esos dos puntos.
+
+**Cómo se comprueba**, desde una cuenta y un dispositivo sin agentes (celular o el usuario de Henry sin agentes):
+- `GET /repos/TIC-Digital-Services/TICDS-BotOps/collaborators/<cuenta-maquina>/permission` debe devolver `permission: "read"` (y `role_name: "read"` [PC: valor exacto de `role_name` para el rol *Read*]). Devuelve el rol **más alto** de todas las vías (directa, equipo, organización), que es justo lo que interesa (comprobado: https://docs.github.com/en/rest/collaborators/collaborators). Se ejecuta, por ejemplo, con `gh api` desde el usuario de Henry; el permiso exacto que exige el endpoint es [PC]. Equivalente en la web: *Settings → Collaborators and teams* del repositorio y *People* de la organización.
+- **Tokens aprobados**: *Settings* de la organización → *Personal access tokens* → *Active tokens*: debe aparecer solo el token 2, con `TICDS-BotOps`, *Pull requests* y *Metadata*, y su caducidad (comprobado: https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/reviewing-and-revoking-personal-access-tokens-in-your-organization). Los endpoints de la API para listarlos solo los puede usar una GitHub App (comprobado: https://docs.github.com/en/rest/orgs/personal-access-tokens), así que la comprobación es en la web. El token 1 se revisa en la cuenta de máquina (*Settings → Developer settings → Fine-grained tokens*).
+- **Claves SSH y tokens clásicos de la cuenta de máquina**: con su sesión, desde el celular, *Settings → SSH and GPG keys* debe estar vacío y *Developer settings → Personal access tokens → Tokens (classic)* también. En la organización, la pestaña *Tokens (classic)* muestra la restricción activa.
+- **Tokens OAuth de la cuenta de máquina**: si al clonar, Git Credential Manager o `gh auth login` abren el navegador, se crea un token OAuth de esa cuenta. Ese token no aparece en *Active tokens* ni lo limita la política de tokens clásicos, y su alcance no se restringe al fork. Por eso, en `botops-agente`, Git se configura para usar solo el token 1 de grano fino (por ejemplo, con el gestor de credenciales cargado con ese token, sin el flujo del navegador) y `gh` no se autentica por OAuth. Comprobación: en la cuenta de máquina, *Settings → Applications → Authorized OAuth Apps* debe estar vacío o mostrar solo lo decidido. Si aparece Git Credential Manager o GitHub CLI, se revoca **en esa cuenta**.
+- **Carpeta de intercambio**: como pertenece a otro usuario, Git en la sesión de Henry puede rechazarla por *dubious ownership*. Henry solo usa `git bundle verify` y `git fetch <archivo-bundle>`, que leen un archivo y no un repositorio. Si hiciera falta, añade `safe.directory` solo para esa ruta en su propia configuración, nunca `*`.
+- **Prueba negativa**: desde `botops-agente`, un push de una rama de prueba al repositorio base debe fallar con un error de permiso. Henry anota el mensaje.
+- Se repite tras cualquier cambio de equipos, colaboradores o políticas, y antes de cada habilitación del verificador.
+
+## 15. Pasos concretos (para que Henry los ejecute; nada lo hace un agente)
+Orden recomendado: d → e → b → a → c. Mientras los agentes corran en el usuario de Windows de Henry, «sin agentes» significa **el celular**, o un perfil de Chrome sin Claude in Chrome con Claude Code cerrado. Ningún paso requiere pasar un valor por el chat.
+
+### a) Cuenta de máquina de GitHub
+| Paso | Quién · desde dónde | Cómo se verifica |
+|---|---|---|
+| Correo propio para la cuenta y correo de recuperación distinto, ninguno conectado a claude.ai ni a otro agente (no la cuenta de Gmail del conector) | Henry · celular | En claude.ai → conectores, ninguno usa esos buzones (paso d) |
+| Crear la cuenta y activar 2FA con app TOTP en el celular o llave física; guardar los códigos de recuperación fuera del equipo | Henry · celular | *Settings → Password and authentication* muestra el 2FA y los códigos (https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods) |
+| Organización: 2FA obligatorio, permiso base *No permission*, creación de repositorios desactivada, forks privados permitidos, aprobación obligatoria de tokens de grano fino con caducidad máxima de 90 días y tokens clásicos restringidos | Henry (*Owner*) · celular o usuario sin agentes | *Authentication security*, *Member privileges* y *Personal access tokens → Settings* (pestañas *Fine-grained tokens* y *Tokens (classic)*) con esos valores (https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization) |
+| Invitar la cuenta a la organización con rol *Member*; darle *Read* en `TICDS-BotOps`, sin equipos | Henry · ídem | §14: la API de permisos devuelve `read` |
+| Hacer el fork privado | Henry, con la sesión de la cuenta de máquina · celular | El fork aparece en la cuenta de máquina, privado |
+| Token 1 (propietario: cuenta de máquina; solo el fork; *Contents* escritura, *Metadata* lectura; 90 días) y token 2 (propietario: organización; solo `TICDS-BotOps`; *Pull requests* escritura, *Metadata* lectura; 90 días). Henry aprueba el token 2 como *Owner* | Henry · celular | §14: *Active tokens* |
+| Guardar los tokens **solo** en el usuario `botops-agente` (Administrador de credenciales de ese usuario o variable de ese usuario; el mecanismo exacto se fija al implementar [PC]). Nunca en el repositorio, el chat ni el usuario de Henry | Henry · sesión de `botops-agente` | `cmdkey /list` en el usuario de Henry no los muestra |
+| Cerrar la sesión de la cuenta de máquina en el celular si no hace falta | Henry | *Sessions* de la cuenta |
+
+Una clave SSH o un token clásico con alcance `repo` sirven para recuperar una cuenta (misma fuente del 2FA) y no respetan el límite de «solo el fork»: la cuenta de máquina no tiene ninguno (se comprueba como en la §14), y Henry no deja ninguno suyo al alcance de los agentes.
+
+### b) Usuario estándar de Windows `botops-agente`
+Comandos de `cmd` o PowerShell **como administrador en la sesión de Henry**, nunca desde la del agente (sintaxis comprobada en https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-user, https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls y con `icacls /?` y `net help localgroup` en este equipo):
+
+| Paso | Comando o acción | Cómo se verifica |
+|---|---|---|
+| Crear el usuario (pide la contraseña sin mostrarla) | `net user botops-agente * /add /fullname:"BotOps agente"` | `net user botops-agente`: «Miembros del grupo local» solo `*Usuarios` |
+| Comprobar que no es administrador | `net localgroup Administradores` (nombre en español; en PowerShell también `Get-LocalGroupMember -SID S-1-5-32-544`) | `botops-agente` no aparece |
+| ACL del perfil de Henry | `icacls "C:\Users\h.quintero"` | Solo `SYSTEM`, `Administradores` y `h.quintero`. Desde `botops-agente`, `dir C:\Users\h.quintero\AppData` da «Acceso denegado» |
+| Carpeta de intercambio del paquete, sin herencia: escribe el agente, lee Henry | En **cmd** (no PowerShell): `mkdir C:\BotOps-intercambio` y luego `icacls C:\BotOps-intercambio /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "botops-agente:(OI)(CI)M" "h.quintero:(OI)(CI)RX"` | `icacls C:\BotOps-intercambio` muestra solo esas cuatro entradas. Henry solo usa Git sobre su contenido (§7) |
+| Instalar Git y Claude Code (instaladores descargados por Henry); Python por usuario, sin «para todos los usuarios» | Sesión de `botops-agente`. Si algo pide elevación, se instala desde la sesión de Henry, nunca escribiendo la contraseña de administrador en un aviso de UAC abierto en la sesión del agente | `git --version`, `python --version`, `claude --version` en `botops-agente` |
+| Perfil de Chrome propio con Claude in Chrome; sin sesión de GitHub de Henry | Sesión de `botops-agente` | En ese Chrome, github.com no muestra la sesión de Henry |
+| Clonar el repositorio con la cuenta de máquina | Sesión de `botops-agente` | `git remote -v` apunta al fork y al base; `cmdkey /list` muestra solo la cuenta de máquina |
+
+`h.quintero` es el usuario de Henry en este equipo: **sustitúyalo** si es otro (`echo %USERNAME%` en su sesión). No escriba `<henry>` tal cual: en cmd, `<` y `>` son redirecciones. Cada entrada va entre comillas por los paréntesis; en PowerShell, sin comillas, `(OI)(CI)` se interpreta como expresiones y el comando falla. `/inheritance:r` y `/grant:r` funcionan en la misma llamada.
+
+### c) GitHub App del verificador
+| Paso | Quién · desde dónde | Cómo se verifica |
+|---|---|---|
+| Crear la App en la organización (*Settings → Developer settings → GitHub Apps → New GitHub App*), «Only on this account», webhook con *Active* desmarcado, permisos de la §10.4 (https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app) | Henry · celular o usuario sin agentes | La página de la App muestra *Contents*, *Pull requests* y *Metadata* en *Read-only* y ningún otro |
+| Instalarla con «Only select repositories»: `TICDS-BotOps` | Henry | *Installed GitHub Apps* de la organización: un solo repositorio |
+| Generar la clave privada **solo cuando exista el servidor**; descargarla en un dispositivo sin agentes, copiarla a `/etc/botops-verificador/app.pem` y borrar la descarga | Henry | En GitHub, una sola clave activa; el archivo no existe fuera del servidor |
+
+### d) Inventario de conectores y aplicaciones
+Solo se anota lo que muestran las páginas de configuración; no se copian credenciales ni se abre el contenido de correos.
+
+Páginas: en GitHub, *Settings → Applications* (OAuth Apps autorizadas, GitHub Apps autorizadas e instaladas) de Henry; en la organización, las GitHub Apps instaladas y el acceso de aplicaciones OAuth; en claude.ai, los conectores (GitHub, Gmail, Drive y demás); los conectores o aplicaciones con acceso al correo de Henry y a los de recuperación.
+
+| Nombre | Tipo | Cuenta | Alcance | Acceso a TICDS-BotOps | Decisión |
+|---|---|---|---|---|---|
+| | OAuth / GitHub App / conector claude.ai / correo | | | sí · no · no consta | mantener · limitar · revocar · riesgo aceptado |
+
+Quién: Henry, desde el celular. Verificación: la tabla completa, con fecha, y una segunda revisión tras aplicar las decisiones.
+
+### e) Recuperación de cuentas y 2FA
+Para GitHub (Henry y cuenta de máquina), el proveedor del servidor y los buzones de correo:
+- correo de recuperación que ningún agente ni conector pueda leer;
+- 2FA por app TOTP o llave, nunca por correo; SMS solo como último recurso, si el servicio lo exige;
+- códigos de recuperación fuera del equipo de los agentes (papel o gestor de contraseñas solo de Henry);
+- sin claves SSH ni tokens clásicos `repo` de Henry al alcance de los agentes (sirven para recuperar la cuenta de GitHub).
+
+Quién: Henry, desde el celular. Verificación: en cada servicio, la página de seguridad muestra el método de 2FA y el correo de recuperación; Henry anota la fecha y el resultado (sin valores) en el inventario.
+
+## 16. Revisión independiente del verificador antes de habilitarlo
+**El verificador no se habilita sin esta revisión completa.** «Habilitar» es poner `habilitado: true` en `/etc/botops-verificador/config.json`; mientras sea falso, el verificador rechaza todo. Completa la §10.5.
+
+**Ligadura técnica entre la revisión y lo instalado.** Poner `habilitado: true` no basta. La misma configuración guarda `commit_aprobado` (el SHA del commit que Henry aprobó) y `sha256_paquete` (el SHA-256 del paquete revisado, calculado en el servidor; §10.5). Al arrancar, y antes de cada verificación, un comprobador de arranque (propiedad de `root`, fuera de `/opt/botops-verificador/<versión>/` y de solo lectura para el servicio) recalcula el SHA-256 de lo instalado y comprueba que la carpeta corresponde a `commit_aprobado`. Para eso, la instalación se hace desde `git archive <commit_aprobado>` en un clon del servidor, tras comprobar `git rev-parse` y `git cat-file -t` del commit. El paquete se calcula como un SHA-256 por archivo en un manifiesto ordenado, y se guarda junto al commit, de modo que la comprobación compara la carpeta con ese manifiesto, archivo por archivo. Si algo no coincide, el servicio no arranca o rechaza toda verificación. La configuración y el comprobador viven en `/etc` y bajo `root`, fuera del alcance del agente (§6, §11). Instalar otra versión exige actualizar ambos valores, y eso solo se hace tras repetir esta revisión.
+
+| Qué se revisa | Quién | Con qué |
+|---|---|---|
+| Cada comprobación de la §3 y la §4 existe en el código y tiene una prueba de rechazo | `evaluador-independiente`, en una sesión nueva sin las notas de quien lo implementó | Pruebas de la §9 con respuestas simuladas de la API en `pruebas/datos-sinteticos/github/` |
+| Que ninguna comprobación sobra: se elimina cada una y alguna prueba debe fallar (prueba de mutación) | Ídem | Lista de mutaciones y prueba que falla en cada una |
+| Solo biblioteca estándar; solo llama a `api.github.com`; no lee el repositorio al ejecutar; solo escribe en `consumos/`; falla cerrado ante excepciones; no registra tokens ni la clave | Ídem y Henry | Lectura del diff y pruebas |
+| El diff completo del commit | Henry (y un tercero si lo decide; §12, punto 5) | Revisión «Approve» en GitHub sobre ese commit |
+| De punta a punta en el servidor, con cliente y acción sintéticos y un ejecutor que solo escribe un registro: una aprobación válida pasa una vez; la repetida, la de otra cuenta, la vencida y la de otro commit se rechazan | Henry | PR sintético y salidas del verificador |
+
+**Evidencia que queda:** el SHA del commit aprobado y el id de la revisión de Henry; la salida de las pruebas y de las mutaciones; el informe del evaluador (aprobado o no); el SHA-256 del paquete calculado en el servidor (§10.5); el resultado de la prueba de punta a punta; las comprobaciones de la §14. Todo se registra en la tarea del supervisor y en `tareas/registro.md`. Cada nueva versión del verificador repite el procedimiento.
