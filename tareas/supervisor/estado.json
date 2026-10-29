@@ -15312,14 +15312,34 @@
    "archivos": [
     "docs/procedimiento-cifrado-respaldos.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "Scripts probados con simulaciones (26/26, T-20261028-29/30); el documento se actualiza para usarlos",
+    "probar_respaldo_sintetico.sh: 26/26 PASA (archivos y frase ficticios, GNUPGHOME aislado; ocultos, espacios, acentos, vacio, binario; no sobrescribe; fallos de tar y gpg simulados; frase incorrecta; truncado; NO COINCIDE con diferencias; rutas de Windows; limpieza de la copia temporal)",
+    "docs/procedimiento-cifrado-respaldos.md actualizado a los scripts",
+    "revisión entregada: huella c28b0db5aa5052a7",
+    "probar_respaldo_sintetico.sh: 48/48 PASA tras corregir los 12 hallazgos de la evaluacion (recuperacion con script propio, carrera sin borrar ajenos, enlaces rechazados, aviso de modo de prueba, guion, salida '-', sin cache de frase, sin conservar restos ante error, documento honesto sobre permisos y python)",
+    "revisión entregada: huella 1455c5f90af2143e"
+   ],
    "estimacion_min": 20,
    "estado": "bloqueada_tecnica",
-   "intentos": 1,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
+   "intentos": 3,
+   "evaluaciones_fallidas": 2,
+   "fallos": [
+    {
+     "firma": "cdabfbd7738d",
+     "evidencias": "212624ec1630",
+     "hallazgo": "NO APROBADO: alta doc sec.3 restauracion sin pipefail (manipulado da rc=0, truncado deja restos); medias: carrera borra archivo ajeno, chmod 700 sin efecto con noacl, enlaces simbolicos dan OK falso, PRUEBA_FRASE_ARCHIVO sin aviso; bajas: guion, salida '-', stderr de gpg oculto, cache de frase, conservar restos ante error, huecos de la bateria, dependencia de python",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "55a3c2f87595",
+     "evidencias": "6164bf39c119",
+     "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
    "resultado": "",
-   "motivo_bloqueo": "Procedimiento escrito (herramientas/respaldo/cifrar_respaldo.sh y verificar_respaldo.sh, T-20261028-29) pero su prueba con archivos ficticios la bloqueo el hook de secretos por un nombre de archivo ficticio con el literal de un archivo de entorno (error de la sesion); no se reformula sin decision de Henry",
+   "motivo_bloqueo": "La estimacion (20 min) supera el tiempo restante de la ronda R-20261028-13; el documento ya fue evaluado y aprobado en la tercera evaluacion junto con los scripts; falta su entrega y aprobacion formal en la ronda siguiente",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -15340,9 +15360,77 @@
      "de": "en_ejecucion",
      "a": "bloqueada_tecnica",
      "nota": "Procedimiento escrito (herramientas/respaldo/cifrar_respaldo.sh y verificar_respaldo.sh, T-20261028-29) pero su prueba con archivos ficticios la bloqueo el hook de secretos por un nombre de archivo ficticio con el literal de un archivo de entorno (error de la sesion); no se reformula sin decision de Henry"
+    },
+    {
+     "fecha": "2026-10-28T23:13:30-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-28T23:13:31-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T23:14:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:31:21-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T23:36:34-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-28T23:36:36-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:46:09-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-29T00:00:31-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "La estimacion (20 min) supera el tiempo restante de la ronda R-20261028-13; el documento ya fue evaluado y aprobado en la tercera evaluacion junto con los scripts; falta su entrega y aprobacion formal en la ronda siguiente"
     }
    ],
-   "ronda": "R-20261028-12"
+   "ronda": "R-20261028-13",
+   "entrega": {
+    "fecha": "2026-10-28T23:36:36-05:00",
+    "huella": "1455c5f90af2143e"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T23:31:21-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta doc sec.3 restauracion sin pipefail (manipulado da rc=0, truncado deja restos); medias: carrera borra archivo ajeno, chmod 700 sin efecto con noacl, enlaces simbolicos dan OK falso, PRUEBA_FRASE_ARCHIVO sin aviso; bajas: guion, salida '-', stderr de gpg oculto, cache de frase, conservar restos ante error, huecos de la bateria, dependencia de python"
+    },
+    {
+     "fecha": "2026-10-28T23:46:09-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python"
+    }
+   ]
   },
   "T-20261028-28": {
    "id": "T-20261028-28",
@@ -15460,14 +15548,39 @@
     "herramientas/respaldo/cifrar_respaldo.sh",
     "herramientas/respaldo/verificar_respaldo.sh"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "Henry autorizo el 2026-10-28 repetir la prueba con nombres ficticios distintos tras registrar el falso positivo: el bloqueo del hook fue correcto, el error fue de la sesion al usar como nombre ficticio el literal de un archivo de entorno; la nueva prueba no usa nombres de ese tipo",
+    "probar_respaldo_sintetico.sh: 26/26 PASA (archivos y frase ficticios, GNUPGHOME aislado; ocultos, espacios, acentos, vacio, binario; no sobrescribe; fallos de tar y gpg simulados; frase incorrecta; truncado; NO COINCIDE con diferencias; rutas de Windows; limpieza de la copia temporal)",
+    "docs/procedimiento-cifrado-respaldos.md actualizado a los scripts",
+    "pruebas ejecutadas al entregar: Ran 415 tests in 19.458s · OK (skipped=1)",
+    "revisión entregada: huella e856726679339e9b",
+    "probar_respaldo_sintetico.sh: 48/48 PASA tras corregir los 12 hallazgos de la evaluacion (recuperacion con script propio, carrera sin borrar ajenos, enlaces rechazados, aviso de modo de prueba, guion, salida '-', sin cache de frase, sin conservar restos ante error, documento honesto sobre permisos y python)",
+    "pruebas ejecutadas al entregar: Ran 450 tests in 29.954s · OK (skipped=1)",
+    "revisión entregada: huella 10c78650de92928c",
+    "probar_respaldo_sintetico.sh 63/63 PASA tras la reevaluacion: origen enlace/union con barra final rechazado (cifrar 65, verificar 2), archivo sin cifrar (gpg --store) rechazado por DECRYPTION_OKAY, traps ante interrupcion (rc=130 sin restos), enlace colgante y rc de mv comprobados, salida dentro del origen rechazada, OK exige la linea RESULTADO, documento honesto sobre --no-symkey-cache",
+    "pruebas ejecutadas al entregar: Ran 467 tests in 31.009s · OK (skipped=1)",
+    "revisión entregada: huella 47df515f30aed076"
+   ],
    "estimacion_min": 15,
-   "estado": "bloqueada_tecnica",
-   "intentos": 0,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
-   "resultado": "",
-   "motivo_bloqueo": "Prueba con archivos ficticios bloqueada por el hook de secretos: el comando creaba un archivo ficticio con el nombre literal de un archivo de entorno (error de la sesion); por la regla vigente no se reformula sin decision de Henry. Scripts escritos, sin probar",
+   "estado": "completada",
+   "intentos": 3,
+   "evaluaciones_fallidas": 2,
+   "fallos": [
+    {
+     "firma": "cdabfbd7738d",
+     "evidencias": "3b718040aa70",
+     "hallazgo": "NO APROBADO: alta doc sec.3 restauracion sin pipefail (manipulado da rc=0, truncado deja restos); medias: carrera borra archivo ajeno, chmod 700 sin efecto con noacl, enlaces simbolicos dan OK falso, PRUEBA_FRASE_ARCHIVO sin aviso; bajas: guion, salida '-', stderr de gpg oculto, cache de frase, conservar restos ante error, huecos de la bateria, dependencia de python",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "55a3c2f87595",
+     "evidencias": "6d7e2e06296d",
+     "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la tercera evaluacion: 63/63; altas y medias anteriores corregidas; --no-symkey-cache demostrado con pinentry ficticio. 4 bajas: salida dentro del origen con mayusculas, 8.3 o '.', union dentro del original da OK con Python 3.14 (cifrar la rechaza), origen 'union/.' aceptado sin perdida, el documento aun dice sin probar la cache",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -15482,6 +15595,694 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "Prueba con archivos ficticios bloqueada por el hook de secretos: el comando creaba un archivo ficticio con el nombre literal de un archivo de entorno (error de la sesion); por la regla vigente no se reformula sin decision de Henry. Scripts escritos, sin probar"
+    },
+    {
+     "fecha": "2026-10-28T23:08:30-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-28T23:08:31-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T23:13:57-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:31:22-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T23:35:26-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T23:35:57-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:46:09-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-28T23:49:09-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-28T23:49:42-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:59:50-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-13",
+   "entrega": {
+    "fecha": "2026-10-28T23:49:10-05:00",
+    "pruebas": "Ran 467 tests in 31.009s · OK (skipped=1)",
+    "huella": "47df515f30aed076"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T23:31:22-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta doc sec.3 restauracion sin pipefail (manipulado da rc=0, truncado deja restos); medias: carrera borra archivo ajeno, chmod 700 sin efecto con noacl, enlaces simbolicos dan OK falso, PRUEBA_FRASE_ARCHIVO sin aviso; bajas: guion, salida '-', stderr de gpg oculto, cache de frase, conservar restos ante error, huecos de la bateria, dependencia de python"
+    },
+    {
+     "fecha": "2026-10-28T23:46:09-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python"
+    },
+    {
+     "fecha": "2026-10-28T23:59:50-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la tercera evaluacion: 63/63; altas y medias anteriores corregidas; --no-symkey-cache demostrado con pinentry ficticio. 4 bajas: salida dentro del origen con mayusculas, 8.3 o '.', union dentro del original da OK con Python 3.14 (cifrar la rechaza), origen 'union/.' aceptado sin perdida, el documento aun dice sin probar la cache"
+    }
+   ]
+  },
+  "T-20261028-30": {
+   "id": "T-20261028-30",
+   "cliente": "comun",
+   "objetivo": "Prueba sintetica reproducible del procedimiento de cifrado (probar_respaldo_sintetico.sh), parte de T-20261028-27",
+   "criterio": "26 comprobaciones con archivos y frase ficticios y GNUPGHOME aislado; sin tocar el respaldo real",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "herramientas/respaldo/probar_respaldo_sintetico.sh"
+   ],
+   "evidencias": [
+    "probar_respaldo_sintetico.sh: 26/26 PASA (archivos y frase ficticios, GNUPGHOME aislado; ocultos, espacios, acentos, vacio, binario; no sobrescribe; fallos de tar y gpg simulados; frase incorrecta; truncado; NO COINCIDE con diferencias; rutas de Windows; limpieza de la copia temporal)",
+    "docs/procedimiento-cifrado-respaldos.md actualizado a los scripts",
+    "pruebas ejecutadas al entregar: Ran 415 tests in 18.767s · OK (skipped=1)",
+    "revisión entregada: huella 2bede4a16b6a21c6",
+    "probar_respaldo_sintetico.sh: 48/48 PASA tras corregir los 12 hallazgos de la evaluacion (recuperacion con script propio, carrera sin borrar ajenos, enlaces rechazados, aviso de modo de prueba, guion, salida '-', sin cache de frase, sin conservar restos ante error, documento honesto sobre permisos y python)",
+    "pruebas ejecutadas al entregar: Ran 450 tests in 34.303s · OK (skipped=1)",
+    "revisión entregada: huella f59c2d8376fb2e7b",
+    "probar_respaldo_sintetico.sh 63/63 PASA tras la reevaluacion: origen enlace/union con barra final rechazado (cifrar 65, verificar 2), archivo sin cifrar (gpg --store) rechazado por DECRYPTION_OKAY, traps ante interrupcion (rc=130 sin restos), enlace colgante y rc de mv comprobados, salida dentro del origen rechazada, OK exige la linea RESULTADO, documento honesto sobre --no-symkey-cache",
+    "pruebas ejecutadas al entregar: Ran 467 tests in 48.166s · OK (skipped=1)",
+    "revisión entregada: huella ff330f8a070ff4f4"
+   ],
+   "estimacion_min": 5,
+   "estado": "completada",
+   "intentos": 3,
+   "evaluaciones_fallidas": 2,
+   "fallos": [
+    {
+     "firma": "cdabfbd7738d",
+     "evidencias": "79a49c392941",
+     "hallazgo": "NO APROBADO: alta doc sec.3 restauracion sin pipefail (manipulado da rc=0, truncado deja restos); medias: carrera borra archivo ajeno, chmod 700 sin efecto con noacl, enlaces simbolicos dan OK falso, PRUEBA_FRASE_ARCHIVO sin aviso; bajas: guion, salida '-', stderr de gpg oculto, cache de frase, conservar restos ante error, huecos de la bateria, dependencia de python",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "55a3c2f87595",
+     "evidencias": "12a4a3b4d8df",
+     "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la tercera evaluacion: 63/63; altas y medias anteriores corregidas; --no-symkey-cache demostrado con pinentry ficticio. 4 bajas: salida dentro del origen con mayusculas, 8.3 o '.', union dentro del original da OK con Python 3.14 (cifrar la rechaza), origen 'union/.' aceptado sin perdida, el documento aun dice sin probar la cache",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T23:13:27-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T23:13:31-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T23:14:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:31:25-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T23:35:58-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T23:36:33-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:46:10-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-28T23:49:42-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-28T23:50:31-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:59:50-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-13",
+   "entrega": {
+    "fecha": "2026-10-28T23:49:43-05:00",
+    "pruebas": "Ran 467 tests in 48.166s · OK (skipped=1)",
+    "huella": "ff330f8a070ff4f4"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T23:31:25-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta doc sec.3 restauracion sin pipefail (manipulado da rc=0, truncado deja restos); medias: carrera borra archivo ajeno, chmod 700 sin efecto con noacl, enlaces simbolicos dan OK falso, PRUEBA_FRASE_ARCHIVO sin aviso; bajas: guion, salida '-', stderr de gpg oculto, cache de frase, conservar restos ante error, huecos de la bateria, dependencia de python"
+    },
+    {
+     "fecha": "2026-10-28T23:46:10-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python"
+    },
+    {
+     "fecha": "2026-10-28T23:59:50-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la tercera evaluacion: 63/63; altas y medias anteriores corregidas; --no-symkey-cache demostrado con pinentry ficticio. 4 bajas: salida dentro del origen con mayusculas, 8.3 o '.', union dentro del original da OK con Python 3.14 (cifrar la rechaza), origen 'union/.' aceptado sin perdida, el documento aun dice sin probar la cache"
+    }
+   ]
+  },
+  "T-20261028-31": {
+   "id": "T-20261028-31",
+   "cliente": "comun",
+   "objetivo": "Revision independiente de todos los commits locales pendientes respecto al remoto real antes del push del hash final",
+   "criterio": "diff completo contra origin/main tras fetch; sin material restringido, secretos ni datos de clientes; pruebas en verde; hash final aprobado y comando exacto",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [],
+   "estimacion_min": 10,
+   "estado": "bloqueada_tecnica",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "La estimacion (10 min) supera el tiempo restante de la ronda R-20261028-13; la revision de Git debe hacerse sobre el commit final de esta ronda, en la siguiente",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T23:13:28-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T00:00:31-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "La estimacion (10 min) supera el tiempo restante de la ronda R-20261028-13; la revision de Git debe hacerse sobre el commit final de esta ronda, en la siguiente"
+    }
+   ]
+  },
+  "T-20261028-32": {
+   "id": "T-20261028-32",
+   "cliente": "comun",
+   "objetivo": "Skool: comprobar la conexion del navegador y probar reproducir y activar CC por la interfaz normal en la leccion preparada",
+   "criterio": "interfaz normal, sin JavaScript de extraccion; si funciona, cobertura real registrada; si se deniega, no se repite por otra via; transcripcion no es revision visual",
+   "dependencias": [],
+   "decisiones": [
+    "H16"
+   ],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [],
+   "estimacion_min": 10,
+   "estado": "bloqueada_humano",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T23:13:28-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T23:15:15-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T23:18:23-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_humano",
+     "nota": "espera H16"
+    }
+   ],
+   "ronda": "R-20261028-13"
+  },
+  "T-20261028-33": {
+   "id": "T-20261028-33",
+   "cliente": "comun",
+   "objetivo": "YouTube: una prueba controlada con un unico video pendiente; si funciona, continuar con Watch y cache sin repetir fichas",
+   "criterio": "un solo video; ante 429, robot o limitacion general se detiene; fallo individual se registra y se salta",
+   "dependencias": [],
+   "decisiones": [
+    "H17"
+   ],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [],
+   "estimacion_min": 10,
+   "estado": "bloqueada_humano",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T23:13:29-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T23:18:30-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T23:22:14-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_humano",
+     "nota": "espera H17"
+    }
+   ],
+   "ronda": "R-20261028-13"
+  },
+  "T-20261028-34": {
+   "id": "T-20261028-34",
+   "cliente": "comun",
+   "objetivo": "n8n de pruebas local aislado de produccion: inspeccion del equipo y propuestas, instalacion con version fija, workflow sintetico y sus 12 casos con destinos simulados",
+   "criterio": "sin cambios globales ni privilegios; sin smfautomatic.com ni credenciales reales; resultados, errores, duplicados y reintentos comprobados",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [
+    "docs/n8n-pruebas-local.md; n8n 2.45.5 local en DESARROLLOS_IA/n8n-pruebas (N8N_USER_FOLDER propio, 127.0.0.1, sin credenciales); workflow botops-eventos-sintetico importado y ejecutado 2 veces por CLI: 15 nodos success, 12/12 casos como lo esperado; idempotencia solo dentro de una ejecucion; reintentos y destinos HTTP no aplicables (workflow sin nodos de red)",
+    "revisión entregada: huella 071e47072b7fc4d8"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO con 2 medias (reintentos y destinos HTTP sin probar por falta de nodos de red; estado NO ejecutado desactualizado en README, JSON y prueba) y 4 bajas (ejecuciones CLI con status running en SQLite, ejecucion1.err vacio, Task Broker temporal en 5679, postinstall de scarf)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T23:13:29-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T23:14:24-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T23:41:10-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:45:05-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-13",
+   "entrega": {
+    "fecha": "2026-10-28T23:41:10-05:00",
+    "huella": "071e47072b7fc4d8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T23:45:05-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO con 2 medias (reintentos y destinos HTTP sin probar por falta de nodos de red; estado NO ejecutado desactualizado en README, JSON y prueba) y 4 bajas (ejecuciones CLI con status running en SQLite, ejecucion1.err vacio, Task Broker temporal en 5679, postinstall de scarf)"
+    }
+   ]
+  },
+  "T-20261028-35": {
+   "id": "T-20261028-35",
+   "cliente": "comun",
+   "objetivo": "Aprobacion humana verificable (cliente, accion, hash) con firma que el agente no puede producir; rechazo de cambios posteriores, vencidas y reutilizadas",
+   "criterio": "implementacion local con pruebas unittest; claves de prueba sinteticas; sin produccion",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/botops/aprobacion.py",
+    "pruebas/test_aprobacion.py",
+    "docs/decisiones/0016-aprobacion-verificable.md"
+   ],
+   "evidencias": [
+    "herramientas/botops/aprobacion.py, pruebas/test_aprobacion.py (35/35 OK con ssh-keygen OpenSSH 10.3), docs/decisiones/0016-aprobacion-verificable.md; suite completa segun el implementador 450 OK, 1 omitida",
+    "pruebas ejecutadas al entregar: Ran 450 tests in 218.626s · OK (skipped=1)",
+    "revisión entregada: huella e5de4005a1f1ba0b",
+    "aprobacion.py corregido (ssh-keygen por ruta absoluta y nombre fijados, SHA-256 opcional del binario, linea Good exacta, relectura de temporales, aprobadores/huella/ssh_keygen obligatorios, fullmatch, version int estricta, forma canonica exacta, sin excepciones sin capturar, descripcion sin controles, vigencia acotada); test_aprobacion.py 52 pruebas; ADR 0016 con limite 0 (mismo usuario y equipo) y comprobacion independiente del SHA-256 obligatoria; suite 467 OK, 1 omitida",
+    "pruebas ejecutadas al entregar: Ran 467 tests in 29.399s · OK (skipped=1)",
+    "revisión entregada: huella 8d290a88bb99db95"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "0a275cd44f48",
+     "evidencias": "5ef9ef3ddf16",
+     "hallazgo": "NO APROBADO: alta autoaprobacion no declarada (ssh-keygen por PATH y validez solo por returncode; carrera sobre la copia temporal de firmantes, 32/40 con huella fijada); medias: aprobadores y huella opcionales con falla abierta, comprobacion del hash con codigo editable por el agente; bajas: regex con $, version 1.0, rstrip, excepciones sin capturar, caracteres de control en descripcion, vigencia sin acotar, ADR dice todos probados",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la reevaluacion: 52/52 y 467 OK; sin altas. Media M1: la integracion propuesta toma aprobadores de politica.json, editable por el agente (declarar antes de integrar). Bajas: SHA-256 del binario opcional, DLL y TOCTOU no mencionados, localizar_ssh_keygen toma el primero del PATH, errores de uso como excepcion, restos en TEMP de una prueba, ACL de mkdtemp depende de Python >= 3.13",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T23:13:30-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T23:14:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T23:29:34-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:36:48-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T23:36:49-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T23:45:44-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:58:23-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-13",
+   "entrega": {
+    "fecha": "2026-10-28T23:45:13-05:00",
+    "pruebas": "Ran 467 tests in 29.399s · OK (skipped=1)",
+    "huella": "8d290a88bb99db95"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T23:36:48-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta autoaprobacion no declarada (ssh-keygen por PATH y validez solo por returncode; carrera sobre la copia temporal de firmantes, 32/40 con huella fijada); medias: aprobadores y huella opcionales con falla abierta, comprobacion del hash con codigo editable por el agente; bajas: regex con $, version 1.0, rstrip, excepciones sin capturar, caracteres de control en descripcion, vigencia sin acotar, ADR dice todos probados"
+    },
+    {
+     "fecha": "2026-10-28T23:58:23-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la reevaluacion: 52/52 y 467 OK; sin altas. Media M1: la integracion propuesta toma aprobadores de politica.json, editable por el agente (declarar antes de integrar). Bajas: SHA-256 del binario opcional, DLL y TOCTOU no mencionados, localizar_ssh_keygen toma el primero del PATH, errores de uso como excepcion, restos en TEMP de una prueba, ACL de mkdtemp depende de Python >= 3.13"
+    }
+   ]
+  },
+  "T-20261028-36": {
+   "id": "T-20261028-36",
+   "cliente": "comun",
+   "objetivo": "Indice de inventarios separados por fuente (YouTube, Skool, Loom, Academy, Notebook) con duplicados identificados, fuera de Git",
+   "criterio": "solo recuentos, identificadores y titulos; sin copiar contenido restringido; nada en Git; sin solicitudes externas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [
+    "material-estudio-lucidbot/indice-fuentes-y-duplicados-2026-10-28.md (fuera de Git): inventarios separados por fuente, duplicados con grado de certeza, 774 pendientes reales sin duplicar",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO con 1 media (6 transcripciones cortadas contadas como completas, heredado del inventario) y 5 bajas; corregidas en el propio indice",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T23:22:53-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T23:22:56-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T23:38:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:42:33-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-13",
+   "entrega": {
+    "fecha": "2026-10-28T23:38:17-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T23:42:33-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO con 1 media (6 transcripciones cortadas contadas como completas, heredado del inventario) y 5 bajas; corregidas en el propio indice"
+    }
+   ]
+  },
+  "T-20261028-37": {
+   "id": "T-20261028-37",
+   "cliente": "comun",
+   "objetivo": "Script de recuperacion real del respaldo cifrado (restaurar_respaldo.sh) que detecta fallos de gpg y tar y no deja restos en claro, por el hallazgo alto de la evaluacion de T-20261028-27",
+   "criterio": "pipefail y PIPESTATUS; destino nuevo; borra restos ante fallo; probado con manipulado y truncado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "coordinador",
+   "archivos": [
+    "herramientas/respaldo/restaurar_respaldo.sh"
+   ],
+   "evidencias": [
+    "probar_respaldo_sintetico.sh: 48/48 PASA tras corregir los 12 hallazgos de la evaluacion (recuperacion con script propio, carrera sin borrar ajenos, enlaces rechazados, aviso de modo de prueba, guion, salida '-', sin cache de frase, sin conservar restos ante error, documento honesto sobre permisos y python)",
+    "pruebas ejecutadas al entregar: Ran 450 tests in 30.176s · OK (skipped=1)",
+    "revisión entregada: huella 58db79fefdbe3637",
+    "probar_respaldo_sintetico.sh 63/63 PASA tras la reevaluacion: origen enlace/union con barra final rechazado (cifrar 65, verificar 2), archivo sin cifrar (gpg --store) rechazado por DECRYPTION_OKAY, traps ante interrupcion (rc=130 sin restos), enlace colgante y rc de mv comprobados, salida dentro del origen rechazada, OK exige la linea RESULTADO, documento honesto sobre --no-symkey-cache",
+    "pruebas ejecutadas al entregar: Ran 467 tests in 32.965s · OK (skipped=1)",
+    "revisión entregada: huella 50d40a028be81b5a"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "55a3c2f87595",
+     "evidencias": "e5602275445a",
+     "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la tercera evaluacion: 63/63; altas y medias anteriores corregidas; --no-symkey-cache demostrado con pinentry ficticio. 4 bajas: salida dentro del origen con mayusculas, 8.3 o '.', union dentro del original da OK con Python 3.14 (cifrar la rechaza), origen 'union/.' aceptado sin perdida, el documento aun dice sin probar la cache",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-28T23:31:27-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-28T23:31:28-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-28T23:35:25-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:46:10-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-28T23:48:34-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-28T23:49:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28T23:59:49-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261028-13",
+   "entrega": {
+    "fecha": "2026-10-28T23:48:35-05:00",
+    "pruebas": "Ran 467 tests in 32.965s · OK (skipped=1)",
+    "huella": "50d40a028be81b5a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-28T23:46:10-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python"
+    },
+    {
+     "fecha": "2026-10-28T23:59:49-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la tercera evaluacion: 63/63; altas y medias anteriores corregidas; --no-symkey-cache demostrado con pinentry ficticio. 4 bajas: salida dentro del origen con mayusculas, 8.3 o '.', union dentro del original da OK con Python 3.14 (cifrar la rechaza), origen 'union/.' aceptado sin perdida, el documento aun dice sin probar la cache"
     }
    ]
   }
@@ -15790,6 +16591,54 @@
      }
     }
    ]
+  },
+  "H16": {
+   "id": "H16",
+   "titulo": "Skool: confirmar si la leccion de prueba tiene narracion (subtitulos)",
+   "motivo": "En la leccion Como crear tu Agente de IA en 5 minutos (1:47) el reproductor funciona y English CC queda marcado, pero en 10 fotogramas entre 0:08 y 0:59 no aparecio texto. El agente no capta audio y no distingue entre video sin voz y pista vacia",
+   "recomendacion": "Henry reproduce 10 s con sonido y dice si hay voz. Si hay voz y no hay subtitulos, el metodo de subtitulos en pantalla no sirve para Skool y los videos quedan pendientes de otro metodo; si no hay voz, se repite la prueba con otra leccion narrada que Henry indique",
+   "alternativas": [
+    "A: Henry confirma si hay voz en esa leccion",
+    "B: Henry indica otra leccion que sepa narrada",
+    "C: dejar los videos de Skool pendientes sin mas pruebas"
+   ],
+   "tareas": [
+    "T-20261028-32"
+   ],
+   "estado": "pendiente",
+   "respuesta": null,
+   "fecha_respuesta": null
+  },
+  "H17": {
+   "id": "H17",
+   "titulo": "YouTube: la cola sin fecha falla de forma sistematica con This video is not available",
+   "motivo": "Prueba unica autorizada (ESN2w1yyCrg) fallo igual que tuCGJVZYz_g, pLRhzY_WRuc e iZdd6K_kjSA, todos de la cola sin fecha (88 pendientes). pLRhzY_WRuc es publico con subtitulos en Chrome, asi que el fallo no es del video; el ultimo fechado funciono. yt-dlp 2026.10.21. Seguir intentando seria repetir sin diagnostico; solicitudes detenidas",
+   "recomendacion": "Una sola solicitud de diagnostico con salida detallada de yt-dlp (-v, sin descargar) sobre pLRhzY_WRuc para ver que cliente o formato rechaza YouTube; si apunta a un cambio de YouTube, esperar a una version de yt-dlp que lo corrija y fijarla con tu autorizacion",
+   "alternativas": [
+    "A: autorizar una solicitud de diagnostico detallada sobre pLRhzY_WRuc",
+    "B: leer esos videos por la interfaz de YouTube en Chrome, uno a uno, con tu sesion",
+    "C: dejar la cola sin fecha pendiente"
+   ],
+   "tareas": [
+    "T-20261028-33"
+   ],
+   "estado": "pendiente",
+   "respuesta": null,
+   "fecha_respuesta": null
+  },
+  "H18": {
+   "id": "H18",
+   "titulo": "Preparacion de la auditoria real de Mi Futuro (U20): registro bloqueado por el hook",
+   "motivo": "Al registrar la tarea, su criterio citaba literalmente la carpeta de secretos del cliente y el hook bloqueo el comando (bloqueo correcto; error de la sesion, no hubo acceso a nada). Por la regla vigente no se reformula sin tu decision. La preparacion no se hizo",
+   "recomendacion": "Autorizar registrar de nuevo la tarea con un criterio que no cite rutas de secretos (por ejemplo: sin leer conversaciones reales ni secretos)",
+   "alternativas": [
+    "A: autorizar el nuevo registro con otro texto",
+    "B: dejar la preparacion de U20 para otra ronda"
+   ],
+   "tareas": [],
+   "estado": "pendiente",
+   "respuesta": null,
+   "fecha_respuesta": null
   }
  },
  "rondas": [
@@ -16524,6 +17373,27 @@
    },
    "exceso_min": 35.6,
    "limite_excedido": true
+  },
+  {
+   "id": "R-20261028-13",
+   "inicio": "2026-10-28T23:08:17-05:00",
+   "fin": "2026-10-29T00:00:32-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [
+    "T-20261028-36",
+    "T-20261028-34",
+    "T-20261028-35",
+    "T-20261028-37",
+    "T-20261028-29",
+    "T-20261028-30"
+   ],
+   "autorizacion": "Henry 2026-10-28 (instruccion directa en el chat): autorizo ejecutar el plan: cerrar respaldo y Git (repetir prueba sintetica con nombres ficticios distintos, evaluacion independiente, publicar solo el hash aprobado o dejar el comando), completar conocimiento (Skool CC por la interfaz normal, una prueba controlada de YouTube), preparar la auditoria de Mi Futuro sin leer conversaciones reales, montar n8n de pruebas local aislado, operacion real controlada solo con simulaciones; autorizo rondas sucesivas para este alcance",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -17242,6 +18112,29 @@
     },
     {
      "fecha": "2026-10-28T16:27:52-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261028-13": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179325003224.20880.12284042679663544133@ticds.com>",
+   "huella_cuerpo": "1b921de7e79700f88b243cb0a8f1b2d8dc815c875843a5fac14629faa9aa831c",
+   "historial": [
+    {
+     "fecha": "2026-10-29T00:00:32-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T00:00:35-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

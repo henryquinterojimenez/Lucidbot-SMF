@@ -19,5 +19,6 @@ Formato: `NNNN-titulo.md` con Contexto · Decisión · Consecuencias · Estado (
 | 0013 | Órdenes en lenguaje natural; router sobre el director; autonomía local sin confirmar por duración; preguntar solo si falta información, hay ambigüedad, permisos o gasto | aceptada e implementada | 2026-10-24 |
 | 0014 | Herramientas externas: ficha antes de instalar; aprobación de Henry por versión exacta; actualizaciones revisadas, sin automáticas; terceros evaluados por datos y cliente | aceptada | 2026-10-24 |
 | 0015 | Supervisor de ejecución por rondas: cola persistente, límites en código, decisiones humanas agrupadas, aviso por ronda; entrevista suspendida | aceptada e implementada (correo sin mecanismo) | 2026-10-24 |
+| 0016 | Aprobación humana verificable: firma ssh-keygen de Henry sobre cliente, acción y hash; vencimiento y nonce de un solo uso; el agente verifica pero no firma | propuesta, implementada en local sin integrar | 2026-10-28 |
 
 Detalle en `0001-0006-fundacionales.md`.
