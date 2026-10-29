@@ -1,0 +1,348 @@
+{
+  "name": "BotOps sintético — HTTP con reintentos contra receptor simulado local",
+  "nodes": [
+    {
+      "id": "botops-inicio-manual",
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "botops-eventos-simulados",
+      "name": "Eventos simulados",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"eventos\": [\n    {\n      \"id_evento\": \"ev-h01\",\n      \"ruta\": \"ok\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-h02\",\n      \"ruta\": \"temporal-ev-h02\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-h03\",\n      \"ruta\": \"permanente\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-h04\",\n      \"ruta\": \"lento\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-h01\",\n      \"ruta\": \"ok\",\n      \"sintetico\": true\n    },\n    {\n      \"id_evento\": \"ev-h05\",\n      \"ruta\": \"siempre-503\",\n      \"sintetico\": true\n    }\n  ]\n}",
+        "options": {}
+      },
+      "notes": "Eventos SINTÉTICOS (casos-http-reintentos.json). Sin webhook: no recibe nada de fuera.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-un-evento-por-item",
+      "name": "Un evento por item",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "fieldToSplitOut": "eventos",
+        "options": {}
+      }
+    },
+    {
+      "id": "botops-quitar-duplicados",
+      "name": "Quitar duplicados",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "operation": "removeDuplicateInputItems",
+        "compare": "selectedFields",
+        "fieldsToCompare": "id_evento",
+        "options": {}
+      },
+      "notes": "Un duplicado no debe llegar al receptor.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-bucle-por-evento",
+      "name": "Bucle por evento",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "notes": "Un evento por pasada: así un reintento repite solo ese evento. Salida 2 = pasada; salida 1 = fin.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-llamar-al-receptor-simulado",
+      "name": "Llamar al receptor simulado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=http://127.0.0.1:18765/{{ $json.ruta }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Id-Evento",
+              "value": "={{ $json.id_evento }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 2000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 500,
+      "onError": "continueRegularOutput",
+      "notes": "Destino SIMULADO en 127.0.0.1. Reintentos acotados. Un evento por ejecución del nodo (bucle de 1): el motor reintenta toda la ejecución del nodo y solo si el primer item de la salida 0 trae «error».",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-falló",
+      "name": "¿Falló?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.error !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Tras agotar los intentos, el error llega por la salida normal con la clave «error».",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-registro-éxito",
+      "name": "Registro: éxito",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Registro: éxito-0",
+              "name": "resultado",
+              "value": "exito",
+              "type": "string"
+            },
+            {
+              "id": "Registro: éxito-1",
+              "name": "id_evento",
+              "value": "={{ $('Quitar duplicados').item.json.id_evento }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "notes": "Respuesta correcta del receptor simulado.",
+      "notesInFlow": true
+    },
+    {
+      "id": "botops-registro-error",
+      "name": "Registro: error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        420
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "Registro: error-0",
+              "name": "resultado",
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "id": "Registro: error-1",
+              "name": "id_evento",
+              "value": "={{ $('Quitar duplicados').item.json.id_evento }}",
+              "type": "string"
+            },
+            {
+              "id": "Registro: error-2",
+              "name": "error_mensaje",
+              "value": "={{ String($json.error?.message ?? $json.error ?? 'sin mensaje') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "notes": "Rama de error del nodo HTTP: se registra y no se vuelve a llamar. No hay aviso real.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Eventos simulados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eventos simulados": {
+      "main": [
+        [
+          {
+            "node": "Un evento por item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un evento por item": {
+      "main": [
+        [
+          {
+            "node": "Quitar duplicados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quitar duplicados": {
+      "main": [
+        [
+          {
+            "node": "Bucle por evento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bucle por evento": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Llamar al receptor simulado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llamar al receptor simulado": {
+      "main": [
+        [
+          {
+            "node": "¿Falló?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Falló?": {
+      "main": [
+        [
+          {
+            "node": "Registro: error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registro: éxito",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registro: éxito": {
+      "main": [
+        [
+          {
+            "node": "Bucle por evento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registro: error": {
+      "main": [
+        [
+          {
+            "node": "Bucle por evento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 120,
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "botops": {
+      "tarea": "T-20261029-02",
+      "variante": "regular",
+      "estado": "ejecutado en n8n 2.45.5 local con receptor simulado en 127.0.0.1; no es integración real; resultados en docs/n8n-pruebas-local.md",
+      "datos": "solo sintéticos",
+      "casos": "casos-http-reintentos.json",
+      "receptor": "receptor/receptor_simulado.py"
+    }
+  }
+}

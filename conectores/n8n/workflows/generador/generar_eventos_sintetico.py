@@ -137,7 +137,7 @@ workflow = {
     "nodes": nodos, "connections": conexiones,
     "settings": {"executionOrder": "v1", "saveDataSuccessExecution": "none", "saveManualExecutions": False},
     "pinData": {}, "active": False,
-    "meta": {"botops": {"tarea": "T-20261024-59", "estado": "diseñado y revisado estáticamente; NO ejecutado en n8n",
+    "meta": {"botops": {"tarea": "T-20261024-59", "estado": "ejecutado en n8n 2.45.5 local con datos y destinos simulados; no es integración real",
                         "datos": "solo sintéticos", "casos": "casos-eventos-sinteticos.json"}},
 }
 casos_json = {

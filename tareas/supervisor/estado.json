@@ -15318,11 +15318,14 @@
     "docs/procedimiento-cifrado-respaldos.md actualizado a los scripts",
     "revisión entregada: huella c28b0db5aa5052a7",
     "probar_respaldo_sintetico.sh: 48/48 PASA tras corregir los 12 hallazgos de la evaluacion (recuperacion con script propio, carrera sin borrar ajenos, enlaces rechazados, aviso de modo de prueba, guion, salida '-', sin cache de frase, sin conservar restos ante error, documento honesto sobre permisos y python)",
-    "revisión entregada: huella 1455c5f90af2143e"
+    "revisión entregada: huella 1455c5f90af2143e",
+    "Ronda R-20261029-01 autorizada por Henry para T-27; el documento no cambió desde las 23:48:34 y la tercera evaluación (23:59:50) lo revisó en esta versión",
+    "docs/procedimiento-cifrado-respaldos.md sin cambios desde 2026-10-28 23:48:34, versión revisada en la tercera evaluación de T-29/T-30/T-37 (APROBADO 63/63)",
+    "revisión entregada: huella 7cec0b3660d3f938"
    ],
    "estimacion_min": 20,
-   "estado": "bloqueada_tecnica",
-   "intentos": 3,
+   "estado": "completada",
+   "intentos": 4,
    "evaluaciones_fallidas": 2,
    "fallos": [
     {
@@ -15338,8 +15341,8 @@
      "evaluador": "evaluador-independiente"
     }
    ],
-   "resultado": "",
-   "motivo_bloqueo": "La estimacion (20 min) supera el tiempo restante de la ronda R-20261028-13; el documento ya fue evaluado y aprobado en la tercera evaluacion junto con los scripts; falta su entrega y aprobacion formal en la ronda siguiente",
+   "resultado": "Se reutiliza la tercera evaluacion independiente (2026-10-28 23:59:50, APROBADO 63/63), que reviso esta misma version del documento (sin cambios desde 23:48:34). Baja abierta: la linea 21 mantiene --no-symkey-cache como sin probar; se deja asi por prudencia, porque una prueba propia con frase en archivo no distingue (el control sin la opcion tampoco guarda la frase)",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -15408,12 +15411,36 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "La estimacion (20 min) supera el tiempo restante de la ronda R-20261028-13; el documento ya fue evaluado y aprobado en la tercera evaluacion junto con los scripts; falta su entrega y aprobacion formal en la ronda siguiente"
+    },
+    {
+     "fecha": "2026-10-29T09:25:09-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-29T09:25:10-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 4"
+    },
+    {
+     "fecha": "2026-10-29T09:25:10-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T09:25:18-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261028-13",
+   "ronda": "R-20261029-01",
    "entrega": {
-    "fecha": "2026-10-28T23:36:36-05:00",
-    "huella": "1455c5f90af2143e"
+    "fecha": "2026-10-29T09:25:10-05:00",
+    "huella": "7cec0b3660d3f938"
    },
    "evaluaciones": [
     {
@@ -15429,6 +15456,13 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "Reevaluacion NO APROBADO: alta origen enlace/union con barra final da respaldo vacio y verificacion OK; media archivo OpenPGP sin cifrar (gpg --store) se restaura y verifica sin frase; bajas: sin trap ante Ctrl+C en restaurar y cifrar, mensaje enganoso con enlace colgante y rc de mv sin comprobar, salida dentro del origen, --no-symkey-cache no demostrable, OK dependiente solo del codigo de python"
+    },
+    {
+     "fecha": "2026-10-29T09:25:18-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Se reutiliza la tercera evaluacion independiente (2026-10-28 23:59:50, APROBADO 63/63), que reviso esta misma version del documento (sin cambios desde 23:48:34). Baja abierta: la linea 21 mantiene --no-symkey-cache como sin probar; se deja asi por prudencia, porque una prueba propia con frase en archivo no distingue (el control sin la opcion tampoco guarda la frase)"
     }
    ]
   },
@@ -15911,7 +15945,8 @@
    "criterio": "un solo video; ante 429, robot o limitacion general se detiene; fallo individual se registra y se salta",
    "dependencias": [],
    "decisiones": [
-    "H17"
+    "H17",
+    "H19"
    ],
    "alcance": "",
    "responsable": "coordinador",
@@ -15919,7 +15954,7 @@
    "evidencias": [],
    "estimacion_min": 10,
    "estado": "bloqueada_humano",
-   "intentos": 1,
+   "intentos": 2,
    "evaluaciones_fallidas": 0,
    "fallos": [],
    "resultado": "",
@@ -15944,9 +15979,39 @@
      "de": "en_ejecucion",
      "a": "bloqueada_humano",
      "nota": "espera H17"
+    },
+    {
+     "fecha": "2026-10-29T09:23:19-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-10-29T09:23:19-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T09:29:13-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-29T09:29:14-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_humano",
+     "nota": "espera H19"
+    },
+    {
+     "fecha": "2026-10-29T09:29:20-05:00",
+     "de": "bloqueada_humano",
+     "a": "bloqueada_humano",
+     "nota": "espera H19"
     }
    ],
-   "ronda": "R-20261028-13"
+   "ronda": "R-20261029-01"
   },
   "T-20261028-34": {
    "id": "T-20261028-34",
@@ -16283,6 +16348,566 @@
      "aprobado": true,
      "independiente": true,
      "hallazgo": "APROBADO en la tercera evaluacion: 63/63; altas y medias anteriores corregidas; --no-symkey-cache demostrado con pinentry ficticio. 4 bajas: salida dentro del origen con mayusculas, 8.3 o '.', union dentro del original da OK con Python 3.14 (cifrar la rechaza), origen 'union/.' aceptado sin perdida, el documento aun dice sin probar la cache"
+    }
+   ]
+  },
+  "T-20261029-01": {
+   "id": "T-20261029-01",
+   "cliente": "comun",
+   "objetivo": "n8n: evidencia de si los 12 casos se ejecutaron dentro del n8n instalado o solo con simulaciones externas",
+   "criterio": "evidencia concreta (salida cruda y registros de la base de n8n en solo lectura); sin repetir ejecuciones si ya existen",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "solo lectura de la carpeta de pruebas de n8n fuera del repo; documento de n8n",
+   "responsable": "coordinador",
+   "archivos": [
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [
+    "docs/n8n-pruebas-local.md §11: ejecucion1.out/ejecucion2.out y 3 filas cli en execution_entity (solo lectura); sin nuevas ejecuciones",
+    "revisión entregada: huella 194e9bd29c606114"
+   ],
+   "estimacion_min": 10,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: salida cruda con runData de 15 nodos y 3 ejecuciones cli en execution_entity; 467 OK. Media: la base no conserva datos por nodo (execution_data de 2 bytes, deletedAt relleno), la prueba de resultados son los .out; bajas: sin salida guardada de la 3a ejecucion, hora UTC sin equivalente local, -shm cambia al abrir en solo lectura. Las aclaraciones se anaden en T-20261029-02",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T09:26:32-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T09:26:50-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T09:26:52-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T09:30:15-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-01",
+   "entrega": {
+    "fecha": "2026-10-29T09:26:52-05:00",
+    "huella": "194e9bd29c606114"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T09:30:15-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: salida cruda con runData de 15 nodos y 3 ejecuciones cli en execution_entity; 467 OK. Media: la base no conserva datos por nodo (execution_data de 2 bytes, deletedAt relleno), la prueba de resultados son los .out; bajas: sin salida guardada de la 3a ejecucion, hora UTC sin equivalente local, -shm cambia al abrir en solo lectura. Las aclaraciones se anaden en T-20261029-02"
+    }
+   ]
+  },
+  "T-20261029-02": {
+   "id": "T-20261029-02",
+   "cliente": "comun",
+   "objetivo": "n8n: workflow de prueba con nodos HTTP contra un receptor local simulado en 127.0.0.1: exito, fallo temporal con reintentos limitados, fallo permanente, tiempo agotado, duplicados y limite de intentos; actualizar el estado ejecutado del workflow sintetico (README, meta del JSON, generador y prueba)",
+   "criterio": "ejecutado en la instancia n8n 2.45.5 de pruebas con servicios simulados; sin credenciales reales ni conexiones externas; cada caso con resultado esperado y obtenido; distinguir de integracion real; suite verde; evaluacion independiente",
+   "dependencias": [
+    "T-20261029-01"
+   ],
+   "decisiones": [],
+   "alcance": "conectores/n8n/workflows, pruebas, docs/n8n-pruebas-local.md y la carpeta de pruebas de n8n fuera del repo",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "conectores/n8n/workflows/README.md",
+    "conectores/n8n/workflows/botops-eventos-sintetico.json",
+    "pruebas/test_workflow_n8n.py",
+    "docs/n8n-pruebas-local.md"
+   ],
+   "evidencias": [
+    "Workflow HTTP ejecutado en n8n 2.45.5 local con receptor simulado: 6 casos; contraste continueErrorOutput sin reintentos; estado del workflow sintetico corregido; docs §12; 479 OK",
+    "pruebas ejecutadas al entregar: Ran 479 tests in 57.009s · OK (skipped=1)",
+    "revisión entregada: huella 4e0794b0c14519e6"
+   ],
+   "estimacion_min": 45,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "7e162eae5f11",
+     "evidencias": "a268fd068f39",
+     "hallazgo": "NO APROBADO: alta, la causa atribuida a continueErrorOutput es falsa (checkFailure mira data[0][0].json.error antes de handleNodeErrorOutput; en la ejecucion A el primer item del lote era /ok, asi que no reintenta con ningun onError y A no aisla continueErrorOutput); bajas: --registro sin confinar, URL sin barra tras el puerto, n8n-core 2.45.4, resumeToken en ejecucion-A.out. Los 6 casos de la variante regular si estan respaldados",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "Correccion en curso tras la evaluacion NO APROBADO (causa de continueErrorOutput); su estimacion (45 min) supera el tiempo restante de la ronda; su aprobacion pasa a la ronda siguiente junto con T-06/T-07 si no cabe",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T09:30:15-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T09:30:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T09:46:35-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T09:52:12-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T09:52:46-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Correccion en curso tras la evaluacion NO APROBADO (causa de continueErrorOutput); su estimacion (45 min) supera el tiempo restante de la ronda; su aprobacion pasa a la ronda siguiente junto con T-06/T-07 si no cabe"
+    }
+   ],
+   "ronda": "R-20261029-01",
+   "entrega": {
+    "fecha": "2026-10-29T09:45:37-05:00",
+    "pruebas": "Ran 479 tests in 57.009s · OK (skipped=1)",
+    "huella": "4e0794b0c14519e6"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T09:52:12-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, la causa atribuida a continueErrorOutput es falsa (checkFailure mira data[0][0].json.error antes de handleNodeErrorOutput; en la ejecucion A el primer item del lote era /ok, asi que no reintenta con ningun onError y A no aisla continueErrorOutput); bajas: --registro sin confinar, URL sin barra tras el puerto, n8n-core 2.45.4, resumeToken en ejecucion-A.out. Los 6 casos de la variante regular si estan respaldados"
+    }
+   ]
+  },
+  "T-20261029-03": {
+   "id": "T-20261029-03",
+   "cliente": "comun",
+   "objetivo": "Propuesta concreta de aprobacion desde el celular mediante servicio autenticado (ADR 0007, P14): identidad que los agentes no puedan usar, cambio exacto visible antes de aprobar, verificacion separada del entorno de desarrollo, registro y uso unico, costes y alojamiento; el prototipo ssh-keygen (ADR 0016) queda como prototipo probado y reutilizable, no elegido",
+   "criterio": "consulta las decisiones previas (0007, 0010, 0016); una opcion concreta con requisitos si el servidor sigue pendiente; sin desplegar; P14 no se marca resuelto; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "solo documentacion",
+   "responsable": "director",
+   "archivos": [
+    "docs/propuesta-aprobacion-celular.md"
+   ],
+   "evidencias": [
+    "docs/propuesta-aprobacion-celular.md: opcion A (PR de cuenta de maquina aprobado por Henry en GitHub Mobile, verificador en el servidor de operacion reutilizando aprobacion.py), alternativa B Environments; afirmaciones de GitHub por comprobar",
+    "revisión entregada: huella 9007c9065eee6f9d",
+    "Correcciones de la evaluacion: inventario completo de credenciales con comprobacion de Henry; token del verificador de identidad propia; cierre del PR y nonce; cambio de H12 senalado; aprobar PR desde Mobile sin confirmar con alternativa; tabla con URL",
+    "revisión entregada: huella f9fcef2e5f0720d7"
+   ],
+   "estimacion_min": 40,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "cab024311cb1",
+     "evidencias": "418edbcda257",
+     "hallazgo": "NO APROBADO: alta inventario de credenciales incompleto (token gh, PAT, sesiones VS Code/Desktop, OAuth apps) sin comprobacion tras revocar; medias: token de solo lectura no puede cerrar el PR y cuenta sin definir, push por cuenta de maquina cambia H12 sin senalarlo, aprobar PR desde Mobile no confirmado; bajas: Enterprise confirmado, citar fuentes de ramas protegidas/CODEOWNERS",
+     "evaluador": "general-purpose-evaluador"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO: alta y medias corregidas; coherente con ADR 0007/0010/0016/0003 y aprobacion.py; prototipo ssh-keygen sin elegir; P14 y P25 abiertos. Bajas: cuenta y 2FA de Henry sin evidencia, exigir la ultima revision de Henry, claves SSH y de firma fuera del inventario, el verificador lo escriben agentes y Henry debe revisarlo, la opcion C viene de la propuesta de n8n",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T09:26:33-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T09:27:00-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T09:31:01-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T09:32:55-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T09:33:36-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-29T09:46:36-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T09:49:30-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-01",
+   "entrega": {
+    "fecha": "2026-10-29T09:46:36-05:00",
+    "huella": "f9fcef2e5f0720d7"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T09:32:55-05:00",
+     "evaluador": "general-purpose-evaluador",
+     "aprobado": false,
+     "independiente": false,
+     "hallazgo": "NO APROBADO: alta inventario de credenciales incompleto (token gh, PAT, sesiones VS Code/Desktop, OAuth apps) sin comprobacion tras revocar; medias: token de solo lectura no puede cerrar el PR y cuenta sin definir, push por cuenta de maquina cambia H12 sin senalarlo, aprobar PR desde Mobile no confirmado; bajas: Enterprise confirmado, citar fuentes de ramas protegidas/CODEOWNERS"
+    },
+    {
+     "fecha": "2026-10-29T09:49:30-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO: alta y medias corregidas; coherente con ADR 0007/0010/0016/0003 y aprobacion.py; prototipo ssh-keygen sin elegir; P14 y P25 abiertos. Bajas: cuenta y 2FA de Henry sin evidencia, exigir la ultima revision de Henry, claves SSH y de firma fuera del inventario, el verificador lo escriben agentes y Henry debe revisarlo, la opcion C viene de la propuesta de n8n"
+    }
+   ]
+  },
+  "T-20261029-04": {
+   "id": "T-20261029-04",
+   "cliente": "mi-futuro",
+   "objetivo": "U20 (Mi Futuro): reregistro autorizado por Henry (H18) de la preparacion de la auditoria real, tras el bloqueo del hook del 2026-10-28 por un texto de tarea que citaba la carpeta protegida; recuperar el mensaje existente para el responsable y presentar solo la evidencia que falta, como obtener la muestra, lecturas propuestas y revision humana previa",
+   "criterio": "sin acceder a datos privados ni a conversaciones reales; sin pedir de nuevo el token; no sustituye la autorizacion del responsable de Mi Futuro; un solo bloque breve",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "lectura de documentos del cliente no privados y de tareas; escritura de un documento del cliente",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/u20-preparacion-2026-10-29.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/u20-preparacion-2026-10-29.md: bloque unico (evidencia que falta, muestra, lecturas propuestas, revision humana) sin acceder a datos privados",
+    "revisión entregada: huella f543d323ebeab1fa"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO 7/7 criterios; endpoints existen y no devuelven conversaciones; 467 OK. Medias: no cita P24 (respaldo cifrado antes de guardar datos reales) ni que U4 sigue abierta; bajas: 'la API no permite leer el historial' es mas fuerte que 'no encontrada en la especificacion', /agents/ podria devolver el prompt y created_by identifica a un administrador, falta 'o el cliente pidio a una persona'",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T09:26:33-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T09:30:17-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T09:30:18-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T09:33:35-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-01",
+   "entrega": {
+    "fecha": "2026-10-29T09:30:18-05:00",
+    "huella": "f543d323ebeab1fa"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T09:33:35-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO 7/7 criterios; endpoints existen y no devuelven conversaciones; 467 OK. Medias: no cita P24 (respaldo cifrado antes de guardar datos reales) ni que U4 sigue abierta; bajas: 'la API no permite leer el historial' es mas fuerte que 'no encontrada en la especificacion', /agents/ podria devolver el prompt y created_by identifica a un administrador, falta 'o el cliente pidio a una persona'"
+    }
+   ]
+  },
+  "T-20261029-05": {
+   "id": "T-20261029-05",
+   "cliente": "comun",
+   "objetivo": "Revision independiente de Git: todos los commits locales pendientes respecto al remoto (incluidos b0313f6 y 0139f82) y el commit de cierre de esta ronda; un unico hash final aprobado y su comando de publicacion manual",
+   "criterio": "sin push ni rodeos del hook; sin reescribir historial; patrones de secretos y material restringido en 0; suite verde en el hash",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "lectura de Git y clon temporal",
+   "responsable": "evaluador-independiente",
+   "archivos": [
+    "tareas/registro.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 15,
+   "estado": "lista",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T09:26:34-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    }
+   ]
+  },
+  "T-20261029-06": {
+   "id": "T-20261029-06",
+   "cliente": "comun",
+   "objetivo": "Parte de T-20261029-02: archivos nuevos del workflow HTTP con reintentos (receptor simulado, dos variantes del workflow, casos, generador y prueba estatica)",
+   "criterio": "los mismos de T-20261029-02; evaluados juntos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "conectores/n8n/workflows y pruebas",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "conectores/n8n/workflows/receptor/receptor_simulado.py",
+    "conectores/n8n/workflows/botops-http-reintentos-sintetico.json",
+    "conectores/n8n/workflows/botops-http-reintentos-continueerroroutput-sintetico.json",
+    "conectores/n8n/workflows/casos-http-reintentos.json",
+    "conectores/n8n/workflows/generador/generar_http_reintentos.py",
+    "pruebas/test_workflow_http_reintentos.py"
+   ],
+   "evidencias": [
+    "parte de T-20261029-02; evidencia en n8n-pruebas/http; 479 OK",
+    "pruebas ejecutadas al entregar: Ran 479 tests in 53.849s · OK (skipped=1)",
+    "revisión entregada: huella f39014055ccbd1b9",
+    "Correccion: causa de continueErrorOutput corregida segun el codigo (checkFailure antes de handleNodeErrorOutput); ejecucion adicional con un evento /siempre-503 y continueErrorOutput: 3 solicitudes y rama de error; --registro confinado; barra en la URL y repeticion con 13 solicitudes; 480 OK",
+    "pruebas ejecutadas al entregar: Ran 480 tests in 49.429s · OK (skipped=1)",
+    "revisión entregada: huella a5e46c0a1a8321f3"
+   ],
+   "estimacion_min": 5,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "7e162eae5f11",
+     "evidencias": "51092cbbf72a",
+     "hallazgo": "NO APROBADO: alta, la causa atribuida a continueErrorOutput es falsa (checkFailure mira data[0][0].json.error antes de handleNodeErrorOutput; en la ejecucion A el primer item del lote era /ok, asi que no reintenta con ningun onError y A no aisla continueErrorOutput); bajas: --registro sin confinar, URL sin barra tras el puerto, n8n-core 2.45.4, resumeToken en ejecucion-A.out. Los 6 casos de la variante regular si estan respaldados",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO (T-02 con -06 y -07): explicacion coincide con n8n-core 2.45.4; contraste-un-evento 3 solicitudes y rama de error; repeticion-barra 13 solicitudes; 4 bajas anteriores corregidas; JSON = generador, sin credenciales, solo 127.0.0.1; 480 OK; validar_config valida. Bajas: no menciona reintento por excepcion del nodo; estado.json conserva el resumen historico de la entrega anterior",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T09:44:21-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T09:44:22-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T09:45:35-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T09:52:13-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T09:52:19-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-29T09:57:59-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T10:03:05-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-01",
+   "entrega": {
+    "fecha": "2026-10-29T09:57:09-05:00",
+    "pruebas": "Ran 480 tests in 49.429s · OK (skipped=1)",
+    "huella": "a5e46c0a1a8321f3"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T09:52:13-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, la causa atribuida a continueErrorOutput es falsa (checkFailure mira data[0][0].json.error antes de handleNodeErrorOutput; en la ejecucion A el primer item del lote era /ok, asi que no reintenta con ningun onError y A no aisla continueErrorOutput); bajas: --registro sin confinar, URL sin barra tras el puerto, n8n-core 2.45.4, resumeToken en ejecucion-A.out. Los 6 casos de la variante regular si estan respaldados"
+    },
+    {
+     "fecha": "2026-10-29T10:03:05-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO (T-02 con -06 y -07): explicacion coincide con n8n-core 2.45.4; contraste-un-evento 3 solicitudes y rama de error; repeticion-barra 13 solicitudes; 4 bajas anteriores corregidas; JSON = generador, sin credenciales, solo 127.0.0.1; 480 OK; validar_config valida. Bajas: no menciona reintento por excepcion del nodo; estado.json conserva el resumen historico de la entrega anterior"
+    }
+   ]
+  },
+  "T-20261029-07": {
+   "id": "T-20261029-07",
+   "cliente": "comun",
+   "objetivo": "Parte de T-20261029-02: estado ejecutado en el generador del workflow sintetico de eventos (el JSON versionado debe coincidir con su salida)",
+   "criterio": "los mismos de T-20261029-02; evaluados juntos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "conectores/n8n/workflows/generador",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "conectores/n8n/workflows/generador/generar_eventos_sintetico.py"
+   ],
+   "evidencias": [
+    "parte de T-20261029-02; 479 OK",
+    "pruebas ejecutadas al entregar: Ran 479 tests in 57.995s · OK (skipped=1)",
+    "revisión entregada: huella f39014055ccbd1b9",
+    "Correccion: causa de continueErrorOutput corregida segun el codigo (checkFailure antes de handleNodeErrorOutput); ejecucion adicional con un evento /siempre-503 y continueErrorOutput: 3 solicitudes y rama de error; --registro confinado; barra en la URL y repeticion con 13 solicitudes; 480 OK",
+    "pruebas ejecutadas al entregar: Ran 480 tests in 50.126s · OK (skipped=1)",
+    "revisión entregada: huella a5e46c0a1a8321f3"
+   ],
+   "estimacion_min": 5,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "7e162eae5f11",
+     "evidencias": "d1ab9c3cd00e",
+     "hallazgo": "NO APROBADO: alta, la causa atribuida a continueErrorOutput es falsa (checkFailure mira data[0][0].json.error antes de handleNodeErrorOutput; en la ejecucion A el primer item del lote era /ok, asi que no reintenta con ningun onError y A no aisla continueErrorOutput); bajas: --registro sin confinar, URL sin barra tras el puerto, n8n-core 2.45.4, resumeToken en ejecucion-A.out. Los 6 casos de la variante regular si estan respaldados",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO (T-02 con -06 y -07): explicacion coincide con n8n-core 2.45.4; contraste-un-evento 3 solicitudes y rama de error; repeticion-barra 13 solicitudes; 4 bajas anteriores corregidas; JSON = generador, sin credenciales, solo 127.0.0.1; 480 OK; validar_config valida. Bajas: no menciona reintento por excepcion del nodo; estado.json conserva el resumen historico de la entrega anterior",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T09:44:37-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T09:46:42-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T09:47:42-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T09:52:14-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-29T09:52:20-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-29T09:58:51-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T10:03:06-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-01",
+   "entrega": {
+    "fecha": "2026-10-29T09:58:00-05:00",
+    "pruebas": "Ran 480 tests in 50.126s · OK (skipped=1)",
+    "huella": "a5e46c0a1a8321f3"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T09:52:14-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, la causa atribuida a continueErrorOutput es falsa (checkFailure mira data[0][0].json.error antes de handleNodeErrorOutput; en la ejecucion A el primer item del lote era /ok, asi que no reintenta con ningun onError y A no aisla continueErrorOutput); bajas: --registro sin confinar, URL sin barra tras el puerto, n8n-core 2.45.4, resumeToken en ejecucion-A.out. Los 6 casos de la variante regular si estan respaldados"
+    },
+    {
+     "fecha": "2026-10-29T10:03:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO (T-02 con -06 y -07): explicacion coincide con n8n-core 2.45.4; contraste-un-evento 3 solicitudes y rama de error; repeticion-barra 13 solicitudes; 4 bajas anteriores corregidas; JSON = generador, sin credenciales, solo 127.0.0.1; 480 OK; validar_config valida. Bajas: no menciona reintento por excepcion del nodo; estado.json conserva el resumen historico de la entrega anterior"
     }
    ]
   }
@@ -16622,9 +17247,9 @@
    "tareas": [
     "T-20261028-33"
    ],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null
+   "estado": "respondida",
+   "respuesta": "autorizada una única solicitud de diagnóstico detallado sobre pLRhzY_WRuc con la herramienta revisada, sin cookies, proxies ni cambio de identidad",
+   "fecha_respuesta": "2026-10-29T09:23:19-05:00"
   },
   "H18": {
    "id": "H18",
@@ -16636,6 +17261,23 @@
     "B: dejar la preparacion de U20 para otra ronda"
    ],
    "tareas": [],
+   "estado": "respondida",
+   "respuesta": "autorizado registrar de nuevo la tarea U20 con una descripción sin la ruta protegida, dejando constancia del bloqueo anterior",
+   "fecha_respuesta": "2026-10-29T09:23:19-05:00"
+  },
+  "H19": {
+   "id": "H19",
+   "titulo": "YouTube: segundo diagnostico con un entorno JavaScript (node ya instalado)",
+   "motivo": "El diagnostico unico de H17 (2026-10-29 09:28) mostro que yt-dlp 2026.10.21 no encontro entorno JavaScript (deno existe pero no se puede ejecutar desde este entorno: Permission denied) y solo consulto el cliente visionos, que respondio UNPLAYABLE; sin 429 ni robot. No se puede saber sin otra solicitud si el video es accesible con otro cliente",
+   "recomendacion": "A: autorizar UNA solicitud mas sobre pLRhzY_WRuc con --js-runtimes node (Node 24.15.0 ya instalado; sin instalar nada, sin cookies ni proxies)",
+   "alternativas": [
+    "A: una solicitud con --js-runtimes node",
+    "B: dejar YouTube pendiente y usar Chrome uno a uno",
+    "C: dejar los 87 videos sin fecha pendientes"
+   ],
+   "tareas": [
+    "T-20261028-33"
+   ],
    "estado": "pendiente",
    "respuesta": null,
    "fecha_respuesta": null
@@ -17389,6 +18031,27 @@
     "T-20261028-30"
    ],
    "autorizacion": "Henry 2026-10-28 (instruccion directa en el chat): autorizo ejecutar el plan: cerrar respaldo y Git (repetir prueba sintetica con nombres ficticios distintos, evaluacion independiente, publicar solo el hash aprobado o dejar el comando), completar conocimiento (Skool CC por la interfaz normal, una prueba controlada de YouTube), preparar la auditoria de Mi Futuro sin leer conversaciones reales, montar n8n de pruebas local aislado, operacion real controlada solo con simulaciones; autorizo rondas sucesivas para este alcance",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261029-01",
+   "inicio": "2026-10-29T09:23:26-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261028-27",
+    "T-20261029-01",
+    "T-20261029-04",
+    "T-20261029-03",
+    "T-20261029-06",
+    "T-20261029-07"
+   ],
+   "autorizacion": "Henry 2026-10-29: continúa con T-27, T-31 y reintentos de n8n sin otra confirmación; propuesta de aprobación desde el celular; comprobar ejecución real de n8n; H17 una solicitud; H18 registrar U20; H16 pendiente",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60

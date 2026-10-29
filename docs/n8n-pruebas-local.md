@@ -1,7 +1,7 @@
 # n8n de pruebas local — instalación y ejecución del workflow sintético
 
 **Fecha**: 2026-10-28 · **Tarea**: T-20261028-34 (cliente: común) · **Autorización**: Henry, 2026-10-28, para montar un n8n de pruebas local aislado y ejecutar el workflow sintético y sus 12 casos.
-**Estado**: **probado con simulaciones** (workflow ejecutado en un n8n local de pruebas con datos sintéticos). **No** probado: servidor/interfaz de n8n, webhooks, nodos de red, reintentos, credenciales, producción. Nada de esto toca producción.
+**Estado**: **probado con simulaciones** (workflow ejecutado en un n8n local de pruebas con datos sintéticos). **No** probado: servidor/interfaz de n8n, webhooks, credenciales, producción. Nodos HTTP y reintentos: probados contra un receptor simulado en 127.0.0.1 (T-20261029-02, §12). Nada de esto toca producción.
 
 ## 1. Inspección previa (antes de instalar)
 | Elemento | Hallazgo |
@@ -83,7 +83,7 @@ Ejecución 1 y 2: estado `success` en los 15 nodos, sin error de ejecución; 12 
 **Duplicados e idempotencia**: dentro de una ejecución, el duplicado se descarta (caso 4). **Entre ejecuciones no hay idempotencia**: la segunda ejecución (con el mismo id de workflow) volvió a procesar los mismos 5 eventos y dio de nuevo 11 items. Es lo esperado del diseño (`removeDuplicateInputItems` solo compara dentro de la ejecución; el workflow anota que en una instancia real se usaría `removeItemsSeenInPreviousExecutions`), pero **esa variante no se probó**.
 
 ## 6. Lo no ejecutado y límites
-- **Reintentos y destinos simulados**: no aplican. El workflow no tiene nodos de red ni CRM/aviso reales (son nodos `set`), por lo que no hay nada que reintentar ni destino HTTP que registrar. No se creó ni arrancó servidor simulado. Se necesitaría un workflow nuevo con nodos HTTP y `onError`/reintentos para probarlo.
+- **Reintentos y destinos simulados** (a 2026-10-28; ver §12 para la prueba posterior con un workflow nuevo): no aplican. El workflow no tiene nodos de red ni CRM/aviso reales (son nodos `set`), por lo que no hay nada que reintentar ni destino HTTP que registrar. No se creó ni arrancó servidor simulado. Se necesitaría un workflow nuevo con nodos HTTP y `onError`/reintentos para probarlo.
 - **Servidor n8n, interfaz, webhooks, API y clave de API local**: no usados.
 - **`removeItemsSeenInPreviousExecutions`** y el workflow de errores: no probados.
 - **Casos ausentes** en `casos-eventos-sinteticos.json` (por ejemplo texto vacío, mayúsculas, contacto con formato límite): no cubiertos.
@@ -91,7 +91,7 @@ Ejecución 1 y 2: estado `success` en los 15 nodos, sin error de ejecución; 12 
 
 ## 7. Fallos y observaciones encontrados
 1. **Ninguno en el workflow ni en los casos**: 12 de 12.
-2. **Documentación desactualizada en el repo** (no se tocó por el alcance de la tarea): `conectores/n8n/workflows/README.md` y el campo `meta.botops.estado` del JSON dicen «NO ejecutado»; `test_workflow_n8n.py` comprueba esa frase (`test_declarado_como_no_ejecutado`). Al actualizar el estado hay que cambiar a la vez el generador, el JSON, el README y esa prueba, para que no fallen.
+2. **Documentación desactualizada en el repo** (no se tocó por el alcance de la tarea): `conectores/n8n/workflows/README.md` y el campo `meta.botops.estado` del JSON dicen «NO ejecutado»; `test_workflow_n8n.py` comprueba esa frase (`test_declarado_como_no_ejecutado`). Al actualizar el estado hay que cambiar a la vez el generador, el JSON, el README y esa prueba, para que no fallen. **Corregido el 2026-10-29 (T-20261029-02, §12):** los cuatro sitios dicen ahora «ejecutado en n8n 2.45.5 local con datos y destinos simulados; no es integración real» y la prueba se llama `test_declarado_como_ejecutado_con_simulados`.
 3. **Instalación**: tardó 22 min (red lenta). `cpu-features` (dependencia opcional de `ssh2`) no compiló (`code 1`); no impidió el arranque ni la ejecución.
 4. **Telemetría de paquetes**: el `postinstall` de `@scarf/scarf` se ejecutó; no se verificó si envió datos. Al reinstalar, definir `SCARF_ANALYTICS=false` en el comando de instalación.
 5. **Avisos en la salida**: «Failed to start Python task runner in internal mode» (el entorno virtual de Python no existe; no afecta, no hay nodos Code) y mensajes del SDK de licencias («renewal disabled»). El archivo de salida cruda arranca con esas líneas antes del JSON.
@@ -105,3 +105,99 @@ Detener lo que haya en marcha (ninguno hoy) y borrar la carpeta `C:\Users\h.quin
 
 ## 10. Para reproducir de cero
 Repetir §4 en orden (instalar, importar, ejecutar) y comparar con la tabla de §5. Si se cambia la versión de n8n, repetir las dos ejecuciones y actualizar este documento.
+
+## 11. Evidencia de que los 12 casos se ejecutaron dentro de n8n (comprobación del 2026-10-29)
+Se ejecutaron **dentro del n8n 2.45.5 instalado**, no en una simulación externa. Lo externo fue solo el análisis posterior de la salida. No se repitió ninguna ejecución.
+
+| Evidencia (fuera del repo, en `n8n-pruebas\`) | Qué muestra |
+|---|---|
+| `ejecucion1.out` y `ejecucion2.out` (57 KB cada uno) | Salida cruda de `n8n execute --rawOutput`: arranque del Task Broker de n8n en 127.0.0.1:5679 y datos de ejecución por nodo (`Rechazo: validación`, `Aviso simulado`, `Sin aviso`…) |
+| `datos\.n8n\database.sqlite`, tabla `execution_entity` (leída en solo lectura) | 3 ejecuciones del workflow `RhrSF4EgC0EFA2dm` en modo `cli`, a las 04:39:13, 04:39:53 y 04:42:34 UTC del 2026-10-29: las dos de la tarea y la reproducción del evaluador |
+
+Precisión: los «destinos» de ese workflow (CRM y aviso) son nodos `set` de n8n, no servicios. Por tanto, es un **workflow ejecutado en n8n con datos y destinos simulados**, no una integración real comprobada. Las ejecuciones por CLI quedan en la base con `status='running'` y `finished=0` aunque terminaron bien, una peculiaridad de `n8n execute` que no es un fallo del workflow.
+
+Observaciones de la evaluación independiente del 2026-10-28 (aprobada), añadidas aquí después de la entrega:
+- La tercera ejecución reprodujo 12/12. En `datos/` no hay credenciales, webhooks ni URL externas.
+- Durante la ejecución, n8n abre su Task Broker en 127.0.0.1:5679 y lo cierra al terminar. Existe un `ejecucion1.err` vacío.
+
+## 12. Nodos HTTP con reintentos contra un receptor simulado (T-20261029-02, 2026-10-29)
+**Resultado**: workflow ejecutado en n8n 2.45.5 local con servicios simulados. **No** es una integración real comprobada. No se instaló nada ni se arrancó el servidor de n8n: ejecución por CLI, como en §4. Los tiempos de esta sección están en UTC; en Colombia (UTC-5) 14:37 UTC son las 09:37 del 2026-10-29.
+
+### Archivos del repo
+| Archivo | Papel |
+|---|---|
+| `conectores/n8n/workflows/receptor/receptor_simulado.py` | Receptor con `http.server`, solo `127.0.0.1` (fijo en el código), rechaza los puertos 5678 y 5679; escribe una línea JSON por solicitud (ruta, cabecera `X-Id-Evento`, número de intento, código) |
+| `conectores/n8n/workflows/botops-http-reintentos-sintetico.json` | Variante **regular** (la que reintenta) |
+| `conectores/n8n/workflows/botops-http-reintentos-continueerroroutput-sintetico.json` | Variante de **contraste**, con `onError: continueErrorOutput` y los eventos en un solo lote |
+| `conectores/n8n/workflows/casos-http-reintentos.json` y `generador/generar_http_reintentos.py` | Casos y generador de los tres JSON |
+| `pruebas/test_workflow_http_reintentos.py` | Prueba estática (sin n8n) y del receptor en un puerto efímero |
+
+Nodo HTTP: `httpRequest` 4.5 (existe en el `n8n-nodes-base` de esta instalación: la clase `HttpRequest` registra las versiones 1, 2, 3 y 4 a 4.5), método GET, `authentication: none`, cabecera `X-Id-Evento`, `options.timeout` 2000 ms, `retryOnFail`, `maxTries` 3, `waitBetweenTries` 500 ms. `executionTimeout` del workflow: 120 s. `active: false`, sin credenciales, sin webhook, única URL `http://127.0.0.1:18765/<ruta>` (barra entre puerto y ruta). El receptor solo escribe su registro dentro de la carpeta `n8n-pruebas` (rechaza rutas fuera). Versiones instaladas: paquete `n8n` 2.45.5 con `n8n-core` 2.45.4 (la lectura del código del motor es de `n8n-core` 2.45.4). Los nombres de los parámetros salen de las skills `n8n-error-handling` y `n8n-node-configuration`.
+
+### Procedimiento
+1. Lanzar el receptor en segundo plano (uno nuevo por variante, para que los contadores empiecen en cero) y anotar el PID del proceso que escucha:
+   ```bash
+   python -I <repo>/conectores/n8n/workflows/receptor/receptor_simulado.py --puerto 18765 \
+     --registro C:/Users/h.quintero/Documents/DESARROLLOS_IA/n8n-pruebas/http/receptor-<variante>.jsonl --demora-lento 6 &
+   netstat -ano | grep ":18765.*LISTENING"      # da el PID
+   ```
+2. Con las variables de §4, importar y ejecutar (lo hace `n8n-pruebas\http\ejecutar.sh`, fuera del repo: `import:workflow`, `list:workflow` y `execute`):
+   ```bash
+   node node_modules/n8n/bin/n8n import:workflow --input=<repo>/conectores/n8n/workflows/<archivo>.json
+   node node_modules/n8n/bin/n8n execute --id=<id> --rawOutput > http/ejecucion-<variante>.out
+   ```
+3. Detener solo ese PID (`taskkill //PID <pid> //F`) y comprobar con `netstat` que no quedan 18765, 5678 ni 5679 a la escucha.
+
+Evidencia, fuera del repo, en `C:\Users\h.quintero\Documents\DESARROLLOS_IA\n8n-pruebas\http\`:
+| Archivo | Contenido |
+|---|---|
+| `receptor-B-regular.jsonl` y `ejecucion-B.out` | Variante regular: registro del receptor y salida cruda de n8n (workflow `xFPRjGmoO2dwaV9d`) |
+| `receptor-A-continueErrorOutput.jsonl` y `ejecucion-A.out` | Variante de contraste con los 5 eventos en un lote (workflow `DGCrRRrARlOuIN5v`) |
+| `contraste-un-evento\` | Variante de contraste con UN solo evento que falla (`/siempre-503`), workflow `vxsocDwTsMyjauEV` (copia del JSON con un solo evento, no versionada) |
+| `repeticion-barra\` | Repetición completa de la variante regular con el JSON regenerado (barra en la URL, rutas sin barra inicial): mismo resultado, 13 solicitudes, workflow `yqL8BPYNoAQkjiHq` |
+| `*.inicio`, `*.fin`, `*.duracion`, `*.import.txt`, `*.id` | Marcas de tiempo y resultado de la importación |
+| `previa\` | Primera ejecución de la variante de contraste en lote, con una versión anterior del generador (solo difería en los campos de los nodos de registro): mismo resultado |
+
+Aviso: los archivos `.out` de `n8n execute --rawOutput` (por ejemplo `ejecucion-A.out`) contienen un `resumeToken` de la ejecución. Está fuera del repo; no se copia a ningún documento ni informe. Las ejecuciones A, B y `contraste-un-evento` usaron la URL sin barra añadida (las rutas llevaban la barra inicial); `repeticion-barra` usa la forma actual de los JSON.
+
+### Resultado por caso (variante regular, `ejecucion-B`)
+Ejecución con `status: success` y sin error de ejecución. El workflow tardó 10,4 s (14:37:58.143 a 14:38:08.566 UTC) y la orden completa 27 s, con el arranque. 6 eventos de entrada, 5 únicos.
+
+| Caso | Esperado | Obtenido (registro del receptor) | Salida en n8n |
+|---|---|---|---|
+| Éxito (`ev-h01`, `/ok`) | 1 solicitud | 1 solicitud, 200 | Registro: éxito |
+| Fallo temporal (`ev-h02`, `/temporal-…`) | 3 solicitudes: 503, 503, 200 | intentos 1, 2 y 3 con 503, 503 y 200, separados unos 0,5 s | Registro: éxito |
+| Fallo permanente (`ev-h03`, `/permanente`, 404) | Sin predicción: 1 solicitud si n8n no reintenta un 4xx, 3 si lo hace | **3 solicitudes, las tres con 404**: n8n reintentó un 4xx | Registro: error |
+| Tiempo agotado (`ev-h04`, `/lento`) | 3 solicitudes y error por timeout | 3 solicitudes, separadas 2,5 s (2 s de timeout + 0,5 s de espera); error «timeout of 2000ms exceeded» | Registro: error |
+| Duplicado descartado (`ev-h01` repetido) | ninguna solicitud más | `/ok` recibió **una** sola solicitud en total; `Quitar duplicados` dejó 5 de 6 items | no llega a la red |
+| Límite de intentos (`ev-h05`, `/siempre-503`) | exactamente `maxTries` = 3 y salida por error | 3 solicitudes, todas 503, ni una más | Registro: error |
+
+Conclusiones: el tope `maxTries` se respeta; n8n reintenta **cualquier** error, 4xx incluido (no distingue estados); el timeout del nodo se aplica a cada intento; el tiempo queda acotado por `intentos × (timeout + espera)` por evento.
+
+### Hallazgo corregido: reintentos con `continueErrorOutput` y lotes
+**Corrección (2026-10-29, tras la evaluación independiente):** la primera redacción decía que `continueErrorOutput` desactiva los reintentos. Era falso: la ejecución A empezaba el lote por `ev-h01` (`/ok`, éxito), así que el primer item de la salida 0 no traía error y no habría reintentos con ningún valor de `onError`. A no aísla `continueErrorOutput`.
+
+Lo que sostiene el código instalado (`n8n-core` 2.45.4, `workflow-execute.js`): `checkFailure` (≈ línea 1233) evalúa `data[0][0].json.error` sobre el resultado del nodo **antes** de `processNodeOutput`, que es donde `handleNodeErrorOutput` separa los errores hacia la salida 2 (≈ líneas 987-988). `HttpRequestV3` deja los errores como `json.error` en la salida 0 (≈ línea 640 del nodo). Por tanto: el motor reintenta solo si el **primer item** de la salida 0 trae error, y repite **toda** la ejecución del nodo. Con lotes de varios items el reintento no es por item: los fallos de items que no son el primero no se reintentan, y un fallo del primero reenvía también los items que ya habían ido bien. Por eso la variante regular procesa un evento por vuelta (`Loop Over Items` de tamaño 1).
+
+Evidencia:
+- `ejecucion-A` (lote de 5, el primero con éxito): una sola solicitud por evento, 4 errores por la salida 2 y timeout de 2 s aplicado. Consistente con el código; no prueba nada sobre `continueErrorOutput`.
+- `contraste-un-evento\` (variante de contraste con un solo evento, `/siempre-503`): **3 solicitudes** (intentos 1, 2 y 3, todas 503, unos 0,5 s entre ellas) y después el item salió por la salida 2 hacia «Registro: error». Es decir, `continueErrorOutput` **sí** reintenta cuando falla el primer item. Una sola ejecución, un solo caso; no se probó `continueErrorOutput` con un lote cuyo primer item falla y los demás no.
+- La skill `n8n-error-handling` recomienda combinar `retryOnFail` con `continueErrorOutput`; con eventos individuales es coherente con lo observado. Resultado de esta versión (2.45.5/`n8n-core` 2.45.4); en otra podría cambiar.
+
+### Lo no probado
+- Servidor n8n, interfaz, webhooks, API pública y workflow de errores global.
+- Otros nodos de red, otros códigos (429, otros 5xx) y la cabecera `Retry-After`.
+- Idempotencia entre ejecuciones (`removeItemsSeenInPreviousExecutions`): el reintento reenvía la solicitud completa y el receptor no tiene clave de idempotencia.
+- Cualquier servicio real (LucidBot, SIESA, CRM, n8n de producción), credenciales, TLS, proxys y concurrencia.
+- Versiones de n8n distintas de 2.45.5.
+- `continueErrorOutput` con un lote cuyo primer item falla y los demás no.
+
+### Aclaraciones a la evaluación de §11
+Comprobadas el 2026-10-29 leyendo la base en solo lectura (`execution_entity` y `execution_data`; no se abrió `datos\.n8n\config`):
+- **La base de n8n no conserva los datos por nodo.** Cada fila de `execution_data` mide 2 bytes y `deletedAt` está relleno en todas las ejecuciones (causa no investigada). La evidencia de resultados son los archivos `.out`, no la base. Aplica también a las ejecuciones de este §12 (ids 4, 5 y 6).
+- **No hay salida guardada de la 3.ª ejecución** (la de la reproducción del evaluador, 04:42:34 UTC): solo existe su fila en la base, sin datos por nodo. Hay `ejecucion1.out` y `ejecucion2.out` para las dos primeras.
+- **Hora**: 04:39 UTC del 2026-10-29 equivale a las **23:39 del 2026-10-28 en hora de Colombia** (UTC-5). Las tres ejecuciones de §5 y §11 fueron la noche del 28 en Colombia, aunque la base las fecha el 29 UTC.
+- Las ejecuciones por CLI siguen apareciendo con `status='running'` y `finished=0`, también las de este §12, aunque la salida cruda dice `"status": "success"` y `"finished": true`.
+
+### Procesos
+Receptores lanzados con `run_in_background` y detenidos por PID: 14000 (prueba de arranque), 9664 (contraste en lote), 18108 (variante regular), 23256 (contraste con un evento) y 16708 (repetición de la regular). Ningún proceso de n8n quedó en marcha. Al final no hay nada a la escucha en 18765, 5678 ni 5679.

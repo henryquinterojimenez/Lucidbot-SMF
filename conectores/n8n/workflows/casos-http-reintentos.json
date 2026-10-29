@@ -1,0 +1,80 @@
+{
+  "descripcion": "Casos de los workflows botops-http-reintentos-*.json contra el receptor simulado en 127.0.0.1. Reintentos: maxTries=3, waitBetweenTries=500 ms, timeout=2000 ms; /lento tarda 6 s en responder. «solicitudes_al_receptor» se comprueba en el registro JSONL del receptor. Los esperados son los del diseño con reintentos (variante regular).",
+  "puerto": 18765,
+  "max_intentos": 3,
+  "demora_lento_s": 6,
+  "casos": [
+    {
+      "caso": "exito",
+      "entrada": {
+        "id_evento": "ev-h01",
+        "ruta": "ok",
+        "sintetico": true
+      },
+      "esperado": {
+        "salida": "exito",
+        "solicitudes_al_receptor": 1
+      }
+    },
+    {
+      "caso": "fallo temporal recuperado con reintentos",
+      "entrada": {
+        "id_evento": "ev-h02",
+        "ruta": "temporal-ev-h02",
+        "sintetico": true
+      },
+      "esperado": {
+        "salida": "exito",
+        "solicitudes_al_receptor": 3
+      }
+    },
+    {
+      "caso": "fallo permanente (4xx)",
+      "entrada": {
+        "id_evento": "ev-h03",
+        "ruta": "permanente",
+        "sintetico": true
+      },
+      "esperado": {
+        "salida": "error",
+        "solicitudes_al_receptor": "1 si n8n no reintenta un 4xx; 3 si lo reintenta (la skill dice que reintenta cualquier error; se observa)"
+      }
+    },
+    {
+      "caso": "tiempo agotado",
+      "entrada": {
+        "id_evento": "ev-h04",
+        "ruta": "lento",
+        "sintetico": true
+      },
+      "esperado": {
+        "salida": "error",
+        "solicitudes_al_receptor": 3
+      }
+    },
+    {
+      "caso": "duplicado descartado antes de la red",
+      "entrada": {
+        "id_evento": "ev-h01",
+        "ruta": "ok",
+        "sintetico": true
+      },
+      "esperado": {
+        "salida": "descartado_duplicado",
+        "solicitudes_al_receptor": 0
+      }
+    },
+    {
+      "caso": "limite de intentos agotado (503 siempre)",
+      "entrada": {
+        "id_evento": "ev-h05",
+        "ruta": "siempre-503",
+        "sintetico": true
+      },
+      "esperado": {
+        "salida": "error",
+        "solicitudes_al_receptor": 3
+      }
+    }
+  ]
+}

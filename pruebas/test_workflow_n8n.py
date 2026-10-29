@@ -1,6 +1,7 @@
 """Workflow n8n sintético (T-20261024-59): revisión ESTÁTICA, no ejecución.
 
-No hay instancia de n8n de pruebas: estas pruebas comprueban la estructura del JSON, que solo use
+El workflow se ejecutó en un n8n 2.45.5 local (docs/n8n-pruebas-local.md, §5 y §11), pero estas
+pruebas no dependen de n8n: comprueban la estructura del JSON, que solo use
 nodos locales sin credenciales ni red, y que un oráculo independiente en Python, aplicado a los
 casos sintéticos, dé las salidas esperadas con las mismas reglas que llevan los nodos. Que pasen
 no demuestra que n8n ejecute el workflow igual.
@@ -88,8 +89,11 @@ class Estructura(unittest.TestCase):
         self.assertIsNone(re.search(r"https?://", texto))
         self.assertFalse(WORKFLOW["active"])
 
-    def test_declarado_como_no_ejecutado(self):
-        self.assertIn("NO ejecutado", WORKFLOW["meta"]["botops"]["estado"])
+    def test_declarado_como_ejecutado_con_simulados(self):
+        estado = WORKFLOW["meta"]["botops"]["estado"]
+        self.assertIn("ejecutado en n8n 2.45.5 local con datos y destinos simulados", estado)
+        self.assertIn("no es integración real", estado)
+        self.assertNotIn("NO ejecutado", estado)
 
     def test_ramas_del_if_y_del_switch(self):
         c = WORKFLOW["connections"]

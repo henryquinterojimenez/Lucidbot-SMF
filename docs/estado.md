@@ -58,6 +58,8 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 
 - **2026-10-28, ronda R-20261028-13 (P60)**: respaldo cifrado probado con simulaciones y aprobado (scripts; documento pendiente de aprobación formal); aprobación verificable con firma (ADR 0016) implementada en local, sin integrar; n8n 2.45.5 de pruebas local con el workflow sintético 12/12 (sin reintentos HTTP). Nada en producción.
 
+- **2026-10-29 (R-20261029-01, P61)**: evidencia de que los 12 casos se ejecutaron dentro de n8n; workflow HTTP con reintentos ejecutado en n8n con receptor simulado (aprobado en la reevaluación; no es integración real); propuesta de aprobación desde el celular (P14 abierto); preparación de U20 sin datos privados; diagnóstico de YouTube (H19).
+
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):
 - FP-1 resuelto en el hook, con pruebas de regresión y sin excepciones para intérpretes ni scripts (T-01).

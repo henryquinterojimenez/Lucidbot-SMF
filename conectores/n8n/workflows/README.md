@@ -1,6 +1,8 @@
 # Workflows n8n de BotOps (diseño)
 
-**Estado**: **diseñado y revisado estáticamente; no ejecutado.** No hay instancia de n8n de pruebas (P22), y n8n-mcp no está instalado. Ninguno de estos archivos se ha importado en n8n. Datos: solo sintéticos.
+**Estado**: **ejecutado en n8n 2.45.5 local con datos y destinos simulados; no es integración real.** Los workflows se importaron y ejecutaron por CLI en el n8n de pruebas local (`docs/n8n-pruebas-local.md`, §5, §11 y §12). Los «destinos» son nodos `set` o un receptor simulado en 127.0.0.1: sin credenciales, CRM, LucidBot ni producción. n8n-mcp no está instalado. Datos: solo sintéticos.
+
+Contenido: `botops-eventos-sintetico.json` (validación, duplicados, clasificación; sin red) y los dos workflows HTTP con reintentos, ver al final.
 
 ## `botops-eventos-sintetico.json` (T-20261024-59)
 Flujo: evento simulado → validación → duplicados → clasificación → CRM simulado → aviso simulado.
@@ -45,10 +47,23 @@ Ajustes: `active: false`, `saveDataSuccessExecution: none` y `saveManualExecutio
 
 Una prueba de mutación (cambiar una palabra clave o `=== true`) hace fallar las pruebas.
 
-**No comprobado**:
-- que n8n importe el JSON;
-- que las expresiones `{{ }}` se evalúen igual que en el oráculo;
-- el comportamiento real de `removeDuplicates` y del fallback del `switch`;
-- las versiones de nodo frente a la instancia del cliente.
+**Comprobado después en n8n** (`docs/n8n-pruebas-local.md` §5): que n8n 2.45.5 importa el JSON, que las expresiones `{{ }}` se evalúan como en el oráculo, y el comportamiento de `removeDuplicates` y del fallback del `switch`.
 
-Las versiones de nodo se tomaron de las skills de n8n-skills 1.37.1, sin `validate_workflow`. Para pasar a «workflow ejecutado en pruebas» hace falta la instancia de pruebas (P22) y una ejecución con evidencia guardada (`docs/propuestas/n8n-conexion-futura.md`, «Estados»).
+**No comprobado**:
+- las versiones de nodo frente a la instancia del cliente (la de producción es desconocida);
+- `removeItemsSeenInPreviousExecutions` y el workflow de errores;
+- ninguna integración real.
+
+Las versiones de nodo se tomaron de las skills de n8n-skills 1.37.1, sin `validate_workflow`; existen en n8n 2.45.5 (comprobado al importar y ejecutar).
+
+## HTTP con reintentos contra un receptor simulado (T-20261029-02)
+Prueba de reintentos con un receptor local en 127.0.0.1 (`receptor/receptor_simulado.py`, solo biblioteca estándar; puerto 18765). Sin credenciales, sin otras URL y sin webhook; `active: false`.
+
+| Archivo | Qué es |
+|---|---|
+| `botops-http-reintentos-sintetico.json` | Variante **«regular»**, la que reintenta: Quitar duplicados → Bucle de 1 evento → HTTP Request (`retryOnFail`, `maxTries` 3, `waitBetweenTries` 500, `timeout` 2000, `onError: continueRegularOutput`) → `¿Falló?` → registro de éxito o de error |
+| `botops-http-reintentos-continueerroroutput-sintetico.json` | Variante de **contraste**, con `onError: continueErrorOutput` hacia la rama de error y los 5 eventos en un solo lote: el reintento no es por item (ver `docs/n8n-pruebas-local.md` §12). Con un solo evento que falla sí reintentó |
+| `casos-http-reintentos.json` | Los 6 casos y su resultado esperado |
+| `generador/generar_http_reintentos.py` | Genera los tres JSON anteriores; `pruebas/test_workflow_http_reintentos.py` comprueba que coinciden |
+
+Los reintentos del motor se evalúan por **ejecución del nodo**: se repite solo si el PRIMER item de la salida 0 trae `error`, y se repite toda la ejecución del nodo (todos sus items). Con lotes de varios items el reintento no es por item; por eso la variante que reintenta procesa un evento por pasada. `continueErrorOutput` en sí **no** impide el reintento (comprobado con un solo evento que falla; §12).
