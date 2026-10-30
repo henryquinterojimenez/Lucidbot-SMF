@@ -5,12 +5,12 @@
 | id | `mi-futuro` |
 | Razón social | Supermercado Mi Futuro *(confirmar razón social y NIT)* |
 | País / zona horaria | Colombia · `America/Bogota` *(confirmar)* |
-| Plataforma de bots | LucidBot |
+| Plataforma de bots | **Solo LucidBot** (confirmado por Henry el 2026-10-30). **No** usa LucidSales, LucidCalls ni LucidVoice: los componentes con «LucidSales» en el nombre son de una plantilla instalada en LucidBot |
 | Nivel de autonomía | **2** (ver `politica.json`; etapa global limita a 2) |
 | Prefijo de variables de entorno | `MIFUTURO_` |
 | Responsable comercial | *pendiente* |
 | Aprobador de publicaciones | *pendiente* |
-| Estado de accesos | Ninguno concedido (LucidBot, n8n, SIESA, Meta) |
+| Estado de accesos | LucidBot: token de API (lecturas GET) y panel en observación usados en la auditoría técnica del 2026-10-30. n8n: sin acceso directo; vía acordada: exportaciones saneadas por Henry (H22), aún no entregadas. SIESA y Meta: ninguno |
 
 ## Alcance acordado
 

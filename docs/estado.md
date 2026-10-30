@@ -68,6 +68,7 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 - **2026-10-30 madrugada (R-20261029-07, P67)**: T-26 detenida al agotar sus correcciones (procedimiento de instalación con dos altas; H21). T-21 espera H21. Inventario con el análisis separado de la cobertura (842 contenidos analizados).
 - **2026-10-30 (R-20261030-01, P68)**: T-26 guardada en un stash, sin activar, y cancelada; T-21 aprobada sobre `de8faab`; ficha de pLRhzY_WRuc; `537aec1` revisado. YouTube espera la hora autorizada.
 - **2026-10-30 (R-20261030-02, P69)**: primera auditoría técnica real de Mi Futuro, en solo lectura de configuración; informe en la carpeta del cliente. Cobertura de YouTube con evidencia local.
+- **2026-10-30 (R-20261030-03 a 05, P70-P72)**: parte 2 de la auditoría de Mi Futuro como informe parcial; extractor de estructura de n8n aprobado; corrección confirmada por Henry: Mi Futuro usa solo LucidBot (los nombres «LucidSales» son de una plantilla instalada); acciones humanas preparadas sin enviar; YouTube reanudado en lotes.
 
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):

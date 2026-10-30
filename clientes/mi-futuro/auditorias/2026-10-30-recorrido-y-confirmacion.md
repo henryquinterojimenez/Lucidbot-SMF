@@ -1,5 +1,7 @@
 # Mi Futuro: recorrido configurado y confirmación de hallazgos (auditoría técnica, parte 2)
 
+> **Corrección del 2026-10-30, confirmada por Henry**: Mi Futuro usa **únicamente LucidBot**; **no** tiene LucidSales, LucidCalls ni LucidVoice. Los nombres con «LucidSales» («Flujo Principal - LucidSales», «Agente Ventas CO 5 mini - LucidSales», variables `*_LucidSales`, carpeta «Lucid Sales (V3 Pro)»…) son **nombres observados de componentes de una plantilla instalada en LucidBot**, no un producto contratado ni una integración activa. Se conservan los IDs, referencias y observaciones; solo se corrigen las interpretaciones. No se ha encontrado ninguna llamada demostrada a un servicio de LucidSales.
+
 **Fecha**: 2026-10-30 · **Tarea**: T-20261030-08 · **Cliente**: mi-futuro · **Autorización**: Henry, 2026-10-30, para leer sin modificar:
 - el «Flujo Principal - LucidSales» y lo que referencia;
 - el estado de los canales;
@@ -53,7 +55,7 @@ ENTRADA (canales conectados: WhatsApp, Messenger, Instagram; web sin estado clar
 | Agentes CO - LucidSales | 1759811661114 | Contenido protegido; no se sabe quién lo llama |
 | Agente Ventas CO 5 mini - LucidSales | 640295 | **Sin conexión confirmada**: no se puede ver si «Flujo Principal» lo usa |
 | Default Agent | 795720 | [Hipótesis] capa de IA general, antes del respaldo |
-| Flujos «-Grok» y agente «XAI» | (carpeta LucidSales) | **Sin referencia confirmada** desde una entrada activa; xAI inactiva |
+| Flujos «-Grok» y agente «XAI» | (carpeta «Lucid Sales (V3 Pro)») | **Sin referencia confirmada** desde una entrada activa; xAI inactiva |
 | 11 reglas de «Desencadenadores y acciones» | — | Todas inactivas |
 
 ## 2. Confirmación de hallazgos (actualiza el informe de la parte 1)
@@ -65,9 +67,9 @@ ENTRADA (canales conectados: WhatsApp, Messenger, Instagram; web sin estado clar
 | H3. Default Agent genérico | Media | Ajustes > General describe el orden: palabras clave → IA → respaldo. [Hipótesis] el Default Agent atiende los mensajes libres que no coinciden con una palabra clave y no están dentro de un flujo con agente propio; si la IA falla, entra «Inicial». No hay ejecuciones que lo confirmen | **Media**, pendiente |
 | H4. Festivos | Media | Lógica exacta: una rama por mes (agosto; octubre **y** día 12; noviembre; diciembre; enero), cada una con días concretos que coinciden con los festivos de Colombia de agosto de 2026 a enero de 2027. Las etiquetas mezclan idiomas, pero **no se demuestra** que «enero» no se cumpla, porque parece una etiqueta de desplegable | **Media** (mantenimiento anual), no por condición imposible |
 | H5. Duplicados y respaldo ambiguo | Media | Respaldo identificado: **1778196538813**. Sigue la ambigüedad de la palabra clave activa «MifuturoV2» → «Inicial» | **Media** |
-| H6. Grok con xAI inactiva | Media | El respaldo «Inicial» usa OpenAI. Los flujos «-Grok» están en las carpetas de LucidSales; **podrían** llamarse desde «Flujo Principal» o «Agentes CO», que están protegidos, y por eso no se puede descartar. Tampoco se pudo ver su estado | **Media**, pendiente (ni confirmado ni descartado) |
+| H6. Grok con xAI inactiva | Media | El respaldo «Inicial» usa OpenAI. Los flujos «-Grok» están en las carpetas de componentes con «LucidSales» en el nombre; **podrían** llamarse desde «Flujo Principal» o «Agentes CO», que están protegidos, y por eso no se puede descartar. Tampoco se pudo ver su estado | **Media**, pendiente (ni confirmado ni descartado) |
 | H7. Etiqueta de prueba en producción | Baja | Confirmada en «Inicial» v3 | Baja |
-| H10. Variables de la plantilla | Media | `Catalogo_productos`, `Nombre_empresa`, `Politicas` y `Cuentas_bancarias` de LucidSales **no aparecen** entre los 9 campos de bot visibles. [Hipótesis] viven en la plantilla protegida. Sin poder ver sus valores | **Media, pendiente** |
+| H10. Variables de la plantilla | Media | `Catalogo_productos`, `Nombre_empresa`, `Politicas` y `Cuentas_bancarias` (con sufijo `_LucidSales` en el nombre) **no aparecen** entre los 9 campos de bot visibles. [Hipótesis] viven en la plantilla protegida. Sin poder ver sus valores | **Media, pendiente** |
 | **H12 (nuevo)**. Tiempo de entrega | — | El campo `Tiempo_entrega_LucidSales` dice «El tiempo estimado de entrega es de 1 a 5 días hábiles» [Observado]. [Hipótesis] sería incoherente si la entrega es un domicilio local. **Requiere validación comercial antes de declararlo incorrecto**: puede corresponder a envíos nacionales | **Media si se confirma la incoherencia**; hoy, pendiente de validación |
 | **H13 (nuevo)**. Horario único | — | «Inicial» v3 usa 06:00-16:30 (lun-sáb) y 06:00-12:30, que es el horario de MERCADO en el campo de bot LinkSedes [Observado (panel): sedes MERCADO y CEDI como principales; GALERIA, NEVADA, NOVALITO, SABANA y POPULANDIA (esta «no tiene atención por domicilio»); vigencia por confirmar]. CEDI atiende hasta las 17:00 y las 13:00. [Hipótesis] una consulta de CEDI entre las 16:30 y las 17:00 cae en fuera de horario. **Requiere validación comercial**: el horario de atención del bot puede ser distinto del de la sede a propósito | **Baja** hasta que se valide |
 | **L1. Limitación de cobertura** (antes H14) | — | Con **la cuenta usada en esta auditoría**, «Flujo Principal - LucidSales» y «Agentes CO - LucidSales» devuelven «No tienes suficientes permisos». **No significa** que nadie de Mi Futuro o TICDS pueda abrirlos: puede tenerlos quien administre la plantilla. No se intentó eludir el permiso. **Impacto en la auditoría**: no se pueden confirmar H1, H2 (dentro de ventas), H6 ni H10 | **No es un hallazgo de severidad**: es una limitación de cobertura. Se resuelve con acceso de lectura para la cuenta auditora o una exportación |
@@ -83,7 +85,7 @@ El conector **nunca se usó contra la instancia real**. Su código está apartad
 Alternativa propuesta en la decisión **H22**: que Henry exporte solo los workflows relacionados, ya saneados, y el agente los analice sin conectarse.
 
 ### 3.1 Exportaciones saneadas de n8n (H22, opción A aceptada por Henry el 2026-10-30)
-- **Workflows necesarios**: con lo observado **no se pueden identificar**. Ningún flujo revisado de LucidBot muestra una «Solicitud de API externa» hacia n8n. Las integraciones que se ven son Google Sheets y nombres de flujos LucidSales («Subir pedido Google Sheet», «Subir pedido MasterShop»). Por eso **no se piden exportaciones todavía**, sino **la lista de nombres** de los workflows de n8n que reciben o envían pedidos o mensajes de LucidBot.
+- **Workflows necesarios**: con lo observado **no se pueden identificar**. Ningún flujo revisado de LucidBot muestra una «Solicitud de API externa» hacia n8n. Las integraciones que se ven son Google Sheets y flujos de la plantilla instalada en LucidBot (nombres con «LucidSales»): «Subir pedido Google Sheet», «Subir pedido MasterShop». Por eso **no se piden exportaciones todavía**, sino **la lista de nombres** de los workflows de n8n que reciben o envían pedidos o mensajes de LucidBot.
 - **Carpeta de depósito**: `C:\Users\h.quintero\Documents\DESARROLLOS_IA\evidencia-mi-futuro\n8n-exportaciones-saneadas\`, fuera del repositorio y por tanto de Git.
 - **Procedimiento**: el agente **no abre ninguna exportación cruda**. Henry exporta cada workflow (Descargar en JSON) a una carpeta suya y ejecuta allí un extractor local que **solo conserva la estructura**: nombres y tipos de nodo, conexiones, método y dominio de las peticiones HTTP, y nombres de los campos, **sin ningún valor**. Ese extractor ya existe y está **aprobado** tras dos evaluaciones adversariales (T-20261030-10): `herramientas/extraer_estructura_n8n.py`. Henry lo ejecuta en su terminal, **fuera** de cualquier sesión de agente:
 `python -I herramientas\extraer_estructura_n8n.py --sin-nombres <exportación.json> <salida.json>`
@@ -92,11 +94,11 @@ Se recomienda `--sin-nombres`. Sin esa opción, los nombres de nodo y de workflo
 
 ## 4. Cobertura y límites
 - **Revisado**: canales; palabras clave; ajustes generales con el respaldo por id; los 9 campos de bot (nombres; 2 valores de negocio); 6 flujos por contenido (los dos «Inicial», «Espera», «Fuera de horario», «Cerrar» y la lista de carpetas). Además, lo de la parte 1: 2 agentes, funciones, integraciones, embudos y disparadores.
-- **No revisado**: el contenido de los flujos protegidos de LucidSales; 6 de 8 agentes; el resto de flujos; n8n (pendiente de las exportaciones saneadas, §3.1); SIESA (prohibido conectarse); ejecuciones y conversaciones (U20).
+- **No revisado**: el contenido de los flujos protegidos de la plantilla de LucidBot; 6 de 8 agentes; el resto de flujos; n8n (pendiente de las exportaciones saneadas, §3.1); SIESA (prohibido conectarse); ejecuciones y conversaciones (U20).
 - **Límite principal**: sin ejecuciones no se sabe qué camino se usa realmente ni con qué frecuencia.
 
 ## 5. Preguntas humanas imprescindibles
-1. ¿Quién administra la plantilla LucidSales (proveedor o agencia) y puede Mi Futuro dar acceso de lectura a «Flujo Principal - LucidSales»? (H1, L1)
+1. ¿Quién administra la plantilla instalada en LucidBot, cuyos componentes llevan «LucidSales» en el nombre (proveedor o agencia) y puede Mi Futuro dar acceso de lectura a «Flujo Principal - LucidSales»? (H1, L1)
 2. ¿Se vende a domicilio local, con envío nacional o con ambos? ¿Cuál es el tiempo real de entrega? (H12)
 3. ¿La palabra clave «MifuturoV2» se usa todavía? ¿Debe apuntar al «Inicial» de la carpeta v3?
 4. ¿Los horarios de LinkSedes están vigentes? ¿CEDI debe tener un horario propio en el bot? (H13)
@@ -119,7 +121,7 @@ Fuentes: `perfil.md` y `reglas-comerciales.md`, donde todo figura «por confirma
 | Criterio mayorista | Propuesto: lista mayorista o NIT en SIESA (*por confirmar*). Configurado: Tipo_Compra «Mayorista» → vendedor del CEDI | ¿Umbral o criterio real? |
 | Pedidos fuera de horario | — | ¿Se reciben y se atienden al abrir? |
 | Atención humana | Configurado: grupos «1A CEDI», «1B MERCADO», «1 GENERAL» y «4 FUERA DE HORARIO» | ¿Horario y responsables de cada grupo? |
-| Modalidad comercial y plantilla LucidSales | — | ¿Quién administra la plantilla y puede dar acceso de lectura a la cuenta auditora? |
+| Modalidad comercial y plantilla instalada en LucidBot | — | ¿Quién administra la plantilla y puede dar acceso de lectura a la cuenta auditora? |
 
 ## 6. Entregables relacionados
 - Propuesta del agente de ventas, sin aplicar: `clientes/mi-futuro/propuestas/2026-10-30-agente-ventas-supermercado.md`.

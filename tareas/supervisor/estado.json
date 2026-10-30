@@ -20037,6 +20037,210 @@
      "hallazgo": "Reevaluacion APROBADO: 17 casos adversariales anteriores sin fuga; dominios .co/.com.co/.gov.co/myshopify/ngrok solo registrables; con --sin-nombres ningun nombre de nodo o workflow; -I, sin sobrescritura, errores sin contenido. Bajas: claves camelCase con nombres, tipos manipulados y dominios con nombre de persona pasan; sin --sin-nombres, nombres de persona sueltos (limite documentado). Henry debe revisar la salida y usar --sin-nombres"
     }
    ]
+  },
+  "T-20261030-11": {
+   "id": "T-20261030-11",
+   "cliente": "comun",
+   "objetivo": "Git: revision independiente solo de los commits nuevos desde c7e06fb (49a252a y el de R-20261030-04)",
+   "criterio": "sin publicar; sin secretos ni datos personales; stashes apartados fuera",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "Git",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [
+    "Commits 49a252a y HEAD sobre c7e06fb",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO 35a4998b3da8caf907bc172720a40e3333bcd1dc (c7e06fb..35a4998): 12 archivos coherentes, sin conector_n8n, sin registro_servicio de T-26 ni evidencia en bruto; sin secretos ni datos personales reales; casos sinteticos; fast-forward; clon con 729 OK. Baja: cadena ficticia con formato sk_live en una prueba podria activar la proteccion de envio de GitHub",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T10:27:50-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T10:27:50-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T10:27:51-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T10:30:24-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261030-04",
+   "entrega": {
+    "fecha": "2026-10-30T10:27:51-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T10:30:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO 35a4998b3da8caf907bc172720a40e3333bcd1dc (c7e06fb..35a4998): 12 archivos coherentes, sin conector_n8n, sin registro_servicio de T-26 ni evidencia en bruto; sin secretos ni datos personales reales; casos sinteticos; fast-forward; clon con 729 OK. Baja: cadena ficticia con formato sk_live en una prueba podria activar la proteccion de envio de GitHub"
+    }
+   ]
+  },
+  "T-20261030-12": {
+   "id": "T-20261030-12",
+   "cliente": "comun",
+   "objetivo": "YouTube: prueba de reanudacion autorizada (una solicitud, fhrcXXl7FTo) con el script revisado; si da subtitulos validos, lotes de hasta 5 con los limites vigentes; parada ante 429 o robot",
+   "criterio": "hora autorizada cumplida; solo Node y EJS; sin cookies ni proxies; parada ante 429",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "estudio-videos fuera de Git",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [],
+   "estimacion_min": 20,
+   "estado": "en_ejecucion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T12:20:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T12:20:55-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    }
+   ],
+   "ronda": "R-20261030-05"
+  },
+  "T-20261030-13": {
+   "id": "T-20261030-13",
+   "cliente": "mi-futuro",
+   "objetivo": "Corregir la interpretacion de LucidSales (Mi Futuro usa solo LucidBot, confirmado por Henry) en perfil, informes y propuesta conservando ids y observaciones; documento de acciones humanas (tabla A/B, guia n8n, mensaje al proveedor corregido, referencia U20)",
+   "criterio": "ningun texto presenta LucidSales como producto contratado o integracion activa; ids y observaciones intactos; mensaje al proveedor pide lectura de flujos protegidos de la plantilla de LucidBot; tabla A/B coherente con la parte 2; nada enviado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/perfil.md",
+    "clientes/mi-futuro/auditorias/2026-10-30-auditoria-tecnica.md",
+    "clientes/mi-futuro/auditorias/2026-10-30-recorrido-y-confirmacion.md",
+    "clientes/mi-futuro/auditorias/2026-10-30-acciones-humanas.md",
+    "clientes/mi-futuro/propuestas/2026-10-30-agente-ventas-supermercado.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/perfil.md",
+    "clientes/mi-futuro/auditorias/2026-10-30-acciones-humanas.md",
+    "revisión entregada: huella 462c6b32fd8f76bf",
+    "revisión entregada: huella 600e4e7d34dcf1b8"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "f0c446012bdd",
+     "evidencias": "d6581c9036d8",
+     "hallazgo": "M1 archivo 11-12 h mal expresado; M2 Confirma_datos sin evidencia; B1-B3 menores",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en la 2a evaluacion; 4 bajos: horarios de 5 sedes solo con fuente panel; nombre de carpeta Lucid Sales (V3 Pro) sin fuente guardada; nota no cubre componentes con LucidVoice/calls en el nombre; 2026-10-28-ecosistema-lucid.md sin la correccion (fuera de alcance)",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T12:25:48-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T12:25:50-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T12:25:52-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T12:31:59-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-30T12:32:15-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-30T12:32:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T12:34:55-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261030-05",
+   "entrega": {
+    "fecha": "2026-10-30T12:32:17-05:00",
+    "huella": "600e4e7d34dcf1b8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T12:31:59-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "M1 archivo 11-12 h mal expresado; M2 Confirma_datos sin evidencia; B1-B3 menores"
+    },
+    {
+     "fecha": "2026-10-30T12:34:55-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en la 2a evaluacion; 4 bajos: horarios de 5 sedes solo con fuente panel; nombre de carpeta Lucid Sales (V3 Pro) sin fuente guardada; nota no cubre componentes con LucidVoice/calls en el nombre; 2026-10-28-ecosistema-lucid.md sin la correccion (fuera de alcance)"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -21406,14 +21610,31 @@
   {
    "id": "R-20261030-04",
    "inicio": "2026-10-30T10:08:31-05:00",
+   "fin": "2026-10-30T10:30:24-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [
+    "T-20261030-08",
+    "T-20261030-10",
+    "T-20261030-11"
+   ],
+   "autorizacion": "Henry 2026-10-30: nueva entrega de la parte 2 como primera tarea; precision del informe; procedimiento de exportacion saneada de n8n; tabla de datos del negocio; propuesta y casos como borrador; YouTube si ya paso la hora",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261030-05",
+   "inicio": "2026-10-30T12:20:54-05:00",
    "fin": null,
    "estado": "abierta",
    "resultado": null,
    "completadas": [
-    "T-20261030-08",
-    "T-20261030-10"
+    "T-20261030-13"
    ],
-   "autorizacion": "Henry 2026-10-30: nueva entrega de la parte 2 como primera tarea; precision del informe; procedimiento de exportacion saneada de n8n; tabla de datos del negocio; propuesta y casos como borrador; YouTube si ya paso la hora",
+   "autorizacion": "Henry 2026-10-30: mostrar tabla de datos del negocio, guia para identificar workflows de n8n, mensaje al proveedor de LucidSales, mensaje U20; prueba de YouTube si ya paso la hora",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -22392,6 +22613,29 @@
     },
     {
      "fecha": "2026-10-30T09:49:11-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261030-04": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179337422474.18884.10597601681053753685@ticds.com>",
+   "huella_cuerpo": "fb903e1d59d08ce128d3c3d2a73ccf31965581ee070142cd64d54631c51329c4",
+   "historial": [
+    {
+     "fecha": "2026-10-30T10:30:24-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T10:30:27-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

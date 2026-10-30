@@ -1,7 +1,7 @@
 # HANDOFF — estado para retomar
 
 > Resumen corto que pidió Henry. La fuente completa son los traspasos de `tareas/traspasos/` (ADR 0011). Al iniciar: `python herramientas/botops/cli.py traspaso inicio`.
-> Última actualización: 2026-10-29 (noche), cierre de la ronda R-20261029-06.
+> Última actualización: 2026-10-30, ronda R-20261030-05 (P72).
 
 ## Resultados verificados
 - **Git**: publicado `de8faab88eb242de0d4f11724934047cc2638f72`, comprobado con `git ls-remote origin refs/heads/main`. El commit de registros de esta ronda está sin publicar; el último traspaso indica su hash.
@@ -15,6 +15,9 @@
 - **Mi Futuro, auditoría técnica** (2026-10-30, aprobada): `clientes/mi-futuro/auditorias/2026-10-30-auditoria-tecnica.md`. Solo configuración; sin conversaciones (U20). Hallazgo principal: el agente de ventas es una plantilla de tienda en línea con transportadora aplicada a un supermercado con sedes.
 
 - **Mi Futuro, parte 2** (aprobada como informe parcial): `clientes/mi-futuro/auditorias/2026-10-30-recorrido-y-confirmacion.md`. Propuesta del agente (borrador sujeto a validación) y 20 casos (revisados, no ejecutados) en `propuestas/2026-10-30-*`. n8n por exportaciones saneadas con `herramientas/extraer_estructura_n8n.py --sin-nombres`; falta la lista de workflows.
+
+- **Mi Futuro, corrección (P72)**: usa **solo LucidBot**; los nombres «LucidSales» son de una plantilla instalada en LucidBot. Acciones humanas (datos A/B, guía de n8n, mensaje al proveedor, U20) en `clientes/mi-futuro/auditorias/2026-10-30-acciones-humanas.md`, sin enviar.
+- **YouTube**: la prueba de reanudación dio OK el 2026-10-30; los lotes de 5 siguen con `scripts/lotes_20261030.sh` (log `scripts/lotes_20261030.log`). ycYLwQCq6E4 se intenta una sola vez al final.
 
 ## Bloqueos
 - **T-26, servicio de registro**: **cancelada** al agotar sus correcciones (H21, opción A). Su trabajo no aprobado está guardado, sin activar, en el stash `2404ee2a` (5 archivos). Hallazgos abiertos: carpetas de ProgramData que se pueden crear de antemano o como junction, `export-subst`, el cálculo del manifiesto que ejecuta un `.pyc` y la carrera entre validar e importar.
@@ -30,6 +33,6 @@
 - El aviso de R-20261029-01 sigue sin enviar. Los avisos posteriores constan como «aceptado por el servidor», no como entregados.
 
 ## Siguiente paso
-1. En la primera sesión activa después del 2026-10-30 a las 11:30 (Colombia): ejecutar `sh scripts/prueba_reanudacion_20261030.sh` desde `estudio-videos/`.
+1. YouTube: revisar el log de los lotes; si terminó la cola, un único intento con ycYLwQCq6E4.
 2. H21 resuelta (opción A, 2026-10-30). Siguiente trabajo de conocimiento con el material disponible: está la ficha de pLRhzY_WRuc; 210 videos analizados y 92 pendientes.
 3. Inventario (T-31, aprobado): el análisis y la cobertura se cuentan por separado (`inventario-consolidado-2026-10-29-v3.md`). Hay 842 contenidos analizados. Los 1.267 abiertos son 593 videos y 674 elementos de otros tipos.
