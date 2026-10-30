@@ -12,6 +12,8 @@
 - **YouTube**: la prueba está preparada en `estudio-videos/scripts/prueba_reanudacion_20261030.sh`. Usa solo Node con yt-dlp-ejs 0.8.0, no arranca antes del 2026-10-30 a las 11:30 de Colombia (16:30 UTC) y hace una sola solicitud con fhrcXXl7FTo. Evaluación aprobada. Todavía no se ha hecho ninguna solicitud.
 - **Registro de efectos** (`errores_integracion.py`): la versión publicada en `de8faab` está aprobada. **Probado solo en local y con simulaciones.**
 
+- **Mi Futuro, auditoría técnica** (2026-10-30, aprobada): `clientes/mi-futuro/auditorias/2026-10-30-auditoria-tecnica.md`. Solo configuración; sin conversaciones (U20). Hallazgo principal: el agente de ventas es una plantilla de tienda en línea con transportadora aplicada a un supermercado con sedes.
+
 ## Bloqueos
 - **T-26, servicio de registro**: **cancelada** al agotar sus correcciones (H21, opción A). Su trabajo no aprobado está guardado, sin activar, en el stash `2404ee2a` (5 archivos). Hallazgos abiertos: carpetas de ProgramData que se pueden crear de antemano o como junction, `export-subst`, el cálculo del manifiesto que ejecuta un `.pyc` y la carrera entre validar e importar.
 - **T-21**: aprobada sobre la versión de `de8faab` (huella `6e8688598a6bb744`).

@@ -19284,6 +19284,336 @@
      "hallazgo": "Reevaluacion APROBADO: fila con el formato comun, recuentos 210+92+14=316 cuadran con la tabla, sin nombre de cliente, marcas de tiempo segun el subtitulo crudo. Baja: la etiqueta 'completa' choca con la nota de final por verificar"
     }
    ]
+  },
+  "T-20261030-03": {
+   "id": "T-20261030-03",
+   "cliente": "comun",
+   "objetivo": "Git: revision independiente de 537aec1 (hecha) y del commit nuevo de R-20261030-01; sin el prototipo de T-26",
+   "criterio": "sin publicar; stash de T-26 fuera",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "Git",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [
+    "537aec1 revisado (APROBADO) y commit ea63664 sobre 537aec1",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADOS 537aec1 y ea6366416e063d7a2df86a914e9c797bed17c41f: solo registros, ficha e inventario; sin el prototipo de T-26 (stash 2404ee2a intacto); 0 secretos ni datos personales; ficha con parafrasis; fast-forward sobre de8faab; clon con 691 OK",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T07:45:08-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T07:45:08-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T07:45:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T07:47:27-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261030-01",
+   "entrega": {
+    "fecha": "2026-10-30T07:45:09-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T07:47:27-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADOS 537aec1 y ea6366416e063d7a2df86a914e9c797bed17c41f: solo registros, ficha e inventario; sin el prototipo de T-26 (stash 2404ee2a intacto); 0 secretos ni datos personales; ficha con parafrasis; fast-forward sobre de8faab; clon con 691 OK"
+    }
+   ]
+  },
+  "T-20261030-04": {
+   "id": "T-20261030-04",
+   "cliente": "comun",
+   "objetivo": "YouTube: cuadrar 210 analizados + 92 pendientes + 14 restantes = 316 del inventario original (identificar los 14 y su categoria) y comprobar la cobertura con evidencia local (duracion, ultimo segmento, frase final) sin repetir analisis; lo indistinguible queda cobertura por verificar",
+   "criterio": "sin solicitudes; sin repetir analisis ni borrar fichas; sin conciliacion general; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "conocimiento/lucidbot/videos",
+   "responsable": "general-purpose",
+   "archivos": [
+    "conocimiento/lucidbot/videos/cobertura-youtube-2026-10-30.md"
+   ],
+   "evidencias": [
+    "conocimiento/lucidbot/videos/cobertura-youtube-2026-10-30.md: 316 = 210 analizados + 92 localizados + 14 procesados parcialmente; cobertura con evidencia local: 127 cubiertos, 7 cortados, 90 por verificar; sin repetir analisis",
+    "revisión entregada: huella 8395399c57267be6",
+    "Correccion: cubierto solo con despedida explicita en el ultimo segmento (24); cortado solo con corte claro y mas de 5 s (2); por verificar 198; limitaciones ampliadas",
+    "revisión entregada: huella d45650e557ec896d"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "a8346e8ab855",
+     "evidencias": "c7194e8f7d91",
+     "hallazgo": "NO APROBADO: alta, 71 de 127 'cubierto' se apoyan solo en el punto de la transcripcion automatica (mgAYA5xG8no termina con una pregunta empezada); media, 5 de 7 'cortado' no se distinguen de un video que termina a mitad de frase; baja, criterio de despedida descrito distinto al codigo. Recuentos 316 = 210 + 92 + 14 correctos y reproducibles",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO: 24 cubiertos con despedida, 2 cortados claros, 198 por verificar; reproducible; limitaciones declaradas. Baja: XwQdBZ_vgNA con 'nos vemos' deformado",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T07:54:07-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T07:54:07-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T07:58:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T08:00:24-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-30T08:00:24-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-30T08:03:47-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T08:04:39-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261030-02",
+   "entrega": {
+    "fecha": "2026-10-30T08:03:47-05:00",
+    "huella": "d45650e557ec896d"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T08:00:24-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, 71 de 127 'cubierto' se apoyan solo en el punto de la transcripcion automatica (mgAYA5xG8no termina con una pregunta empezada); media, 5 de 7 'cortado' no se distinguen de un video que termina a mitad de frase; baja, criterio de despedida descrito distinto al codigo. Recuentos 316 = 210 + 92 + 14 correctos y reproducibles"
+    },
+    {
+     "fecha": "2026-10-30T08:04:39-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO: 24 cubiertos con despedida, 2 cortados claros, 198 por verificar; reproducible; limitaciones declaradas. Baja: XwQdBZ_vgNA con 'nos vemos' deformado"
+    }
+   ]
+  },
+  "T-20261030-05": {
+   "id": "T-20261030-05",
+   "cliente": "comun",
+   "objetivo": "Integrar los hallazgos nuevos (ficha de pLRhzY_WRuc) en las fichas de producto con fuente y marcas de tiempo, distinguiendo funcion explicada, demostracion vista y comportamiento comprobado, sin generalizar una funcion de plantilla",
+   "criterio": "evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "conocimiento/lucidbot/ecosistema",
+   "responsable": "coordinador",
+   "archivos": [
+    "conocimiento/lucidbot/ecosistema/lucidbot.md"
+   ],
+   "evidencias": [
+    "lucidbot.md §2: fila nueva 'Humanizacion' como funcion explicada de la plantilla Asistente estandar V3 (no regla general), con fuente y marcas de tiempo; §11 duda 11. LucidSales, LucidCalls y LucidVoice: sin hallazgos nuevos que integrar (el unico contenido nuevo es de LucidBot)",
+    "revisión entregada: huella 34dc452d9b3d8cb2",
+    "lucidbot.md §2: fila 'Humanizacion' como funcion explicada de la plantilla Asistente estandar V3 (no regla general), con fuente y marcas de tiempo; §11 duda 11 en su orden. Sin hallazgos nuevos para LucidSales, LucidCalls ni LucidVoice",
+    "revisión entregada: huella 150c74c80ea8f134"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "cea31c64f9cf",
+     "evidencias": "2f255489755b",
+     "hallazgo": "No es una evaluacion: el coordinador cambio el archivo despues de entregarlo (movio la duda 11 detras de la 10). Se registra como fallo para volver a entregar con la huella correcta",
+     "evaluador": "coordinador-autocontrol"
+    }
+   ],
+   "resultado": "APROBADO: fila fiel al audio, marcada como funcion explicada de la plantilla, con fuente; duda 11 pertinente; sin hallazgos para LucidSales, LucidCalls ni LucidVoice (0 menciones). Bajas: los 5 mensajes se presentan en el audio como 'una de las nuevas funciones' (posible funcion del producto, abierta en la duda 11); inicio en 00:19",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T07:54:07-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T07:54:07-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T07:54:35-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T07:55:09-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-30T07:55:09-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-30T07:55:10-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T07:55:51-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261030-02",
+   "entrega": {
+    "fecha": "2026-10-30T07:55:10-05:00",
+    "huella": "150c74c80ea8f134"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T07:55:09-05:00",
+     "evaluador": "coordinador-autocontrol",
+     "aprobado": false,
+     "independiente": false,
+     "hallazgo": "No es una evaluacion: el coordinador cambio el archivo despues de entregarlo (movio la duda 11 detras de la 10). Se registra como fallo para volver a entregar con la huella correcta"
+    },
+    {
+     "fecha": "2026-10-30T07:55:51-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: fila fiel al audio, marcada como funcion explicada de la plantilla, con fuente; duda 11 pertinente; sin hallazgos para LucidSales, LucidCalls ni LucidVoice (0 menciones). Bajas: los 5 mensajes se presentan en el audio como 'una de las nuevas funciones' (posible funcion del producto, abierta en la duda 11); inicio en 00:19"
+    }
+   ]
+  },
+  "T-20261030-06": {
+   "id": "T-20261030-06",
+   "cliente": "mi-futuro",
+   "objetivo": "Primera auditoria tecnica real de Mi Futuro en solo lectura de configuracion (canales, flujos, instrucciones de IA, disparadores, secuencias, derivacion, integraciones) con informe en la carpeta del cliente; sin conversaciones, contactos, pedidos ni datos personales mientras U20 siga pendiente",
+   "criterio": "solo GET de configuracion por conector_lucidbot con politica; panel solo en observacion sin guardar ni publicar; distinguir configuracion observada, hipotesis y comportamiento comprobado; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-30-auditoria-tecnica.md"
+   ],
+   "evidencias": [
+    "Informe clientes/mi-futuro/auditorias/2026-10-30-auditoria-tecnica.md: cobertura, 11 hallazgos marcados como observados o hipotesis (ninguno comprobado), propuestas con prueba, 6 dudas, 5 mejoras, seccion U20. Evidencia de la API fuera de Git en evidencia-mi-futuro/2026-10-30 (41 respuestas redactadas). Sin datos personales",
+    "revisión entregada: huella 87142d06e9126aaf"
+   ],
+   "estimacion_min": 45,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: hallazgos de API coinciden con la evidencia (199 flujos, 38 funciones, 80 etiquetas, 284 campos, xAI inactiva, 15 embudos, duplicados, /agents/ 404); ninguno presentado como comprobado; sin datos personales; cobertura honesta; sin mezcla con la auditoria sintetica; U20 coherente. Media: Cancelar_pedido_LucidSales no verificable en la evidencia redactada (sale del panel). Bajas: tipo de fuente por fila; aclarar que el Flujo Principal figura en la API",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T07:56:55-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T07:56:56-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T08:09:47-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T08:10:43-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261030-02",
+   "entrega": {
+    "fecha": "2026-10-30T08:09:47-05:00",
+    "huella": "87142d06e9126aaf"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T08:10:43-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: hallazgos de API coinciden con la evidencia (199 flujos, 38 funciones, 80 etiquetas, 284 campos, xAI inactiva, 15 embudos, duplicados, /agents/ 404); ninguno presentado como comprobado; sin datos personales; cobertura honesta; sin mezcla con la auditoria sintetica; U20 coherente. Media: Cancelar_pedido_LucidSales no verificable en la evidencia redactada (sale del panel). Bajas: tipo de fuente por fila; aclarar que el Flujo Principal figura en la API"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -20585,14 +20915,33 @@
   {
    "id": "R-20261030-01",
    "inicio": "2026-10-30T07:38:58-05:00",
+   "fin": "2026-10-30T07:47:28-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [
+    "T-20261029-21",
+    "T-20261030-02",
+    "T-20261030-03"
+   ],
+   "autorizacion": "Henry 2026-10-30: H21 opcion A; retomar T-21 sobre de8faab; revisar el commit 537aec1; conocimiento con material disponible; prueba de YouTube a partir de las 11:30 de Colombia",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261030-02",
+   "inicio": "2026-10-30T07:53:45-05:00",
    "fin": null,
    "estado": "abierta",
    "resultado": null,
    "completadas": [
-    "T-20261029-21",
-    "T-20261030-02"
+    "T-20261030-05",
+    "T-20261030-04",
+    "T-20261030-06"
    ],
-   "autorizacion": "Henry 2026-10-30: H21 opcion A; retomar T-21 sobre de8faab; revisar el commit 537aec1; conocimiento con material disponible; prueba de YouTube a partir de las 11:30 de Colombia",
+   "autorizacion": "Henry 2026-10-30: avanzar en conocimiento de LucidBot; YouTube si ya paso la hora; aclarar los 14 restantes y la cobertura con evidencia local sin repetir analisis; integrar hallazgos en las fichas de producto",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -21502,6 +21851,29 @@
     },
     {
      "fecha": "2026-10-30T00:28:31-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261030-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179336444817.17896.13911368343010319908@ticds.com>",
+   "huella_cuerpo": "58699f836e8401fb05e34e9b4b6a36fd3feb877ffe598ba104becdd05c19be7d",
+   "historial": [
+    {
+     "fecha": "2026-10-30T07:47:28-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T07:47:30-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
