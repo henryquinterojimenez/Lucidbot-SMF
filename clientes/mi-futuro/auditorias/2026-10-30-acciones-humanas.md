@@ -44,6 +44,8 @@ Nada de esto se ha enviado ni ejecutado. Una falta de respuesta **no** equivale 
 **Precisión**: el extractor produce estructura **minimizada**, no anonimización garantizada. Por eso tu revisión es obligatoria antes de que yo lea la salida.
 
 ## 3. Mensaje para quien administra la plantilla de LucidBot (borrador; no se envía)
+**Actualización 2026-10-30**: Henry indicó que él administra la plantilla y autorizó la lectura en modo observación de los dos flujos. El mensaje queda **sin uso**. Primer intento: la extensión del navegador no estaba conectada, así que no se leyó nada. La lectura API no sirve: `GET /accounts/flows` solo devuelve el id y el nombre.
+
 > Hola. En TIC Digital Services estamos auditando, en modo de solo lectura y con autorización de Supermercado Mi Futuro, la configuración de su bot en **LucidBot**. Dentro de la cuenta de LucidBot de Mi Futuro hay dos flujos de la plantilla instalada que, con la cuenta que usamos, muestran «No tienes suficientes permisos»:
 > - «Flujo Principal - LucidSales» (ID 1755735819495)
 > - «Agentes CO - LucidSales» (ID 1759811661114)

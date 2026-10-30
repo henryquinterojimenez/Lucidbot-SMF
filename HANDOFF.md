@@ -17,7 +17,8 @@
 - **Mi Futuro, parte 2** (aprobada como informe parcial): `clientes/mi-futuro/auditorias/2026-10-30-recorrido-y-confirmacion.md`. Propuesta del agente (borrador sujeto a validación) y 20 casos (revisados, no ejecutados) en `propuestas/2026-10-30-*`. n8n por exportaciones saneadas con `herramientas/extraer_estructura_n8n.py --sin-nombres`; falta la lista de workflows.
 
 - **Mi Futuro, corrección (P72)**: usa **solo LucidBot**; los nombres «LucidSales» son de una plantilla instalada en LucidBot. Acciones humanas (datos A/B, guía de n8n, mensaje al proveedor, U20) en `clientes/mi-futuro/auditorias/2026-10-30-acciones-humanas.md`, sin enviar.
-- **YouTube**: la prueba de reanudación dio OK el 2026-10-30; los lotes de 5 siguen con `scripts/lotes_20261030.sh` (log `scripts/lotes_20261030.log`). ycYLwQCq6E4 se intenta una sola vez al final.
+- **YouTube**: prueba OK y 26 videos más el 2026-10-30. Paró la guarda de memoria (no YouTube) antes de RQg6osrjBCw; reanudar con `scripts/lotes_20261030.sh` cuando haya memoria (quedan 63).
+- **Flujos protegidos**: Henry administra la plantilla y autorizó leerlos en observación; pendiente de reconectar la extensión de Chrome. ycYLwQCq6E4 se intenta una sola vez al final.
 
 ## Bloqueos
 - **T-26, servicio de registro**: **cancelada** al agotar sus correcciones (H21, opción A). Su trabajo no aprobado está guardado, sin activar, en el stash `2404ee2a` (5 archivos). Hallazgos abiertos: carpetas de ProgramData que se pueden crear de antemano o como junction, `export-subst`, el cálculo del manifiesto que ejecuta un `.pyc` y la carrera entre validar e importar.

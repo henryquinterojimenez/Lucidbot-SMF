@@ -20114,12 +20114,12 @@
    "archivos": [],
    "evidencias": [],
    "estimacion_min": 20,
-   "estado": "en_ejecucion",
+   "estado": "bloqueada_tecnica",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
    "resultado": "",
-   "motivo_bloqueo": "",
+   "motivo_bloqueo": "Prueba fhrcXXl7FTo OK; 26 videos con subtitulos validos en 6 lotes, sin 429 ni robot; parada local por la guarda de memoria (792732 KB libres) antes de RQg6osrjBCw; quedan 63 en scripts/pend_20261030.txt y ycYLwQCq6E4 para el final. Reanudar con lotes_20261030.sh cuando haya memoria",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -20134,6 +20134,12 @@
      "de": "lista",
      "a": "en_ejecucion",
      "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T12:43:15-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Prueba fhrcXXl7FTo OK; 26 videos con subtitulos validos en 6 lotes, sin 429 ni robot; parada local por la guarda de memoria (792732 KB libres) antes de RQg6osrjBCw; quedan 63 en scripts/pend_20261030.txt y ycYLwQCq6E4 para el final. Reanudar con lotes_20261030.sh cuando haya memoria"
     }
    ],
    "ronda": "R-20261030-05"
@@ -21628,9 +21634,9 @@
   {
    "id": "R-20261030-05",
    "inicio": "2026-10-30T12:20:54-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-30T12:43:17-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [
     "T-20261030-13"
    ],
@@ -22636,6 +22642,29 @@
     },
     {
      "fecha": "2026-10-30T10:30:27-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261030-05": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179338219712.5364.6245187610066156456@ticds.com>",
+   "huella_cuerpo": "ecf652bf9519392dabecc8a788bc9433ee83ae44a11af624dc5c927c55116a20",
+   "historial": [
+    {
+     "fecha": "2026-10-30T12:43:17-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T12:43:19-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
