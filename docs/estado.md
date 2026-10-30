@@ -66,6 +66,7 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 - **2026-10-29 (R-20261029-05, P65)**: bloqueo de publicación documentado; servicio de registro local con limitación honesta (sin separación en el mismo usuario de Windows); prototipo del verificador con API simulada; inventario de conectores (dos vías de identidad de Henry al alcance de los agentes); YouTube en pausa con propuesta.
 - **2026-10-29 noche (R-20261029-06, P66)**: publicado `de8faab` (verificado en el remoto). Servicio de registro con límites y autenticación, pero su procedimiento de instalación NO aprobado (pendiente). Inventario con conteo reproducible (1.673 únicos, 1.267 de trabajo abierto). Prueba de YouTube preparada para el 2026-10-30.
 - **2026-10-30 madrugada (R-20261029-07, P67)**: T-26 detenida al agotar sus correcciones (procedimiento de instalación con dos altas; H21). T-21 espera H21. Inventario con el análisis separado de la cobertura (842 contenidos analizados).
+- **2026-10-30 (R-20261030-01, P68)**: T-26 guardada en un stash, sin activar, y cancelada; T-21 aprobada sobre `de8faab`; ficha de pLRhzY_WRuc; `537aec1` revisado. YouTube espera la hora autorizada.
 
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):

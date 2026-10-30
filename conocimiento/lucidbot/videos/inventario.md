@@ -6,13 +6,13 @@ Estados: Localizado · Procesado parcialmente · Analizado · Comprobado en Luci
 | Concepto | Cantidad |
 |---|---|
 | Localizados (total del canal) | 316 |
-| Transcripción analizada (completa) | 209 |
+| Transcripción analizada (lo obtenido, leído entero) | 210 (en todas, el final de la fuente sigue por verificar: ver el inventario consolidado v3, fuera de Git) |
 | Procesado parcialmente (transcripción leída en parte) | 14 |
 | Transcripción obtenida y sin leer | 0 |
 | Con revisión visual | 0 (no se ha visto ninguna imagen) |
 | Bloqueados (sin subtítulos u otro motivo, ver fila) | 0 |
 | No aplicables (con justificación) | 0 |
-| Pendientes | 93 |
+| Pendientes | 92 |
 
 ## Bloqueo técnico de la ronda R-20261025-04 (histórico)
 Tras listar el canal y consultar los metadatos de 217 de los 316 elementos con 6 peticiones en paralelo, YouTube devolvió HTTP 429 y después «Sign in to confirm you're not a bot» a yt-dlp. Un segundo intento más lento (una petición cada 5 s) y una prueba posterior con un solo video (XwQdBZ_vgNA) fallaron igual. Cualquier extracción de subtítulos necesita la misma consulta, así que **no se procesó ningún video nuevo ni se creó ninguna ficha**: no hay transcripción real que citar y no se inventó contenido. Para salir del bloqueo habría que usar cookies del navegador, que no están autorizadas (implican una sesión), o esperar a que expire el límite desde esta IP. Se detuvo según la regla de «dos fallos». Los 98 elementos sin fecha son los que no llegaron a consultarse (46 videos, 21 shorts y 31 directos; en los directos el listado plano no trae fecha). Duración y título sí están, tomados del listado plano en español.
@@ -284,7 +284,7 @@ Ordenada por fecha de publicación (los que no tienen fecha, al final). Duració
 | SJU98I6zKys | ¿Haces dropshipping? Únete a +6.000 emprendedores y escala con IA. Comenta “CLASE” 🔥 | short | 2026-06-26 | 25 | https://www.youtube.com/watch?v=SJU98I6zKys | IA y agentes | Analizado (transcripción) | transcripción completa leída (35 segmentos); sin revisión visual | fichas/2026-10-28-SJU98I6zKys.md |
 | 82yhOAu6eNQ | 🔥 Llegó Lucid Voice Renovado : Más rápido, potente y fácil de usar | video | 2026-08-26 | 13:42 | https://www.youtube.com/watch?v=82yhOAu6eNQ | Lucid Voice / llamadas | Analizado (transcripción) | transcripción completa leída en español (13:42); sin revisión visual | fichas/2026-10-24-82yhOAu6eNQ.md |
 | tuCGJVZYz_g | PASO 8 - Automatización de Comentarios | video | sin dato | 2:53 | https://www.youtube.com/watch?v=tuCGJVZYz_g | Canales y plantillas de mensaje | Localizado | sin revisar | — |
-| pLRhzY_WRuc | INTRO - Plantilla Estándar V3 | video | 2025-10-22 (comprobado en Chrome) | 1:10 | https://www.youtube.com/watch?v=pLRhzY_WRuc | Canales y plantillas de mensaje | Localizado | sin revisar | — |
+| pLRhzY_WRuc | INTRO - Plantilla Estándar V3 | video | 2025-10-22 (comprobado en Chrome) | 1:10 | https://www.youtube.com/watch?v=pLRhzY_WRuc | Canales y plantillas de mensaje | Analizado (transcripción) | transcripción leída (65 segmentos; último segmento a 9 s del final, final sin comprobar); sin revisión visual | fichas/2026-10-30-pLRhzY_WRuc.md |
 | iZdd6K_kjSA | PASO 10 - Cambia Plantillas de WhatsApp | video | sin dato | 4:55 | https://www.youtube.com/watch?v=iZdd6K_kjSA | Canales y plantillas de mensaje | Localizado | 2026-10-28 11:24: yt-dlp «This video is not available» (como los otros videos sin fecha probados); disponibilidad no determinada | — |
 | fhrcXXl7FTo | PASO 6 - Crea tu Prompt | video | sin dato | 2:33 | https://www.youtube.com/watch?v=fhrcXXl7FTo | IA y agentes | Localizado | sin revisar | — |
 | NpBQ1ch6RLc | PASO 3 - Configura tu Lucid Voice | video | sin dato | 2:25 | https://www.youtube.com/watch?v=NpBQ1ch6RLc | Lucid Voice / llamadas | Localizado | sin revisar | — |

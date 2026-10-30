@@ -13,8 +13,8 @@
 - **Registro de efectos** (`errores_integracion.py`): la versión publicada en `de8faab` está aprobada. **Probado solo en local y con simulaciones.**
 
 ## Bloqueos
-- **T-26, servicio de registro**: **detenida al agotar sus 2 correcciones; espera la decisión H21.** En el código quedaron cerrados los SID, la latencia y el rechazo de `.pyc` y archivos extra al arrancar. Siguen abiertos dos fallos altos en el procedimiento de instalación: carpetas de ProgramData que se pueden crear de antemano o como junction, y `export-subst`. Su código está en el árbol de trabajo, **sin commit y no aprobado**.
-- **T-21**: espera H21, porque su versión aprobada es la de `de8faab` y T-26 modificó los mismos archivos.
+- **T-26, servicio de registro**: **cancelada** al agotar sus correcciones (H21, opción A). Su trabajo no aprobado está guardado, sin activar, en el stash `2404ee2a` (5 archivos). Hallazgos abiertos: carpetas de ProgramData que se pueden crear de antemano o como junction, `export-subst`, el cálculo del manifiesto que ejecuta un `.pyc` y la carrera entre validar e importar.
+- **T-21**: aprobada sobre la versión de `de8faab` (huella `6e8688598a6bb744`).
 - **Aislamiento**: no hay aislamiento efectivo mientras todo corra con el mismo usuario de Windows.
 - **Push**: lo hace Henry (`.claude/settings.json` y el hook).
 - **Servidor**: sin contratar. El verificador está sin desplegar. P14 sigue abierto.
@@ -27,5 +27,5 @@
 
 ## Siguiente paso
 1. En la primera sesión activa después del 2026-10-30 a las 11:30 (Colombia): ejecutar `sh scripts/prueba_reanudacion_20261030.sh` desde `estudio-videos/`.
-2. Henry decide H21. Recomendación A: guardar el código de T-26 en un stash con nombre, volver a entregar T-21 sobre la versión de `de8faab` y dejar el servicio como prototipo no aprobado.
+2. H21 resuelta (opción A, 2026-10-30). Siguiente trabajo de conocimiento con el material disponible: está la ficha de pLRhzY_WRuc; 210 videos analizados y 92 pendientes.
 3. Inventario (T-31, aprobado): el análisis y la cobertura se cuentan por separado (`inventario-consolidado-2026-10-29-v3.md`). Hay 842 contenidos analizados. Los 1.267 abiertos son 593 videos y 674 elementos de otros tipos.
