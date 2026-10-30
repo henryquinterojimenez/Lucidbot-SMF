@@ -64,6 +64,7 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 - **2026-10-29 (R-20261029-03, P63)**: el descargador de YouTube tiene ya el solucionador EJS fijado (1 video con subtítulos válidos y luego un 429 real, parada); errores_integracion sin reintento automático de no idempotentes sin garantía (prueba local); ruta A con recomendaciones y controles (P14 abierto).
 - **2026-10-29 (R-20261029-04, P64)**: `origin/main` = 72b10af, verificado en el remoto. Duplicación de efectos cerrada en lo local: coordinación entre procesos y conciliación con evidencia, con límites documentados. Ruta A: A1 y vigencia decididas; pasos para Henry preparados. YouTube parado por un 429.
 - **2026-10-29 (R-20261029-05, P65)**: bloqueo de publicación documentado; servicio de registro local con limitación honesta (sin separación en el mismo usuario de Windows); prototipo del verificador con API simulada; inventario de conectores (dos vías de identidad de Henry al alcance de los agentes); YouTube en pausa con propuesta.
+- **2026-10-29 noche (R-20261029-06, P66)**: publicado `de8faab` (verificado en el remoto). Servicio de registro con límites y autenticación, pero su procedimiento de instalación NO aprobado (pendiente). Inventario con conteo reproducible (1.673 únicos, 1.267 de trabajo abierto). Prueba de YouTube preparada para el 2026-10-30.
 
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):

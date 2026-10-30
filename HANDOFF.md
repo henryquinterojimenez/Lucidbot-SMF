@@ -1,32 +1,33 @@
 # HANDOFF — estado para retomar
 
-> Es un resumen corto que pidió Henry. La fuente completa son los traspasos de `tareas/traspasos/` (ADR 0011). Al iniciar: `python herramientas/botops/cli.py traspaso inicio`.
-> Última actualización: 2026-10-29, cierre de la ronda R-20261029-05.
+> Resumen corto que pidió Henry. La fuente completa son los traspasos de `tareas/traspasos/` (ADR 0011). Al iniciar: `python herramientas/botops/cli.py traspaso inicio`.
+> Última actualización: 2026-10-29 (noche), cierre de la ronda R-20261029-06.
 
 ## Resultados verificados
-- **Git**:
-  - `git ls-remote` confirma `origin/main` = `72b10afdd22b4244fcb6b9d9658e9c3a116fce52`.
-  - Pendiente de publicar: `696c26c267af344024399718e9a2a89e07b1a0a1`, aprobado, y el commit de esta ronda, que se indica en el último traspaso. No se registran como publicados hasta verlos en el remoto.
-- **Bloqueo de la publicación**: está documentado en `docs/propuestas/github-publicacion.md` §5. Tiene dos capas: el `deny` de `.claude/settings.json` y la regla del hook `proteger.py`. La publicación la hace Henry en su terminal.
-- **Registro de efectos** (`errores_integracion.py` y el nuevo `registro_servicio.py`): **probado en local y con simulaciones**. 16 procesos producen 1 efecto. «Verificar» solo se resuelve conciliando con evidencia. El servicio no deja al agente conciliar.
-- **Verificador de la ruta A** (`verificador_github.py`): prototipo local con la API de GitHub simulada, **no habilitado**. Aprobado; todas las mutantes mueren.
-- **Inventario de conectores** (`docs/inventario-conectores-2026-10-29.md`): hoy un agente en el usuario de Windows de Henry podría actuar como él en GitHub por dos vías: el Administrador de credenciales y la sesión de Chrome. No se leyó ninguna credencial.
-- **Inventario de estudio por fuente**: `material-estudio-lucidbot/inventario-consolidado-2026-10-29.md`, fuera de Git. Aprobado con correcciones.
+- **Git**: publicado `de8faab88eb242de0d4f11724934047cc2638f72`, comprobado con `git ls-remote origin refs/heads/main`. El commit de registros de esta ronda está sin publicar; el último traspaso indica su hash.
+- **Inventario de estudio** (fuera de Git): hay un conteo reproducible en `material-estudio-lucidbot/conteo-reproducible-2026-10-29/` y el resumen está en `inventario-consolidado-2026-10-29-v2.md`. Lo aprobó una evaluación independiente.
+  - 1.823 elementos localizados, que son 1.673 contenidos únicos.
+  - Por estado: 332 completos con evidencia, 27 parciales, 487 pendientes de comprobación, 753 pendientes de obtener y 74 descartados.
+  - Trabajo abierto: 1.267.
+- **YouTube**: la prueba está preparada en `estudio-videos/scripts/prueba_reanudacion_20261030.sh`. Usa solo Node con yt-dlp-ejs 0.8.0, no arranca antes del 2026-10-30 a las 11:30 de Colombia (16:30 UTC) y hace una sola solicitud con fhrcXXl7FTo. Evaluación aprobada. Todavía no se ha hecho ninguna solicitud.
+- **Registro de efectos** (`errores_integracion.py`): la versión publicada en `de8faab` está aprobada. **Probado solo en local y con simulaciones.**
 
 ## Bloqueos
-- **Push**: lo hace Henry (hook y `deny`).
-- **Separación real del registro y del verificador**: exige otro usuario o una cuenta de servicio de Windows, y los pasos de §13.7.2 están por corregir (T-26). En el mismo usuario de Windows no separa nada.
-- **T-21**: falta su aprobación formal. El contenido fue aprobado, pero el control de huella saltó porque cambiaron pruebas de otra tarea. Queda para la ronda siguiente.
-- **YouTube**: en pausa por el 429 del 2026-10-29 a las 11:28:27; 91 pendientes. Hay una propuesta en `estudio-videos/PROPUESTA-REANUDACION-20261029.md`, pero no se harán solicitudes hasta que Henry decida.
-- **Servidor**: no está contratado.
+- **T-26, servicio de registro**: NO APROBADO. El procedimiento de instalación hacía que Henry, como administrador, usara Git sobre el repositorio que el agente puede escribir. Además:
+  - el manifiesto se puede saltar con `.pyc`;
+  - los grupos tienen que nombrarse por SID, porque Windows está en español;
+  - la latencia sube por reconexiones.
+  Su código está fuera del commit, en el árbol de trabajo. Es la **primera tarea** de la próxima ronda, y después hay que volver a entregar **T-21** con la huella final.
+- **Aislamiento**: no hay aislamiento efectivo mientras todo corra con el mismo usuario de Windows.
+- **Push**: lo hace Henry (`.claude/settings.json` y el hook).
+- **Servidor**: sin contratar. El verificador está sin desplegar. P14 sigue abierto.
 
 ## Pendientes humanos (siguen abiertos)
-- **H16** (voz en la lección de Skool) y **U20** (respuesta del responsable de Mi Futuro). No se contacta a nadie.
-- §15 de la ruta A y comprobaciones del inventario de conectores (§4 de ese documento).
-- Borrar `C:\b.txt` (4 bytes): un evaluador lo creó por error y la comprobación de seguridad no le dejó borrarlo.
-- El aviso de R-20261029-01 sigue sin enviar. Los avisos posteriores constan como «aceptado por el servidor», **no** como entrega confirmada.
+- Borrar `C:\b.txt` (4 bytes). Lo creó un evaluador por error; no se vuelve a intentar.
+- **H16** (Skool) y **U20** (Mi Futuro). No se contacta a nadie.
+- §15 de la ruta A y comprobaciones del inventario de conectores.
+- El aviso de R-20261029-01 sigue sin enviar. Los avisos posteriores constan como «aceptado por el servidor», no como entregados.
 
 ## Siguiente paso
-1. Henry publica los commits aprobados.
-2. Ronda siguiente: volver a entregar T-21 y hacer T-26.
-3. Después, los pasos de Henry para la separación: usuario `botops-agente` y cuenta de servicio del registro.
+1. En la primera sesión activa después del 2026-10-30 a las 11:30 (Colombia): ejecutar `sh scripts/prueba_reanudacion_20261030.sh` desde `estudio-videos/`.
+2. Con autorización: iniciar T-26 (corrección) y luego T-21 al abrir la ronda.
