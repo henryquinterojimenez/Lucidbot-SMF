@@ -14,6 +14,8 @@
 
 - **Mi Futuro, auditoría técnica** (2026-10-30, aprobada): `clientes/mi-futuro/auditorias/2026-10-30-auditoria-tecnica.md`. Solo configuración; sin conversaciones (U20). Hallazgo principal: el agente de ventas es una plantilla de tienda en línea con transportadora aplicada a un supermercado con sedes.
 
+- **Mi Futuro, parte 2** (sin aprobar todavía; fuera de commit): recorrido por ids, confirmación de hallazgos, propuesta del agente y 20 casos. Se entrega de nuevo **al abrir la próxima ronda** (T-20261030-08). El conector n8n quedó apartado (H22).
+
 ## Bloqueos
 - **T-26, servicio de registro**: **cancelada** al agotar sus correcciones (H21, opción A). Su trabajo no aprobado está guardado, sin activar, en el stash `2404ee2a` (5 archivos). Hallazgos abiertos: carpetas de ProgramData que se pueden crear de antemano o como junction, `export-subst`, el cálculo del manifiesto que ejecuta un `.pyc` y la carrera entre validar e importar.
 - **T-21**: aprobada sobre la versión de `de8faab` (huella `6e8688598a6bb744`).

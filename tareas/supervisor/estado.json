@@ -19614,6 +19614,273 @@
      "hallazgo": "APROBADO: hallazgos de API coinciden con la evidencia (199 flujos, 38 funciones, 80 etiquetas, 284 campos, xAI inactiva, 15 embudos, duplicados, /agents/ 404); ninguno presentado como comprobado; sin datos personales; cobertura honesta; sin mezcla con la auditoria sintetica; U20 coherente. Media: Cancelar_pedido_LucidSales no verificable en la evidencia redactada (sale del panel). Bajas: tipo de fuente por fila; aclarar que el Flujo Principal figura en la API"
     }
    ]
+  },
+  "T-20261030-07": {
+   "id": "T-20261030-07",
+   "cliente": "comun",
+   "objetivo": "Git: revision independiente del commit de R-20261030-02 sobre ea63664 (informe de Mi Futuro sin datos personales)",
+   "criterio": "sin publicar; sin datos personales ni secretos",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "Git",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [
+    "Commit sobre ea63664",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO c7e06fbc7e0479d5bf3ed5802ab41d54b0c6810c: 9 archivos .md/.json esperados; sin T-26 ni evidencia en bruto; 0 secretos ni datos personales; informe solo de configuracion; lucidbot.md anonimizado; fast-forward; clon con 691 OK",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T08:12:42-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T08:12:42-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T08:12:43-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T08:15:07-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261030-02",
+   "entrega": {
+    "fecha": "2026-10-30T08:12:43-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T08:15:07-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO c7e06fbc7e0479d5bf3ed5802ab41d54b0c6810c: 9 archivos .md/.json esperados; sin T-26 ni evidencia en bruto; 0 secretos ni datos personales; informe solo de configuracion; lucidbot.md anonimizado; fast-forward; clon con 691 OK"
+    }
+   ]
+  },
+  "T-20261030-08": {
+   "id": "T-20261030-08",
+   "cliente": "mi-futuro",
+   "objetivo": "Auditoria Mi Futuro, parte 2: mapa del recorrido por IDs (entrada, disparador, flujo, agente, herramientas, integracion, salida o derivacion), estado de canales, los dos Inicial y el respaldo, variables sin secretos, confirmacion de hallazgos y severidades",
+   "criterio": "solo lectura; sin datos personales ni secretos; distinguir referenciado, sin conexion confirmada y respaldo; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-30-recorrido-y-confirmacion.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-30-recorrido-y-confirmacion.md (mapa por ids, confirmacion de H1-H7, H10 y nuevos H12-H15, cobertura, preguntas); propuesta clientes/mi-futuro/propuestas/2026-10-30-agente-ventas-supermercado.md y 20 casos sinteticos en 2026-10-30-casos-agente-ventas.json; n8n sin leer (H22)",
+    "revisión entregada: huella 6318925b20c33d77"
+   ],
+   "estimacion_min": 45,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "fceb757d3707",
+     "evidencias": "2829186b1c59",
+     "hallazgo": "NO APROBADO: alta, la propuesta inventa la regla de solo domicilio local (prohibe transportadora y contraentrega) y da H12 como hecho; medias: H6 y H2 rebajadas sin evidencia, contradiccion sobre las variables de catalogo y cuentas, POPULANDIA sin marca de observado, valores de variables leidos (dentro de la autorizacion de ajustes de negocio, a ratificar); bajas: fuente panel/API, escala, R3 y C08, edicion de un flujo protegido, respaldo de duplicados sin concretar",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "Correccion de la evaluacion en curso; su estimacion (45 min) supera el tiempo restante; primera tarea de la ronda siguiente",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T09:27:50-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T09:27:50-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T09:43:33-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T09:47:26-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-30T09:47:50-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Correccion de la evaluacion en curso; su estimacion (45 min) supera el tiempo restante; primera tarea de la ronda siguiente"
+    }
+   ],
+   "ronda": "R-20261030-03",
+   "entrega": {
+    "fecha": "2026-10-30T09:43:33-05:00",
+    "huella": "6318925b20c33d77"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T09:47:26-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, la propuesta inventa la regla de solo domicilio local (prohibe transportadora y contraentrega) y da H12 como hecho; medias: H6 y H2 rebajadas sin evidencia, contradiccion sobre las variables de catalogo y cuentas, POPULANDIA sin marca de observado, valores de variables leidos (dentro de la autorizacion de ajustes de negocio, a ratificar); bajas: fuente panel/API, escala, R3 y C08, edicion de un flujo protegido, respaldo de duplicados sin concretar"
+    }
+   ]
+  },
+  "T-20261030-09": {
+   "id": "T-20261030-09",
+   "cliente": "comun",
+   "objetivo": "Conector n8n de solo lectura de definiciones de workflows (lista blanca GET de workflows; sin executions, pinData, staticData ni credenciales; redaccion local de parametros sensibles) con politica y pruebas",
+   "criterio": "pasa por politica.py; pruebas con transporte simulado; no ejecuta ni llama webhooks; evaluacion independiente antes de usarlo",
+   "dependencias": [],
+   "decisiones": [
+    "H22"
+   ],
+   "alcance": "herramientas/botops, pruebas",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/botops/conector_n8n.py",
+    "pruebas/test_conector_n8n.py"
+   ],
+   "evidencias": [
+    "conector_n8n.py: solo GET /api/v1/workflows y /api/v1/workflows/{id} por politica; minimizacion por lista blanca; sin pinData, staticData ni credenciales; redaccion recursiva; 22 pruebas; 713 OK; existencia de rutas por comprobar en la documentacion",
+    "pruebas ejecutadas al entregar: Ran 713 tests in 64.849s · OK (skipped=1)",
+    "revisión entregada: huella 26742e76cc6c91c1",
+    "Correccion: pares nombre/valor y cabeceras redactados, parametros de URL decodificados, JSON en string, codigo y consultas resumidos en cualquier nodo, excludePinnedData=true, token de Telegram, id restringido; adv.py sin fugas; 721 OK",
+    "pruebas ejecutadas al entregar: Ran 721 tests in 87.454s · OK (skipped=1)",
+    "revisión entregada: huella 2fbeadac84d48cac"
+   ],
+   "estimacion_min": 40,
+   "estado": "bloqueada_humano",
+   "intentos": 2,
+   "evaluaciones_fallidas": 2,
+   "fallos": [
+    {
+     "firma": "d70c23497775",
+     "evidencias": "fab937817424",
+     "hallazgo": "NO APROBADO: altas, fugas comprobadas con transporte simulado: pares nombre/valor key, sig, X-Auth y Ocp-Apim-Subscription-Key sin redactar; parametro de URL codificado; claves dentro de JSON en string; codigo de aiTransform, executeCommand (con credencial) y postgres.query. Medias: falta excludePinnedData=true; id del bot de Telegram visible. Bajas: ids con palabras en la lista blanca, docstring. Lista blanca, URL base, redirecciones y errores correctos",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "c459e259fa80",
+     "evidencias": "f77c6623bfc6",
+     "hallazgo": "Segunda evaluacion NO APROBADO (limite de correcciones alcanzado): altas corregidas; fugas medias en literales dentro de expresiones {{ }} (Bearer + literal, fallback de ), claves pin/otp/cvv/client-id sin redactar, tokens de ruta de 16 a 23 caracteres; baja en valores sueltos sin nombre sensible. No se uso contra la instancia real",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T09:27:50-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T09:27:51-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T09:33:29-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T09:35:41-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-30T09:35:41-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-30T09:42:07-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T09:43:04-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-30T09:43:05-05:00",
+     "de": "lista",
+     "a": "bloqueada_humano",
+     "nota": "espera H22"
+    },
+    {
+     "fecha": "2026-10-30T09:43:15-05:00",
+     "de": "bloqueada_humano",
+     "a": "bloqueada_humano",
+     "nota": "espera H22"
+    }
+   ],
+   "ronda": "R-20261030-03",
+   "entrega": {
+    "fecha": "2026-10-30T09:40:39-05:00",
+    "pruebas": "Ran 721 tests in 87.454s · OK (skipped=1)",
+    "huella": "2fbeadac84d48cac"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T09:35:41-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: altas, fugas comprobadas con transporte simulado: pares nombre/valor key, sig, X-Auth y Ocp-Apim-Subscription-Key sin redactar; parametro de URL codificado; claves dentro de JSON en string; codigo de aiTransform, executeCommand (con credencial) y postgres.query. Medias: falta excludePinnedData=true; id del bot de Telegram visible. Bajas: ids con palabras en la lista blanca, docstring. Lista blanca, URL base, redirecciones y errores correctos"
+    },
+    {
+     "fecha": "2026-10-30T09:43:04-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Segunda evaluacion NO APROBADO (limite de correcciones alcanzado): altas corregidas; fugas medias en literales dentro de expresiones {{ }} (Bearer + literal, fallback de ), claves pin/otp/cvv/client-id sin redactar, tokens de ruta de 16 a 23 caracteres; baja en valores sueltos sin nombre sensible. No se uso contra la instancia real"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -20020,6 +20287,23 @@
    "estado": "respondida",
    "respuesta": "opcion A",
    "fecha_respuesta": "2026-10-30T07:38:58-05:00"
+  },
+  "H22": {
+   "id": "H22",
+   "titulo": "n8n de Mi Futuro: el conector de solo lectura agoto sus correcciones",
+   "motivo": "El conector conector_n8n.py (sin uso real) cerro las fugas altas pero la segunda evaluacion encontro fugas medias con datos simulados: literales dentro de expresiones, claves pin/otp/cvv/client-id y tokens cortos en rutas. Por el limite de correcciones no se sigue corrigiendo ni se conecta a la instancia. Las definiciones de n8n del recorrido siguen sin leer",
+   "recomendacion": "A: que Henry exporte desde n8n solo los workflows relacionados (Descargar JSON), revise y quite credenciales y datos personales, y los deje en una carpeta local fuera de Git; el agente los analiza sin conectarse",
+   "alternativas": [
+    "A: exportacion saneada por Henry de los workflows relacionados",
+    "B: autorizar una tarea nueva para cerrar las fugas medias del conector antes de usarlo",
+    "C: dejar n8n fuera de esta auditoria"
+   ],
+   "tareas": [
+    "T-20261030-09"
+   ],
+   "estado": "pendiente",
+   "respuesta": null,
+   "fecha_respuesta": null
   }
  },
  "rondas": [
@@ -20933,15 +21217,30 @@
   {
    "id": "R-20261030-02",
    "inicio": "2026-10-30T07:53:45-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-30T08:15:08-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [
     "T-20261030-05",
     "T-20261030-04",
-    "T-20261030-06"
+    "T-20261030-06",
+    "T-20261030-07"
    ],
    "autorizacion": "Henry 2026-10-30: avanzar en conocimiento de LucidBot; YouTube si ya paso la hora; aclarar los 14 restantes y la cobertura con evidencia local sin repetir analisis; integrar hallazgos en las fichas de producto",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261030-03",
+   "inicio": "2026-10-30T09:27:49-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [],
+   "autorizacion": "Henry 2026-10-30: continuar la auditoria tecnica de Mi Futuro: recorrido activo por IDs, variables sin secretos, definiciones de n8n solo lectura con el conector autorizado, confirmar hallazgos y preparar la propuesta del agente de ventas con casos sinteticos",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -21874,6 +22173,29 @@
     },
     {
      "fecha": "2026-10-30T07:47:30-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261030-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179336610824.27272.16205941544199551381@ticds.com>",
+   "huella_cuerpo": "f4ce9cec2a02d31f02ca4a04c656fbb63491e5d9df5b7a1ab21bab24bb63e838",
+   "historial": [
+    {
+     "fecha": "2026-10-30T08:15:08-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T08:15:10-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
