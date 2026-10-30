@@ -18183,7 +18183,9 @@
    "objetivo": "errores_integracion: cerrar las 5 bajas de §13.6 y separar el registro del agente: servicio local de registro dueno de la carpeta, el agente solo pide operaciones por un canal local autenticado sin acceso de escritura a los archivos; pruebas locales",
    "criterio": "pruebas locales y multiproceso; limites de aislamiento en el mismo usuario de Windows documentados; evaluacion independiente",
    "dependencias": [],
-   "decisiones": [],
+   "decisiones": [
+    "H21"
+   ],
    "alcance": "herramientas/botops, pruebas, docs",
    "responsable": "integrador-n8n",
    "archivos": [
@@ -18200,7 +18202,7 @@
     "Ronda nueva autorizada por Henry"
    ],
    "estimacion_min": 45,
-   "estado": "bloqueada_tecnica",
+   "estado": "bloqueada_humano",
    "intentos": 1,
    "evaluaciones_fallidas": 1,
    "fallos": [
@@ -18257,6 +18259,18 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "Nueva entrega con la huella del conjunto final despues de corregir T-26; su estimacion (45 min) supera el tiempo restante; se inicia al abrir la ronda siguiente"
+    },
+    {
+     "fecha": "2026-10-30T00:27:44-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "bloqueada_humano",
+     "nota": "espera H21"
+    },
+    {
+     "fecha": "2026-10-30T00:27:49-05:00",
+     "de": "bloqueada_humano",
+     "a": "bloqueada_humano",
+     "nota": "espera H21"
     }
    ],
    "ronda": "R-20261029-05",
@@ -18579,7 +18593,9 @@
    "objetivo": "registro_servicio: limite de tiempo por conexion y documentacion del DoS local; autenticacion del servidor al cliente; conciliar(False) consulta el ancla; pasos §13.7.2 corregidos (codigo del servicio fuera del alcance del agente, ACL explicitas de cada secreto, prueba negativa de borrar y renombrar, inicio interactivo)",
    "criterio": "pruebas locales; evaluacion independiente",
    "dependencias": [],
-   "decisiones": [],
+   "decisiones": [
+    "H21"
+   ],
    "alcance": "herramientas/botops, pruebas, docs",
    "responsable": "integrador-n8n",
    "archivos": [
@@ -18593,22 +18609,32 @@
     "Ronda nueva autorizada por Henry",
     "Plazo absoluto por conexion (3 s autenticacion, 30 s total), topes de hilos y conexiones con expulsion, cliente autentica al servidor (HMAC), arranque con manifiesto SHA-256, secretos en carpetas distintas, conciliar(False) consulta el ancla; procedimiento §13.7.3-13.7.4 (comandos sin ejecutar, pruebas negativas para botops-agente); 70 clientes lentos: legitimo < 0,5 s; 719 OK",
     "pruebas ejecutadas al entregar: Ran 719 tests in 92.462s · OK (skipped=1)",
-    "revisión entregada: huella 30669e97d33ebbf9"
+    "revisión entregada: huella 30669e97d33ebbf9",
+    "Ronda autorizada por Henry para corregir T-26",
+    "Correccion final: instalacion solo de artefacto exacto verificado en ProgramData sin Git ni codigo del agente como administrador; arranque python -I -S -B con validacion completa antes de importar (pyc, secrets.py, .pth, sitecustomize, extras rechazados); SID en icacls; selector con token bucket: 400 reconectores, legitimo maximo 2,1 s; ocupado sin firma sin reintento; pruebas sin la raiz de C:; 724 OK (un fallo aislado de test_ocho_procesos en maquina cargada)",
+    "pruebas ejecutadas al entregar: Ran 724 tests in 111.581s · OK (skipped=1)",
+    "revisión entregada: huella c70b3f073cfda323"
    ],
    "estimacion_min": 30,
-   "estado": "bloqueada_tecnica",
-   "intentos": 1,
-   "evaluaciones_fallidas": 1,
+   "estado": "bloqueada_humano",
+   "intentos": 2,
+   "evaluaciones_fallidas": 2,
    "fallos": [
     {
      "firma": "d9351a07867a",
      "evidencias": "1dd477ecf221",
      "hallazgo": "NO APROBADO: alta, el procedimiento hace que Henry como administrador ejecute git diff y git archive en el repositorio que el agente puede escribir (refs/replace cambia lo exportado; core.fsmonitor ejecuta ordenes); medias: manifiesto saltable con .pyc en __pycache__ y modulos fuera del manifiesto, nombres de grupos en ingles en un Windows en espanol (usar SID), reconexion de clientes mudos sube la latencia a 14 s; bajas: 'ocupado' sin firma provoca reintento seguro, dos pruebas apuntan a la raiz de C:",
      "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "7bd0ada1242d",
+     "evidencias": "377713c768fc",
+     "hallazgo": "Segunda evaluacion NO APROBADO (limite de correcciones alcanzado). Altas en el procedimiento §13.7.4: carpetas de ProgramData creadas de antemano o junction y ventana entre mkdir y deny (la ACE del atacante se conserva); export-subst hace que lo instalado no sea lo revisado. Medias: --calcular-manifiesto ejecuta un .pyc plantado; carrera validacion-importacion (6 de 30), hardlinks y junction aceptados; no exige parar al agente; SHA-256 en el cuerpo del PR editable. Cerrado: SID, latencia (max 3,7 s con 1.000), ocupado sin firma, rutas de C:, rechazo de pyc/secrets/pth/sitecustomize con --config",
+     "evaluador": "evaluador-independiente"
     }
    ],
    "resultado": "",
-   "motivo_bloqueo": "Correccion de la evaluacion NO APROBADO (procedimiento de instalacion inseguro, manifiesto saltable, SID, latencia por reconexion) pendiente; su estimacion supera el tiempo restante; primera tarea de la ronda siguiente",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -18653,13 +18679,49 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "Correccion de la evaluacion NO APROBADO (procedimiento de instalacion inseguro, manifiesto saltable, SID, latencia por reconexion) pendiente; su estimacion supera el tiempo restante; primera tarea de la ronda siguiente"
+    },
+    {
+     "fecha": "2026-10-29T23:36:18-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-29T23:36:18-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-30T00:10:06-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T00:27:32-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-30T00:27:44-05:00",
+     "de": "lista",
+     "a": "bloqueada_humano",
+     "nota": "espera H21"
+    },
+    {
+     "fecha": "2026-10-30T00:27:49-05:00",
+     "de": "bloqueada_humano",
+     "a": "bloqueada_humano",
+     "nota": "espera H21"
     }
    ],
-   "ronda": "R-20261029-06",
+   "ronda": "R-20261029-07",
    "entrega": {
-    "fecha": "2026-10-29T22:49:35-05:00",
-    "pruebas": "Ran 719 tests in 92.462s · OK (skipped=1)",
-    "huella": "30669e97d33ebbf9"
+    "fecha": "2026-10-30T00:08:14-05:00",
+    "pruebas": "Ran 724 tests in 111.581s · OK (skipped=1)",
+    "huella": "c70b3f073cfda323"
    },
    "evaluaciones": [
     {
@@ -18668,6 +18730,13 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "NO APROBADO: alta, el procedimiento hace que Henry como administrador ejecute git diff y git archive en el repositorio que el agente puede escribir (refs/replace cambia lo exportado; core.fsmonitor ejecuta ordenes); medias: manifiesto saltable con .pyc en __pycache__ y modulos fuera del manifiesto, nombres de grupos en ingles en un Windows en espanol (usar SID), reconexion de clientes mudos sube la latencia a 14 s; bajas: 'ocupado' sin firma provoca reintento seguro, dos pruebas apuntan a la raiz de C:"
+    },
+    {
+     "fecha": "2026-10-30T00:27:32-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Segunda evaluacion NO APROBADO (limite de correcciones alcanzado). Altas en el procedimiento §13.7.4: carpetas de ProgramData creadas de antemano o junction y ventana entre mkdir y deny (la ACE del atacante se conserva); export-subst hace que lo instalado no sea lo revisado. Medias: --calcular-manifiesto ejecuta un .pyc plantado; carrera validacion-importacion (6 de 30), hardlinks y junction aceptados; no exige parar al agente; SHA-256 en el cuerpo del PR editable. Cerrado: SID, latencia (max 3,7 s con 1.000), ocupado sin firma, rutas de C:, rechazo de pyc/secrets/pth/sitecustomize con --config"
     }
    ]
   },
@@ -18926,6 +18995,134 @@
      "aprobado": true,
      "independiente": true,
      "hallazgo": "Reevaluacion APROBADO: solo Node como runtime activo (config por proceso, sin afectar a otros procesos), yt_dlp_ejs 0.8.0, guarda de hora en UTC (rc=3 ahora), un solo video fhrcXXl7FTo sin intentos, marca activa, sin solicitudes"
+    }
+   ]
+  },
+  "T-20261029-30": {
+   "id": "T-20261029-30",
+   "cliente": "comun",
+   "objetivo": "Git: revision independiente solo del commit de R-20261029-06 sobre de8faab (registros; sin el codigo no aprobado de T-26)",
+   "criterio": "sin publicar; codigo no aprobado fuera del commit",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "Git",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [
+    "Commit 0c72894 sobre de8faab, solo registros",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO 0c72894ae2c6b2682d0240d1bd94505150ad7ce8: solo 7 archivos de registro, sin el codigo no aprobado de T-26; 0 secretos y 0 telefonos en lineas anadidas; material restringido solo citado por ruta; fast-forward sobre de8faab; clon con 691 OK",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T23:01:34-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T23:01:41-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T23:01:52-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T23:04:52-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-06",
+   "entrega": {
+    "fecha": "2026-10-29T23:01:52-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T23:04:52-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO 0c72894ae2c6b2682d0240d1bd94505150ad7ce8: solo 7 archivos de registro, sin el codigo no aprobado de T-26; 0 secretos y 0 telefonos en lineas anadidas; material restringido solo citado por ruta; fast-forward sobre de8faab; clon con 691 OK"
+    }
+   ]
+  },
+  "T-20261029-31": {
+   "id": "T-20261029-31",
+   "cliente": "comun",
+   "objetivo": "Inventario: separar analisis del material ya realizado de la cobertura de la fuente pendiente de verificar; no presentar como sin estudiar lo ya analizado; conteos por fuente y tipo (1.267 abiertos no son videos)",
+   "criterio": "sin nuevas extracciones ni borrar fichas; reproducible; fuera de Git; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "material-estudio-lucidbot fuera de Git",
+   "responsable": "general-purpose",
+   "archivos": [],
+   "evidencias": [
+    "v3 y TSV con columnas tipo, analisis y cobertura (sin cambiar elementos ni categorias); analisis x cobertura: 842 analizados, 1 obtenido sin analizar, 830 sin material; 198 videos de YouTube como analizado con cobertura por verificar; abiertos por tipo",
+    "revisión entregada: huella e3b0c44298fc1c14"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: 6 columnas originales sin cambios en 1.823 filas; reproducible byte a byte; analisis respaldado por fichas y notas; cobertura derivada de la categoria; 842+1+830=1.673; 510 de 1.267 abiertos analizados; 593 videos y 674 no videos",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-29T23:36:49-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-29T23:36:50-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-29T23:39:13-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T23:40:33-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261029-07",
+   "entrega": {
+    "fecha": "2026-10-29T23:39:13-05:00",
+    "huella": "e3b0c44298fc1c14"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-29T23:40:33-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 6 columnas originales sin cambios en 1.823 filas; reproducible byte a byte; analisis respaldado por fichas y notas; cobertura derivada de la categoria; 842+1+830=1.673; 510 de 1.267 abiertos analizados; 593 videos y 674 no videos"
     }
    ]
   }
@@ -19316,6 +19513,24 @@
    "estado": "respondida",
    "respuesta": "opcion A, instalar el solucionador EJS en version fija solo en el entorno aislado del descargador tras verificar en la documentacion oficial paquete, compatibilidad, procedencia, licencia e integridad",
    "fecha_respuesta": "2026-10-29T11:25:32-05:00"
+  },
+  "H21": {
+   "id": "H21",
+   "titulo": "T-26 agoto sus correcciones: que hacer con el servicio de registro y con T-21",
+   "motivo": "Dos evaluaciones independientes NO APROBADO. El codigo cierra limites, SID, latencia y rechazo de pyc al arrancar, pero el procedimiento de instalacion sigue con dos altas: carpetas de ProgramData creables de antemano o como junction, y export-subst de Git que hace que lo instalado no sea lo revisado; ademas, --calcular-manifiesto ejecuta un pyc plantado y hay una carrera entre validar e importar. T-21 se aprobo sobre una version anterior de los mismos archivos, que T-26 modifico; su nueva entrega exige decidir que version se conserva",
+   "recomendacion": "A: conservar el codigo de T-26 fuera de commit (stash con nombre) y volver a entregar T-21 sobre la version aprobada de de8faab; el servicio de registro queda como prototipo no aprobado hasta una tarea nueva autorizada por Henry con un diseno de instalacion distinto (por ejemplo, artefacto zip sin git archive, carpetas creadas por un instalador que verifica propietario y ausencia de reparse points, y carga de modulos desde memoria tras validar)",
+   "alternativas": [
+    "A: guardar T-26 en un stash con nombre; T-21 sobre la version de de8faab; servicio como prototipo no aprobado",
+    "B: autorizar una tarea nueva para rehacer la instalacion del servicio con otro diseno",
+    "C: abandonar el servicio de registro y quedarse con el registro en disco ya aprobado"
+   ],
+   "tareas": [
+    "T-20261029-26",
+    "T-20261029-21"
+   ],
+   "estado": "pendiente",
+   "respuesta": null,
+   "fecha_respuesta": null
   }
  },
  "rondas": [
@@ -20177,14 +20392,31 @@
   {
    "id": "R-20261029-06",
    "inicio": "2026-10-29T22:26:17-05:00",
+   "fin": "2026-10-29T23:04:53-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [
+    "T-20261029-29",
+    "T-20261029-28",
+    "T-20261029-30"
+   ],
+   "autorizacion": "Henry: T-26 y nueva entrega de T-21; correccion acotada del inventario; prueba de YouTube aprobada para no antes del 2026-10-30 11:30 hora de Colombia; C:\\b.txt queda para Henry",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261029-07",
+   "inicio": "2026-10-29T23:36:17-05:00",
    "fin": null,
    "estado": "abierta",
    "resultado": null,
    "completadas": [
-    "T-20261029-29",
-    "T-20261029-28"
+    "T-20261029-31"
    ],
-   "autorizacion": "Henry: T-26 y nueva entrega de T-21; correccion acotada del inventario; prueba de YouTube aprobada para no antes del 2026-10-30 11:30 hora de Colombia; C:\\b.txt queda para Henry",
+   "autorizacion": "Henry: corregir T-26 sin ampliar el alcance y despues T-21 cuando el codigo este estable; conocimiento: separar analisis hecho de cobertura por verificar; prueba de YouTube en la primera sesion activa desde 2026-10-30 11:30 Colombia",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -21048,6 +21280,29 @@
     },
     {
      "fecha": "2026-10-29T13:33:15-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261029-06": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179333309323.19896.8442109040030584331@ticds.com>",
+   "huella_cuerpo": "3144cff9c0a50cdeb61b88eef4802ebfb32cb01c68463d831b24b01779a2cf48",
+   "historial": [
+    {
+     "fecha": "2026-10-29T23:04:53-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-29T23:04:55-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

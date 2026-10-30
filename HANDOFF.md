@@ -13,11 +13,8 @@
 - **Registro de efectos** (`errores_integracion.py`): la versión publicada en `de8faab` está aprobada. **Probado solo en local y con simulaciones.**
 
 ## Bloqueos
-- **T-26, servicio de registro**: NO APROBADO. El procedimiento de instalación hacía que Henry, como administrador, usara Git sobre el repositorio que el agente puede escribir. Además:
-  - el manifiesto se puede saltar con `.pyc`;
-  - los grupos tienen que nombrarse por SID, porque Windows está en español;
-  - la latencia sube por reconexiones.
-  Su código está fuera del commit, en el árbol de trabajo. Es la **primera tarea** de la próxima ronda, y después hay que volver a entregar **T-21** con la huella final.
+- **T-26, servicio de registro**: **detenida al agotar sus 2 correcciones; espera la decisión H21.** En el código quedaron cerrados los SID, la latencia y el rechazo de `.pyc` y archivos extra al arrancar. Siguen abiertos dos fallos altos en el procedimiento de instalación: carpetas de ProgramData que se pueden crear de antemano o como junction, y `export-subst`. Su código está en el árbol de trabajo, **sin commit y no aprobado**.
+- **T-21**: espera H21, porque su versión aprobada es la de `de8faab` y T-26 modificó los mismos archivos.
 - **Aislamiento**: no hay aislamiento efectivo mientras todo corra con el mismo usuario de Windows.
 - **Push**: lo hace Henry (`.claude/settings.json` y el hook).
 - **Servidor**: sin contratar. El verificador está sin desplegar. P14 sigue abierto.
@@ -30,4 +27,5 @@
 
 ## Siguiente paso
 1. En la primera sesión activa después del 2026-10-30 a las 11:30 (Colombia): ejecutar `sh scripts/prueba_reanudacion_20261030.sh` desde `estudio-videos/`.
-2. Con autorización: iniciar T-26 (corrección) y luego T-21 al abrir la ronda.
+2. Henry decide H21. Recomendación A: guardar el código de T-26 en un stash con nombre, volver a entregar T-21 sobre la versión de `de8faab` y dejar el servicio como prototipo no aprobado.
+3. Inventario (T-31, aprobado): el análisis y la cobertura se cuentan por separado (`inventario-consolidado-2026-10-29-v3.md`). Hay 842 contenidos analizados. Los 1.267 abiertos son 593 videos y 674 elementos de otros tipos.
