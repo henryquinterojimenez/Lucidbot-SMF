@@ -20454,6 +20454,37 @@
      "hallazgo": "4 puntos de H25 comprobados en el diff; evaluaciones anteriores conservadas en el historial"
     }
    ]
+  },
+  "T-20261030-15": {
+   "id": "T-20261030-15",
+   "cliente": "mi-futuro",
+   "objetivo": "Auditoria de conversaciones reales de Mi Futuro (U20): extraer en solo lectura con Claude in Chrome, minimizar, guardar la muestra fuera de Git y entregar hallazgos con evidencia y propuestas sin aplicarlas",
+   "criterio": "sin cambios en bot, estados ni mensajes; muestra solo en la carpeta del cliente excluida de Git; informe sin datos personales; hallazgos separan configuracion, conversaciones e hipotesis; metricas solo de la muestra; no se declara validada la muestra completa",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 30,
+   "estado": "lista",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T13:37:38-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    }
+   ]
   }
  },
  "decisiones": {

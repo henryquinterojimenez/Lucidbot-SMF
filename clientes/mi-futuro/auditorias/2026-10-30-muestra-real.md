@@ -1,0 +1,90 @@
+# Mi Futuro: auditoría de conversaciones reales (muestra parcial, 20 de 30)
+
+**Fecha**: 2026-10-30 · **Cliente**: mi-futuro · **Autorización**: U20 (`../autorizaciones/2026-10-30-u20-henry.md`), H23 opción A.
+**Plataforma**: solo LucidBot. Los nombres heredados de flujos o variables («LucidSales») no demuestran otro producto.
+**Estado**: informe sobre **20 conversaciones**. Las 10 restantes quedan pendientes porque la extensión de Chrome se desconectó durante la extracción. No se ha modificado el bot, ningún flujo, estado ni configuración, y no se ha enviado ningún mensaje.
+
+## 1. Método y límites
+- **Vía**: Claude in Chrome sobre la bandeja (Inbox) del panel, en modo lectura. Filtro «Archivado» y vista «Todo». El contador «No leído» estaba en **0** al empezar, así que todas las conversaciones abiertas ya estaban leídas. Se abrió cada una con un clic normal, sin escribir, sin reasignar y sin tocar el interruptor del bot.
+- **Efecto observado**: al entrar en la bandeja, el panel abre solo la conversación más reciente. No se observó ningún cambio en «No leído».
+- **Quién hizo cada paso y con qué autorización**: la extracción, la minimización y la revisión las hizo **el agente (Claude)**, no Henry. La vía Chrome y la preparación de la muestra por el agente las autorizó Henry por escrito en la sesión del 2026-10-30 («Autorizo esa lectura y la preparación local de la muestra»). Esa autorización cubre la lectura y la preparación por el agente. Respecto de la condición de U20 «minimizar antes del análisis» y del paso «Henry copia y revisa antes de la IA» del procedimiento, **hubo una desviación parcial**, descrita en el punto siguiente (`u20-preparacion-2026-10-29.md` §4, `autorizaciones/2026-10-30-u20-henry.md` punto 2).
+- **Extracción y minimización**: un script en la página sustituyó correos, URL, teléfonos, documentos, direcciones con patrón y los nombres del contacto y del personal **antes** de devolver el texto. **Ese filtro no fue completo**: llegaron a la IA sin minimizar algunos nombres de clientes y de personal, un nombre unido a un teléfono, dos direcciones sin patrón y una notificación bancaria con los últimos dígitos de una tarjeta. El agente los sustituyó a mano al escribir la muestra; no se copiaron a la muestra ni a este informe. **La revisión íntegra por Henry no se ha hecho**: es recomendable antes de cualquier uso adicional de la muestra. Los audios aparecen con la transcripción que muestra el panel, a veces resumida.
+- **Muestra**: `clientes/mi-futuro/privado/muestra-2026-10.txt`, fuera de Git y solo en este equipo (H23).
+  - **Validación automática**: con el validador real (`preparar_muestra.preparar` + `formato_conversaciones.validar`) solo se validó la **conversación 1**, con 0 errores. **El archivo completo de 20 todavía no se ha validado automáticamente**; Henry tiene la instrucción para hacerlo.
+- **Selección**: se abrieron 21 conversaciones (posiciones 0 a 20 de la lista) y se incluyeron 20. La posición 18, una segunda consulta de vacantes, no se incluyó porque esa categoría ya estaba representada. No se excluyó ninguna por datos sensibles. Criterio de los grupos:
+  - grupo-pedido (n = 8): el cliente pide productos, precio o cotización;
+  - grupo-asesor (n = 5): la conversación gira en torno a la intervención humana (pidió una persona, hubo un reclamo o la gestión del asesor es el centro);
+  - grupo-azar (n = 7): no es una muestra aleatoria estricta, sino las primeras de la lista que no entraban en los otros grupos.
+- **Recorte**: en cada conversación solo se leyeron los mensajes cargados, unos 20 a 60, desde el 2026-10-02. En las conversaciones muy largas de clientes recurrentes se recortaron los días repetidos.
+- **Sesgo**: la lista está ordenada por actividad reciente; casi todo es del 29 y 30 de octubre, y 19 de las 20 conversaciones son de WhatsApp. Las métricas describen **solo esta muestra**, por grupo, y no se extrapolan.
+- **Etiquetas de evidencia**: **[Config.]** = configuración observada en la auditoría técnica; **[Conv.]** = comportamiento visto en las conversaciones (`conv-NNNN` = orden en el archivo de la muestra); **[Hipótesis]** = sin confirmar.
+
+## 2. Resumen
+1. **El bot no atiende ventas: solo saluda y deriva.** En 18 de 20 conversaciones toda la gestión fue humana. El bot resolvió solo la de vacantes (conv-0001), y la de Instagram (conv-0015) no tuvo ninguna respuesta. [Conv.]
+2. **Hay ventas perdidas con evidencia directa** (2) y oportunidades probablemente perdidas (2). Las causas son una información de horario errónea del bot, el cambio de turno sin traspaso y la atención fuera de horario sin recuperar el pedido. [Conv.]
+3. **El bot responde fuera de contexto** en 6 de 20 conversaciones: «Cuéntanos qué necesitas 😊» ante un pedido explícito o ante «Un asesor», «¡Con gusto! 😊» ante «¿Ya salió el pedido?», y la bienvenida repetida en cada mensaje. [Conv.]
+4. **El cobro del domicilio y el pago por transferencia generan fricción**: hay 3 conversaciones con confusión sobre el domicilio y 4 con demoras o dudas de pago. [Conv.]
+5. **Hay una base de clientes recurrentes con pedidos casi diarios** (4 en la muestra) que el bot trata como desconocidos en cada ocasión. [Conv.]
+
+## 3. Hallazgos con evidencia (priorizados por impacto comercial × frecuencia)
+
+| # | Hallazgo | Evidencia | Tipo | Prioridad |
+|---|---|---|---|---|
+| H-C1 | **El bot da un horario erróneo y se pierde la venta.** El **domingo** 2026-10-25 a las 15:54 el bot dice que MERCADO «está abierto hoy» hasta las 7:00 p. m. y que los pedidos cierran 30-45 min antes. El cliente pide a las 15:56 y nadie le atiende. El lunes a las 06:02 el asesor le envía el horario de domicilios (domingos y festivos hasta las 12:30 p. m.) y el cliente responde que ya compró en otro sitio. | conv-0011 (2026-10-25 15:53-15:56 y 2026-10-26 06:02-06:04) | [Conv.] | Alta |
+| H-C1b | **El bot no reconoció que estaba fuera de horario.** El valor configurado en LinkSedes para MERCADO los domingos y festivos es 6:00-12:30, y existe el flujo «FLUJO FUERA DE HORARIO». A las 15:53 de un domingo no se activó ese flujo y el bot dio un horario (7:00 p. m.) que no coincide con ningún valor de LinkSedes para MERCADO. Puede que la comprobación de horario no distinga el domingo o que la respuesta de horarios salga de otra fuente. | Tabla A (`2026-10-30-acciones-humanas.md`) y mapa del recorrido frente a conv-0011 | [Config.] + [Conv.]; la causa es [Hipótesis] | Alta |
+| H-C2 | **Cambio de turno sin traspaso.** Un encargo de repostería (tortas y unos 70 «deditos») queda sin datos de transferencia de un día para otro porque «la compañera salió a las 5». Al día siguiente ya no hay capacidad y la clienta dice que «quedó en cero». | conv-0008 (29-30 oct) | [Conv.] | Alta |
+| H-C3 | **Fuera de horario, el bot pide que el cliente vuelva a escribir y no recoge el pedido.** Al día siguiente el asesor solo saluda y no retoma lo que se pidió. | conv-0010 (pide la cuenta para transferir a las 16:40 y al día siguiente solo recibe un saludo); conv-0019 (21:41, «¿tienen domicilios ahora?», y al día siguiente solo un saludo); conv-0013 (pedido de 7 kg el martes 27 a las 03:17, que se atendió a las 06:04; es un pedido distinto del de 6 kg del día 24) | [Conv.] | Alta |
+| H-C4 | **Respuestas del bot fuera de contexto o en bucle.** | «Cuéntanos qué necesitas» 3 veces, incluida la respuesta a «Un asesor» (conv-0008), y ante un pedido de 6 kg (conv-0013). «¡Con gusto!» 4 veces seguidas ante «Ya salió el pedido?» (conv-0006). Bienvenida repetida tras «Gracias» (conv-0006, conv-0011, conv-0012). 3 bienvenidas en un minuto ante un reclamo (conv-0016) | [Conv.]. Coincide con H5 de la auditoría técnica, sobre configuración duplicada y rutas solapadas | Alta |
+| H-C5 | **Cobro del domicilio confuso o erróneo.** | Doble cobro («ya iba incluido y cobraron 23 mil», conv-0003). «No incluiste el domicilio» sin respuesta antes del cierre (conv-0005). «El valor es sin domicilio» y, minutos después, «el domicilio está incluido» (conv-0020) | [Conv.]. La tarifa sigue sin dato (Tabla A) | Media-alta |
+| H-C6 | **Fricción en el pago por transferencia.** | El cliente pide la «llave» (conv-0007). El cliente espera el valor 1 h 40 min después de pedir (conv-0016). Pedido de $390.540 en pausa toda la noche, a la espera del área financiera (conv-0020). «Confírmeme o cancele» (conv-0003) | [Conv.] | Media-alta |
+| H-C7 | **Consultas de precio sin intento de cierre.** El asesor responde el precio o «sí hay» y no ofrece enviarlo. Después llega el cierre genérico «si solo necesitas información…». | conv-0004, conv-0010, conv-0014 | [Conv.] | Media |
+| H-C8 | **Cotización derivada a otra sede** en lugar de responderla. | conv-0009 («le doy el contacto de la sede Novalito») | [Conv.] | Media |
+| H-C9 | **Preguntas sin respuesta antes del mensaje de cierre.** | conv-0005 (pregunta por el domicilio a las 09:59; a las 11:23 llega «Gracias por su compra» sin respuesta). conv-0003 y conv-0010 (el cliente escribe «?» tras 13-28 min de espera) | [Conv.] | Media |
+| H-C10 | **Clientes recurrentes sin trato diferenciado.** Hay pedidos casi idénticos día tras día; cada vez reciben la bienvenida genérica, la derivación y la presentación del asesor. | conv-0012 (7 pedidos entre el 22 y el 30 de oct.), conv-0013, conv-0017 (recogida), conv-0018 | [Conv.] | Media (oportunidad) |
+| H-C11 | **Instagram sin respuesta.** Un contacto envía 8 adjuntos en un mes y ninguno tiene respuesta. | conv-0015 | [Conv.]. [Hipótesis]: menciones en historias | Baja-media |
+| H-C12 | **Reclamo de calidad sin cierre en el chat** (arroz con gorgojo): se pide la factura y se informa a calidad, pero no consta el resultado. | conv-0016 (16 oct) | [Conv.] | Media |
+| H-C13 | **Presentación duplicada e incoherente.** La plantilla «Gracias por escribirnos… Soy …» se repite en una misma conversación, y se usan dos nombres comerciales: «Mi Futuro» y «Mi Futuro y Don Campo». | conv-0008, conv-0016, conv-0007 | [Conv.] | Baja |
+| H-C14 | **Positivo**: la consulta de vacantes se resuelve bien con el bot; los pedidos de clientes habituales se cierran con «PAGO CONFIRMADO» en 1-2 h; los asesores envían fotos de los productos. | conv-0001, conv-0018, conv-0002 | [Conv.] | — |
+
+## 4. Métricas de la muestra (n = 20; solo descriptivas)
+| Métrica | pedido (n = 8) | asesor (n = 5) | azar (n = 7) | Total |
+|---|---|---|---|---|
+| Resueltas solo por el bot | 0 | 0 | 1 (vacante) | 1 (5 %) |
+| Con respuesta del bot fuera de contexto | 3 (conv-0006, conv-0012, conv-0013) | 2 (conv-0008, conv-0016) | 1 (conv-0011) | 6 (30 %) |
+| Venta perdida con evidencia | 0 | 1 (conv-0008) | 1 (conv-0011) | 2 (10 %) |
+| Oportunidad probablemente perdida (sin seguimiento) | 0 | 1 (conv-0010) | 1 (conv-0019) | 2 (10 %) |
+| Confusión sobre el domicilio | 2 (conv-0003, conv-0005) | 1 (conv-0020) | 0 | 3 (15 %) |
+| Fricción de pago | 2 (conv-0003, conv-0007) | 2 (conv-0016, conv-0020) | 0 | 4 (20 %) |
+| Estado de oportunidad | pedido_solicitado 6, interes 2 | pedido_solicitado 4, interes 1 | pedido_solicitado 3, interes 2, sin_actividad 2 (vacante e Instagram) | pedido_solicitado 13, interes 5, sin_actividad 2 |
+
+«PAGO CONFIRMADO» es la palabra del asesor, **no** una compra verificada en el sistema de ventas: ninguna conversación se clasifica como `compra_verificada` (`docs/modelo-comercial.md`).
+
+## 5. Propuestas (preparadas, **no aplicadas**)
+Todas funcionan con LucidBot y con las funciones ya existentes, sin productos nuevos. Cada una necesita autorización y prueba antes de aplicarse. Se integran como casos adicionales del borrador `propuestas/2026-10-30-agente-ventas-supermercado.md`.
+
+| # | Propuesta | Resuelve | Requisito previo |
+|---|---|---|---|
+| P-1 | **Una sola fuente de horarios** (LinkSedes por sede, con lun-sáb y domingos/festivos) y respuesta separada para «horario de la sede» y «hora límite de domicilio por chat». Comprobar que la condición de fuera de horario distingue el domingo y quitar o corregir la fuente que dijo 7:00 p. m. | H-C1, H-C1b | Localizar el flujo o variable que generó esa respuesta (lectura del flujo «Inicial» o de los protegidos) y confirmar los horarios de la Tabla A |
+| P-2 | **Fuera de horario, recoger el pedido en lugar de «vuelve a escribirnos»**: pedir la lista, la dirección y el medio de pago, etiquetar «pendiente-apertura» y que el primer turno atienda esa cola a las 6:00 | H-C3 | Decisión del negocio sobre si se aceptan pedidos fuera de horario (Tabla A) |
+| P-3 | **Eliminar las respuestas genéricas en bucle**: si el mensaje ya trae un pedido o pide un asesor, no responder «Cuéntanos qué necesitas»; dar «¡Con gusto!» como máximo una vez; no repetir la bienvenida en una conversación activa (por ejemplo, en las 12 h siguientes) | H-C4 | Identificar las palabras clave o reglas que disparan esas respuestas (H5 técnico) |
+| P-4 | **Mensaje de confirmación con total, domicilio y datos de pago** en un solo texto (respuesta guardada para los asesores o paso de flujo) | H-C5, H-C6, H-C9 | Tarifa de domicilio y cuentas oficiales (Tabla A y B; variable de cuentas sin verificar) |
+| P-5 | **Traspaso de turno**: al cerrar el turno, etiquetar o asignar las conversaciones con pedido abierto, y revisar «Sin responder» al empezar | H-C2, H-C9 | Horario de los grupos humanos (Tabla B) |
+| P-6 | **Cierre en las consultas de precio**: una respuesta guardada del tipo «¿Te lo enviamos? Domicilio $X, llega en …» | H-C7, H-C8 | Tarifa y tiempos de entrega (Tabla A) |
+| P-7 | **Recurrentes**: detectar al cliente habitual (etiqueta o campo con el último pedido) y responder «¿Repetimos tu pedido de siempre?». Solo como respuesta a un mensaje del cliente, sin campañas | H-C10 | Permisos de contacto (U10) si algún día se quiere hacer de forma proactiva |
+| P-8 | **Instagram**: revisar si los adjuntos son menciones y definir qué respuesta dar | H-C11 | Ver el tipo de adjunto en el panel |
+| P-9 | **Unificar la presentación** del asesor y el nombre comercial, y no repetirla en una misma conversación | H-C13 | Decisión del negocio sobre el nombre |
+
+**Casos de prueba nuevos** para la propuesta (texto, no ejecutados):
+- pedido explícito sin saludo;
+- «Un asesor»;
+- «¿Ya salió el pedido?» después de «Gracias por su compra»;
+- pedido a las 15:56 de un domingo (fuera del horario de domingo);
+- pedido a las 21:41;
+- «¿Me regalas la llave?»;
+- «¿El domicilio va incluido?»;
+- cliente recurrente con el mismo pedido.
+
+## 6. Pendiente
+- **Completar la muestra a 30**, con unas 2 de pedido, 5 de asesor y 3 de azar, cuando la extensión de Chrome vuelva a estar conectada.
+- **Henry**: ejecutar la validación automática del archivo completo con la instrucción dada en el chat.
+- **Conservación**: al terminar la auditoría se propondrá eliminar la muestra; decide Henry.
