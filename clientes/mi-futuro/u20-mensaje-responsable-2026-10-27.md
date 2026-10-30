@@ -1,5 +1,7 @@
 # U20 — mensaje breve para el responsable del tratamiento de Mi Futuro
 
+> **SIN EFECTO desde 2026-10-30**: Henry, que se identifica como administrador de Mi Futuro, autorizó la auditoría por escrito en la sesión y pidió no redactar ni enviar cartas (`autorizaciones/2026-10-30-u20-henry.md`). Este borrador nunca se envió y no se enviará. Se conserva como historial.
+
 **Fecha**: 2026-10-27 · **Tarea**: T-20261027-35 · **Estado**: borrador para que Henry lo entregue. **No se ha enviado.** U20 sigue **pendiente** hasta recibir una respuesta escrita con nombre, cargo y fecha.
 **Base**: `tratamiento-datos-pendiente.md` (lista de comprobación) y `propuestas/2026-10-25-muestra-real-procedimiento.md` §1 a §3. No es asesoría legal (Ley 1581 de 2012).
 

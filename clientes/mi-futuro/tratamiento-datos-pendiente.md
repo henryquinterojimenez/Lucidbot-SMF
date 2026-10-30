@@ -2,6 +2,8 @@
 
 **Fecha**: 2026-10-23 · **Estado**: **pendiente de verificar**. No se da por hecho que la autorización o la política existan, ni que no existan. · **Origen**: entrevista E9 · **Marco**: Ley 1581 de 2012 y normas que la reglamentan (Colombia). Esto no es asesoría legal; lo confirma el responsable de Mi Futuro o su asesor.
 
+**Actualización 2026-10-30 (U20)**: Henry, que se identifica como administrador de Mi Futuro, autorizó la auditoría de hasta 30 conversaciones, con su análisis con IA y minimización previa (`autorizaciones/2026-10-30-u20-henry.md`). La regla siguiente sigue vigente para cualquier otro uso.
+
 **Regla mientras tanto**: solo datos sintéticos. **No** se envían conversaciones ni datos personales reales a proveedores externos (incluida la IA). Rige para los tres entornos (ADR 0010).
 
 ## Documentos que hay que pedir

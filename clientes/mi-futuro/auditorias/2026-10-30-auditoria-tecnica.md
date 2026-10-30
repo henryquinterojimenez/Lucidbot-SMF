@@ -81,6 +81,8 @@ Nada procede de la auditoría sintética del 2026-10-24.
 5. **Decidir sobre xAI y Grok** (H6), y sacar la rama de prueba de producción (H7).
 
 ## 6. Conversaciones (U20)
+> **Superado el 2026-10-30 (H24)**: U20 quedó resuelta para esta auditoría con la autorización escrita de Henry en la sesión (`clientes/mi-futuro/autorizaciones/2026-10-30-u20-henry.md`). No se exige escrito del responsable ni se vuelve a pedir. Por H23 (opción A), la muestra puede guardarse sin esperar al respaldo cifrado de P24. El texto siguiente se conserva como historial.
+
 La auditoría de hasta 30 conversaciones **no empieza** hasta que se resuelva U20. Qué debe confirmar el responsable del tratamiento de Mi Futuro (el mensaje ya está preparado en `clientes/mi-futuro/u20-mensaje-responsable-2026-10-27.md`; detalle en `auditorias/u20-preparacion-2026-10-29.md`):
 - una respuesta **escrita, con nombre, cargo y fecha**, a: (1) el acceso a hasta 30 conversaciones ya cerradas para auditar la atención y las ventas; (2) el análisis de la muestra minimizada con Anthropic (EE. UU.).
 

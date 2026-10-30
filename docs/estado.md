@@ -24,7 +24,7 @@
 
 ## Qué NO está operativo
 - **n8n en BotOps**: hay 6 skills de consulta instaladas (R-07), pero **ningún MCP ni instancia**: n8n-mcp y el Node portable esperan aprobación. El workflow sintético (T-59) está en `conectores/n8n/workflows/`, revisado estáticamente y **no ejecutado en n8n**. La propuesta de instalación (2.99.0, versión única) espera aprobación. Hay fichas y una propuesta en dos etapas: sin instancia y, más adelante, solo pruebas (`docs/propuestas/n8n-conexion-futura.md`). Requiere aprobación (ADR 0014).
-- **Recepción de conversaciones reales**: el formato y el validador existen (`docs/formato-conversaciones.md`), pero no se reciben conversaciones reales hasta U1-U4 y U20.
+- **Recepción de conversaciones reales**: el formato y el validador existen (`docs/formato-conversaciones.md`), pero no se reciben conversaciones reales hasta U1-U4 y U20. *(2026-10-30: **lectura real autorizada** por Henry para hasta 30 conversaciones minimizadas (U20, H23 A); **lectura realizada: ninguna** todavía.)*
 - **Pendiente de Henry**: H13-H14 (MCP de n8n en modo documental, auditoría real de Mi Futuro); H12 publicada el 2026-10-27 (repositorio «Private», confirmado por Henry); H8 y H5-A ya aplicados y comprobados (2026-10-25); confirmar la parte B de H5 (cambios globales) y enviar el aviso a LucidBot (H9, borrador en `docs/propuestas/aviso-lucidbot-clave.md`).
 - **Barrera técnica para Gmail, Drive y Sheets**: aplicada el 2026-10-25 (H8, opción A). Respuesta registrada en el supervisor (H8), con las comprobaciones superadas: `validar_config.py`, `comprobar_h8_h5a.py` completo y carga en una sesión nueva.
 - **Actualizaciones automáticas** de plugins de usuario (incluidos los desactivados): siguen activas. Los cambios posibles están en `conocimiento/herramientas-externas/actualizaciones.md` y los aplica la persona (H5).
@@ -51,7 +51,7 @@
 ## Fase 2 (abierta 2026-10-23)
 Nuevos requisitos R1-R13 con su cobertura en `tareas/registro.md`; entrevista en curso en `tareas/entrevista-fase2.md`. Hallazgos de la inspección del 2026-10-23 (después cambiaron: hay un primer commit local `e21eefe` por H6, sin remoto; la plantilla de variables existe y se carga): el repositorio no tenía commits ni remoto; ningún código carga `.env`; la plantilla `.env.example` quedaría ignorada por Git y bloqueada por el hook; la autorización de publicación es un JSON que hoy un agente podría escribir (no verificable).
 
-**Restricción vigente (E9, 2026-10-23)**: hasta verificar la autorización de tratamiento de datos de Mi Futuro (U20), solo datos sintéticos; ninguna conversación ni dato personal real sale hacia proveedores externos, incluida la IA.
+**Restricción vigente (E9, 2026-10-23)** *(2026-10-30: U20 resuelta solo para la auditoría de hasta 30 conversaciones minimizadas, `clientes/mi-futuro/autorizaciones/2026-10-30-u20-henry.md`; para lo demás sigue vigente)*: hasta verificar la autorización de tratamiento de datos de Mi Futuro (U20), solo datos sintéticos; ninguna conversación ni dato personal real sale hacia proveedores externos, incluida la IA.
 
 ## Herramientas externas (ADR 0014, 2026-10-24)
 Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instalado el 2026-10-24** por H3 en `estudio-videos/`, fuera del repositorio. Usa solo subtítulos, sin claves de terceros, y no está registrado como plugin. Se probó con 3 videos públicos: dos con la transcripción completa y el curso hasta 60:47 de 62:10, porque después no hay subtítulos. Hay síntesis en `conocimiento/lucidbot/videos/sintesis-2026-10-24.md`, con resultado de análisis de transcripción y sin análisis visual (`conocimiento/herramientas-externas/claude-video/instalacion-2026-10-24.md`, `conocimiento/lucidbot/videos/`).
@@ -100,7 +100,7 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 
 **Primera auditoría sintética de Mi Futuro** (R-20261024-05): `clientes/mi-futuro/auditorias/2026-10-24-auditoria-sintetica.md`, sobre 28 conversaciones sintéticas. Es una **demostración**, no un diagnóstico del bot real.
 
-**Hacia la primera auditoría real (Mi Futuro)**: la lista de comprobaciones de solo lectura está en `clientes/mi-futuro/propuestas/2026-10-24-aplicacion-videos.md`. Falta el acceso (U1-U4) y, para usar conversaciones reales, la autorización de tratamiento de datos (U20). Hasta entonces, solo datos sintéticos.
+**Hacia la primera auditoría real (Mi Futuro)**: la lista de comprobaciones de solo lectura está en `clientes/mi-futuro/propuestas/2026-10-24-aplicacion-videos.md`. Falta el acceso (U1-U4) y, para usar conversaciones reales, la autorización de tratamiento de datos (U20). Hasta entonces, solo datos sintéticos. *(2026-10-30: U20 **autorizada** para la auditoría de Mi Futuro; todavía **no se ha leído ninguna conversación**.)*
 1. El usuario o el cliente entrega **U1-U4** de `tareas/registro.md` (token de solo lectura como variable de entorno, autorización de lectura, lista de bots, vía para obtener conversaciones).
 2. Con eso: `/registrar-bot` → `/inspeccionar-capacidades mi-futuro` (solo GET) → resolver P3 (¿se lee el prompt?) → instantánea propia → primera auditoría y línea base.
 

@@ -2,7 +2,9 @@
 
 **Fecha**: 2026-10-25 · **Tareas**: T-20261025-19 (herramienta) y T-20261025-20 (este documento) · **Ronda**: R-20261025-03
 **Alcance pedido por Henry**: auditar hasta 30 conversaciones reales para revisar la atención al cliente y las oportunidades de venta, sin modificar el bot ni contactar a clientes.
-**Autorización**: la de Henry, dentro de sus facultades. **No** es una autorización de Mi Futuro. U20 sigue **sin confirmar**.
+**Autorización**: la de Henry, dentro de sus facultades. **No** es una autorización de Mi Futuro. U20 sigue **sin confirmar**. *(Superado el 2026-10-30: ver la nota siguiente.)*
+
+> **Actualización 2026-10-30**: U20 resuelta para esta auditoría por la autorización escrita de Henry, que se identifica como administrador de Mi Futuro (`../autorizaciones/2026-10-30-u20-henry.md`). La pregunta de la §1 ya no se envía. Por H23 (opción A, 2026-10-30) la muestra puede guardarse antes del respaldo cifrado de P24, solo en este equipo. La vía sigue siendo la §2: la lectura de historiales no aparece en la especificación de la API (pregunta abierta en `api-swagger.md`), y abrir la bandeja con el navegador del agente enviaría datos sin minimizar a la IA y podría marcar chats como leídos.
 
 ## 1. Puerta U20: qué falta (una sola pregunta)
 Ya consta en `clientes/mi-futuro/tratamiento-datos-pendiente.md` que no se sabe si existen la política, la autorización ni las finalidades. Para esta auditoría basta una confirmación concreta:
@@ -12,10 +14,10 @@ Ya consta en `clientes/mi-futuro/tratamiento-datos-pendiente.md` que no se sabe 
 Hasta que llegue esa confirmación:
 - el agente **no lee** la muestra, porque leerla ya es procesarla con Anthropic;
 - la extracción y la minimización son locales y las hace una persona;
-- la respuesta se registra como U20 con su evidencia (dónde está el escrito), no como una frase del chat.
+- ~~la respuesta se registra como U20 con su evidencia (dónde está el escrito), no como una frase del chat.~~ *(Superado el 2026-10-30 por indicación de Henry: su autorización escrita en la sesión queda registrada como evidencia.)*
 
 ## 2. Cómo obtener la muestra (sin exportación ni API)
-- La API **no** permite leer el historial (`conocimiento/lucidbot/api-swagger.md`).
+- La lectura del historial **no aparece en la especificación** de la API (`conocimiento/lucidbot/api-swagger.md`, pregunta abierta). *(Matiz 2026-10-30, H24.)*
 - **No está documentado** que el panel exporte conversaciones (sí está documentada la exportación de contactos, que no sirve aquí).
 - La captura con un flujo hacia n8n cambiaría un flujo de producción, así que queda fuera.
 - La vía es **copiarla a mano desde la bandeja de entrada (Inbox) del panel**.
@@ -75,7 +77,7 @@ python -c "import json; from botops.preparar_muestra import preparar_archivo as 
   3. corrige a mano con `[NOMBRE]`, `[DIRECCION]` o `[DATO]`;
   4. avísame cuando esté revisada.
 
-## 4. Guía de la auditoría (cuando U20 esté confirmada y la muestra revisada)
+## 4. Guía de la auditoría (U20 confirmada el 2026-10-30; falta la muestra revisada)
 Skill `auditar-conversaciones` con el agente `auditor-conversacional`. Por conversación y dimensión se registra lo observado, separado de las hipótesis:
 
 | Dimensión | Qué se registra |

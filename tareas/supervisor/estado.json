@@ -20247,6 +20247,213 @@
      "hallazgo": "APROBADO en la 2a evaluacion; 4 bajos: horarios de 5 sedes solo con fuente panel; nombre de carpeta Lucid Sales (V3 Pro) sin fuente guardada; nota no cubre componentes con LucidVoice/calls en el nombre; 2026-10-28-ecosistema-lucid.md sin la correccion (fuera de alcance)"
     }
    ]
+  },
+  "T-20261030-14": {
+   "id": "T-20261030-14",
+   "cliente": "mi-futuro",
+   "objetivo": "Registrar la autorizacion de Henry (U20) con fecha y alcance; comprobar la via disponible para obtener la muestra de conversaciones y dar los pasos concretos",
+   "criterio": "autorizacion registrada sin inventar documentos ni confirmaciones; via comprobada con evidencia; requisitos no resueltos identificados con precision; nada leido de conversaciones",
+   "dependencias": [],
+   "decisiones": [
+    "H24",
+    "H25"
+   ],
+   "alcance": "clientes/mi-futuro y tareas/registro.md",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/autorizaciones/2026-10-30-u20-henry.md",
+    "clientes/mi-futuro/tratamiento-datos-pendiente.md",
+    "clientes/mi-futuro/propuestas/2026-10-25-muestra-real-procedimiento.md",
+    "tareas/registro.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/autorizaciones/2026-10-30-u20-henry.md",
+    "tareas/registro.md",
+    "revisión entregada: huella f9c827b91c109d20",
+    "revisión entregada: huella 544a10dd8eeba791",
+    "docs/estado.md",
+    "revisión entregada: huella 34b001ac86ebb697",
+    "revisión entregada: huella d0d54ba21b00386a"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 4,
+   "evaluaciones_fallidas": 3,
+   "fallos": [
+    {
+     "firma": "06e0bc09918d",
+     "evidencias": "5caccd265350",
+     "hallazgo": "ALTA: condicion P24 (guardar la muestra solo con respaldo cifrado) abandonada sin decision y 'ningun requisito bloquea'; MEDIA: carta U20 si existe; documentos U20 antiguos sin marcar",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "7ac0819afbe5",
+     "evidencias": "9f48e3cac6ba",
+     "hallazgo": "2a evaluacion: C1-C4 cumplen; C5 no: acciones-humanas.md §4 y auditoria-tecnica.md §6 siguen exigiendo escrito del responsable; estado.md:27 y :103 sin anotar; 4 bajos",
+     "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "0a65654b0b69",
+     "evidencias": "94d148a49208",
+     "hallazgo": "Evaluacion final H24: altas y media anteriores resueltas, H23 fiel, sin lecturas; NO APROBADO por 2 medias en tareas/registro.md (fila U20 reescrita sin conservar el texto original; los 4 matices no identificados en el registro) y 2 bajas (procedimiento:7 desfasado; negrita en u20-preparacion:3)",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "4 puntos de H25 comprobados en el diff; evaluaciones anteriores conservadas en el historial",
+   "motivo_bloqueo": "límite de correcciones",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T13:00:05-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T13:00:06-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T13:01:19-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T13:03:18-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-30T13:05:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-30T13:05:17-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T13:07:11-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 2 de 2"
+    },
+    {
+     "fecha": "2026-10-30T13:07:22-05:00",
+     "de": "lista",
+     "a": "bloqueada_humano",
+     "nota": "espera H24"
+    },
+    {
+     "fecha": "2026-10-30T13:13:11-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-10-30T13:13:11-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T13:14:00-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-30T13:14:01-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T13:15:19-05:00",
+     "de": "en_evaluacion",
+     "a": "bloqueada_tecnica",
+     "nota": "límite de correcciones"
+    },
+    {
+     "fecha": "2026-10-30T13:15:20-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "bloqueada_humano",
+     "nota": "espera H25"
+    },
+    {
+     "fecha": "2026-10-30T13:17:46-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-10-30T13:17:46-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T13:17:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 4"
+    },
+    {
+     "fecha": "2026-10-30T13:17:58-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T13:17:59-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por Henry (H25: ajuste mecanico sin nueva evaluacion; diff verificado por el coordinador)"
+    }
+   ],
+   "ronda": "R-20261030-06",
+   "entrega": {
+    "fecha": "2026-10-30T13:17:58-05:00",
+    "huella": "d0d54ba21b00386a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T13:03:18-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: condicion P24 (guardar la muestra solo con respaldo cifrado) abandonada sin decision y 'ningun requisito bloquea'; MEDIA: carta U20 si existe; documentos U20 antiguos sin marcar"
+    },
+    {
+     "fecha": "2026-10-30T13:07:11-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "2a evaluacion: C1-C4 cumplen; C5 no: acciones-humanas.md §4 y auditoria-tecnica.md §6 siguen exigiendo escrito del responsable; estado.md:27 y :103 sin anotar; 4 bajos"
+    },
+    {
+     "fecha": "2026-10-30T13:15:19-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Evaluacion final H24: altas y media anteriores resueltas, H23 fiel, sin lecturas; NO APROBADO por 2 medias en tareas/registro.md (fila U20 reescrita sin conservar el texto original; los 4 matices no identificados en el registro) y 2 bajas (procedimiento:7 desfasado; negrita en u20-preparacion:3)"
+    },
+    {
+     "fecha": "2026-10-30T13:17:59-05:00",
+     "evaluador": "Henry (H25: ajuste mecanico sin nueva evaluacion; diff verificado por el coordinador)",
+     "aprobado": true,
+     "independiente": false,
+     "hallazgo": "4 puntos de H25 comprobados en el diff; evaluaciones anteriores conservadas en el historial"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -20670,6 +20877,54 @@
    "estado": "respondida",
    "respuesta": "opcion A, analizar exportaciones locales saneadas de n8n",
    "fecha_respuesta": "2026-10-30T10:08:31-05:00"
+  },
+  "H23": {
+   "id": "H23",
+   "titulo": "Muestra de conversaciones de Mi Futuro: guardarla antes del respaldo cifrado de P24",
+   "motivo": "La preparacion de U20 aprobada (u20-preparacion-2026-10-29.md, seccion 2) solo permite guardar la muestra en la carpeta del cliente excluida de Git cuando el respaldo cifrado de P24 este listo, y no lo esta. La autorizacion de Henry del 2026-10-30 no se pronuncia sobre esto",
+   "recomendacion": "A: guardarla sin respaldo, solo en este equipo; si se pierde se vuelve a copiar del panel y nunca se sube a Drive sin cifrar. Es pequena y reproducible, y no tener copia es menos riesgo que una copia sin cifrar",
+   "alternativas": [
+    "A: guardar sin respaldo, solo en este equipo",
+    "B: esperar a P24"
+   ],
+   "tareas": [],
+   "estado": "respondida",
+   "respuesta": "opción A (guardar la muestra temporalmente solo en este equipo, en la carpeta del cliente excluida de Git y de la nube, sin esperar a P24",
+   "fecha_respuesta": "2026-10-30T13:13:11-05:00"
+  },
+  "H24": {
+   "id": "H24",
+   "titulo": "Registro de la autorizacion U20 de Henry: detenido por el limite de correcciones",
+   "motivo": "T-20261030-14 fallo dos evaluaciones. La segunda aprobo fidelidad, nada inventado, via y requisitos (incluida H23), pero encontro dos documentos de U20 sin marcar como superados que siguen exigiendo un escrito del responsable (acciones-humanas.md seccion 4 y auditoria-tecnica.md seccion 6) y dos lineas de estado.md sin anotar. Los cambios quedan en el arbol de trabajo sin commit",
+   "recomendacion": "A: autorizar una correccion acotada solo a esas notas de superado (sin borrar historial) y las 4 matizaciones bajas, con una evaluacion final",
+   "alternativas": [
+    "A: correccion acotada con una evaluacion final",
+    "B: Henry revisa y aprueba el registro tal como esta",
+    "C: dejarlo sin commit hasta otra ronda"
+   ],
+   "tareas": [
+    "T-20261030-14"
+   ],
+   "estado": "respondida",
+   "respuesta": "opción A (correccion acotada: notas de superado en los dos documentos, dos lineas de estado.md distinguiendo lectura autorizada de realizada, los cuatro matices bajos",
+   "fecha_respuesta": "2026-10-30T13:13:11-05:00"
+  },
+  "H25": {
+   "id": "H25",
+   "titulo": "Registro U20: la correccion acotada H24 no aprobo la evaluacion final",
+   "motivo": "La evaluacion final confirmo resueltos los hallazgos altos y medios anteriores, H23 registrada fielmente y ninguna conversacion leida; fallo por dos medias en tareas/registro.md (fila U20 reescrita sin conservar el texto original y los cuatro matices sin identificar en el registro) y dos bajas (procedimiento linea 7 desfasada; negrita mal formada en u20-preparacion linea 3). Cambios sin commit",
+   "recomendacion": "A: Henry autoriza restaurar el texto original de la fila U20 como historial tachado, anadir una linea con los cuatro matices y arreglar las dos bajas, con commit sin nueva evaluacion o con una verificacion de Henry",
+   "alternativas": [
+    "A: ultimo ajuste mecanico de registro.md y las dos bajas",
+    "B: Henry revisa y aprueba tal como esta",
+    "C: dejar sin commit"
+   ],
+   "tareas": [
+    "T-20261030-14"
+   ],
+   "estado": "respondida",
+   "respuesta": "opción A (cuatro ajustes mecanicos y commit local",
+   "fecha_respuesta": "2026-10-30T13:17:46-05:00"
   }
  },
  "rondas": [
@@ -21641,6 +21896,22 @@
     "T-20261030-13"
    ],
    "autorizacion": "Henry 2026-10-30: mostrar tabla de datos del negocio, guia para identificar workflows de n8n, mensaje al proveedor de LucidSales, mensaje U20; prueba de YouTube si ya paso la hora",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261030-06",
+   "inicio": "2026-10-30T13:00:05-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261030-14"
+   ],
+   "autorizacion": "Henry, mensaje del 2026-10-30 como administrador de Mi Futuro: autoriza continuar la auditoria de su LucidBot, incluida la lectura de hasta 30 conversaciones y su analisis con IA; solo lectura; minimizar antes del analisis; empezar por la via para obtener la muestra",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60

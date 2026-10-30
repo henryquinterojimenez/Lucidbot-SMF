@@ -1,5 +1,7 @@
 # U20: preparación de la auditoría real de Mi Futuro, con la evidencia que falta
 
+> **Actualización 2026-10-30**: los puntos (a) y (b) de la §1 quedan **sustituidos** por la autorización escrita de Henry en la sesión, que se identifica como administrador de Mi Futuro (`../autorizaciones/2026-10-30-u20-henry.md`). Henry pidió no exigir carta. La condición de la §2 sobre el respaldo de P24 quedó resuelta por **H23, opción A** (2026-10-30): guardar la muestra solo en este equipo, sin esperar a P24.
+
 **Fecha**: 2026-10-29 · **Tarea**: T-20261029-04 · **Cliente**: mi-futuro · **Estado**: preparado. **La auditoría real no ha empezado.**
 
 **Constancia**:

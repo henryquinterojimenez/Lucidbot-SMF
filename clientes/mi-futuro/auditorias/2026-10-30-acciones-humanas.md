@@ -54,4 +54,6 @@ Nada de esto se ha enviado ni ejecutado. Una falta de respuesta **no** equivale 
 > Gracias.
 
 ## 4. Mensaje U20 ya preparado (sin cambios; ver `clientes/mi-futuro/u20-mensaje-responsable-2026-10-27.md`)
+> **Superado el 2026-10-30 (H24)**: Henry autorizó la auditoría por escrito en la sesión (`autorizaciones/2026-10-30-u20-henry.md`) y pidió no redactar, enviar ni volver a solicitar cartas. El párrafo siguiente se conserva como historial y ya no se aplica.
+
 Se copia tal cual en la respuesta a Henry. Sigue **sin enviar**. U20 queda pendiente hasta tener una respuesta escrita con nombre, cargo y fecha, registrada en la fila U20 de `tareas/registro.md`.
