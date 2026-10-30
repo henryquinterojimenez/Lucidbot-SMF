@@ -19693,11 +19693,14 @@
    ],
    "evidencias": [
     "clientes/mi-futuro/auditorias/2026-10-30-recorrido-y-confirmacion.md (mapa por ids, confirmacion de H1-H7, H10 y nuevos H12-H15, cobertura, preguntas); propuesta clientes/mi-futuro/propuestas/2026-10-30-agente-ventas-supermercado.md y 20 casos sinteticos en 2026-10-30-casos-agente-ventas.json; n8n sin leer (H22)",
-    "revisión entregada: huella 6318925b20c33d77"
+    "revisión entregada: huella 6318925b20c33d77",
+    "Ronda autorizada por Henry; primera tarea",
+    "Nueva entrega: parte 2 corregida (impacto potencial frente a certeza en H1; L1 como limitacion de cobertura de la cuenta usada; H12 y H13 sujetas a validacion comercial; H2 y H6 pendientes; fuentes panel/API; respaldo de duplicados; procedimiento de exportacion saneada de n8n; tabla unica de datos del negocio). Propuesta como borrador sujeto a validacion; 20 casos revisados como texto, no ejecutados",
+    "revisión entregada: huella 81f39288a7f6f10a"
    ],
    "estimacion_min": 45,
-   "estado": "bloqueada_tecnica",
-   "intentos": 1,
+   "estado": "completada",
+   "intentos": 2,
    "evaluaciones_fallidas": 1,
    "fallos": [
     {
@@ -19707,8 +19710,8 @@
      "evaluador": "evaluador-independiente"
     }
    ],
-   "resultado": "",
-   "motivo_bloqueo": "Correccion de la evaluacion en curso; su estimacion (45 min) supera el tiempo restante; primera tarea de la ronda siguiente",
+   "resultado": "Reevaluacion APROBADO como informe parcial con limites explicitos: hallazgos anteriores corregidos, L1 como limitacion de cobertura, tabla de datos sin convertir lo configurado en regla. Media: 'un vendedor del CEDI lo atendera' y la regla de POPULANDIA sin marcador en el mensaje propuesto. Bajas: JSON final sin rama nacional, §4 con n8n desactualizado, errata L1, 'por WhatsApp', confirmacion de alcance solo documental",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -19741,12 +19744,36 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "Correccion de la evaluacion en curso; su estimacion (45 min) supera el tiempo restante; primera tarea de la ronda siguiente"
+    },
+    {
+     "fecha": "2026-10-30T10:08:31-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-30T10:08:32-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-30T10:09:53-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T10:10:31-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261030-03",
+   "ronda": "R-20261030-04",
    "entrega": {
-    "fecha": "2026-10-30T09:43:33-05:00",
-    "huella": "6318925b20c33d77"
+    "fecha": "2026-10-30T10:09:53-05:00",
+    "huella": "81f39288a7f6f10a"
    },
    "evaluaciones": [
     {
@@ -19755,6 +19782,13 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "NO APROBADO: alta, la propuesta inventa la regla de solo domicilio local (prohibe transportadora y contraentrega) y da H12 como hecho; medias: H6 y H2 rebajadas sin evidencia, contradiccion sobre las variables de catalogo y cuentas, POPULANDIA sin marca de observado, valores de variables leidos (dentro de la autorizacion de ajustes de negocio, a ratificar); bajas: fuente panel/API, escala, R3 y C08, edicion de un flujo protegido, respaldo de duplicados sin concretar"
+    },
+    {
+     "fecha": "2026-10-30T10:10:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO como informe parcial con limites explicitos: hallazgos anteriores corregidos, L1 como limitacion de cobertura, tabla de datos sin convertir lo configurado en regla. Media: 'un vendedor del CEDI lo atendera' y la regla de POPULANDIA sin marcador en el mensaje propuesto. Bajas: JSON final sin rama nacional, §4 con n8n desactualizado, errata L1, 'por WhatsApp', confirmacion de alcance solo documental"
     }
    ]
   },
@@ -19782,7 +19816,7 @@
     "revisión entregada: huella 2fbeadac84d48cac"
    ],
    "estimacion_min": 40,
-   "estado": "bloqueada_humano",
+   "estado": "cancelada",
    "intentos": 2,
    "evaluaciones_fallidas": 2,
    "fallos": [
@@ -19857,6 +19891,24 @@
      "de": "bloqueada_humano",
      "a": "bloqueada_humano",
      "nota": "espera H22"
+    },
+    {
+     "fecha": "2026-10-30T10:08:31-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-10-30T10:08:31-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T10:08:38-05:00",
+     "de": "lista",
+     "a": "cancelada",
+     "nota": "Agoto sus 2 correcciones; por H22 opcion A se sustituye por exportaciones locales saneadas; el conector queda apartado en el stash 'T-20261030-09 conector_n8n NO APROBADO' sin uso real; no se reinician sus intentos"
     }
    ],
    "ronda": "R-20261030-03",
@@ -19879,6 +19931,110 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "Segunda evaluacion NO APROBADO (limite de correcciones alcanzado): altas corregidas; fugas medias en literales dentro de expresiones {{ }} (Bearer + literal, fallback de ), claves pin/otp/cvv/client-id sin redactar, tokens de ruta de 16 a 23 caracteres; baja en valores sueltos sin nombre sensible. No se uso contra la instancia real"
+    }
+   ]
+  },
+  "T-20261030-10": {
+   "id": "T-20261030-10",
+   "cliente": "comun",
+   "objetivo": "Extractor local de estructura de exportaciones de n8n (H22): Henry lo ejecuta sobre el JSON exportado; conserva solo nombres y tipos de nodo, conexiones, metodo y dominio de peticiones HTTP y nombres de campos; ningun valor; sin red",
+   "criterio": "lista blanca de campos estructurales; nunca copia valores de parametros, cabeceras, query, body, codigo, credenciales ni pinData; pruebas con exportaciones simuladas adversariales; evaluacion independiente; no reutiliza ni reinicia el conector apartado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "herramientas, pruebas",
+   "responsable": "integrador-n8n",
+   "archivos": [
+    "herramientas/extraer_estructura_n8n.py",
+    "pruebas/test_extraer_estructura_n8n.py"
+   ],
+   "evidencias": [
+    "extraer_estructura_n8n.py: lista blanca estructural sin valores (nodos, aristas, rutas de claves, metodo y dominio de HTTP, tipos de credencial, recuento de codigo); salida sin sobrescribir; 27 pruebas adversariales; 718 OK",
+    "pruebas ejecutadas al entregar: Ran 718 tests in 66.359s · OK (skipped=1)",
+    "revisión entregada: huella a03ec8341e74fd0d",
+    "Correccion: dominio registrable con subdominios ocultos y comprobacion de entropia; opcion --sin-nombres; nombres sin correos, dominios ni tokens; claves, type, typeVersion, id y tipo de conexion validados; RecursionError y NaN; adv.py del evaluador con 0 fallos; 729 OK",
+    "pruebas ejecutadas al entregar: Ran 729 tests in 67.954s · OK (skipped=1)",
+    "revisión entregada: huella d5a81b70c83fe200"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "b6c3884ef431",
+     "evidencias": "98a92f9f9423",
+     "hallazgo": "NO APROBADO: alta, el host de las URL sale sin redactar (token en subdominio); medias: nombres de nodo y workflow dejan pasar nombres de persona, tokens cortos y dominio de correos, limitacion sin documentar; bajas: claves dinamicas, type/typeVersion/id/tipo de conexion sin validar, RecursionError, NaN. Correcto: cabeceras, query, codigo, pinData, credenciales y webhooks no salen",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "Reevaluacion APROBADO: 17 casos adversariales anteriores sin fuga; dominios .co/.com.co/.gov.co/myshopify/ngrok solo registrables; con --sin-nombres ningun nombre de nodo o workflow; -I, sin sobrescritura, errores sin contenido. Bajas: claves camelCase con nombres, tipos manipulados y dominios con nombre de persona pasan; sin --sin-nombres, nombres de persona sueltos (limite documentado). Henry debe revisar la salida y usar --sin-nombres",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-30T10:10:16-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-30T10:10:16-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-30T10:15:43-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T10:18:52-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-30T10:18:52-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-30T10:25:06-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T10:26:06-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261030-04",
+   "entrega": {
+    "fecha": "2026-10-30T10:23:58-05:00",
+    "pruebas": "Ran 729 tests in 67.954s · OK (skipped=1)",
+    "huella": "d5a81b70c83fe200"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-30T10:18:52-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: alta, el host de las URL sale sin redactar (token en subdominio); medias: nombres de nodo y workflow dejan pasar nombres de persona, tokens cortos y dominio de correos, limitacion sin documentar; bajas: claves dinamicas, type/typeVersion/id/tipo de conexion sin validar, RecursionError, NaN. Correcto: cabeceras, query, codigo, pinData, credenciales y webhooks no salen"
+    },
+    {
+     "fecha": "2026-10-30T10:26:06-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Reevaluacion APROBADO: 17 casos adversariales anteriores sin fuga; dominios .co/.com.co/.gov.co/myshopify/ngrok solo registrables; con --sin-nombres ningun nombre de nodo o workflow; -I, sin sobrescritura, errores sin contenido. Bajas: claves camelCase con nombres, tipos manipulados y dominios con nombre de persona pasan; sin --sin-nombres, nombres de persona sueltos (limite documentado). Henry debe revisar la salida y usar --sin-nombres"
     }
    ]
   }
@@ -20301,9 +20457,9 @@
    "tareas": [
     "T-20261030-09"
    ],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null
+   "estado": "respondida",
+   "respuesta": "opcion A, analizar exportaciones locales saneadas de n8n",
+   "fecha_respuesta": "2026-10-30T10:08:31-05:00"
   }
  },
  "rondas": [
@@ -21236,11 +21392,28 @@
   {
    "id": "R-20261030-03",
    "inicio": "2026-10-30T09:27:49-05:00",
+   "fin": "2026-10-30T09:49:08-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [],
+   "autorizacion": "Henry 2026-10-30: continuar la auditoria tecnica de Mi Futuro: recorrido activo por IDs, variables sin secretos, definiciones de n8n solo lectura con el conector autorizado, confirmar hallazgos y preparar la propuesta del agente de ventas con casos sinteticos",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261030-04",
+   "inicio": "2026-10-30T10:08:31-05:00",
    "fin": null,
    "estado": "abierta",
    "resultado": null,
-   "completadas": [],
-   "autorizacion": "Henry 2026-10-30: continuar la auditoria tecnica de Mi Futuro: recorrido activo por IDs, variables sin secretos, definiciones de n8n solo lectura con el conector autorizado, confirmar hallazgos y preparar la propuesta del agente de ventas con casos sinteticos",
+   "completadas": [
+    "T-20261030-08",
+    "T-20261030-10"
+   ],
+   "autorizacion": "Henry 2026-10-30: nueva entrega de la parte 2 como primera tarea; precision del informe; procedimiento de exportacion saneada de n8n; tabla de datos del negocio; propuesta y casos como borrador; YouTube si ya paso la hora",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -22196,6 +22369,29 @@
     },
     {
      "fecha": "2026-10-30T08:15:10-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261030-03": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179337174818.8920.9266696656227827867@ticds.com>",
+   "huella_cuerpo": "d49a69eeafd43a31e70ed543ce31c5b2498630c6207bc0bf1d8b1b0370813469",
+   "historial": [
+    {
+     "fecha": "2026-10-30T09:49:08-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-30T09:49:11-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
