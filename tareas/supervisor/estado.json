@@ -21000,13 +21000,24 @@
    "archivos": [
     "clientes/mi-futuro/auditorias/2026-10-31-bloques-conversaciones.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloques-conversaciones.md",
+    "revisión entregada: huella afd93429fced7971",
+    "revisión entregada: huella 2d0b19a8269a83a8"
+   ],
    "estimacion_min": 30,
-   "estado": "en_ejecucion",
-   "intentos": 1,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
-   "resultado": "",
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "68ce62874e57",
+     "evidencias": "2521cf52bc9a",
+     "hallazgo": "NO APROBADO: 0 altas, 4 medias (seleccion 30-29 no cuadra; fechas 28-30; retomado al abrir 2 de 3; B2-7 alternativas), 6 bajas",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en 2a evaluacion: 0 altas, 3 medias (B2-8 causa como evidencia; B2-12 'pedido se confirma'; B2-3a sin horario de sede CEDI 17:00), 6 bajas",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -21019,6 +21030,138 @@
     },
     {
      "fecha": "2026-10-31T12:38:44-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T12:56:05-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T13:02:05-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-31T13:02:14-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-31T13:03:03-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T13:08:19-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261031-03",
+   "entrega": {
+    "fecha": "2026-10-31T13:03:03-05:00",
+    "huella": "2d0b19a8269a83a8"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T13:02:05-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: 0 altas, 4 medias (seleccion 30-29 no cuadra; fechas 28-30; retomado al abrir 2 de 3; B2-7 alternativas), 6 bajas"
+    },
+    {
+     "fecha": "2026-10-31T13:08:19-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en 2a evaluacion: 0 altas, 3 medias (B2-8 causa como evidencia; B2-12 'pedido se confirma'; B2-3a sin horario de sede CEDI 17:00), 6 bajas"
+    }
+   ]
+  },
+  "T-20261031-08": {
+   "id": "T-20261031-08",
+   "cliente": "mi-futuro",
+   "objetivo": "Bloque 3 de la auditoria ampliada: hasta 20 conversaciones nuevas (41-60), leidas y archivadas, sin duplicados, minimizadas y guardadas en la carpeta externa autorizada",
+   "criterio": "solo conversaciones sin mensajes sin leer; ninguna coincide con el indice; seleccion sistematica por fecha registrada; bloque e indice guardados; hallazgos y limitaciones del bloque; sin cambios de estado ni mensajes",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloques-conversaciones.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 30,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Pausa: comparte el informe de bloques con T-20261031-07, que vuelve a ejecucion para corregir su 1a evaluacion; la extraccion del bloque 3 sigue en bloque-03.txt (fuera de Git) y el informe se toca despues",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T12:56:59-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T12:57:00-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T13:02:14-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Pausa: comparte el informe de bloques con T-20261031-07, que vuelve a ejecucion para corregir su 1a evaluacion; la extraccion del bloque 3 sigue en bloque-03.txt (fuera de Git) y el informe se toca despues"
+    }
+   ],
+   "ronda": "R-20261031-03"
+  },
+  "T-20261031-09": {
+   "id": "T-20261031-09",
+   "cliente": "mi-futuro",
+   "objetivo": "Bloque 4 de la auditoria ampliada: hasta 20 conversaciones nuevas (61-80), leidas y archivadas, sin duplicados, minimizadas y guardadas en la carpeta externa autorizada; informe del bloque en archivo propio",
+   "criterio": "solo conversaciones sin mensajes sin leer; ninguna coincide con el indice; seleccion sistematica por fecha registrada; bloque e indice guardados; hallazgos y limitaciones con denominadores; sin cambios de estado ni mensajes",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-04.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 25,
+   "estado": "en_ejecucion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T13:07:02-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T13:07:03-05:00",
      "de": "lista",
      "a": "en_ejecucion",
      "nota": "intento 1"
@@ -22548,7 +22691,8 @@
    "estado": "abierta",
    "resultado": null,
    "completadas": [
-    "T-20261031-06"
+    "T-20261031-06",
+    "T-20261031-07"
    ],
    "autorizacion": "Henry 2026-10-31: muestra trasladada a la carpeta externa autorizada; contrastar las 20 y continuar hasta 200 en bloques de 20 sin pedir continúa en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
    "limites": {
