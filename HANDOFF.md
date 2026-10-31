@@ -1,7 +1,7 @@
 # HANDOFF — estado para retomar
 
 > Resumen corto que pidió Henry. La fuente completa son los traspasos de `tareas/traspasos/` (ADR 0011). Al iniciar: `python herramientas/botops/cli.py traspaso inicio`.
-> Última actualización: 2026-10-30, ronda R-20261030-05 (P72).
+> Última actualización: 2026-10-31 (P75): solo se añadió el bloque «Mi Futuro, 2026-10-31»; el resto sigue como el 2026-10-30, ronda R-20261030-05 (P72).
 
 ## Resultados verificados
 - **Git**: publicado `de8faab88eb242de0d4f11724934047cc2638f72`, comprobado con `git ls-remote origin refs/heads/main`. El commit de registros de esta ronda está sin publicar; el último traspaso indica su hash.
@@ -19,6 +19,12 @@
 - **Mi Futuro, corrección (P72)**: usa **solo LucidBot**; los nombres «LucidSales» son de una plantilla instalada en LucidBot. Acciones humanas (datos A/B, guía de n8n, mensaje al proveedor, U20) en `clientes/mi-futuro/auditorias/2026-10-30-acciones-humanas.md`, sin enviar.
 - **YouTube**: prueba OK y 26 videos más el 2026-10-30. Paró la guarda de memoria (no YouTube) antes de RQg6osrjBCw; reanudar con `scripts/lotes_20261030.sh` cuando haya memoria (quedan 63).
 - **Flujos protegidos**: Henry administra la plantilla y autorizó leerlos en observación; pendiente de reconectar la extensión de Chrome. ycYLwQCq6E4 se intenta una sola vez al final.
+
+- **Mi Futuro, 2026-10-31** (P73-P75):
+  - **Muestra**: 20 conversaciones analizadas (`clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md`). La muestra está fuera de Git.
+  - **U20 y H26**: autorizadas por Henry, no se vuelven a pedir.
+  - **Completar a 30 (T-20261031-03)**: bloqueada técnicamente. La regla `Read(privado/**)` de `.claude/settings.json` deniega leer y editar el archivo de la muestra. Comprobado otra vez el 2026-10-31: la regla sigue igual y Chrome está conectado. No se leen conversaciones nuevas mientras no se puedan guardar.
+  - **Propuestas P-1 a P-3**: aprobadas y no aplicadas (`clientes/mi-futuro/propuestas/2026-10-31-p1-p3-horarios-fuera-horario-respuestas.md`). Sus 13 pruebas no se han ejecutado porque no hay sandbox.
 
 ## Bloqueos
 - **T-26, servicio de registro**: **cancelada** al agotar sus correcciones (H21, opción A). Su trabajo no aprobado está guardado, sin activar, en el stash `2404ee2a` (5 archivos). Hallazgos abiertos: carpetas de ProgramData que se pueden crear de antemano o como junction, `export-subst`, el cálculo del manifiesto que ejecuta un `.pyc` y la carrera entre validar e importar.
