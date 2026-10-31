@@ -21362,13 +21362,16 @@
    "archivos": [
     "clientes/mi-futuro/auditorias/2026-10-31-bloque-06.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-06.md",
+    "revisión entregada: huella e30cae67af352ad7"
+   ],
    "estimacion_min": 30,
-   "estado": "en_ejecucion",
+   "estado": "completada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "APROBADO: 0 altas, 2 medias (criterio de posible oportunidad: 0107, 0112, 0120, 0102; B6-9 conv-0120 sin precio visible), 6 bajas",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -21381,6 +21384,69 @@
     },
     {
      "fecha": "2026-10-31T13:36:09-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T13:45:53-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T13:51:32-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261031-04",
+   "entrega": {
+    "fecha": "2026-10-31T13:45:53-05:00",
+    "huella": "e30cae67af352ad7"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T13:51:32-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 0 altas, 2 medias (criterio de posible oportunidad: 0107, 0112, 0120, 0102; B6-9 conv-0120 sin precio visible), 6 bajas"
+    }
+   ]
+  },
+  "T-20261031-12": {
+   "id": "T-20261031-12",
+   "cliente": "mi-futuro",
+   "objetivo": "Bloque 7 de la auditoria ampliada: hasta 20 conversaciones nuevas (121-140), leidas y archivadas, sin duplicados, minimizadas y guardadas en la carpeta externa autorizada; informe propio",
+   "criterio": "solo conversaciones sin mensajes sin leer; sin duplicados; seleccion sistematica por fecha registrada; bloque e indice guardados; hallazgos y metricas con denominadores y criterio explicito de posible oportunidad; dias de la semana correctos; sin cambios de estado ni mensajes",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-07.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 30,
+   "estado": "en_ejecucion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T13:46:13-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T13:46:14-05:00",
      "de": "lista",
      "a": "en_ejecucion",
      "nota": "intento 1"
@@ -22929,7 +22995,8 @@
    "resultado": null,
    "completadas": [
     "T-20261031-08",
-    "T-20261031-10"
+    "T-20261031-10",
+    "T-20261031-11"
    ],
    "autorizacion": "Henry 2026-10-31: continuar la auditoria ampliada de Mi Futuro hasta 200 en bloques de 20 sin pedir continua en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
    "limites": {
