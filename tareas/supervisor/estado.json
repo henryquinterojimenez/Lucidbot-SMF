@@ -20883,14 +20883,16 @@
    "archivos": [
     "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "2026-10-31: Henry mantiene Read(privado/**) y autoriza exclusivamente la carpeta externa evidencia-mi-futuro/auditoria-conversaciones (fuera de Git; sin clientes de sincronizacion en ejecucion; Documentos no redirigido). Acceso comprobado con un archivo ficticio: Write, Read y Edit OK, sin cambios de configuracion. Falta que Henry traslade la muestra existente"
+   ],
    "estimacion_min": 60,
-   "estado": "bloqueada_tecnica",
+   "estado": "lista",
    "intentos": 0,
    "evaluaciones_fallidas": 0,
    "fallos": [],
    "resultado": "",
-   "motivo_bloqueo": "2026-10-31: Read sobre el archivo de muestra devuelve 'File is in a directory that is denied by your permission settings'; regla Read(privado/**) de .claude/settings.json sin cambios desde 33a44b0. Sin leer ni escribir el espacio privado no se puede recuperar el avance, mantener el indice contra duplicados ni guardar bloques. No se abren conversaciones nuevas en Chrome. Cambio minimo: Henry.",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -20905,6 +20907,12 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "2026-10-31: Read sobre el archivo de muestra devuelve 'File is in a directory that is denied by your permission settings'; regla Read(privado/**) de .claude/settings.json sin cambios desde 33a44b0. Sin leer ni escribir el espacio privado no se puede recuperar el avance, mantener el indice contra duplicados ni guardar bloques. No se abren conversaciones nuevas en Chrome. Cambio minimo: Henry."
+    },
+    {
+     "fecha": "2026-10-31T12:30:13-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
     }
    ]
   }
