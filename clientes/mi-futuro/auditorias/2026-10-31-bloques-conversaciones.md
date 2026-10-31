@@ -100,3 +100,80 @@
   - B2-4 debe decir «cliente» y citar conv-0039;
   - los 10 duplicados descartados tampoco se pueden verificar con el índice.
 - **No comprobado**: el contenido de las imágenes y los audios que no tienen transcripción. Tampoco qué agente o flujo produjo cada respuesta del bot: el panel solo muestra «bot».
+
+---
+
+## Bloque 3 (conv-0041 a conv-0060) · 2026-10-31 · T-20261031-08
+**Nuevas: 20 · Acumulado: 60.** Archivo: `bloque-03.txt`. A partir del bloque 4, cada bloque tiene su propio informe (`2026-10-31-bloque-NN.md`).
+
+**Cómo se seleccionaron**: las posiciones pares dentro de cada fecha de la lista.
+- **27 de octubre** («martes»): k = 2 a 12, 6 conversaciones (conv-0041 a 0046). k = 0 tenía mensajes sin leer.
+- **26 de octubre** («lunes»): k = 0, 2, 4, 8 y 10, 5 conversaciones (conv-0047 a 0051). k = 6 tenía mensajes sin leer.
+- **25 de octubre** («domingo»): k = 0, 2 y 6, 3 conversaciones (conv-0052 a 0054). k = 4 tenía mensajes sin leer.
+- **Etiqueta «sábado»**: k = 0, 2 y 4, 3 conversaciones (conv-0055 a 0057). Su última actividad es del 24 de octubre.
+- **24/10/2026**: k = 0, 2 y 4, 3 conversaciones (conv-0058 a 0060).
+
+No hubo duplicados con el índice. Las 3 conversaciones saltadas por no leídas proceden del registro del agente y no dejan rastro en los archivos.
+- **Fechas** de la última actividad: del 24 al 27 de octubre. Las conversaciones de clientes recurrentes tienen historial desde el 4 de octubre.
+- **Canal**: 20 de 20 por WhatsApp.
+
+**Tipología observada** (n = 20; una conversación puede tener varias) [Conv.]. **Criterio**: las etiquetas de cada conversación en `bloque-03.txt`. Como en el bloque 2, una intención de pedido cuenta como pedido.
+
+| Tipo | n | Conversaciones |
+|---|---|---|
+| Pedido o intención de pedido | 12 | 0041, 0043, 0044, 0050, 0052, 0053, 0058, 0059, 0060; 0056 (pedido concreto sin atender); 0047 y 0048 (intención) |
+| Consulta de precio, existencias, domicilio o información | 9 | 0041, 0042, 0043, 0045, 0046, 0048, 0054, 0055, 0058 |
+| Cliente recurrente (actividad en varios días) | 6 | 0044, 0050, 0052, 0053, 0059, 0060 |
+| Fuera del horario que anuncia el bot | 7 | 0045, 0046, 0047, 0051, 0053 (la tarde anterior), 0055, 0056 |
+| Cliente negocio o pedido de volumen | 5 | 0041 y 0058 (volumen), 0050 (despensa por volumen), 0056 (negocio), 0059 (negocio; pide factura electrónica) |
+| Vacante | 1 | 0057 |
+| Reclamo | 1 | 0047 (producto cobrado y no entregado en una sede) |
+| Sin continuación tras el saludo o la primera respuesta | 4 | 0042, 0046, 0049, 0051 |
+
+### Hallazgos del bloque 3
+| # | Hallazgo | Evidencia | Tipo |
+|---|---|---|---|
+| B3-1 | **El aviso de fuera de horario sigue activo dentro del horario.** El martes 27 a las 08:19 el bot responde «seguimos fuera del horario», y un asesor contesta en ese mismo minuto. El domingo 25 a las 11:20 el bot responde lo mismo y el cliente replica: «según el msj que me mandaron estoy dentro el horario, dice 12:30». En los dos casos el aviso se había activado la tarde anterior (16:48 y 17:13) | conv-0045, conv-0053 | [Conv.]. [Causa probable]: la conversación queda dentro del flujo de fuera de horario hasta que la atiende un humano. Choca con H15, el archivo tras 11-12 h: aquí el aviso se repite unas 15 h y 18,5 h después. [Por comprobar]: el flujo |
+| B3-2 | **El aviso de fuera de horario se activa en conversaciones nuevas, pero no siempre en las ya abiertas.** El domingo 25 a las 15:45 una conversación nueva recibe el aviso. Ese mismo día, a las 15:54, conv-0011 (bloque 1), que ya estaba activa, recibe el **horario de la sede MERCADO**, «6:00 a. m. a 7:00 p. m.». Ese mensaje añade que los pedidos por chat, domicilios y recogidas terminan entre 30 y 45 min antes del cierre. Contradice el horario dominical de MERCADO en LinkSedes (6:00-12:30) y el de domicilios del aviso (12:30). Mezcla tres conceptos: horario de tienda, pedidos por chat y domicilios. Es una contradicción pendiente de confirmar (H-C1, P-1) | conv-0051 frente a conv-0011 | [Conv.] + [Config.]. [Causa probable]: la condición de horario solo se evalúa al entrar por el flujo inicial. Pendiente de confirmar |
+| B3-3 | **Contradicciones de horario (pendientes de confirmar):** (a) el lunes 26 a las 17:06 el bot anuncia que no hay atención humana y un asesor responde a las 17:23; (b) el domingo 25, en una recogida en sede, un asesor escribe «Estoy hasta la 1pm», mientras el aviso da domicilios hasta las 12:30. Puede tratarse del horario de atención humana, del de recogida o del de una tienda: en LinkSedes, CEDI cierra el domingo a las 13:00 (sin confirmar). No se supone cuál | conv-0047, conv-0052 | [Conv.] + [Config.]. **Lo confirma Henry** |
+| B3-4 | **Pedidos fuera de horario sin respuesta humana.** Un pedido concreto (fruta) del sábado a las 16:48, 18 minutos después del cierre anunciado, recibe el aviso 3 veces y ninguna respuesta. Una consulta de existencias del sábado a las 18:30 tampoco tiene respuesta. Las dos figuran archivadas | conv-0056, conv-0055 | [Conv.]. Coincide con H15 (archivo tras 11-12 h); la causa no se comprobó |
+| B3-5 | **Respuesta genérica del bot ante una petición explícita, en 5 de 20.** «Cuéntanos qué necesitas» responde a preguntas de precio repetidas (3 veces en conv-0041), a una consulta de existencias con cantidad (conv-0048), a una solicitud de vacante (3 veces, sin reconocerla nunca, conv-0057) y a una lista de pedido (conv-0059) | conv-0041, 0048, 0054, 0057, 0059 | [Conv.] |
+| B3-6 | **El aviso de fuera de horario se repite.** El bot lo envía 2 veces en un minuto en conv-0046 y en conv-0056 (21 de octubre), y 3 veces en dos minutos en conv-0056 (24 de octubre) | conv-0046, 0056 | [Conv.] |
+| B3-7 | **Sede no listada.** El cliente menciona la sede «La Esperanza», que no figura entre las 7 de LinkSedes. La mención de Don Campo solo consta en la nota del agente, no en la transcripción guardada | conv-0047 | [Conv.] + [Config.]. Pregunta A-2 |
+| B3-8 | **Pagos.** Un QR que no funciona (conv-0041), datáfono (conv-0053), efectivo (conv-0050) y transferencias en las que el cliente envía una imagen (conv-0043, 0044, 0058, 0059, 0060; el contenido de las imágenes no se comprobó, salvo en conv-0059, donde el cliente lo dice). En conv-0052 se anuncia pago en efectivo y después se pide la llave para transferir. La verificación de una transferencia es confusa en conv-0059: el cliente dice que una imagen muestra un pago «viejo» y luego envía otra; es una lectura de un mensaje ambiguo. «PAGO CONFIRMADO» lo escribe el asesor en 3 conversaciones, y no es una compra verificada | conv-0041, 0043, 0044, 0050, 0053, 0058, 0059, 0060 | [Conv.] |
+| B3-9 | **Faltantes de existencias en 6 conversaciones; alternativa ofrecida en 2.** Se ofrece una marca sustituta en conv-0050 y 0052. En las demás solo se informa que no hay | conv-0043, 0044, 0050, 0052, 0053, 0058 | [Conv.] |
+| B3-10 | **Posibles oportunidades de venta perdidas (sin evidencia explícita; mismo criterio que B2-9):** pedido concreto fuera de horario sin respuesta (conv-0056); consultas de existencias fuera de horario no retomadas (conv-0046, conv-0055); intención de pedido a domicilio derivada a otra sede sin cierre (conv-0047, como conv-0033; puede ser solo el reclamo de un producto ya cobrado); intención de pedido con cantidad, con fotos enviadas y sin confirmación del cliente (conv-0048, como conv-0034). Se excluyen las consultas de precio respondidas sin intento de cierre (conv-0045, conv-0054), igual que en el bloque 2 | conv-0046, 0047, 0055, 0056 | [Conv.] |
+| B3-11 | **Positivo.** Los asesores aceptan pedidos de volumen y de negocios (en conv-0059 se pide factura electrónica; no consta su emisión), recogida por el domiciliario del cliente y ventas adicionales a petición del cliente (salmón) | conv-0050, 0059, 0060 | [Conv.] |
+
+### Métricas descriptivas del bloque 3 (n = 20)
+| Métrica | Valor |
+|---|---|
+| Resueltas solo por el bot | 0 de 20 |
+| Respuesta genérica del bot ante una petición explícita | 5 de 20 |
+| Fuera del horario anunciado por el bot | 7 de 20 |
+| — aviso enviado dentro del horario del propio aviso | 2 de 7 (conv-0045, 0053) |
+| — sin ninguna respuesta humana | 2 de 7 (conv-0055, 0056) |
+| Posible oportunidad de venta perdida | 5 de 20 (conv-0046, 0047, 0048, 0055, 0056) |
+| Reclamo | 1 de 20 |
+| «PAGO CONFIRMADO» escrito por el asesor | 3 de 20 (no es compra verificada) |
+
+### Limitaciones del bloque 3
+- **Minimización** (registro): llegaron a la IA sin minimizar:
+  - un apellido (conv-0041);
+  - un nombre de pila y parte de una dirección (conv-0043);
+  - parte del nombre de un barrio (conv-0044);
+  - el nombre del negocio de un cliente (conv-0056);
+  - el nombre de otro negocio y una ciudad (conv-0059).
+
+  Nada de eso se guardó: en los archivos se sustituyó.
+- **Recorte**: 6 conversaciones se guardaron solo con su parte final.
+- **Cambios posteriores a la aprobación de T-20261031-08, no evaluados**: se incluyó conv-0048 en las posibles oportunidades (5 de 20) y se matizó conv-0047.
+
+  Quedan abiertas 5 observaciones bajas:
+  - B3-5 no describe conv-0054;
+  - en B3-8 falta conv-0052 en la columna de evidencia, y en conv-0059 solo consta lo que dice el cliente;
+  - la tipología asigna 0042, 0047 y 0053 por el texto y no por las etiquetas, y conv-0055 encaja también en «sin continuación»;
+  - en B3-1 las horas van en orden inverso;
+  - en B3-11, donde dice «ventas adicionales» debe decir «productos añadidos a petición del cliente».
+- **Etiquetas de fecha**: el panel usa nombres de día para la última semana y fechas para las anteriores. La etiqueta «sábado» agrupó conversaciones con última actividad el 24 de octubre, igual que la etiqueta «24/10/2026». No se encontraron duplicados entre ambas.
+- **No comprobado**: el contenido de las imágenes y los audios sin transcripción. Tampoco qué agente o flujo produjo cada respuesta.

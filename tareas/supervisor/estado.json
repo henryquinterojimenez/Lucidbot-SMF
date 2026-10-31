@@ -21100,14 +21100,25 @@
     "clientes/mi-futuro/auditorias/2026-10-31-bloques-conversaciones.md"
    ],
    "evidencias": [
-    "T-20261031-07 aprobada; el informe queda libre"
+    "T-20261031-07 aprobada; el informe queda libre",
+    "Nueva ronda abierta",
+    "clientes/mi-futuro/auditorias/2026-10-31-bloques-conversaciones.md",
+    "revisión entregada: huella 698cf3a2ad66ecca",
+    "revisión entregada: huella 17d1e42ce3f92d2f"
    ],
    "estimacion_min": 30,
-   "estado": "lista",
-   "intentos": 1,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
-   "resultado": "",
+   "estado": "completada",
+   "intentos": 3,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "294661e139f4",
+     "evidencias": "fd09995b5c11",
+     "hallazgo": "NO APROBADO: 0 altas, 3 medias (criterio B2-9: falta 0055 y 0047; tipologia no cuadra con etiquetas; B3-2 sin distinguir conceptos), 5 bajas",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "APROBADO en 2a evaluacion: 0 altas, 1 media (conv-0048 excluida del criterio B2-9 sin justificar), 6 bajas",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -21135,9 +21146,77 @@
      "de": "bloqueada_tecnica",
      "a": "lista",
      "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-31T13:24:37-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "No cabe en lo que queda de la ronda R-20261031-03 (estima 30 min, quedan 10); se retoma al abrir la ronda siguiente, autorizada por Henry para esta tarea"
+    },
+    {
+     "fecha": "2026-10-31T13:24:42-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-10-31T13:24:43-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-31T13:24:57-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T13:29:32-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-31T13:29:33-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-10-31T13:30:36-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T13:34:08-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261031-03"
+   "ronda": "R-20261031-04",
+   "entrega": {
+    "fecha": "2026-10-31T13:30:36-05:00",
+    "huella": "17d1e42ce3f92d2f"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T13:29:32-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "NO APROBADO: 0 altas, 3 medias (criterio B2-9: falta 0055 y 0047; tipologia no cuadra con etiquetas; B3-2 sin distinguir conceptos), 5 bajas"
+    },
+    {
+     "fecha": "2026-10-31T13:34:08-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO en 2a evaluacion: 0 altas, 1 media (conv-0048 excluida del criterio B2-9 sin justificar), 6 bajas"
+    }
+   ]
   },
   "T-20261031-09": {
    "id": "T-20261031-09",
@@ -21204,6 +21283,44 @@
      "hallazgo": "APROBADO: 0 altas, 4 medias (0063 contradictoria; criterio B2-9; recurrentes 6; 0072 no institucional), 8 bajas"
     }
    ]
+  },
+  "T-20261031-10": {
+   "id": "T-20261031-10",
+   "cliente": "mi-futuro",
+   "objetivo": "Bloque 5 de la auditoria ampliada: hasta 20 conversaciones nuevas (81-100), leidas y archivadas, sin duplicados, minimizadas y guardadas en la carpeta externa autorizada; informe propio",
+   "criterio": "solo conversaciones sin mensajes sin leer; sin duplicados con el indice; seleccion sistematica por fecha registrada; bloque e indice guardados; hallazgos y metricas con denominadores y criterio de posible oportunidad igual a B2-9; sin cambios de estado ni mensajes",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-05.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 30,
+   "estado": "en_ejecucion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T13:25:09-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T13:25:10-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    }
+   ],
+   "ronda": "R-20261031-04"
   }
  },
  "decisiones": {
@@ -22723,15 +22840,31 @@
   {
    "id": "R-20261031-03",
    "inicio": "2026-10-31T12:34:29-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-31T13:24:37-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [
     "T-20261031-06",
     "T-20261031-07",
     "T-20261031-09"
    ],
    "autorizacion": "Henry 2026-10-31: muestra trasladada a la carpeta externa autorizada; contrastar las 20 y continuar hasta 200 en bloques de 20 sin pedir continúa en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261031-04",
+   "inicio": "2026-10-31T13:24:41-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261031-08"
+   ],
+   "autorizacion": "Henry 2026-10-31: continuar la auditoria ampliada de Mi Futuro hasta 200 en bloques de 20 sin pedir continua en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -23825,6 +23958,29 @@
     },
     {
      "fecha": "2026-10-31T10:50:05-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261031-03": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179347107802.13952.4874131397193778212@ticds.com>",
+   "huella_cuerpo": "c0f99d31e3e6dd516f46d9dcba7f307fa5145292fe7e0e5bd62fdbbfd558523f",
+   "historial": [
+    {
+     "fecha": "2026-10-31T13:24:37-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T13:24:40-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
