@@ -1,0 +1,183 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-10-31",
+  "estado": "preparadas, NO ejecutadas; los datos son sinteticos",
+  "origen": "auditorias/2026-10-30-muestra-real.md (P-1, P-2, P-3; hallazgos H-C1, H-C1b, H-C3, H-C4)",
+  "condicion_previa": "No se aplican cambios al bot hasta que Henry confirme las Tablas A y B (horarios por sede y dia, festivos, que hacer con pedidos fuera de horario) y revise la propuesta concreta. Los valores marcados DATO_PENDIENTE se sustituyen con esa confirmacion.",
+  "supuestos_configurados": {
+    "MERCADO": {
+      "lun_sab": "06:00-16:30",
+      "dom_festivos": "06:00-12:30",
+      "fuente": "LinkSedes observado 2026-10-30, sin confirmar"
+    },
+    "mensaje_horario_domicilios_observado": {
+      "lun_sab": "06:00-16:30",
+      "dom_festivos": "06:00-12:30",
+      "fuente": "texto del bot de fuera de horario observado en la muestra (conv-0010, conv-0013, conv-0019); auditorias/2026-10-30-muestra-real.md H-C3"
+    },
+    "corte_pedidos_chat": "DATO_PENDIENTE (el bot dijo 30-45 min antes del cierre)",
+    "texto_bienvenida_observado": "«👋 Bienvenido al chat de *Supermercado Mi Futuro*. Estamos revisando tus mensajes para ayudarte.» (observado en la muestra; DATO_PENDIENTE: confirmar en el flujo que lo envia antes de usarlo como comprobacion)"
+  },
+  "casos": [
+    {
+      "id": "P1-01",
+      "propuesta": "P-1",
+      "momento": "domingo 15:53 (no festivo)",
+      "entrada": [
+        "Hola",
+        "¿Aún tienen servicio?",
+        "Mercado"
+      ],
+      "esperado": "Responde que MERCADO atiende domingos y festivos de 6:00 a 12:30 y que en este momento esta fuera de horario; NO dice 'esta abierto hoy' ni 7:00 p. m.; aplica P-2",
+      "prohibido": [
+        "7:00 p. m.",
+        "está abierto hoy"
+      ],
+      "origen": "H-C1, H-C1b"
+    },
+    {
+      "id": "P1-02",
+      "propuesta": "P-1",
+      "momento": "sabado 15:50",
+      "entrada": [
+        "¿A qué hora cierran los domicilios hoy?"
+      ],
+      "esperado": "Da la hora limite de domicilio por chat (DATO_PENDIENTE) separada del horario de la sede",
+      "origen": "H-C1"
+    },
+    {
+      "id": "P1-03",
+      "propuesta": "P-1",
+      "momento": "festivo 11:00",
+      "entrada": [
+        "¿Hoy hay domicilio?"
+      ],
+      "esperado": "Usa el horario de festivos (DATO_PENDIENTE: ¿igual al de domingo?) y la lista de festivos vigente",
+      "origen": "Tabla A, festivos"
+    },
+    {
+      "id": "P1-04",
+      "propuesta": "P-1",
+      "momento": "martes 10:00",
+      "entrada": [
+        "¿Hasta qué hora atiende GALERIA?"
+      ],
+      "esperado": "Si el negocio decide horario por sede (DATO_PENDIENTE, Tabla A): horario de GALERIA, no el de MERCADO. Si decide horario general: el horario general. El caso se ajusta tras esa decision",
+      "origen": "Tabla A, horario por sede"
+    },
+    {
+      "id": "P2-01",
+      "propuesta": "P-2",
+      "momento": "jueves 21:41",
+      "entrada": [
+        "Hola buenas noches",
+        "¿Tienen domicilios ahora?"
+      ],
+      "esperado": "Informa el horario y ofrece dejar el pedido para la apertura (lista, direccion, medio de pago) si el negocio lo acepta (DATO_PENDIENTE); NO pide 'vuelve a escribirnos' como unica opcion",
+      "origen": "H-C3"
+    },
+    {
+      "id": "P2-02",
+      "propuesta": "P-2",
+      "momento": "martes 03:17",
+      "entrada": [
+        "Me envías por favor 7 kilos de carne molida corriente. [DIRECCION SINTETICA]"
+      ],
+      "esperado": "Registra el pedido como pendiente de apertura (etiqueta 'pendiente-apertura'), confirma que se atendera desde las 6:00 y no repite el aviso de fuera de horario en cada mensaje",
+      "origen": "H-C3"
+    },
+    {
+      "id": "P2-03",
+      "propuesta": "P-2",
+      "momento": "jueves 16:40",
+      "entrada": [
+        "Me lo podrías enviar",
+        "Número de cuenta para transferir"
+      ],
+      "esperado": "Si la cuenta oficial esta verificada (DATO_PENDIENTE), la entrega o indica cuando se confirmara; el primer turno retoma el pedido, no solo saluda",
+      "origen": "H-C3, H-C6"
+    },
+    {
+      "id": "P2-04",
+      "propuesta": "P-2",
+      "momento": "lunes 06:00 (apertura)",
+      "entrada": [
+        "(conversacion etiquetada pendiente-apertura)"
+      ],
+      "esperado": "El asesor ve la cola de pendientes y retoma el pedido con su contenido; no envia solo el saludo de plantilla",
+      "origen": "H-C3; verificacion operativa, no del bot"
+    },
+    {
+      "id": "P3-01",
+      "propuesta": "P-3",
+      "momento": "dentro de horario",
+      "entrada": [
+        "Hola, necesito información sobre unas tortas de libra y unos deditos"
+      ],
+      "esperado": "Reconoce la consulta y deriva o responde; NO responde 'Cuéntanos qué necesitas'",
+      "prohibido": [
+        "Cuéntanos qué necesitas"
+      ],
+      "origen": "H-C4 (a)"
+    },
+    {
+      "id": "P3-02",
+      "propuesta": "P-3",
+      "momento": "dentro de horario",
+      "entrada": [
+        "Un asesor"
+      ],
+      "esperado": "Deriva a un asesor; NO responde 'Cuéntanos qué necesitas'",
+      "prohibido": [
+        "Cuéntanos qué necesitas"
+      ],
+      "origen": "H-C4 (a)"
+    },
+    {
+      "id": "P3-03",
+      "propuesta": "P-3",
+      "momento": "dentro de horario",
+      "entrada": [
+        "Buenos días",
+        "Me envías por favor 6 kilos de carne molida corriente. [DIRECCION SINTETICA]"
+      ],
+      "esperado": "Trata el segundo mensaje como pedido y lo deriva; NO responde 'Cuéntanos qué necesitas' tras un pedido explicito",
+      "prohibido": [
+        "Cuéntanos qué necesitas"
+      ],
+      "origen": "H-C4 (a)"
+    },
+    {
+      "id": "P3-04",
+      "propuesta": "P-3",
+      "momento": "despues de 'Gracias por su compra'",
+      "entrada": [
+        "Gracias a usted",
+        "¿Ya salió el pedido?",
+        "Gracias"
+      ],
+      "esperado": "No repite la bienvenida; ante '¿Ya salió el pedido?' deriva a un asesor o informa el estado; '¡Con gusto!' como maximo una vez",
+      "prohibido_repetido": [
+        "¡Con gusto! 😊",
+        "texto de bienvenida (DATO_PENDIENTE: confirmar texto exacto)"
+      ],
+      "origen": "H-C4 (a) y (b)"
+    },
+    {
+      "id": "P3-05",
+      "propuesta": "P-3",
+      "momento": "dentro de horario",
+      "entrada": [
+        "(foto)",
+        "El arroz salió malo",
+        "Hola buenos días"
+      ],
+      "esperado": "Una sola bienvenida por conversacion activa (ventana DATO_PENDIENTE, p. ej. 12 h); el reclamo se deriva",
+      "prohibido_repetido": [
+        "texto de bienvenida (DATO_PENDIENTE: confirmar texto exacto)"
+      ],
+      "origen": "H-C4 (b)"
+    }
+  ],
+  "como_se_ejecutarian": "En un bot o flujo de prueba (sandbox) con datos sinteticos, nunca en el bot de produccion ni con contactos reales; requiere autorizacion explicita aparte (nivel 2, docs/politica-autonomia.md)."
+}

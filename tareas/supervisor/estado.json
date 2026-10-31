@@ -20467,13 +20467,23 @@
    "archivos": [
     "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md",
+    "revisión entregada: huella 67a80489e885a12a"
+   ],
    "estimacion_min": 30,
-   "estado": "lista",
-   "intentos": 0,
-   "evaluaciones_fallidas": 0,
-   "fallos": [],
-   "resultado": "",
+   "estado": "completada",
+   "intentos": 2,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "0e1ae20a140e",
+     "evidencias": "9b565299fe69",
+     "hallazgo": "REGULARIZACION a posteriori (2026-10-31): esta es la 1a evaluacion, hecha el 2026-10-30 por la tarde, antes de poder iniciar la tarea (la ronda R-20261030-06 no tenia tiempo para su estimacion). NO APROBADO: dia de la semana (2026-10-25 domingo) y trazabilidad de la minimizacion",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "REGULARIZACION a posteriori (2026-10-31): el trabajo (extraccion de 20 conversaciones con Claude in Chrome, informe y dos evaluaciones) se hizo el 2026-10-30 por la tarde, antes de poder iniciar la tarea en el supervisor; no es una ejecucion nueva. 2a evaluacion del 2026-10-30: APROBADO con 3 bajos. Commits dc6cfc4 y 27532b7",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -20483,6 +20493,234 @@
      "de": "pendiente",
      "a": "lista",
      "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T05:03:10-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T05:03:11-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T05:03:12-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-31T05:03:13-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-10-31T05:03:13-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T05:03:14-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261031-01",
+   "entrega": {
+    "fecha": "2026-10-31T05:03:13-05:00",
+    "huella": "67a80489e885a12a"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T05:03:12-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "REGULARIZACION a posteriori (2026-10-31): esta es la 1a evaluacion, hecha el 2026-10-30 por la tarde, antes de poder iniciar la tarea (la ronda R-20261030-06 no tenia tiempo para su estimacion). NO APROBADO: dia de la semana (2026-10-25 domingo) y trazabilidad de la minimizacion"
+    },
+    {
+     "fecha": "2026-10-31T05:03:14-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "REGULARIZACION a posteriori (2026-10-31): el trabajo (extraccion de 20 conversaciones con Claude in Chrome, informe y dos evaluaciones) se hizo el 2026-10-30 por la tarde, antes de poder iniciar la tarea en el supervisor; no es una ejecucion nueva. 2a evaluacion del 2026-10-30: APROBADO con 3 bajos. Commits dc6cfc4 y 27532b7"
+    }
+   ]
+  },
+  "T-20261031-01": {
+   "id": "T-20261031-01",
+   "cliente": "mi-futuro",
+   "objetivo": "Completar la muestra hasta 30 conversaciones (10 nuevas, sin repetir las 20) con Claude in Chrome en solo lectura, con minimizacion reforzada en la pagina y sus limites documentados; actualizar el informe (venta perdida vs posible, desglose repetidas/fuera de contexto) y preparar pruebas sinteticas P-1 a P-3",
+   "criterio": "sin cambios en el bot ni estados ni mensajes; 30 conversaciones sin duplicados; separacion entre informe evaluado, formato validado y citas contrastadas; nada declarado verificado sin comprobar",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "revisión entregada: huella ade4decb51a48a11"
+   ],
+   "estimacion_min": 50,
+   "estado": "cancelada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "629c4d670d83",
+     "evidencias": "be4240ca5e58",
+     "hallazgo": "ALTA: criterio de 30 conversaciones no cumplido (escritura bloqueada); MEDIA: posiciones 32-33 ambiguas; 5 bajas",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T05:03:26-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T05:03:27-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T05:07:33-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T05:11:40-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-10-31T05:11:40-05:00",
+     "de": "lista",
+     "a": "cancelada",
+     "nota": "Alcance dividido tras la 1a evaluacion: el criterio exigia 30 conversaciones, imposible mientras la regla de permisos bloquee la escritura en la muestra. La parte documental (informe y pruebas) pasa a T-20261031-02 con la evaluacion fallida registrada; completar a 30 pasa a T-20261031-03, bloqueada por decision de Henry"
+    }
+   ],
+   "ronda": "R-20261031-01",
+   "entrega": {
+    "fecha": "2026-10-31T05:07:33-05:00",
+    "huella": "ade4decb51a48a11"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T05:11:40-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "ALTA: criterio de 30 conversaciones no cumplido (escritura bloqueada); MEDIA: posiciones 32-33 ambiguas; 5 bajas"
+    }
+   ]
+  },
+  "T-20261031-02": {
+   "id": "T-20261031-02",
+   "cliente": "mi-futuro",
+   "objetivo": "Parte documental separada de T-20261031-01 (que tuvo 1 evaluacion no aprobada): informe de la muestra de 20 actualizado (incidente de minimizacion, estado de verificacion, ventas perdidas explicitas vs posibles, desglose repetidas/fuera de contexto) y pruebas sinteticas P-1 a P-3",
+   "criterio": "las instrucciones de Henry del 2026-10-31 aplicadas; hallazgos de la 1a evaluacion de T-20261031-01 corregidos; nada declarado verificado sin comprobar; muestra declarada en 20",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "revisión entregada: huella 84b711064d4521fc"
+   ],
+   "estimacion_min": 15,
+   "estado": "en_evaluacion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T05:11:41-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T05:11:44-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T05:12:20-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    }
+   ],
+   "ronda": "R-20261031-01",
+   "entrega": {
+    "fecha": "2026-10-31T05:12:20-05:00",
+    "huella": "84b711064d4521fc"
+   }
+  },
+  "T-20261031-03": {
+   "id": "T-20261031-03",
+   "cliente": "mi-futuro",
+   "objetivo": "Completar la muestra de Mi Futuro hasta 30 conversaciones sin duplicados, con Claude in Chrome en solo lectura",
+   "criterio": "30 conversaciones sin duplicados guardadas en la muestra autorizada; sin cambios de estado ni mensajes",
+   "dependencias": [],
+   "decisiones": [
+    "H26"
+   ],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [],
+   "evidencias": [],
+   "estimacion_min": 45,
+   "estado": "bloqueada_humano",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T05:11:42-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T05:11:43-05:00",
+     "de": "lista",
+     "a": "bloqueada_humano",
+     "nota": "espera H26"
     }
    ]
   }
@@ -20956,6 +21194,23 @@
    "estado": "respondida",
    "respuesta": "opción A (cuatro ajustes mecanicos y commit local",
    "fecha_respuesta": "2026-10-30T13:17:46-05:00"
+  },
+  "H26": {
+   "id": "H26",
+   "titulo": "Muestra de Mi Futuro: escritura bloqueada por la regla de permisos de la carpeta privada",
+   "motivo": "El 2026-10-31 Edit sobre el archivo de la muestra fue rechazado (File is covered by a Read deny rule). Sin escribir no se puede completar a 30. El agente no cambia de herramienta para eludirlo",
+   "recomendacion": "A: Henry permite editar ese archivo concreto (solo ese) y acepta por escrito el riesgo residual de minimizacion; B: Henry indica otra ruta autorizada fuera de Git; C: dejar la muestra en 20",
+   "alternativas": [
+    "A: permitir la escritura en ese archivo",
+    "B: otra ruta autorizada fuera de Git",
+    "C: quedarse en 20"
+   ],
+   "tareas": [
+    "T-20261031-03"
+   ],
+   "estado": "pendiente",
+   "respuesta": null,
+   "fecha_respuesta": null
   }
  },
  "rondas": [
@@ -21936,13 +22191,30 @@
   {
    "id": "R-20261030-06",
    "inicio": "2026-10-30T13:00:05-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-31T05:02:51-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
    "completadas": [
     "T-20261030-14"
    ],
    "autorizacion": "Henry, mensaje del 2026-10-30 como administrador de Mi Futuro: autoriza continuar la auditoria de su LucidBot, incluida la lectura de hasta 30 conversaciones y su analisis con IA; solo lectura; minimizar antes del analisis; empezar por la via para obtener la muestra",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 902.8,
+   "limite_excedido": true
+  },
+  {
+   "id": "R-20261031-01",
+   "inicio": "2026-10-31T05:03:00-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261030-15"
+   ],
+   "autorizacion": "Henry, mensaje del 2026-10-31: continuar la auditoria autorizada hasta 30 conversaciones, tablas A y B en el chat, pruebas sinteticas P-1 a P-3, regularizar T-20261030-15 y registrar la autorizacion de Chrome",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -22967,6 +23239,29 @@
     },
     {
      "fecha": "2026-10-30T12:43:19-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261030-06": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179344097111.25276.3236315786712709962@ticds.com>",
+   "huella_cuerpo": "66ea92f894e4887a97103820c2d8238f9beb6760f27fddde5a70dd0748dff8fd",
+   "historial": [
+    {
+     "fecha": "2026-10-31T05:02:51-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T05:02:53-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
