@@ -20716,7 +20716,7 @@
    "archivos": [],
    "evidencias": [],
    "estimacion_min": 45,
-   "estado": "bloqueada_tecnica",
+   "estado": "cancelada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
@@ -20760,6 +20760,12 @@
      "de": "en_ejecucion",
      "a": "bloqueada_tecnica",
      "nota": "2026-10-31 tras H26 A: la herramienta Read sobre el archivo de muestra devuelve 'File is in a directory that is denied by your permission settings'. Regla concreta: .claude/settings.json permissions.deny 'Read(privado/**)'; en Claude Code deny prevalece sobre allow y tambien bloquea Edit. La autorizacion de Henry no cambia la configuracion; el agente no puede ni debe editar settings.json. Cambio minimo: lo hace Henry (ver informe de cierre). No se intento otra herramienta."
+    },
+    {
+     "fecha": "2026-10-31T12:08:59-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "cancelada",
+     "nota": "Sustituida por T-20261031-05 (ampliacion de Henry a 200 conversaciones, 2026-10-31); mismo bloqueo tecnico"
     }
    ],
    "ronda": "R-20261031-02"
@@ -20862,6 +20868,43 @@
      "aprobado": true,
      "independiente": true,
      "hallazgo": "APROBADO en la 2a evaluacion: 0 altas, 0 medias, 7 bajas (P1-01 fija 6:00-12:30; 'flujo de prueba' ambiguo; sandbox inexistente; puertas incompletas; 3.4/3.5 sin marca; entradas derivadas de la muestra; 'por noche' y 'dias consecutivos')"
+    }
+   ]
+  },
+  "T-20261031-05": {
+   "id": "T-20261031-05",
+   "cliente": "mi-futuro",
+   "objetivo": "Auditar al menos 200 conversaciones unicas de Mi Futuro (incluidas archivadas ya leidas) en bloques de hasta 20, con indice privado contra duplicados; sustituye a T-20261031-03 (30)",
+   "criterio": "recuento real verificado; bloques guardados en el espacio privado fuera de Git; seleccion variada y declarada no representativa si no lo es; sin cambios de estado; informe consolidado con denominadores; P-1 a P-3 actualizadas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 60,
+   "estado": "bloqueada_tecnica",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "2026-10-31: Read sobre el archivo de muestra devuelve 'File is in a directory that is denied by your permission settings'; regla Read(privado/**) de .claude/settings.json sin cambios desde 33a44b0. Sin leer ni escribir el espacio privado no se puede recuperar el avance, mantener el indice contra duplicados ni guardar bloques. No se abren conversaciones nuevas en Chrome. Cambio minimo: Henry.",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T12:08:57-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T12:08:58-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "2026-10-31: Read sobre el archivo de muestra devuelve 'File is in a directory that is denied by your permission settings'; regla Read(privado/**) de .claude/settings.json sin cambios desde 33a44b0. Sin leer ni escribir el espacio privado no se puede recuperar el avance, mantener el indice contra duplicados ni guardar bloques. No se abren conversaciones nuevas en Chrome. Cambio minimo: Henry."
     }
    ]
   }
