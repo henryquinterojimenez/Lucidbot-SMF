@@ -21099,14 +21099,16 @@
    "archivos": [
     "clientes/mi-futuro/auditorias/2026-10-31-bloques-conversaciones.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "T-20261031-07 aprobada; el informe queda libre"
+   ],
    "estimacion_min": 30,
-   "estado": "bloqueada_tecnica",
+   "estado": "lista",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
    "resultado": "",
-   "motivo_bloqueo": "Pausa: comparte el informe de bloques con T-20261031-07, que vuelve a ejecucion para corregir su 1a evaluacion; la extraccion del bloque 3 sigue en bloque-03.txt (fuera de Git) y el informe se toca despues",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -21127,6 +21129,12 @@
      "de": "en_ejecucion",
      "a": "bloqueada_tecnica",
      "nota": "Pausa: comparte el informe de bloques con T-20261031-07, que vuelve a ejecucion para corregir su 1a evaluacion; la extraccion del bloque 3 sigue en bloque-03.txt (fuera de Git) y el informe se toca despues"
+    },
+    {
+     "fecha": "2026-10-31T13:08:34-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
     }
    ],
    "ronda": "R-20261031-03"
@@ -21143,13 +21151,16 @@
    "archivos": [
     "clientes/mi-futuro/auditorias/2026-10-31-bloque-04.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-04.md",
+    "revisión entregada: huella 52bfa07c9db4f161"
+   ],
    "estimacion_min": 25,
-   "estado": "en_ejecucion",
+   "estado": "completada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "APROBADO: 0 altas, 4 medias (0063 contradictoria; criterio B2-9; recurrentes 6; 0072 no institucional), 8 bajas",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -21165,9 +21176,34 @@
      "de": "lista",
      "a": "en_ejecucion",
      "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T13:17:21-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T13:24:07-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261031-03"
+   "ronda": "R-20261031-03",
+   "entrega": {
+    "fecha": "2026-10-31T13:17:21-05:00",
+    "huella": "52bfa07c9db4f161"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T13:24:07-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 0 altas, 4 medias (0063 contradictoria; criterio B2-9; recurrentes 6; 0072 no institucional), 8 bajas"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -22692,7 +22728,8 @@
    "resultado": null,
    "completadas": [
     "T-20261031-06",
-    "T-20261031-07"
+    "T-20261031-07",
+    "T-20261031-09"
    ],
    "autorizacion": "Henry 2026-10-31: muestra trasladada a la carpeta externa autorizada; contrastar las 20 y continuar hasta 200 en bloques de 20 sin pedir continúa en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
    "limites": {
