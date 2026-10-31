@@ -21631,11 +21631,11 @@
     "revisión entregada: huella 0ba96e0df81fbcd5"
    ],
    "estimacion_min": 30,
-   "estado": "en_evaluacion",
+   "estado": "completada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "APROBADO: 0 altas, 3 medias (B10-13 afirmaciones sin comprobar; genero en B10-7; exclusiones 0194/0188/0198), 4 bajas",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -21657,13 +21657,28 @@
      "de": "en_ejecucion",
      "a": "en_evaluacion",
      "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T14:35:33-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
    "ronda": "R-20261031-05",
    "entrega": {
     "fecha": "2026-10-31T14:29:48-05:00",
     "huella": "0ba96e0df81fbcd5"
-   }
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T14:35:33-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 0 altas, 3 medias (B10-13 afirmaciones sin comprobar; genero en B10-7; exclusiones 0194/0188/0198), 4 bajas"
+    }
+   ]
   },
   "T-20261031-16": {
    "id": "T-20261031-16",
@@ -23278,7 +23293,8 @@
    "estado": "abierta",
    "resultado": null,
    "completadas": [
-    "T-20261031-14"
+    "T-20261031-14",
+    "T-20261031-15"
    ],
    "autorizacion": "Henry 2026-10-31: continuar la auditoria ampliada de Mi Futuro hasta 200 en bloques de 20 sin pedir continua en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
    "limites": {
