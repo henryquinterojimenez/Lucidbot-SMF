@@ -9,10 +9,10 @@
   - **no se guardaron**: la escritura en la muestra quedó bloqueada por la regla de permisos que deniega la carpeta privada (`Edit` rechazado: «File is covered by a Read deny rule»). No se cambió de herramienta para esquivarlo;
   - esas 2 conversaciones **no forman parte** de la muestra, de las métricas ni de los hallazgos;
   - su texto llegó a la IA (ver §1.1).
-  - **Estado de las conversaciones el 2026-10-31**:
+  - **Estado de las conversaciones el 2026-10-31** (*añadido después de la evaluación aprobada; no evaluado*):
     - no se recargó la bandeja: se usó la pestaña ya abierta, así que el panel no abrió por su cuenta la conversación más reciente;
     - solo se abrieron conversaciones sin marca de no leído;
-    - el conjunto de conversaciones marcadas como no leídas (12, en las posiciones 0 a 10 y 54) era el mismo antes y después de la lectura, según la marca en negrita de la lista. Se comprobó después de la evaluación;
+    - el conjunto de conversaciones marcadas como no leídas (12, en las posiciones 0 a 10 y 54) era el mismo antes y después de la lectura, según la marca en negrita de la lista;
     - el contador lateral «No leído» marcaba 0 pese a esas 12 marcas, así que no sirve de prueba.
 
 ## 0. Estado de verificación (separado)

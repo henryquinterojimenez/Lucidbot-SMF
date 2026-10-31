@@ -20653,11 +20653,11 @@
     "revisión entregada: huella 84b711064d4521fc"
    ],
    "estimacion_min": 15,
-   "estado": "en_evaluacion",
+   "estado": "completada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "APROBADO: 1 media (estado de las conversaciones el 2026-10-31 sin observacion) y 4 bajas abiertas. La observacion se anade despues como texto no evaluado",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -20679,13 +20679,28 @@
      "de": "en_ejecucion",
      "a": "en_evaluacion",
      "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T05:16:18-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
    "ronda": "R-20261031-01",
    "entrega": {
     "fecha": "2026-10-31T05:12:20-05:00",
     "huella": "84b711064d4521fc"
-   }
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T05:16:18-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 1 media (estado de las conversaciones el 2026-10-31 sin observacion) y 4 bajas abiertas. La observacion se anade despues como texto no evaluado"
+    }
+   ]
   },
   "T-20261031-03": {
    "id": "T-20261031-03",
@@ -22212,7 +22227,8 @@
    "estado": "abierta",
    "resultado": null,
    "completadas": [
-    "T-20261030-15"
+    "T-20261030-15",
+    "T-20261031-02"
    ],
    "autorizacion": "Henry, mensaje del 2026-10-31: continuar la auditoria autorizada hasta 30 conversaciones, tablas A y B en el chat, pruebas sinteticas P-1 a P-3, regularizar T-20261030-15 y registrar la autorizacion de Chrome",
    "limites": {
