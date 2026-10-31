@@ -96,6 +96,38 @@
 
 ---
 
+## Actualización con la evidencia de 200 conversaciones (2026-10-31, T-20261031-16)
+Fuente: `../auditorias/2026-10-31-consolidado-200.md`, con los informes por bloque aprobados. Nada de lo siguiente se ha aplicado al bot.
+
+**P-1, horarios.**
+- **Cinco horarios distintos y contradictorios entre sí**, todos pendientes de confirmar:
+  - tienda o sede («desde las 6am»; MERCADO un domingo hasta las 19:00 según el bot);
+  - recepción de pedidos por chat («30 a 45 min antes del cierre», según el bot);
+  - domicilios (aviso: lun-sáb 16:30, dom/fest 12:30; aun así hay pedidos cerrados y domicilios que salen después);
+  - atención humana («hasta las 5pm»; asesores que responden a las 17:23 o a las 12:46 de un domingo);
+  - ventas institucionales de MERCADO (7 a 12 y 14 a 17).
+- **Cambio adicional 1.6.** Separar en las respuestas del bot esos cinco conceptos, cada uno con su fuente de datos.
+- **Cambio adicional 1.7.** Añadir a la fuente de horarios y contactos las sedes que mencionan los clientes y no figuran en LinkSedes: MAYALES («la nueva», con número propio para domicilios), «La Esperanza» y sedes nombradas por la calle (posiblemente una de las 7 con otro nombre). **DATO_PENDIENTE A-2.**
+- **Evidencia positiva.** El lunes festivo 12 de octubre, el aviso fue coherente con el horario de festivos (conv-0124; un solo caso).
+- **Caso de prueba nuevo P1-05.** Un domingo a las 14:24 alguien pregunta «¿Hasta qué horas están abiertos hoy?». El bot debe dar el horario de la tienda o de las tiendas, no solo el de domicilios (conv-0169).
+
+**P-2, fuera de horario.**
+- **Evidencia.** 51 de 200 conversaciones reciben el aviso ante una solicitud nueva (53 si se cuentan los avisos en conversaciones ya atendidas). De 40 solicitudes concretas, 21 no se retomaron al abrir (el asesor solo se presentó o no respondió). Cuando el cliente dejó el pedido completo, sí se preparó al abrir (conv-0092, 0104).
+- **Cambio adicional 2.6.** El estado de fuera de horario debe terminar al abrir. Hoy el bot responde «seguimos fuera del horario» a las 08:19 de un martes y a las 11:20 de un domingo (conv-0039, 0045, 0053). [Por comprobar en LucidBot]: el flujo que mantiene ese estado.
+- **Cambio adicional 2.7.** Las respuestas que no dependen de una persona (vacantes, horario de la tienda, contacto de una sede) deben enviarse también fuera de horario. Hoy el aviso tapa la respuesta de vacantes en 4 casos (conv-0075, 0095, 0127, 0173).
+- **Cambio adicional 2.8.** Un pedido que llega al filo del cierre (por ejemplo, el sábado a las 16:48, conv-0056) no debe quedar sin ninguna respuesta humana. La regla se decide con A-4 y A-6.
+- **Caso de prueba nuevo P2-05.** Un mensaje a las 08:19 tras un aviso de la noche anterior no debe recibir «seguimos fuera del horario».
+- **Caso de prueba nuevo P2-06.** Una vacante a las 22:00 debe recibir la respuesta de vacantes.
+
+**P-3, respuestas repetidas o fuera de contexto.**
+- **Evidencia.** 45 de 200 conversaciones con respuesta genérica ante una petición explícita, a veces 4 o 5 veces seguidas (conv-0076, 0175). Hay bienvenidas y derivaciones duplicadas ante mensajes seguidos (conv-0147, 0161, 0164) y avisos de fuera de horario tras un «Gracias» en conversaciones ya atendidas (conv-0118, 0148, 0155). Una consulta se trata como pedido (conv-0199).
+- **Cambio adicional 3.6.** Agrupar los mensajes que llegan seguidos antes de responder; la auditoría técnica (H9) observó un retraso con agrupación de 15 s. [Por comprobar en LucidBot]: por qué ese ajuste no evita las bienvenidas dobles.
+- **Cambio adicional 3.7.** No enviar bienvenida ni aviso a un «Gracias» o un «Ok» tras el cierre del asesor.
+- **Caso de prueba nuevo P3-06.** Dos mensajes en el mismo minuto («Hola» + pregunta) deben producir una sola bienvenida y una sola respuesta.
+- **Caso de prueba nuevo P3-07.** «Necesito 15 paquete de bolsas de basura» debe derivarse como pedido sin pasar por «Cuéntanos qué necesitas».
+
+Los casos nuevos (P1-05, P2-05, P2-06, P3-06 y P3-07) están descritos aquí, pero todavía no se han añadido a `2026-10-31-pruebas-p1-p3.json`. **No se ha ejecutado ninguno.**
+
 ## Preguntas del negocio que usa esta propuesta
 Numeración propia de esta propuesta. Las preguntas salen de las Tablas A y B (`../auditorias/2026-10-30-acciones-humanas.md` §1), salvo B-6, que es nueva.
 

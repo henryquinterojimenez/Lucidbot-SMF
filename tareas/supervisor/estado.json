@@ -21699,11 +21699,11 @@
     "revisión entregada: huella cf2793f03fb8dfef"
    ],
    "estimacion_min": 30,
-   "estado": "en_evaluacion",
+   "estado": "completada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "APROBADO: 0 altas, 2 medias (51 frente a 53 avisos sin declarar el criterio; capacidad LucidBot sin marcar), 6 bajas",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -21725,13 +21725,28 @@
      "de": "en_ejecucion",
      "a": "en_evaluacion",
      "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T14:39:31-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
    "ronda": "R-20261031-05",
    "entrega": {
     "fecha": "2026-10-31T14:32:42-05:00",
     "huella": "cf2793f03fb8dfef"
-   }
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T14:39:31-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 0 altas, 2 medias (51 frente a 53 avisos sin declarar el criterio; capacidad LucidBot sin marcar), 6 bajas"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -23294,7 +23309,8 @@
    "resultado": null,
    "completadas": [
     "T-20261031-14",
-    "T-20261031-15"
+    "T-20261031-15",
+    "T-20261031-16"
    ],
    "autorizacion": "Henry 2026-10-31: continuar la auditoria ampliada de Mi Futuro hasta 200 en bloques de 20 sin pedir continua en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
    "limites": {
