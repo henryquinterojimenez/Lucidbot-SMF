@@ -21626,9 +21626,12 @@
    "archivos": [
     "clientes/mi-futuro/auditorias/2026-10-31-bloque-10.md"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-10.md",
+    "revisión entregada: huella 0ba96e0df81fbcd5"
+   ],
    "estimacion_min": 30,
-   "estado": "en_ejecucion",
+   "estado": "en_evaluacion",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
@@ -21648,9 +21651,72 @@
      "de": "lista",
      "a": "en_ejecucion",
      "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T14:29:48-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
     }
    ],
-   "ronda": "R-20261031-05"
+   "ronda": "R-20261031-05",
+   "entrega": {
+    "fecha": "2026-10-31T14:29:48-05:00",
+    "huella": "0ba96e0df81fbcd5"
+   }
+  },
+  "T-20261031-16": {
+   "id": "T-20261031-16",
+   "cliente": "mi-futuro",
+   "objetivo": "Informe consolidado de las 200 conversaciones de Mi Futuro (metricas con denominadores claros, hallazgos con evidencia minima sin datos identificativos, mejoras priorizadas) y actualizacion de P-1, P-2 y P-3 con la evidencia acumulada; preguntas comerciales pendientes",
+   "criterio": "cifras trazables a los informes de bloque aprobados; diferencias de criterio entre bloques declaradas; no representatividad declarada; lenguaje restringido respetado; horarios como contradicciones pendientes; mejoras sin aplicar; solo LucidBot",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-p1-p3-horarios-fuera-horario-respuestas.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-p1-p3-horarios-fuera-horario-respuestas.md",
+    "revisión entregada: huella cf2793f03fb8dfef"
+   ],
+   "estimacion_min": 30,
+   "estado": "en_evaluacion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T14:30:41-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T14:30:44-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T14:32:42-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    }
+   ],
+   "ronda": "R-20261031-05",
+   "entrega": {
+    "fecha": "2026-10-31T14:32:42-05:00",
+    "huella": "cf2793f03fb8dfef"
+   }
   }
  },
  "decisiones": {
