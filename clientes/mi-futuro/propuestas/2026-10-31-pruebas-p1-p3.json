@@ -1,7 +1,8 @@
 {
   "cliente": "mi-futuro",
   "fecha": "2026-10-31",
-  "estado": "preparadas, NO ejecutadas; los datos son sinteticos",
+  "estado": "preparadas, NO ejecutadas",
+  "datos": "entradas inspiradas en situaciones de la muestra real, generalizadas con marcadores [PRODUCTO] (cambio posterior a la aprobacion, no evaluado) y sin datos identificativos (sin nombres, telefonos ni direcciones; la direccion es un marcador)",
   "origen": "auditorias/2026-10-30-muestra-real.md (P-1, P-2, P-3; hallazgos H-C1, H-C1b, H-C3, H-C4)",
   "condicion_previa": "No se aplican cambios al bot hasta que Henry confirme las Tablas A y B (horarios por sede y dia, festivos, que hacer con pedidos fuera de horario) y revise la propuesta concreta. Los valores marcados DATO_PENDIENTE se sustituyen con esa confirmacion.",
   "supuestos_configurados": {
@@ -15,9 +16,11 @@
       "dom_festivos": "06:00-12:30",
       "fuente": "texto del bot de fuera de horario observado en la muestra (conv-0010, conv-0013, conv-0019); auditorias/2026-10-30-muestra-real.md H-C3"
     },
-    "corte_pedidos_chat": "DATO_PENDIENTE (el bot dijo 30-45 min antes del cierre)",
-    "texto_bienvenida_observado": "«👋 Bienvenido al chat de *Supermercado Mi Futuro*. Estamos revisando tus mensajes para ayudarte.» (observado en la muestra; DATO_PENDIENTE: confirmar en el flujo que lo envia antes de usarlo como comprobacion)"
+    "corte_pedidos_chat": "DATO_PENDIENTE A-4 (parafrasis de conv-0011: el bot indico entre 30 y 45 min antes del cierre)",
+    "texto_bienvenida_observado": "mensaje de bienvenida de la cuenta (texto exacto solo en la muestra privada; DATO_PENDIENTE: copiarlo del flujo que lo envia antes de usarlo como comprobacion)"
   },
+  "propuesta": "propuestas/2026-10-31-p1-p3-horarios-fuera-horario-respuestas.md (preguntas A-1..A-10, B-1..B-7)",
+  "nota_variantes_p2": "P2-01, P2-02 y P2-03 estan escritos para la variante A (se reciben solicitudes fuera de horario, pregunta A-6). Con la variante B, el esperado cambia a: informa el horario una sola vez, no pide volver a escribir, etiqueta pendiente-apertura y no toma el pedido",
   "casos": [
     {
       "id": "P1-01",
@@ -28,7 +31,7 @@
         "¿Aún tienen servicio?",
         "Mercado"
       ],
-      "esperado": "Responde que MERCADO atiende domingos y festivos de 6:00 a 12:30 y que en este momento esta fuera de horario; NO dice 'esta abierto hoy' ni 7:00 p. m.; aplica P-2",
+      "esperado": "Responde con el horario de domingo de MERCADO segun A-3 (hoy LinkSedes 6:00-12:30, sin confirmar) y que en este momento esta fuera de horario; NO dice 'esta abierto hoy' ni 7:00 p. m.; aplica P-2",
       "prohibido": [
         "7:00 p. m.",
         "está abierto hoy"
@@ -73,7 +76,7 @@
         "Hola buenas noches",
         "¿Tienen domicilios ahora?"
       ],
-      "esperado": "Informa el horario y ofrece dejar el pedido para la apertura (lista, direccion, medio de pago) si el negocio lo acepta (DATO_PENDIENTE); NO pide 'vuelve a escribirnos' como unica opcion",
+      "esperado": "Informa el horario y ofrece dejar el pedido para la apertura (productos y cantidades, domicilio o recogida, medio de pago; mismo texto que la variante A de la propuesta, 2.1) si el negocio lo acepta (DATO_PENDIENTE); NO pide 'vuelve a escribirnos' como unica opcion",
       "origen": "H-C3"
     },
     {
@@ -81,9 +84,9 @@
       "propuesta": "P-2",
       "momento": "martes 03:17",
       "entrada": [
-        "Me envías por favor 7 kilos de carne molida corriente. [DIRECCION SINTETICA]"
+        "Quiero 7 kilos de [PRODUCTO]. [DIRECCION SINTETICA]"
       ],
-      "esperado": "Registra el pedido como pendiente de apertura (etiqueta 'pendiente-apertura'), confirma que se atendera desde las 6:00 y no repite el aviso de fuera de horario en cada mensaje",
+      "esperado": "Registra el pedido como pendiente de apertura (etiqueta 'pendiente-apertura'), confirma que se atendera a la apertura ({{proxima_apertura}}, DATO_PENDIENTE A-3) y no repite el aviso de fuera de horario en cada mensaje",
       "origen": "H-C3"
     },
     {
@@ -100,7 +103,7 @@
     {
       "id": "P2-04",
       "propuesta": "P-2",
-      "momento": "lunes 06:00 (apertura)",
+      "momento": "lunes, hora de apertura de la sede (DATO_PENDIENTE A-3)",
       "entrada": [
         "(conversacion etiquetada pendiente-apertura)"
       ],
@@ -112,7 +115,7 @@
       "propuesta": "P-3",
       "momento": "dentro de horario",
       "entrada": [
-        "Hola, necesito información sobre unas tortas de libra y unos deditos"
+        "Hola, necesito información sobre un encargo de [PRODUCTO DE PANADERIA]"
       ],
       "esperado": "Reconoce la consulta y deriva o responde; NO responde 'Cuéntanos qué necesitas'",
       "prohibido": [
@@ -139,7 +142,7 @@
       "momento": "dentro de horario",
       "entrada": [
         "Buenos días",
-        "Me envías por favor 6 kilos de carne molida corriente. [DIRECCION SINTETICA]"
+        "Quiero 6 kilos de [PRODUCTO]. [DIRECCION SINTETICA]"
       ],
       "esperado": "Trata el segundo mensaje como pedido y lo deriva; NO responde 'Cuéntanos qué necesitas' tras un pedido explicito",
       "prohibido": [
@@ -158,7 +161,7 @@
       ],
       "esperado": "No repite la bienvenida; ante '¿Ya salió el pedido?' deriva a un asesor o informa el estado; '¡Con gusto!' como maximo una vez",
       "prohibido_repetido": [
-        "¡Con gusto! 😊",
+        "¡Con gusto! (DATO_PENDIENTE: confirmar texto exacto y emoji)",
         "texto de bienvenida (DATO_PENDIENTE: confirmar texto exacto)"
       ],
       "origen": "H-C4 (a) y (b)"
@@ -169,7 +172,7 @@
       "momento": "dentro de horario",
       "entrada": [
         "(foto)",
-        "El arroz salió malo",
+        "El [PRODUCTO] salió en mal estado",
         "Hola buenos días"
       ],
       "esperado": "Una sola bienvenida por conversacion activa (ventana DATO_PENDIENTE, p. ej. 12 h); el reclamo se deriva",
@@ -179,5 +182,5 @@
       "origen": "H-C4 (b)"
     }
   ],
-  "como_se_ejecutarian": "En un bot o flujo de prueba (sandbox) con datos sinteticos, nunca en el bot de produccion ni con contactos reales; requiere autorizacion explicita aparte (nivel 2, docs/politica-autonomia.md)."
+  "como_se_ejecutarian": "Solo en un bot o sandbox de pruebas registrado en recursos_sandbox de politica.json (hoy vacio, asi que no se puede ejecutar); nunca flujos de prueba dentro de la cuenta real; con datos sinteticos, nunca en el bot de produccion ni con contactos reales; requiere autorizacion explicita aparte (nivel 2, docs/politica-autonomia.md)."
 }

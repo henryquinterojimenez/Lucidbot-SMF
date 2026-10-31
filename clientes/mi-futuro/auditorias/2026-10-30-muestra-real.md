@@ -131,6 +131,8 @@ Todas funcionan con LucidBot y con las funciones ya existentes, sin productos nu
 
 ## 6. Pendiente
 - **Completar la muestra a 30**, con unas 2 de pedido, 5 de asesor y 3 de azar. Bloqueado desde el 2026-10-31: la regla de permisos deniega editar el archivo de la muestra. Para seguir hace falta que Henry ajuste el permiso o decida otra ubicación autorizada. Las 2 conversaciones leídas el 2026-10-31 no se guardaron. Para incorporarlas habría que volver a leerlas (ver el procedimiento de §1.1). Tarea T-20261031-03, bloqueada por la decisión H26.
+  - *Actualización 2026-10-31 (no evaluada)*: **H26 resuelta por Henry, opción A**. Autoriza leer y editar solo este archivo de muestra, acepta el riesgo residual de la minimización, exige mantenerla fuera de Git y de la nube y no borrar las 20 existentes. No se vuelve a pedir. T-20261031-03 queda **bloqueada técnicamente**: la herramienta de lectura devuelve «File is in a directory that is denied by your permission settings», por la regla `Read(privado/**)` de `.claude/settings.json`. Una regla de denegación prevalece sobre cualquier permiso y también bloquea la edición. El agente no modifica esa configuración ni cambia de herramienta. El cambio mínimo lo hace Henry (ver `tareas/registro.md`, P75). No se leyó ninguna conversación nueva.
+- **Propuestas P-1 a P-3 concretas**: `propuestas/2026-10-31-p1-p3-horarios-fuera-horario-respuestas.md` (T-20261031-04, aprobada en la 2.ª evaluación; no aplicada).
 - **Pruebas sintéticas de P-1, P-2 y P-3**: `propuestas/2026-10-31-pruebas-p1-p3.json` (no ejecutadas).
 - **Henry**: ejecutar la validación automática del archivo completo con la instrucción dada en el chat.
 - **Conservación**: al terminar la auditoría se propondrá eliminar la muestra; decide Henry.
