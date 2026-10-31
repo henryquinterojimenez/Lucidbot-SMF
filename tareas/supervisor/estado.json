@@ -21547,6 +21547,110 @@
      "hallazgo": "APROBADO: 0 altas, 5 medias (conv-0148 5 bienvenidas; 58 min; audio no comprobado; positivo sin evidencia; 0147 no verificable), 3 bajas (incluye fragmento de direccion en nota de la fuente)"
     }
    ]
+  },
+  "T-20261031-14": {
+   "id": "T-20261031-14",
+   "cliente": "mi-futuro",
+   "objetivo": "Bloque 9 de la auditoria ampliada: hasta 20 conversaciones nuevas (161-180), leidas y archivadas, sin duplicados, minimizadas y guardadas en la carpeta externa autorizada; informe propio",
+   "criterio": "solo conversaciones sin mensajes sin leer; sin duplicados; seleccion sistematica por fecha registrada (posiciones pares restantes del 5 al 2 de oct.); bloque e indice guardados; hallazgos y metricas con denominadores y criterio explicito de posible oportunidad con exclusiones; dias de la semana correctos; contenido de audios e imagenes no comprobado declarado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-09.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-09.md",
+    "revisión entregada: huella aa786b9bcd48a5c5"
+   ],
+   "estimacion_min": 30,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "APROBADO: 0 altas, 3 medias (B9-5 denominador 3 de 7; conv-0165 punto 2; B9-12 imagen no comprobada), 7 bajas",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T14:10:05-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T14:10:06-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-10-31T14:19:41-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T14:25:30-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261031-05",
+   "entrega": {
+    "fecha": "2026-10-31T14:19:41-05:00",
+    "huella": "aa786b9bcd48a5c5"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-10-31T14:25:30-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "APROBADO: 0 altas, 3 medias (B9-5 denominador 3 de 7; conv-0165 punto 2; B9-12 imagen no comprobada), 7 bajas"
+    }
+   ]
+  },
+  "T-20261031-15": {
+   "id": "T-20261031-15",
+   "cliente": "mi-futuro",
+   "objetivo": "Bloque 10 (ultimo) de la auditoria ampliada: 20 conversaciones nuevas (181-200), leidas y archivadas, sin duplicados, minimizadas y guardadas en la carpeta externa autorizada; seleccion por posiciones impares del 5 al 2 de oct. (agotadas las pares); informe propio",
+   "criterio": "solo conversaciones sin mensajes sin leer; sin duplicados; seleccion declarada y su sesgo; bloque e indice guardados; hallazgos y metricas con denominadores y criterio explicito; dias de la semana correctos; contenido de audios e imagenes no comprobado declarado",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-31-bloque-10.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 30,
+   "estado": "en_ejecucion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-10-31T14:20:04-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-10-31T14:20:05-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    }
+   ],
+   "ronda": "R-20261031-05"
   }
  },
  "decisiones": {
@@ -23084,15 +23188,31 @@
   {
    "id": "R-20261031-04",
    "inicio": "2026-10-31T13:24:41-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-31T14:10:01-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [
     "T-20261031-08",
     "T-20261031-10",
     "T-20261031-11",
     "T-20261031-12",
     "T-20261031-13"
+   ],
+   "autorizacion": "Henry 2026-10-31: continuar la auditoria ampliada de Mi Futuro hasta 200 en bloques de 20 sin pedir continua en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261031-05",
+   "inicio": "2026-10-31T14:10:04-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261031-14"
    ],
    "autorizacion": "Henry 2026-10-31: continuar la auditoria ampliada de Mi Futuro hasta 200 en bloques de 20 sin pedir continua en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
    "limites": {
@@ -24211,6 +24331,29 @@
     },
     {
      "fecha": "2026-10-31T13:24:40-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261031-04": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179347380157.23860.4750291327041900900@ticds.com>",
+   "huella_cuerpo": "03bf8891607f7e37d877dd2d93dfaa7307b67fa5faf48358bc41a6e2172ddc03",
+   "historial": [
+    {
+     "fecha": "2026-10-31T14:10:01-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T14:10:03-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
