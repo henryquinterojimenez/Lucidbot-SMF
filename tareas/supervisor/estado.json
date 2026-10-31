@@ -22223,9 +22223,9 @@
   {
    "id": "R-20261031-01",
    "inicio": "2026-10-31T05:03:00-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-31T10:29:04-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
    "completadas": [
     "T-20261030-15",
     "T-20261031-02"
@@ -22235,7 +22235,8 @@
     "tareas_ronda": 10,
     "minutos_ronda": 60
    },
-   "exceso_min": 0
+   "exceso_min": 266.1,
+   "limite_excedido": true
   }
  ],
  "avisos": {
@@ -23278,6 +23279,29 @@
     },
     {
      "fecha": "2026-10-31T05:02:53-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261031-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179346054471.16816.9802268522874869316@ticds.com>",
+   "huella_cuerpo": "b8b413cc0bd9601e3f3978a78b9715e781611e17090d00cb09a864b988aac76a",
+   "historial": [
+    {
+     "fecha": "2026-10-31T10:29:04-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T10:29:07-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
