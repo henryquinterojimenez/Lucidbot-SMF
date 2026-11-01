@@ -21747,6 +21747,112 @@
      "hallazgo": "APROBADO: 0 altas, 2 medias (51 frente a 53 avisos sin declarar el criterio; capacidad LucidBot sin marcar), 6 bajas"
     }
    ]
+  },
+  "T-20261101-01": {
+   "id": "T-20261101-01",
+   "cliente": "mi-futuro",
+   "objetivo": "Cerrar el informe consolidado de 200 con precision: resultados como observaciones de la muestra, periodo revisado de las 21 de 40, denominador 180 de PAGO CONFIRMADO, solapamiento ventas perdidas / pedidos no concretados, 24 de 120 separado, alcance real de la evaluacion independiente; registro de minimizacion conservado",
+   "criterio": "cada precision de Henry 2026-11-01 punto 1 resuelta con evidencia; ninguna extrapolacion; sin nueva extraccion",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md",
+    "revisión entregada: huella e904f915ef041c96"
+   ],
+   "estimacion_min": 15,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Aprobado con 1 media (fecha de extraccion del bloque 1: 30 oct) y 3 bajas (que evaluaciones contrastaron con la muestra; frase '21 no se retomaron' en la propuesta P1-P3; remision a 2.1 en la fila PAGO CONFIRMADO). Se corrigen despues como cambios no evaluados.",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-11-01T10:55:16-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-01T10:55:17-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-01T10:56:09-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-01T10:59:45-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261101-01",
+   "entrega": {
+    "fecha": "2026-11-01T10:56:09-05:00",
+    "huella": "e904f915ef041c96"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-11-01T10:59:45-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobado con 1 media (fecha de extraccion del bloque 1: 30 oct) y 3 bajas (que evaluaciones contrastaron con la muestra; frase '21 no se retomaron' en la propuesta P1-P3; remision a 2.1 en la fila PAGO CONFIRMADO). Se corrigen despues como cambios no evaluados."
+    }
+   ]
+  },
+  "T-20261101-02": {
+   "id": "T-20261101-02",
+   "cliente": "mi-futuro",
+   "objetivo": "Propuesta de implementacion de P-3 (reconocer solicitudes claras, conservar lo indicado, evitar bienvenidas repetidas, atender peticion de asesor) con antes/despues, componentes, limitacion de origen de cada respuesta, pruebas separadas en locales y de comportamiento, y reversion; cinco casos nuevos en el conjunto de pruebas; sin tocar produccion",
+   "criterio": "origen de cada respuesta marcado como observado o hipotesis con verificacion de solo lectura previa; cambios en copia/sandbox; comprobaciones locales ejecutadas y comportamiento no declarado probado; reversion por componente; solo LucidBot",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-11-01-p3-implementacion.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "pruebas/test_mi_futuro_casos_p1_p3.py"
+   ],
+   "evidencias": [],
+   "estimacion_min": 40,
+   "estado": "en_ejecucion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-11-01T10:57:24-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-01T10:57:24-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    }
+   ],
+   "ronda": "R-20261101-01"
   }
  },
  "decisiones": {
@@ -23304,15 +23410,31 @@
   {
    "id": "R-20261031-05",
    "inicio": "2026-10-31T14:10:04-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-10-31T14:39:32-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [
     "T-20261031-14",
     "T-20261031-15",
     "T-20261031-16"
    ],
    "autorizacion": "Henry 2026-10-31: continuar la auditoria ampliada de Mi Futuro hasta 200 en bloques de 20 sin pedir continua en cada bloque (autorizacion de rondas sucesivas para esta tarea)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261101-01",
+   "inicio": "2026-11-01T10:55:15-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261101-01"
+   ],
+   "autorizacion": "Henry 2026-11-01: cerrar el informe de 200 con precision y preparar la implementacion de P-3 (antes/despues, componentes, pruebas, reversion) sin modificar produccion; pruebas P1-05..P3-07 separadas en locales y de comportamiento",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
@@ -24452,6 +24574,29 @@
     },
     {
      "fecha": "2026-10-31T14:10:03-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261031-05": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179347557289.5332.858687358750334081@ticds.com>",
+   "huella_cuerpo": "36fa67502f172836e695bf23819d5291962f307ca3619ef08c53e885b3a70667",
+   "historial": [
+    {
+     "fecha": "2026-10-31T14:39:32-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-31T14:39:36-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
