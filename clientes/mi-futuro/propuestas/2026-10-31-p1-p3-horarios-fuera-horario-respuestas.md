@@ -112,7 +112,7 @@ Fuente: `../auditorias/2026-10-31-consolidado-200.md`, con los informes por bloq
 - **Caso de prueba nuevo P1-05.** Un domingo a las 14:24 alguien pregunta «¿Hasta qué horas están abiertos hoy?». El bot debe dar el horario de la tienda o de las tiendas, no solo el de domicilios (conv-0169).
 
 **P-2, fuera de horario.**
-- **Evidencia.** 51 de 200 conversaciones reciben el aviso ante una solicitud nueva (53 si se cuentan los avisos en conversaciones ya atendidas). De 40 solicitudes concretas, 21 quedaron sin seguimiento observado en el periodo revisado (el asesor solo se presentó o no respondió; ver §2.1 del consolidado: no se puede afirmar que nunca se atendieran). Cuando el cliente dejó el pedido completo, sí se preparó al abrir (conv-0092, 0104).
+- **Evidencia.** 51 de 200 conversaciones reciben el aviso ante una solicitud nueva (53 si se cuentan los avisos en conversaciones ya atendidas). De 40 solicitudes concretas, 21 quedaron sin seguimiento observado en el periodo revisado (el asesor solo se presentó o no respondió; ver §2.1 del consolidado: no se puede afirmar que nunca se atendieran). *(Corrección posterior a T-20261101-01, revisada en T-20261101-03.)* Cuando el cliente dejó el pedido completo, sí se preparó al abrir (conv-0092, 0104).
 - **Cambio adicional 2.6.** El estado de fuera de horario debe terminar al abrir. Hoy el bot responde «seguimos fuera del horario» a las 08:19 de un martes y a las 11:20 de un domingo (conv-0039, 0045, 0053). [Por comprobar en LucidBot]: el flujo que mantiene ese estado.
 - **Cambio adicional 2.7.** Las respuestas que no dependen de una persona (vacantes, horario de la tienda, contacto de una sede) deben enviarse también fuera de horario. Hoy el aviso tapa la respuesta de vacantes en 4 casos (conv-0075, 0095, 0127, 0173).
 - **Cambio adicional 2.8.** Un pedido que llega al filo del cierre (por ejemplo, el sábado a las 16:48, conv-0056) no debe quedar sin ninguna respuesta humana. La regla se decide con A-4 y A-6.
@@ -122,7 +122,7 @@ Fuente: `../auditorias/2026-10-31-consolidado-200.md`, con los informes por bloq
 **P-3, respuestas repetidas o fuera de contexto.**
 - **Evidencia.** 45 de 200 conversaciones con respuesta genérica ante una petición explícita, a veces 4 o 5 veces seguidas (conv-0076, 0175). Hay bienvenidas y derivaciones duplicadas ante mensajes seguidos (conv-0147, 0161, 0164) y avisos de fuera de horario tras un «Gracias» en conversaciones ya atendidas (conv-0118, 0148, 0155). Una consulta se trata como pedido (conv-0199).
 - **Cambio adicional 3.6.** Agrupar los mensajes que llegan seguidos antes de responder; la auditoría técnica (H9) observó un retraso con agrupación de 15 s. [Por comprobar en LucidBot]: por qué ese ajuste no evita las bienvenidas dobles.
-- **Cambio adicional 3.7.** No enviar bienvenida ni aviso a un «Gracias» o un «Ok» tras el cierre del asesor.
+- **Cambio adicional 3.7.** No enviar bienvenida ni aviso a un «Gracias» o un «Ok» tras el cierre del asesor. La parte del aviso se implementa en P-2 (caso P3-11); ver `2026-11-01-cambio-minimo-p2-p3.md`.
 - **Caso de prueba nuevo P3-06.** Dos mensajes en el mismo minuto («Hola» + pregunta) deben producir una sola bienvenida y una sola respuesta.
 - **Caso de prueba nuevo P3-07.** «Necesito 15 paquete de bolsas de basura» debe derivarse como pedido sin pasar por «Cuéntanos qué necesitas».
 

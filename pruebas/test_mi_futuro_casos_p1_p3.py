@@ -68,7 +68,8 @@ class CasosP1P3(unittest.TestCase):
         textos += list(self.datos["textos_propuestos_p3"].items())
         for nombre, texto in textos:
             self.assertNotIn("@", texto, nombre)
-            self.assertIsNone(re.search(r"\d{7,}", re.sub(r"[\s.\-()]", "", texto)),
+            sin_fechas = re.sub(r"\b\d{4}-\d{2}-\d{2}\b", "", texto)
+            self.assertIsNone(re.search(r"\d{7,}", re.sub(r"[\s.\-()]", "", sin_fechas)),
                               f"{nombre}: posible telefono o documento")
 
     def test_textos_propuestos_sin_frases_prohibidas(self):
@@ -85,6 +86,23 @@ class CasosP1P3(unittest.TestCase):
                 r"\b(confirmad[oa]|hay existencias|s[ií] (hay|tenemos)|tenemos disponible|"
                 r"est[aá] listo|llega hoy|ya sali[oó]|abierto hoy|el precio es|vale \$?\d)",
                 texto.lower()), nombre)
+
+    def test_textos_p2_cumplen_reglas_de_henry(self):
+        # Reglas 3 y 4 de la decision de P-2 (2026-11-01): sin confirmar ni prometer hora.
+        textos = list(self.datos["textos_propuestos_p2"].items())
+        textos += list(self.datos["textos_propuestos_p3"].items())
+        for nombre, texto in textos:
+            t = texto.lower()
+            self.assertIsNone(re.search(
+                r"\b(confirmad[oa]|s[ií] (hay|tenemos)|est[aá] listo|llega hoy|ya sali[oó]|"
+                r"pago (recibido|confirmado))", t), nombre)
+            self.assertIsNone(re.search(
+                r"\b(a las \d|en \d+ (minutos|horas?)|mañana|en breve|pronto)\b", t), nombre)
+            self.assertNotIn("vuelve a escribirnos", t, nombre)
+
+    def test_cada_regla_de_henry_tiene_caso(self):
+        cubiertas = {r for c in self.casos for r in c.get("regla_henry", [])}
+        self.assertEqual(cubiertas, {1, 2, 3, 4, 5, 6})
 
     def test_casos_p3_nuevos_y_uso_de_textos(self):
         ids = {c["id"] for c in self.casos}

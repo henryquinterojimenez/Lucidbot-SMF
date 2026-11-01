@@ -3,7 +3,9 @@
 **Fecha**: 2026-11-01 · **Tarea**: T-20261101-02 · **Plataforma**: solo LucidBot · **Nivel**: preparar (2); aplicar es nivel 3 y necesita autorización aparte
 **Parte de**: `2026-10-31-p1-p3-horarios-fuera-horario-respuestas.md` (cambios 3.1 a 3.7). Este documento concreta P-3; no la sustituye.
 **Evidencia**: `../auditorias/2026-10-31-consolidado-200.md` (C-2, C-3 y siguientes) y la configuración leída en `../auditorias/2026-10-30-recorrido-y-confirmacion.md`.
-**Pruebas**: `2026-10-31-pruebas-p1-p3.json` (casos P3-01 a P3-10) y `pruebas/test_mi_futuro_casos_p1_p3.py`.
+**Pruebas**: `2026-10-31-pruebas-p1-p3.json` (casos P3-01 a P3-12) y `pruebas/test_mi_futuro_casos_p1_p3.py`.
+
+> **Actualización 2026-11-01 (T-20261101-04)**: la lectura V-1 a V-6 (`../auditorias/2026-11-01-lectura-v1-v6.md`) determinó el origen real de cada texto y corrige varias hipótesis de este documento (por ejemplo, «Uno de nuestros asesores…» sale de FLUJO ASESOR, no de «Espera»; las instrucciones de «Generar texto» ya incluyen las reglas de C2). El cambio que corresponde a lo comprobado está en `2026-11-01-cambio-minimo-p2-p3.md`. Este documento se conserva como antecedente.
 
 **No se modifica producción.** Nada de lo que sigue se ha guardado, publicado ni probado en LucidBot.
 
@@ -18,7 +20,7 @@ No se pudo establecer qué agente, flujo o ajuste genera cada respuesta observad
 - la muestra solo muestra el texto enviado, no el componente que lo envió;
 - el recorrido del 2026-10-30 leyó la estructura de «Inicial» v3 y del flujo de fuera de horario, pero **no** el texto completo de las instrucciones de «Generar texto», las ramas que siguen a esa salida ni el contenido de «Flujo Principal - LucidSales» (protegido);
 - no se comprobó si la capa de IA (Default Agent) llega a responder antes que el respaldo;
-- la palabra clave activa «MifuturoV2» apunta a un «Inicial» que el panel no identifica (posiblemente «Inicial (Mi Futuro Nuevo)» 1749909683324, con otro horario), y no se revisaron las funciones de la cuenta;
+- la palabra clave activa «MifuturoV2» apunta a un «Inicial» que el panel no identifica (posiblemente «Inicial (Mi Futuro Nuevo)» 1749909683324, con otro horario), y no se revisó el contenido de las funciones de la cuenta (solo sus nombres);
 - el recorrido describe la salida de «Generar texto» como «mensajes CEDI, MERCADO u OTRAS SEDES», es decir, por sede, no como un clasificador por categorías. La hipótesis de clasificador de la tabla siguiente se basa solo en los textos observados.
 
 Por eso la tabla siguiente es una **hipótesis**, y los cambios de la sección 4 indican dónde se aplicarían **según cuál se confirme**.
@@ -52,7 +54,6 @@ Recuento local sobre los archivos de la muestra, por coincidencia del texto (cif
 | V-3 | Cómo cuenta los intentos la condición «más de 1 intento» | C2 y C4 |
 | V-4 | El ajuste de agrupación de mensajes (H9: 15 s) y si existe pausar el bot cuando un asesor tiene la conversación | C6 y C7 |
 | V-5 | Si «Flujo Principal - LucidSales» envía alguno de los textos de la tabla (está protegido: se pide a quien lo administre) | Si hay un segundo origen de bienvenidas o derivaciones |
-
 | V-6 | La palabra clave «MifuturoV2»: a qué «Inicial» apunta y qué textos envía ese flujo; y las funciones de la cuenta | Si hay un tercer origen de bienvenidas o respuestas libres |
 
 Si V-1 o V-6 muestran que el origen es otro, se rehace la columna «Componente» de la sección 4 antes de tocar nada.
@@ -79,23 +80,25 @@ Si V-1 o V-6 muestran que el origen es otro, se rehace la columna «Componente»
 ## 4. Cambios: antes y después
 | # | Cambio | Antes (observado) | Después (propuesto) | Componente [Hipótesis] | Casos |
 |---|---|---|---|---|---|
-| C1 | Una sola bienvenida por conversación activa | Bienvenida ante cada sesión nueva y a veces 2 en el mismo minuto: 247 bienvenidas en 183 conversaciones; hasta 5 en un día (conv-0148) | Condición antes del nodo de bienvenida: si `fecha_ultima_bienvenida` está dentro de la ventana, no se envía. Al enviarla, se guarda la fecha | «Inicial» v3, nodo de bienvenida | P3-06, P3-09, P3-11 |
-| C2 | Clasificar con contexto y con más categorías | «Cuéntanos qué necesitas» ante un pedido con producto y cantidad (C-2; el texto aparece en 77 de las 200 conversaciones) | Las instrucciones del clasificador reciben los últimos mensajes del cliente, no solo el último. Añaden las categorías «pedido» (producto + cantidad, peso o «apartar»), «asesor», «reclamo» y «solo saludo». «solo saludo» recibe «¡Hola! ¿En qué te podemos ayudar?» y «Cuéntanos qué necesitas» deja de usarse | «Generar texto» de «Inicial» (V-1) | P3-02, P3-07, P3-10 |
+| C1 | Una sola bienvenida por conversación activa | Bienvenida ante cada sesión nueva y a veces 2 en el mismo minuto: 247 bienvenidas en 183 conversaciones; hasta 5 en un día (conv-0148) | Condición antes del nodo de bienvenida: si `fecha_ultima_bienvenida` está dentro de la ventana, no se envía. Al enviarla, se guarda la fecha | «Inicial» v3, nodo de bienvenida | P3-04, P3-05, P3-06, P3-09, P3-11 |
+| C2 | Clasificar con contexto y con más categorías | «Cuéntanos qué necesitas» ante un pedido con producto y cantidad (C-2; el texto aparece en 77 de las 200 conversaciones) | Las instrucciones del clasificador reciben los últimos mensajes del cliente, no solo el último. Añaden las categorías «pedido» (producto + cantidad, peso o «apartar»), «asesor», «reclamo» y «solo saludo». «solo saludo» recibe «¡Hola! ¿En qué te podemos ayudar?» y «Cuéntanos qué necesitas» deja de usarse | «Generar texto» de «Inicial» (V-1) | P3-01, P3-02, P3-03, P3-07, P3-10 |
 | C3 | Conservar lo indicado | El cliente repite el pedido (conv-0175: lo escribe dos veces, tras 5 respuestas genéricas) | Se guarda el texto de la solicitud en `ultima_solicitud` antes de derivar, y el mensaje de derivación lo reconoce («Recibimos tu pedido…»). El asesor lo ve en la conversación | Rama «pedido» y «consulta»; campo nuevo | P3-07, P3-10 |
 | C4 | Petición de asesor | Ante «Necesito un asesor…», solo bienvenida, a veces 2 veces, sin decir que deriva (conv-0150) | La categoría «asesor» va directo a «Espera», con el texto «Te comunico con un asesor.», sin pasar por la pregunta genérica | Rama nueva tras el clasificador → «Espera» | P3-08 |
-| C5 | Agradecimientos | «¡Con gusto!» repetido o como respuesta a una pregunta; bienvenida tras «Gracias a ustedes» | «¡Con gusto!» como máximo una vez y solo ante un agradecimiento; nunca ante una pregunta | Rama «agradecimiento» | P3-03, P3-09 |
+| C5 | Agradecimientos | «¡Con gusto!» repetido o como respuesta a una pregunta; bienvenida tras «Gracias a ustedes» | «¡Con gusto!» como máximo una vez y solo ante un agradecimiento; nunca ante una pregunta | Rama «agradecimiento» | P3-04, P3-09 |
 | C6 | Bot en silencio con asesor | El bot responde mientras un asesor atiende | Si la conversación está asignada a un grupo humano y abierta, el bot no envía bienvenidas, genéricas ni «¡Con gusto!» | Ajuste de pausa (V-4) o condición al inicio de «Inicial» | P3-12 |
-| C7 | Agrupar mensajes seguidos | Dos mensajes en el mismo minuto reciben dos bienvenidas y dos respuestas distintas | Ampliar la agrupación por encima de 15 s (valor exacto por decidir con V-4) | Ajuste de la cuenta | P3-05, P3-06 |
+| C7 | Agrupar mensajes seguidos | Dos mensajes en el mismo minuto reciben dos bienvenidas y dos respuestas distintas | Ampliar la agrupación por encima de 15 s (valor exacto por decidir con V-4) | Ajuste de la cuenta | P3-06 |
 | C8 | Instrucciones del Default Agent | «You are a helpful assistant.»; respuestas libres que afirman cosas sin datos («*MERCADO* está abierto hoy») | Solo si V-2 confirma que responde: instrucciones en español que lo limiten a derivar, sin afirmar horarios, existencias, precios ni entregas | Default Agent 795720 | P1-01, P3-02 |
 
-Textos propuestos: los de `textos_propuestos_p3` del JSON de pruebas. Son borradores para que Henry los revise. «Un asesor te responde en breve» y «Te comunico con un asesor.» solo se usan **dentro de horario**; fuera de horario manda P-2.
+Textos propuestos: los de `textos_propuestos_p3` del JSON de pruebas. Son borradores para que Henry los revise. Todos los textos propuestos se usan **dentro de horario**; fuera de horario manda P-2, salvo un «¡Con gusto!» ante un agradecimiento (P3-11).
 
 ## 5. Pruebas
-**Comprobaciones locales (se pueden ejecutar hoy)**: `python -m unittest pruebas.test_mi_futuro_casos_p1_p3` (o el `discover` completo). Comprueban:
+**Comprobaciones locales (se pueden ejecutar hoy)**: `python -m unittest discover -s pruebas -p test_mi_futuro_casos_p1_p3.py` (o el `discover` completo). Comprueban:
 - la estructura del conjunto y que los identificadores son únicos;
 - que los datos son sintéticos: sin teléfonos, correos ni números de documento;
 - que los textos propuestos no contienen las frases que los casos prohíben;
-- que ningún caso de comportamiento figura como ejecutado.
+- que ningún caso de comportamiento figura como ejecutado;
+- que los textos propuestos no confirman existencias, precio ni entrega;
+- que existen P3-08 a P3-12 y que los textos se limitan a dentro de horario.
 
 **Verifican el documento, no el bot.**
 
@@ -118,7 +121,7 @@ Señal para revertir en las primeras 48 h: aumento de quejas de clientes («??»
 2. La decisión B-6: la ventana de conversación activa.
 3. Un bot o sandbox de pruebas registrado en `politica.json`. Las pruebas de comportamiento se ejecutan allí.
 4. Henry revisa los textos y el antes y después.
-5. Una decisión registrada de Henry y el cambio de etapa en `politica.json` antes de **cualquier** escritura en la cuenta, incluida la copia v4. Hoy `etapa_global` lo bloquea.
+5. Una decisión registrada de Henry y el cambio de etapa (`ETAPA_NIVEL_MAXIMO` en `herramientas/botops/politica.py`) y de nivel en `politica.json` antes de **cualquier** escritura en la cuenta, incluida la copia v4. Hoy `etapa_global` lo bloquea.
 6. La autorización de nivel 3 para publicar, con las puertas de `docs/politica-autonomia.md`.
 
 C2 y C4 dependen de V-1. C6 y C7 dependen de V-4. C8 depende de V-2.
@@ -130,3 +133,5 @@ C2 y C4 dependen de V-1. C6 y C7 dependen de V-4. C8 depende de V-2.
 - **Pendiente**: V-1 a V-6, B-6, el sandbox y la revisión de Henry.
 
 > *Cambios posteriores a la aprobación de T-20261101-02, no evaluados*: se corrigieron las 4 observaciones medias (base de la tabla 2.1 con las cifras de la evaluación y las hipótesis débiles marcadas; V-6 y la descripción por sede de «Generar texto»; relación 3.1-3.7 y la parte del aviso de 3.7 asignada a P-2 con P3-11; conv-0175) y las 7 bajas (recuentos, criterio de «solo saludo», comprobaciones locales ampliadas, casos P3-12 y relación cambio-caso, propuesta P1-P3 actualizada, copia v4 como escritura externa, textos solo dentro de horario).
+
+> *Cambios posteriores a la revisión T-20261101-03, no evaluados*: N-1 a N-7 y N-9 (comando de prueba, relación cambio-caso, funciones, cabecera, tabla V-6, etapa en `politica.py`, alcance de los textos, lista de comprobaciones locales) y la nota de actualización por la lectura V-1 a V-6.

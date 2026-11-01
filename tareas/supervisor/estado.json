@@ -21886,6 +21886,181 @@
      "hallazgo": "Aprobado con 4 medias (base de la tabla 2.1 contradicha por la muestra; faltan origenes candidatos MifuturoV2/segundo Inicial/funciones; parte del aviso de 3.7 sin asignar y P3-09 fuera de horario; conv-0175 mal citada) y 7 bajas. Se corrigen despues como cambios no evaluados."
     }
    ]
+  },
+  "T-20261101-03": {
+   "id": "T-20261101-03",
+   "cliente": "mi-futuro",
+   "objetivo": "Revision independiente solo de las correcciones posteriores a las aprobaciones de T-20261101-01 y T-20261101-02 para cerrar la version final, sin repetir la auditoria",
+   "criterio": "cada correccion posterior contrastada con el hallazgo que la origino y con la muestra cuando cite cifras; aprobado o con hallazgos; sin datos personales",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "evaluador-independiente",
+   "archivos": [
+    "clientes/mi-futuro/evaluaciones/2026-11-01-correcciones-posteriores.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/evaluaciones/2026-11-01-correcciones-posteriores.md",
+    "python -m unittest discover -s pruebas: 740 OK, 1 omitida",
+    "revisión entregada: huella b601796885e4ebeb"
+   ],
+   "estimacion_min": 20,
+   "estado": "completada",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "Verificacion de la sesion principal sobre el informe del evaluador independiente: N-1 reproducido (ModuleNotFoundError con el comando documentado; discover -p pasa) y N-2 confirmado (C5 remite a P3-03). Aprobado; hallazgos nuevos a corregir como cambios no evaluados",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-11-01T11:35:15-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-01T11:35:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-01T11:45:21-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-01T11:45:39-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por coordinador"
+    }
+   ],
+   "ronda": "R-20261101-02",
+   "entrega": {
+    "fecha": "2026-11-01T11:45:21-05:00",
+    "huella": "b601796885e4ebeb"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-11-01T11:45:39-05:00",
+     "evaluador": "coordinador",
+     "aprobado": true,
+     "independiente": false,
+     "hallazgo": "Verificacion de la sesion principal sobre el informe del evaluador independiente: N-1 reproducido (ModuleNotFoundError con el comando documentado; discover -p pasa) y N-2 confirmado (C5 remite a P3-03). Aprobado; hallazgos nuevos a corregir como cambios no evaluados"
+    }
+   ]
+  },
+  "T-20261101-04": {
+   "id": "T-20261101-04",
+   "cliente": "mi-futuro",
+   "objetivo": "Comprobaciones V-1 a V-6 de P-3 en el panel de LucidBot, solo lectura (sin guardar, publicar, copiar, activar ni enviar), para identificar el componente real de cada respuesta del bot; flujos protegidos documentados como bloqueo con el cambio concreto que bloquean",
+   "criterio": "cada V con estado comprobado, parcial o bloqueado y evidencia; ningun clic en guardar o publicar; sin secretos ni datos personales; tabla texto-componente separando comprobado de hipotesis",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md",
+    "lectura en panel, solo lectura, pestaña cerrada; sin Guardar/Publicar",
+    "revisión entregada: huella 026e44c27f150635"
+   ],
+   "estimacion_min": 40,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "e826b43c1fb4",
+     "evidencias": "0324f18532cc",
+     "hallazgo": "Alta: espera de 10 min tras el aviso dada como comprobada; la muestra la contradice (conv-0039, 0045, 0053). Medias: bienvenida no sale en cada mensaje (esperas OpenAI que no caducan), conv-0036 sin explicar (V-2), contraevidencia a la pausa en modo humano (V-4), V-6 debe ser parcial. 3 bajas.",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "Corregir tras la 1.a evaluacion fallida (alta: espera tras el aviso contradicha por la muestra; releer en el panel el limite de espera del nodo Enviar mensaje #4 y de los nodos de espera de OpenAI) no cabe en el tiempo restante de la ronda (estima 40 min, quedan 34); requiere nueva ronda autorizada por Henry",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-11-01T11:35:16-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-01T11:35:26-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-01T11:50:51-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-01T12:00:09-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-11-01T12:00:34-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Corregir tras la 1.a evaluacion fallida (alta: espera tras el aviso contradicha por la muestra; releer en el panel el limite de espera del nodo Enviar mensaje #4 y de los nodos de espera de OpenAI) no cabe en el tiempo restante de la ronda (estima 40 min, quedan 34); requiere nueva ronda autorizada por Henry"
+    }
+   ],
+   "ronda": "R-20261101-02",
+   "entrega": {
+    "fecha": "2026-11-01T11:50:51-05:00",
+    "huella": "026e44c27f150635"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-11-01T12:00:09-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "Alta: espera de 10 min tras el aviso dada como comprobada; la muestra la contradice (conv-0039, 0045, 0053). Medias: bienvenida no sale en cada mensaje (esperas OpenAI que no caducan), conv-0036 sin explicar (V-2), contraevidencia a la pausa en modo humano (V-4), V-6 debe ser parcial. 3 bajas."
+    }
+   ]
+  },
+  "T-20261101-05": {
+   "id": "T-20261101-05",
+   "cliente": "mi-futuro",
+   "objetivo": "Cambio minimo de P-2 (decision de Henry 2026-11-01) y de P-3 segun lo comprobado en V-1 a V-6, con antes/despues, componentes, pruebas, reversion y propuesta concreta de entorno de pruebas; sin tocar produccion",
+   "criterio": "solo cambios sustentados en lo comprobado; lo no comprobado como bloqueo o hipotesis; las 6 reglas de Henry reflejadas en casos; entorno de pruebas concreto sin crear nada en la cuenta real; comprobaciones locales ejecutadas",
+   "dependencias": [
+    "T-20261101-04"
+   ],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "pruebas/test_mi_futuro_casos_p1_p3.py"
+   ],
+   "evidencias": [],
+   "estimacion_min": 40,
+   "estado": "pendiente",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": []
   }
  },
  "decisiones": {
@@ -23469,6 +23644,22 @@
     "T-20261101-02"
    ],
    "autorizacion": "Henry 2026-11-01: cerrar el informe de 200 con precision y preparar la implementacion de P-3 (antes/despues, componentes, pruebas, reversion) sin modificar produccion; pruebas P1-05..P3-07 separadas en locales y de comportamiento",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261101-02",
+   "inicio": "2026-11-01T11:34:05-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261101-03"
+   ],
+   "autorizacion": "Henry 2026-11-01: decision comercial P-2 (A, con 6 reglas); autoriza V-1 a V-6 solo lectura; cambio minimo P-3 y propuesta de entorno de pruebas; revisar correcciones posteriores; continua",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
