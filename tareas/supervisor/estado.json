@@ -23653,9 +23653,9 @@
   {
    "id": "R-20261101-02",
    "inicio": "2026-11-01T11:34:05-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-11-01T12:02:55-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [
     "T-20261101-03"
    ],
@@ -24845,6 +24845,29 @@
     },
     {
      "fecha": "2026-11-01T11:21:59-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261101-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179355257574.7832.2459992940566424302@ticds.com>",
+   "huella_cuerpo": "4957c21f858ebba44da8c0ff518440ed68b89d4c28685096a64659961ed3d4d4",
+   "historial": [
+    {
+     "fecha": "2026-11-01T12:02:55-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-01T12:02:58-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
