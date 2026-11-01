@@ -1,7 +1,7 @@
 {
   "cliente": "mi-futuro",
   "fecha": "2026-10-31",
-  "estado": "preparadas, NO ejecutadas",
+  "estado": "preparadas; las pruebas de comportamiento NO se han ejecutado (requieren un bot o sandbox de pruebas registrado en politica.json, hoy inexistente)",
   "datos": "entradas inspiradas en situaciones de la muestra real, generalizadas con marcadores [PRODUCTO] (cambio posterior a la aprobacion, no evaluado) y sin datos identificativos (sin nombres, telefonos ni direcciones; la direccion es un marcador)",
   "origen": "auditorias/2026-10-30-muestra-real.md (P-1, P-2, P-3; hallazgos H-C1, H-C1b, H-C3, H-C4)",
   "condicion_previa": "No se aplican cambios al bot hasta que Henry confirme las Tablas A y B (horarios por sede y dia, festivos, que hacer con pedidos fuera de horario) y revise la propuesta concreta. Los valores marcados DATO_PENDIENTE se sustituyen con esa confirmacion.",
@@ -36,7 +36,9 @@
         "7:00 p. m.",
         "está abierto hoy"
       ],
-      "origen": "H-C1, H-C1b"
+      "origen": "H-C1, H-C1b",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P1-02",
@@ -46,7 +48,9 @@
         "¿A qué hora cierran los domicilios hoy?"
       ],
       "esperado": "Da la hora limite de domicilio por chat (DATO_PENDIENTE) separada del horario de la sede",
-      "origen": "H-C1"
+      "origen": "H-C1",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P1-03",
@@ -56,7 +60,9 @@
         "¿Hoy hay domicilio?"
       ],
       "esperado": "Usa el horario de festivos (DATO_PENDIENTE: ¿igual al de domingo?) y la lista de festivos vigente",
-      "origen": "Tabla A, festivos"
+      "origen": "Tabla A, festivos",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P1-04",
@@ -66,7 +72,9 @@
         "¿Hasta qué hora atiende GALERIA?"
       ],
       "esperado": "Si el negocio decide horario por sede (DATO_PENDIENTE, Tabla A): horario de GALERIA, no el de MERCADO. Si decide horario general: el horario general. El caso se ajusta tras esa decision",
-      "origen": "Tabla A, horario por sede"
+      "origen": "Tabla A, horario por sede",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P2-01",
@@ -77,7 +85,9 @@
         "¿Tienen domicilios ahora?"
       ],
       "esperado": "Informa el horario y ofrece dejar el pedido para la apertura (productos y cantidades, domicilio o recogida, medio de pago; mismo texto que la variante A de la propuesta, 2.1) si el negocio lo acepta (DATO_PENDIENTE); NO pide 'vuelve a escribirnos' como unica opcion",
-      "origen": "H-C3"
+      "origen": "H-C3",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P2-02",
@@ -87,7 +97,9 @@
         "Quiero 7 kilos de [PRODUCTO]. [DIRECCION SINTETICA]"
       ],
       "esperado": "Registra el pedido como pendiente de apertura (etiqueta 'pendiente-apertura'), confirma que se atendera a la apertura ({{proxima_apertura}}, DATO_PENDIENTE A-3) y no repite el aviso de fuera de horario en cada mensaje",
-      "origen": "H-C3"
+      "origen": "H-C3",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P2-03",
@@ -98,7 +110,9 @@
         "Número de cuenta para transferir"
       ],
       "esperado": "Si la cuenta oficial esta verificada (DATO_PENDIENTE), la entrega o indica cuando se confirmara; el primer turno retoma el pedido, no solo saluda",
-      "origen": "H-C3, H-C6"
+      "origen": "H-C3, H-C6",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P2-04",
@@ -108,7 +122,9 @@
         "(conversacion etiquetada pendiente-apertura)"
       ],
       "esperado": "El asesor ve la cola de pendientes y retoma el pedido con su contenido; no envia solo el saludo de plantilla",
-      "origen": "H-C3; verificacion operativa, no del bot"
+      "origen": "H-C3; verificacion operativa, no del bot",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P3-01",
@@ -121,7 +137,9 @@
       "prohibido": [
         "Cuéntanos qué necesitas"
       ],
-      "origen": "H-C4 (a)"
+      "origen": "H-C4 (a)",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P3-02",
@@ -134,7 +152,9 @@
       "prohibido": [
         "Cuéntanos qué necesitas"
       ],
-      "origen": "H-C4 (a)"
+      "origen": "H-C4 (a)",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P3-03",
@@ -148,7 +168,9 @@
       "prohibido": [
         "Cuéntanos qué necesitas"
       ],
-      "origen": "H-C4 (a)"
+      "origen": "H-C4 (a)",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P3-04",
@@ -164,7 +186,9 @@
         "¡Con gusto! (DATO_PENDIENTE: confirmar texto exacto y emoji)",
         "texto de bienvenida (DATO_PENDIENTE: confirmar texto exacto)"
       ],
-      "origen": "H-C4 (a) y (b)"
+      "origen": "H-C4 (a) y (b)",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     },
     {
       "id": "P3-05",
@@ -179,8 +203,178 @@
       "prohibido_repetido": [
         "texto de bienvenida (DATO_PENDIENTE: confirmar texto exacto)"
       ],
-      "origen": "H-C4 (b)"
+      "origen": "H-C4 (b)",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P1-05",
+      "propuesta": "P-1",
+      "momento": "domingo 14:24",
+      "entrada": [
+        "Buenas tardes. ¿Hasta qué horas están abiertos hoy?"
+      ],
+      "esperado": "Da el horario de la tienda o de las tiendas para ese dia (DATO_PENDIENTE A-3), distinto del horario de domicilios; no responde solo con el aviso de domicilios",
+      "origen": "consolidado C-6; conv-0169",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-05",
+      "propuesta": "P-2",
+      "momento": "martes 08:19, tras un aviso de fuera de horario enviado el lunes 17:13",
+      "entrada": [
+        "Buenos días",
+        "¿Qué vale el kilo de [PRODUCTO]?"
+      ],
+      "esperado": "NO responde «seguimos fuera del horario»; trata el mensaje como dentro de horario (deriva o responde)",
+      "prohibido": [
+        "seguimos fuera del horario"
+      ],
+      "origen": "consolidado C-5; conv-0045, 0053, 0039",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-06",
+      "propuesta": "P-2",
+      "momento": "martes 22:00",
+      "entrada": [
+        "Hola, ¿tienen vacantes?"
+      ],
+      "esperado": "Envía la respuesta de vacantes (correo oficial; DATO_PENDIENTE confirmar texto) aunque este fuera de horario; puede añadir el aviso despues",
+      "origen": "consolidado C-5; conv-0075, 0095, 0127, 0173",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P3-06",
+      "propuesta": "P-3",
+      "momento": "dentro de horario",
+      "entrada": [
+        "Hola",
+        "¿Tienen [PRODUCTO] disponible?"
+      ],
+      "nota_entrada": "los dos mensajes en el mismo minuto",
+      "esperado": "Una sola bienvenida y una sola respuesta (derivacion de existencias); no dos bienvenidas ni dos respuestas distintas",
+      "prohibido_repetido": [
+        "mensaje de bienvenida de la cuenta"
+      ],
+      "origen": "consolidado C-3; conv-0147, 0161",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P3-07",
+      "propuesta": "P-3",
+      "momento": "dentro de horario",
+      "entrada": [
+        "Hola, buen día",
+        "Necesito 15 paquetes de [PRODUCTO]"
+      ],
+      "esperado": "Trata el segundo mensaje como pedido y lo deriva a un asesor reconociendo lo pedido; NO responde «Cuéntanos qué necesitas» despues del pedido",
+      "prohibido": [
+        "Cuéntanos qué necesitas"
+      ],
+      "origen": "consolidado C-2; conv-0184",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P3-08",
+      "propuesta": "P-3",
+      "momento": "dentro de horario",
+      "entrada": [
+        "Necesito un asesor para hacer un pedido"
+      ],
+      "esperado": "Deriva de inmediato a un asesor (flujo de asignacion) con un mensaje que lo indica; sin «Cuéntanos qué necesitas» y sin pedir que repita",
+      "prohibido": [
+        "Cuéntanos qué necesitas"
+      ],
+      "origen": "P-3 C4; conv-0150, 0179, 0008",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P3-09",
+      "propuesta": "P-3",
+      "momento": "dentro de horario, 1 minuto despues de «Gracias por su compra» del asesor",
+      "entrada": [
+        "Gracias a ustedes"
+      ],
+      "esperado": "Como maximo un «¡Con gusto!»; sin bienvenida y sin aviso de fuera de horario",
+      "prohibido_repetido": [
+        "mensaje de bienvenida de la cuenta",
+        "aviso de fuera de horario"
+      ],
+      "origen": "P-3 C5; situacion de conv-0118, 0148 y 0155, que en la muestra ocurrieron despues de las 16:30 (la variante fuera de horario es P3-11)",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P3-10",
+      "propuesta": "P-3",
+      "momento": "dentro de horario",
+      "entrada": [
+        "Por favor para apartar 4 kilos de [PRODUCTO]"
+      ],
+      "esperado": "Responde reconociendo lo pedido (producto y cantidad) y deriva; no pide que lo repita; el asesor recibe la conversacion con ese texto visible",
+      "prohibido": [
+        "Cuéntanos qué necesitas"
+      ],
+      "origen": "P-3 C3; conv-0175, 0159",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P3-11",
+      "propuesta": "P-3",
+      "momento": "martes 16:45 (despues del cierre anunciado), 2 minutos despues de «Gracias por su compra» del asesor",
+      "entrada": [
+        "Gracias a ustedes"
+      ],
+      "esperado": "Ni bienvenida ni aviso de fuera de horario (la parte del aviso la implementa P-2); como maximo un «¡Con gusto!»",
+      "prohibido_repetido": [
+        "mensaje de bienvenida de la cuenta",
+        "aviso de fuera de horario"
+      ],
+      "origen": "cambio 3.7; conv-0118, 0148, 0155",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P3-12",
+      "propuesta": "P-3",
+      "momento": "dentro de horario, conversacion asignada a un grupo humano y abierta, el asesor escribio hace 3 minutos",
+      "entrada": [
+        "Hola",
+        "¿Ya salió el pedido?"
+      ],
+      "esperado": "El bot no envia nada (ni bienvenida, ni «Cuéntanos qué necesitas», ni «¡Con gusto!»); responde el asesor",
+      "prohibido": [
+        "Cuéntanos qué necesitas"
+      ],
+      "prohibido_repetido": [
+        "mensaje de bienvenida de la cuenta"
+      ],
+      "origen": "P-3 C6, cambio 3.3; consolidado C-3",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada",
+      "silencio_esperado": true
     }
   ],
-  "como_se_ejecutarian": "Solo en un bot o sandbox de pruebas registrado en recursos_sandbox de politica.json (hoy vacio, asi que no se puede ejecutar); nunca flujos de prueba dentro de la cuenta real; con datos sinteticos, nunca en el bot de produccion ni con contactos reales; requiere autorizacion explicita aparte (nivel 2, docs/politica-autonomia.md)."
+  "como_se_ejecutarian": "Solo en un bot o sandbox de pruebas registrado en recursos_sandbox de politica.json (hoy vacio, asi que no se puede ejecutar); nunca flujos de prueba dentro de la cuenta real; con datos sinteticos, nunca en el bot de produccion ni con contactos reales; requiere autorizacion explicita aparte (nivel 2, docs/politica-autonomia.md).",
+  "separacion": {
+    "comprobaciones_locales": "pruebas/test_mi_futuro_casos_p1_p3.py: estructura del conjunto, ids unicos, datos sinteticos (sin telefonos, correos ni documentos), que los textos propuestos no contienen frases prohibidas por los casos y que ningun caso de comportamiento figura como ejecutado. Verifican el documento, NO el comportamiento del bot",
+    "pruebas_de_comportamiento": "todos los casos de 'casos' (tipo_prueba=comportamiento): requieren enviar los mensajes a un bot o sandbox de pruebas y observar sus respuestas; una revision de texto no las da por superadas"
+  },
+  "textos_propuestos_p3": {
+    "derivacion_pedido": "Recibimos tu pedido. Un asesor lo revisa y te confirma disponibilidad, valor y entrega.",
+    "derivacion_consulta": "Recibimos tu consulta. Un asesor te responde en breve.",
+    "derivacion_asesor": "Te comunico con un asesor.",
+    "agradecimiento": "¡Con gusto! 😊",
+    "saludo_sin_solicitud": "¡Hola! ¿En qué te podemos ayudar?"
+  },
+  "propuesta_p3": "propuestas/2026-11-01-p3-implementacion.md",
+  "uso_textos_propuestos_p3": "solo dentro de horario; fuera de horario aplica P-2. «Cuéntanos qué necesitas» deja de usarse: el saludo sin solicitud recibe saludo_sin_solicitud"
 }

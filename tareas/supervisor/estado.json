@@ -21828,13 +21828,20 @@
     "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
     "pruebas/test_mi_futuro_casos_p1_p3.py"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "clientes/mi-futuro/propuestas/2026-11-01-p3-implementacion.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "pruebas/test_mi_futuro_casos_p1_p3.py",
+    "python -m unittest discover -s pruebas: 739 OK, 1 omitida",
+    "pruebas ejecutadas al entregar: Ran 739 tests in 114.192s · OK (skipped=1)",
+    "revisión entregada: huella 405a74c874e68678"
+   ],
    "estimacion_min": 40,
-   "estado": "en_ejecucion",
+   "estado": "completada",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "Aprobado con 4 medias (base de la tabla 2.1 contradicha por la muestra; faltan origenes candidatos MifuturoV2/segundo Inicial/funciones; parte del aviso de 3.7 sin asignar y P3-09 fuera de horario; conv-0175 mal citada) y 7 bajas. Se corrigen despues como cambios no evaluados.",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
@@ -21850,9 +21857,35 @@
      "de": "lista",
      "a": "en_ejecucion",
      "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-01T11:09:28-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-01T11:16:23-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261101-01"
+   "ronda": "R-20261101-01",
+   "entrega": {
+    "fecha": "2026-11-01T11:07:33-05:00",
+    "pruebas": "Ran 739 tests in 114.192s · OK (skipped=1)",
+    "huella": "405a74c874e68678"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-11-01T11:16:23-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobado con 4 medias (base de la tabla 2.1 contradicha por la muestra; faltan origenes candidatos MifuturoV2/segundo Inicial/funciones; parte del aviso de 3.7 sin asignar y P3-09 fuera de horario; conv-0175 mal citada) y 7 bajas. Se corrigen despues como cambios no evaluados."
+    }
+   ]
   }
  },
  "decisiones": {
@@ -23432,7 +23465,8 @@
    "estado": "abierta",
    "resultado": null,
    "completadas": [
-    "T-20261101-01"
+    "T-20261101-01",
+    "T-20261101-02"
    ],
    "autorizacion": "Henry 2026-11-01: cerrar el informe de 200 con precision y preparar la implementacion de P-3 (antes/despues, componentes, pruebas, reversion) sin modificar produccion; pruebas P1-05..P3-07 separadas en locales y de comportamiento",
    "limites": {

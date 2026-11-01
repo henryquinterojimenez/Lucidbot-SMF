@@ -126,7 +126,7 @@ Fuente: `../auditorias/2026-10-31-consolidado-200.md`, con los informes por bloq
 - **Caso de prueba nuevo P3-06.** Dos mensajes en el mismo minuto («Hola» + pregunta) deben producir una sola bienvenida y una sola respuesta.
 - **Caso de prueba nuevo P3-07.** «Necesito 15 paquete de bolsas de basura» debe derivarse como pedido sin pasar por «Cuéntanos qué necesitas».
 
-Los casos nuevos (P1-05, P2-05, P2-06, P3-06 y P3-07) están descritos aquí, pero todavía no se han añadido a `2026-10-31-pruebas-p1-p3.json`. **No se ha ejecutado ninguno.**
+Los casos nuevos (P1-05, P2-05, P2-06, P3-06 y P3-07) se añadieron el 2026-11-01 a `2026-10-31-pruebas-p1-p3.json`, que ahora tiene 23 casos (también P3-08 a P3-12, ver `2026-11-01-p3-implementacion.md`). **No se ha ejecutado ninguno.**
 
 ## Preguntas del negocio que usa esta propuesta
 Numeración propia de esta propuesta. Las preguntas salen de las Tablas A y B (`../auditorias/2026-10-30-acciones-humanas.md` §1), salvo B-6, que es nueva.
@@ -160,7 +160,7 @@ Numeración propia de esta propuesta. Las preguntas salen de las Tablas A y B (`
 
 **Pasos**:
 1. Probar en el bot o sandbox de pruebas marcado. Los flujos originales no se tocan.
-2. Ejecutar los 13 casos del JSON y registrar el resultado en `../evaluaciones/`.
+2. Ejecutar los 23 casos del JSON y registrar el resultado en `../evaluaciones/`.
 3. Publicar solo por las puertas de nivel 3.
 
 **Reversión por tipo de cambio.** Antes de cualquier cambio se guarda una copia del original.
@@ -184,6 +184,6 @@ Numeración propia de esta propuesta. Las preguntas salen de las Tablas A y B (`
 | Elemento | Estado |
 |---|---|
 | Propuesta P-1 a P-3 | Preparada; revisión independiente en T-20261031-04 |
-| Pruebas sintéticas (13) | Preparadas, **no ejecutadas** |
+| Pruebas sintéticas (23) | Preparadas, **no ejecutadas** |
 | Cambios en el bot | **Ninguno** |
 | Reglas del negocio | Pendientes de Henry: A-1 a A-10 y B-1 a B-7. P-1 a P-3 dependen directamente de A-3 a A-7 y B-6 |
