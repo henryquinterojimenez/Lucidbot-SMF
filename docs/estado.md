@@ -73,7 +73,7 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 - **2026-10-31 (R-20261031-03 a 05, P76-P78)**: auditoría ampliada de Mi Futuro con 200 conversaciones únicas (carpeta externa autorizada, fuera de Git), con informe consolidado y P-1 a P-3 actualizadas. Ninguna mejora se ha aplicado.
 - **2026-11-01 (R-20261101-01, P79)**: objetivo de 200 conversaciones cerrado; consolidado con precisiones de lectura; propuesta de implementación de P-3 preparada (origen de las respuestas no determinado, con lectura previa V-1 a V-6) y casos de prueba ampliados con comprobaciones locales. Nada aplicado ni probado en un bot.
 - **2026-11-01 (R-20261101-02, P80)**: decisión comercial de P-2 registrada; lectura V-1 a V-6 hecha en solo lectura pero no aprobada aún (1 evaluación fallida); borrador del cambio mínimo y del entorno de pruebas. Nada aplicado en producción.
-- **2026-11-01 (R-20261101-03, P81)**: lectura V-1 a V-6 aprobada; informe del incidente de la clave para Henry; cambio mínimo P-2/P-3 sobre causas comprobadas, en evaluación. Nada aplicado en producción.
+- **2026-11-01 (R-20261101-03, P81)**: lectura V-1 a V-6 aprobada; informe del incidente de la clave para Henry; cambio mínimo P-2/P-3 sobre causas comprobadas, no aprobado aún (1 evaluación fallida, pendiente de corregir). Nada aplicado en producción.
 
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):
