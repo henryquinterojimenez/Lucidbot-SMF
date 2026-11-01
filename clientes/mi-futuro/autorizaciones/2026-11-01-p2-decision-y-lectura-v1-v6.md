@@ -27,3 +27,24 @@ Reglas que fija Henry:
 - Revisar solo las correcciones posteriores a las aprobaciones (T-20261101-01 y 02) para cerrar la versión final, sin repetir la auditoría.
 - Las decisiones ajenas a esta tarea (H13, H14, H16) no bloquean estas lecturas ni la preparación de P-2 y P-3.
 - Al terminar, hacer la siguiente pregunta comercial necesaria.
+
+## 4. Datos mínimos fuera de horario (Henry, 2026-11-01, segundo mensaje)
+Responde a la pregunta «¿qué datos mínimos debe pedir el bot fuera de horario?»:
+1. Conservar los productos y cantidades que el cliente ya indicó.
+2. Preguntar si quiere domicilio o recogida.
+3. Si es recogida, preguntar la sede si falta.
+4. Si es domicilio, preguntar al principio el barrio, sin exigir la dirección exacta.
+5. Si el cliente no sabe qué sede elegir, dejar esa asignación pendiente, sin bloquear la solicitud.
+6. No volver a pedir datos ya disponibles. No confirmar cobertura, existencias, precio final ni entrega.
+
+**Otras indicaciones del mismo mensaje**
+- Continuar con la lectura pendiente (revisar InicialV2 y MifuturoV2, las esperas que reciben respuesta horas después, conv-0036 y si la asignación a un asesor silencia el bot).
+- Separar origen del texto, ruta configurada y ejecución demostrada.
+- La fecha de modificación es solo un indicio.
+- No dar por buena la agrupación de 30 s: compararla en pruebas con la actual, teniendo en cuenta tanto la fragmentación como la demora.
+- **Key expuesta**:
+  - no volver a mostrarla, copiarla ni usarla;
+  - identificar por documentación y referencias qué clave es y de qué depende, sin leer su valor;
+  - preparar el procedimiento de sustitución para que lo ejecute Henry, sin rotar ni revocar nada por cuenta propia;
+  - en las próximas lecturas, no recuperar campos sensibles desde el origen.
+- Sin modificar producción.

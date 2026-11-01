@@ -21969,11 +21969,14 @@
    "evidencias": [
     "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md",
     "lectura en panel, solo lectura, pestaña cerrada; sin Guardar/Publicar",
-    "revisión entregada: huella 026e44c27f150635"
+    "revisión entregada: huella 026e44c27f150635",
+    "Nueva ronda R-20261101-03 autorizada por Henry (continua); lecturas adicionales autorizadas: InicialV2, esperas, conv-0036, silencio con asesor",
+    "2a version; lecturas dirigidas sin Ajustes ni objetos globales; contraste de silencio con asesor en la muestra (20/20)",
+    "revisión entregada: huella 8bdba99ca2e18999"
    ],
    "estimacion_min": 40,
-   "estado": "bloqueada_tecnica",
-   "intentos": 1,
+   "estado": "completada",
+   "intentos": 2,
    "evaluaciones_fallidas": 1,
    "fallos": [
     {
@@ -21983,8 +21986,8 @@
      "evaluador": "evaluador-independiente"
     }
    ],
-   "resultado": "",
-   "motivo_bloqueo": "Corregir tras la 1.a evaluacion fallida (alta: espera tras el aviso contradicha por la muestra; releer en el panel el limite de espera del nodo Enviar mensaje #4 y de los nodos de espera de OpenAI) no cabe en el tiempo restante de la ronda (estima 40 min, quedan 34); requiere nueva ronda autorizada por Henry",
+   "resultado": "2a evaluacion: aprobado; 9 hallazgos previos resueltos; 2 medias (acotar 20/20 a antes de que intervenga un asesor; acotar la espera sin caducidad a sin intervencion de asesor) y 2 bajas, a corregir como cambios no evaluados",
+   "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -22017,12 +22020,36 @@
      "de": "lista",
      "a": "bloqueada_tecnica",
      "nota": "Corregir tras la 1.a evaluacion fallida (alta: espera tras el aviso contradicha por la muestra; releer en el panel el limite de espera del nodo Enviar mensaje #4 y de los nodos de espera de OpenAI) no cabe en el tiempo restante de la ronda (estima 40 min, quedan 34); requiere nueva ronda autorizada por Henry"
+    },
+    {
+     "fecha": "2026-11-01T12:20:08-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-11-01T12:20:10-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-11-01T12:25:10-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-01T12:34:36-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
     }
    ],
-   "ronda": "R-20261101-02",
+   "ronda": "R-20261101-03",
    "entrega": {
-    "fecha": "2026-11-01T11:50:51-05:00",
-    "huella": "026e44c27f150635"
+    "fecha": "2026-11-01T12:25:10-05:00",
+    "huella": "8bdba99ca2e18999"
    },
    "evaluaciones": [
     {
@@ -22031,6 +22058,13 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "Alta: espera de 10 min tras el aviso dada como comprobada; la muestra la contradice (conv-0039, 0045, 0053). Medias: bienvenida no sale en cada mensaje (esperas OpenAI que no caducan), conv-0036 sin explicar (V-2), contraevidencia a la pausa en modo humano (V-4), V-6 debe ser parcial. 3 bajas."
+    },
+    {
+     "fecha": "2026-11-01T12:34:36-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "2a evaluacion: aprobado; 9 hallazgos previos resueltos; 2 medias (acotar 20/20 a antes de que intervenga un asesor; acotar la espera sin caducidad a sin intervencion de asesor) y 2 bajas, a corregir como cambios no evaluados"
     }
    ]
   },
@@ -22050,17 +22084,144 @@
     "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
     "pruebas/test_mi_futuro_casos_p1_p3.py"
    ],
-   "evidencias": [],
+   "evidencias": [
+    "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "pruebas/test_mi_futuro_casos_p1_p3.py",
+    "python -m unittest discover -s pruebas: OK",
+    "pruebas ejecutadas al entregar: Ran 743 tests in 111.152s · OK (skipped=1)",
+    "revisión entregada: huella 7010c5f04aec1ce9"
+   ],
    "estimacion_min": 40,
-   "estado": "pendiente",
-   "intentos": 0,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 1,
+   "fallos": [
+    {
+     "firma": "0551bf44c146",
+     "evidencias": "64b06a9aa8eb",
+     "hallazgo": "E1 alta: P2-02/P2-03 esperan promesa de hora (regla 4); medias: P2-01 horario y pago, regla de datos 2 sin caso positivo, salida Continuar y FLUJO FUERA DE HORARIO en M1/M7, plantillas en cuenta real, pruebas documentales debiles; 5 bajas",
+     "evaluador": "evaluador-independiente"
+    }
+   ],
+   "resultado": "",
+   "motivo_bloqueo": "Corregir tras la 1a evaluacion fallida (E1 alta: P2-02/P2-03 esperan promesa de hora; E2-E6 medias; 5 bajas) no cabe en el tiempo de la ronda (estima 40 min, quedan 35); la 2a evaluacion es la ultima permitida; requiere nueva ronda autorizada por Henry",
+   "verificar_efectos": false,
+   "siguiente_accion": "",
+   "historial": [
+    {
+     "fecha": "2026-11-01T12:34:36-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-01T12:35:11-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-01T12:39:00-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-01T12:44:32-05:00",
+     "de": "en_evaluacion",
+     "a": "lista",
+     "nota": "corrección 1 de 2"
+    },
+    {
+     "fecha": "2026-11-01T12:44:47-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Corregir tras la 1a evaluacion fallida (E1 alta: P2-02/P2-03 esperan promesa de hora; E2-E6 medias; 5 bajas) no cabe en el tiempo de la ronda (estima 40 min, quedan 35); la 2a evaluacion es la ultima permitida; requiere nueva ronda autorizada por Henry"
+    }
+   ],
+   "ronda": "R-20261101-03",
+   "entrega": {
+    "fecha": "2026-11-01T12:37:07-05:00",
+    "pruebas": "Ran 743 tests in 111.152s · OK (skipped=1)",
+    "huella": "7010c5f04aec1ce9"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-11-01T12:44:32-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "E1 alta: P2-02/P2-03 esperan promesa de hora (regla 4); medias: P2-01 horario y pago, regla de datos 2 sin caso positivo, salida Continuar y FLUJO FUERA DE HORARIO en M1/M7, plantillas en cuenta real, pruebas documentales debiles; 5 bajas"
+    }
+   ]
+  },
+  "T-20261101-06": {
+   "id": "T-20261101-06",
+   "cliente": "mi-futuro",
+   "objetivo": "Identificar por documentacion y referencias de configuracion (sin leer su valor) que clave es la Key expuesta del panel de LucidBot y que integraciones dependen de ella; preparar el procedimiento de sustitucion y comprobacion para que Henry lo ejecute; sin rotar ni revocar nada",
+   "criterio": "sin reproducir ni leer el valor; fuentes citadas; alcance del registro descrito sin afirmar lo no comprobable; procedimiento paso a paso con comprobacion y reversion; medida para futuras lecturas",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "coordinador",
+   "archivos": [
+    "clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md",
+    "sin leer el valor; fuentes citadas",
+    "revisión entregada: huella e24a0477bed8d55e"
+   ],
+   "estimacion_min": 25,
+   "estado": "completada",
+   "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
-   "resultado": "",
+   "resultado": "Aprobado; 3 medias (remision a paso inexistente y prueba de la Key expuesta contraria a la regla de 2026-10-25; orden de la prueba negativa; falta revision de uso indebido) y 6 bajas, a corregir como cambios no evaluados",
    "motivo_bloqueo": "",
    "verificar_efectos": false,
    "siguiente_accion": "",
-   "historial": []
+   "historial": [
+    {
+     "fecha": "2026-11-01T12:20:09-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-01T12:20:19-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-01T12:25:11-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-01T12:30:21-05:00",
+     "de": "en_evaluacion",
+     "a": "completada",
+     "nota": "aprobada por evaluador-independiente"
+    }
+   ],
+   "ronda": "R-20261101-03",
+   "entrega": {
+    "fecha": "2026-11-01T12:25:11-05:00",
+    "huella": "e24a0477bed8d55e"
+   },
+   "evaluaciones": [
+    {
+     "fecha": "2026-11-01T12:30:21-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": true,
+     "independiente": true,
+     "hallazgo": "Aprobado; 3 medias (remision a paso inexistente y prueba de la Key expuesta contraria a la regla de 2026-10-25; orden de la prueba negativa; falta revision de uso indebido) y 6 bajas, a corregir como cambios no evaluados"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -23660,6 +23821,23 @@
     "T-20261101-03"
    ],
    "autorizacion": "Henry 2026-11-01: decision comercial P-2 (A, con 6 reglas); autoriza V-1 a V-6 solo lectura; cambio minimo P-3 y propuesta de entorno de pruebas; revisar correcciones posteriores; continua",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261101-03",
+   "inicio": "2026-11-01T12:19:59-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [
+    "T-20261101-06",
+    "T-20261101-04"
+   ],
+   "autorizacion": "Henry 2026-11-01: continua con la lectura pendiente (InicialV2, esperas, conv-0036, silencio con asesor) y la evaluacion del cambio minimo; datos minimos P-2; procedimiento de la Key sin rotar; sin modificar produccion",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60

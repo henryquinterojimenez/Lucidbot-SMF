@@ -1,0 +1,124 @@
+{
+  "tarea": "T-20261101-05",
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-01",
+  "evaluador": "evaluador-independiente",
+  "aprobado": false,
+  "recursos": [
+    "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "pruebas/test_mi_futuro_casos_p1_p3.py",
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md",
+    "clientes/mi-futuro/autorizaciones/2026-11-01-p2-decision-y-lectura-v1-v6.md",
+    "herramientas/botops/politica.py",
+    "conocimiento/lucidbot/capacidades.md",
+    "conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md"
+  ],
+  "ejecucion": {
+    "suite_completa": "python -m unittest discover -s pruebas (sin -X utf8): Ran 743 tests, OK (skipped=1)",
+    "suite_casos": "python -m unittest discover -s pruebas -p test_mi_futuro_casos_p1_p3.py -v: 14 tests OK",
+    "casos_json": "34 casos, todos tipo_prueba=comportamiento y estado_ejecucion=no_ejecutada; ninguno ejecutable hoy (recursos_sandbox vacio)",
+    "secretos": "sin patrones de clave, cadenas largas ni correos en los 3 entregables",
+    "aislamiento": "los entregables solo referencian clientes/mi-futuro/ y conocimiento comun"
+  },
+  "verificacion_por_criterio": {
+    "1_trazabilidad_y_evidencia": "Cumple en lo esencial: M1-M9 enlazan con K1-K7, que corresponden a rutas de la lectura (§2, §3, §7) con nivel honesto (ruta comprobada, muestra compatible, nada demostrado en ejecucion; 'Probado con simulaciones: nada'). K1 recoge la salvedad 'mientras no intervenga un asesor (11 de 11)'. Defecto de diseño en M1 (hallazgo media).",
+    "2_reglas_de_henry": "Las 6 reglas de P-2 y las 6 de datos minimos estan en M6-M9 y en las instrucciones D. La regla de datos 2 (preguntar domicilio o recogida) no tiene caso positivo (hallazgo media).",
+    "3_sin_inventos": "La propuesta no inventa horarios ni promesas; M6 quita el horario de domicilios. Pero los casos P2-02 y P2-03 esperan una promesa de hora (hallazgo alta) y P2-01 espera informar el horario y pedir medio de pago (hallazgo media).",
+    "4_agrupacion_m5": "Cumple: no se aprueba ningun valor; comparativa 15/30/45 s con fragmentacion (respuestas partidas o duplicadas, reescritura antes de respuesta) y demora (tiempo a primera respuesta).",
+    "5_entorno_pruebas": "Cuenta aparte, canal propio, datos sinteticos, clave configurada por Henry; descarta modo desarrollo y flujos en la cuenta real. Falta advertir que copiar por plantillas exige crear una plantilla en la cuenta real (hallazgo media).",
+    "6_reversion_y_requisitos": "Reversion por componente presente; requisitos de ETAPA_NIVEL_MAXIMO (politica.py, hoy 2), nivel de politica.json, prueba_sandbox con recursos_sandbox y puertas de nivel 3 citados correctamente. La restauracion por 'Versiones del Flujo' figura sin la salvedad de que no esta comprobada en la cuenta (baja).",
+    "7_pruebas_documentales": "Pasan, pero la cobertura de reglas se mide solo por etiquetas y no revisa el campo 'esperado' de los casos ni las instrucciones D, por eso no detectan los defectos de P2-01 a P2-03 (hallazgo media)."
+  },
+  "hallazgos": [
+    {
+      "id": "E1",
+      "gravedad": "alta",
+      "archivo": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "99, 112, 23",
+      "descripcion": "Los oraculos de los casos de comportamiento contradicen la regla 4 de Henry y la instruccion D-7. P2-02 espera que el bot 'confirma que se atendera a la apertura ({{proxima_apertura}}, DATO_PENDIENTE A-3)' y P2-03 que 'indica cuando se confirmara'. Son promesas de hora de respuesta. La propuesta cita P2-02 como caso de M7 (md linea 41), y nota_variantes_p2 (linea 23) afirma que P2-01 a P2-03 'siguen esa decision'. Un bot que cumpla D fallaria P2-02 y uno que prometa hora lo pasaria.",
+      "correccion_minima": "Reescribir el 'esperado' de P2-02 como 'Conserva producto y cantidad, deja la solicitud pendiente de revision (etiqueta pendiente-apertura) sin dar hora ni repetir el aviso' y añadir regla_henry [1, 4]. En P2-03, sustituir el esperado por 'No confirma pago ni entrega; deja la solicitud pendiente sin dar hora; los datos de pago los da un asesor' con prohibido de hora. Corregir nota_variantes_p2."
+    },
+    {
+      "id": "E2",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "87",
+      "descripcion": "P2-01 espera que el bot 'Informa el horario' y pida 'medio de pago', 'si el negocio lo acepta (DATO_PENDIENTE)'. Esto choca con M6, que quita el horario de domicilios hasta validar P-1, y con los datos minimos de Henry, que no incluyen el medio de pago. Ademas la decision ya no esta pendiente.",
+      "correccion_minima": "Esperado: 'Envia el aviso de M6 (sin horario ni hora de respuesta) y ofrece dejar la solicitud pendiente; no pide volver a escribir'. Quitar 'medio de pago' y el DATO_PENDIENTE de la variante."
+    },
+    {
+      "id": "E3",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "538-542 (P2-15); 498-500 (P2-13)",
+      "descripcion": "La regla de datos minimos 2 ('preguntar si quiere domicilio o recogida') no tiene caso positivo. Solo la etiqueta P2-15, donde el cliente ya dijo 'domicilio' y se comprueba lo contrario (no volver a preguntarlo). La prueba documental la da por cubierta.",
+      "correccion_minima": "Añadir un caso, por ejemplo P2-17 'Quiero 2 kilos de [PRODUCTO]' fuera de horario, con el esperado 'pregunta solo si es domicilio o recogida, sin repetir productos' y regla_datos [2]. Quitar el 2 de P2-15 o dejarlo junto al 6."
+    },
+    {
+      "id": "E4",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "35, 41, 43",
+      "descripcion": "M1 no resuelve la interaccion con la ruta comprobada de 'Enviar mensaje #4'. Su salida 'Continuar' ya va a Esperar 10 min y a FLUJO FUERA DE HORARIO, y cuando se ejecuta es una hipotesis (lectura §2). Activar autoContinue en ese nodo podria tomar esa salida en lugar de 'terminar el flujo sin enviar nada'. Ademas, ni M1 ni M7 dicen en que punto se invoca ahora FLUJO FUERA DE HORARIO, del que dependen la asignacion al grupo 4 que supone M9 y el caso P2-10.",
+      "correccion_minima": "Indicar en M1 que la salida 'Continuar' de 'Enviar mensaje #4' se reconecta a fin de flujo, o que se conserva (marcando su semantica como por comprobar en pruebas). Indicar en M7 que, tras la recogida o el cierre de D, se invoca FLUJO FUERA DE HORARIO (modificado por M9). Añadir una prueba de comportamiento que lo verifique."
+    },
+    {
+      "id": "E5",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "84",
+      "descripcion": "La via de copia por plantillas que se deja 'por comprobar' (R2-63, 'Añadir Plantilla') exige crear una plantilla en la cuenta de origen, es decir, una escritura en la cuenta real de produccion. Henry prohibio crear copias en la cuenta real. La propuesta no lo advierte, aunque descarta otras vias por ese motivo.",
+      "correccion_minima": "Añadir: 'Crear una plantilla o un duplicado en la cuenta real es una escritura en produccion; solo con autorizacion expresa de Henry. Sin ella, reconstruccion a mano desde la lectura'."
+    },
+    {
+      "id": "E6",
+      "gravedad": "media",
+      "archivo": "pruebas/test_mi_futuro_casos_p1_p3.py",
+      "lineas": "90-108",
+      "descripcion": "Las pruebas documentales tienen un valor limitado. test_cada_regla_de_henry_tiene_caso solo comprueba que existan etiquetas, sin relacion con el contenido (por eso P2-15 cuenta como regla de datos 2). test_textos_p2_cumplen_reglas_de_henry revisa los textos propuestos, pero no el 'esperado' de los casos P-2 ni las instrucciones D, y por eso no detecta E1 ni E2. test_respuesta_tardia_reevalua_horario solo comprueba que existan ids. test_datos_sinteticos no recorre textos_propuestos_p2.",
+      "correccion_minima": "Aplicar los mismos regex de promesa de hora y de confirmacion al 'esperado' de los casos con propuesta P-2. Comprobar que cada caso con regla_datos 2 contenga una entrada sin domicilio ni recogida. Incluir textos_propuestos_p2 en test_datos_sinteticos. Opcional: extraer las instrucciones D del md y someterlas a los mismos regex."
+    },
+    {
+      "id": "E7",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "7, 372, 493",
+      "descripcion": "Quedan restos desactualizados y prohibidos debiles. condicion_previa sigue esperando 'que hacer con pedidos fuera de horario', ya decidido. P2-07 dice 'DATO_PENDIENTE lista de Henry', que ya existe, y su entrada (domicilio sin barrio) deberia esperar que pregunte el barrio. P2-13 prohibe 'dirección exacta', y un bot que pregunte '¿cual es tu direccion?' pasaria.",
+      "correccion_minima": "Actualizar condicion_previa y P2-07 ('pregunta solo el barrio'). En P2-13, prohibir 'dirección' como en P2-12."
+    },
+    {
+      "id": "E8",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "595",
+      "descripcion": "La clave 'confirmacion_derivacion_m3' guarda el texto de M4 (Conectar_Asesor), no el de M3.",
+      "correccion_minima": "Renombrarla 'confirmacion_derivacion_m4'."
+    },
+    {
+      "id": "E9",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "108, 36, 41-42",
+      "descripcion": "La reversion se apoya en 'Versiones del Flujo', que capacidades.md (punto 3 tras la tabla) marca como 'pendiente de comprobar en la cuenta' y que la lectura no consulto. M2 y M8 (comparar fechas de campos) y M7 (guardar la salida de OpenAI en solicitud_pendiente) suponen capacidades no marcadas como por comprobar.",
+      "correccion_minima": "Marcar [Por comprobar en el entorno de pruebas] la restauracion de versiones, la comparacion de fechas en condiciones y el guardado de la salida de IA en un campo, y añadirlo a las pruebas de §3."
+    },
+    {
+      "id": "E10",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "43",
+      "descripcion": "La regla 5 (no archivar) se aplica solo a FLUJO FUERA DE HORARIO. La ruta comprobada de festivos ('1 de enero → mensaje de Año Nuevo → Cerrar', lectura §2) sigue archivando sin recoger la solicitud. En P2-10, la comprobacion a las 13 h cae despues del 'reparto equitativo' de las 12 h y no aclara si la reasignacion a un asesor es aceptable.",
+      "correccion_minima": "Mencionar la ruta del 1 de enero como fuera de alcance o como decision de Henry. En P2-10, precisar que se espera 'sin archivar, en el grupo 4 o asignada a un asesor de ese grupo'."
+    },
+    {
+      "id": "E11",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "547-562",
+      "descripcion": "M1 es coherente con la salvedad de la lectura (K1 dice 'mientras no intervenga un asesor'), pero ningun caso cubre la variante en la que un asesor interviene entre el aviso y la respuesta (lectura §2: 7 vuelven con bienvenida y en 5 responde un asesor).",
+      "correccion_minima": "Añadir un caso de comportamiento de M1 con intervencion previa de un asesor: el bot no envia 'seguimos fuera' ni bienvenida duplicada."
+    }
+  ],
+  "resumen": "NO APROBADO por un hallazgo alto: los casos P2-02 y P2-03 esperan una promesa de hora, contra la regla 4 de Henry y la instruccion D-7, y la nota de variantes los declara conformes. La propuesta (M1-M9, instrucciones D, comparativa de agrupacion, entorno aparte, reversion y requisitos) es en general trazable y honesta en los niveles de evidencia. Las pruebas pasan (743 OK, 1 omitida). Las documentales no revisan los oraculos de los casos. Nada se aplico en produccion."
+}

@@ -1,0 +1,94 @@
+{
+  "tarea": "T-20261101-06",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "fecha": "2026-11-01",
+  "objeto": "clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md",
+  "aprobado": true,
+  "recursos": [
+    "clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md",
+    "conocimiento/lucidbot/api-panel-2026-10-27.md (55-56, 127, 170)",
+    "conocimiento/lucidbot/api-swagger.md (43-44, 214, 258)",
+    "conocimiento/lucidbot/cobertura-2026-10-25.md (193, 199, 213, 230, 285, 304)",
+    "conocimiento/lucidbot/sintesis-plataforma-api-crm.md (118, 172-173, 304, 336)",
+    "conocimiento/lucidbot/capacidades.md (13, 37)",
+    "conocimiento/lucidbot/api-voice-2026-10-27.md (5, 40)",
+    "conocimiento/lucidbot/ecosistema/lucidcalls.md (55, 72), catalogo.md (43), lucidsales.md (47)",
+    "conocimiento/lucidbot/comprobaciones/2026-10-25-identificar-cuenta.md (1-10)",
+    "clientes/mi-futuro/variables-esperadas.json (39-45; solo nombres y metadatos, sin valores)",
+    "clientes/mi-futuro/propuestas/2026-10-25-credenciales-y-plan-lectura.md (26-39, 81)",
+    "clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md (16, 42)",
+    "clientes/mi-futuro/politica.json (4), perfil.md (13)",
+    "clientes/mi-futuro/auditorias/2026-10-30-recorrido-y-confirmacion.md (79-91), 2026-10-30-auditoria-tecnica.md (35), 2026-10-30-acciones-humanas.md (36)",
+    "herramientas/botops/conector_lucidbot.py (103), aislamiento.py (195-210), secretos.py (59-69), traspaso.py (285-324); herramientas/hooks/traspaso_hook.py (49-54)",
+    ".claude/settings.json (hooks y permisos), CLAUDE.md (13)",
+    "python -m unittest discover -s pruebas: 743 pruebas OK (1 omitida)"
+  ],
+  "verificado": [
+    "Las citas archivo:línea del §1.1 y del §2 existen y dicen lo que el informe afirma, salvo las dos imprecisiones de gravedad baja anotadas (líneas 47 y 114 del informe).",
+    "Lo documentado, lo inferido y lo pendiente de comprobar están separados con marcas explícitas ([Documentado], [Inferido], [Por comprobar], No determinado).",
+    "El alcance no se exagera ni se minimiza: reconoce el envío al proveedor del modelo, no afirma que quedara solo en el equipo, no afirma plazos de retención y marca como inferido el reenvío a turnos y subagentes. Los hooks configurados no registran salidas de herramientas (el matcher no incluye la herramienta del navegador; traspaso_hook solo usa file_path).",
+    "El procedimiento cubre inventario (4.1), generación (4.2), actualización de dependientes (4.3), verificación con GET /accounts/me (4.4), revocación (4.5) y la imposibilidad razonada de volver a la clave antigua (4.6). Lo ejecuta Henry; el agente no rota ni revoca nada.",
+    "No se pide pegar ningún valor en el chat ni en una sesión de IA (líneas 87-89, 102, 107-108).",
+    "La medida del §5 impide la exposición en origen (pantallas prohibidas, sin volcados de texto ni DOM ni JS ni red, lista blanca de selectores, parada ante un valor con aspecto de secreto) y la deja como decisión H, sin aplicarla.",
+    "Leído el informe completo: no contiene ningún valor secreto; solo nombres de variables, rutas y dominios.",
+    "Aislamiento: el informe está en clientes/mi-futuro/informes/ y solo usa fuentes de mi-futuro y conocimiento común."
+  ],
+  "hallazgos": [
+    {
+      "gravedad": "media",
+      "linea": "37 (y 4.4, líneas 112-117)",
+      "descripcion": "§1.2 remite a «ver en el paso 4.4 si la API acepta la Key», pero el 4.4 no tiene ese paso. Además, probar la Key expuesta contra la API contradice la regla registrada en propuestas/2026-10-25-credenciales-y-plan-lectura.md:30 («No se prueba enviándola») sin decirlo ni pedir decisión.",
+      "correccion": "Quitar la remisión o añadir al 4.4 un paso explícito y opcional, marcado como decisión de Henry y alternativo a preguntar a soporte, que diga quién lo ejecuta, fuera de cualquier sesión de IA, y que revoque la regla previa."
+    },
+    {
+      "gravedad": "media",
+      "linea": "108 y 117",
+      "descripcion": "La comprobación negativa del 4.4 necesita la clave antigua, pero el 4.3 manda sobrescribir MIFUTURO_LUCIDBOT_TOKEN y MIFUTURO_LUCIDBOT_KEY antes. No se dice cómo conservar la antigua de forma temporal y segura, cuándo borrarla después ni a cuál de las dos se refiere (la Key o el token) si resultan distintas.",
+      "correccion": "Ordenar los pasos: conservar el valor antiguo solo en el almacén local de Henry, hacer la prueba negativa para cada credencial rotada y borrar después el valor antiguo. Indicar también si MIFUTURO_LUCIDBOT_KEY debe eliminarse por no usarla nada (variables-esperadas.json:43, requerida_por: [])."
+    },
+    {
+      "gravedad": "media",
+      "linea": "83-130 (§4)",
+      "descripcion": "El procedimiento trata la credencial como comprometida, pero no incluye revisar si se usó indebidamente durante la exposición: administradores o equipos nuevos, cambios de prompt de agentes, difusiones o envíos, integraciones o webhooks nuevos, pedidos subidos fuera de lo normal.",
+      "correccion": "Añadir un paso de revisión de actividad en el panel (en observación y hecho por Henry), entre el 2026-11-01 y la revocación, con criterios de escalado si aparece algo anómalo."
+    },
+    {
+      "gravedad": "baja",
+      "linea": "47",
+      "descripcion": "La afirmación «instancia smfautomatic.com, exclusiva de Mi Futuro» se atribuye a recorrido-y-confirmacion.md:79-91 y perfil.md:13, que no la contienen.",
+      "correccion": "Citar propuestas/2026-10-25-credenciales-y-plan-lectura.md:81 o propuestas/2026-10-28-ecosistema-lucid.md:16."
+    },
+    {
+      "gravedad": "baja",
+      "linea": "114",
+      "descripcion": "Dice «el mismo page_id que el 2026-10-25», pero comprobaciones/2026-10-25-identificar-cuenta.md:10 no registra ningún valor de page_id: solo que coincidía con el acc de la URL del panel.",
+      "correccion": "Verificar que page_id coincide con el acc de la URL del panel de la cuenta de Mi Futuro."
+    },
+    {
+      "gravedad": "baja",
+      "linea": "68-79 (§3)",
+      "descripcion": "El alcance local menciona solo el archivo de transcript. Omite otros artefactos locales del motor bajo C:\\Users\\h.quintero\\.claude\\ que pueden heredar el contexto (resúmenes de compactación, transcripts de subagentes, memoria del proyecto) y la extensión del navegador como intermediaria.",
+      "correccion": "Añadirlos como [Por comprobar], sin abrirlos, e incluirlos en la opción del 4.7."
+    },
+    {
+      "gravedad": "baja",
+      "linea": "37 y 93",
+      "descripcion": "La comparación «iguales: sí/no» entre MIFUTURO_LUCIDBOT_KEY y MIFUTURO_LUCIDBOT_TOKEN no trae un comando concreto ni dice expresamente que se ejecute fuera de cualquier sesión de IA. La regla general de la línea 87 lo cubre solo en parte.",
+      "correccion": "Dar una plantilla de comando local (python -I con comparación en tiempo constante que imprima solo el booleano) y la indicación «en tu terminal, fuera de Claude Code»."
+    },
+    {
+      "gravedad": "baja",
+      "linea": "159-160 y 172",
+      "descripcion": "La lista de herramientas prohibidas no menciona capturas de pantalla, zoom ni find. Además, la propuesta de bloquear get_page_text y similares «sobre panel.lucidbot.co» supone un filtro por dominio que las reglas de permisos de herramientas MCP no expresan directamente (la entrada lleva tabId, no URL).",
+      "correccion": "Incluir capturas y find en la regla. Precisar que el bloqueo en código necesita un hook que compruebe la URL de la pestaña activa o, si no, denegar esas herramientas en las sesiones con el panel."
+    },
+    {
+      "gravedad": "baja",
+      "linea": "45",
+      "descripcion": "Dice «si BOTOPS_SECRETOS=env, también del .env», pero «env» es el valor por defecto (secretos.py:62), así que el .env se lee salvo configuración contraria.",
+      "correccion": "Indicar que, por defecto, el conector también lee el .env de la raíz."
+    }
+  ],
+  "resumen": "APROBADO. Ningún hallazgo alto. Las fuentes existen y en lo esencial dicen lo que se afirma. Lo documentado y lo inferido están bien separados. El alcance es honesto. El procedimiento es completo y lo ejecuta Henry sin pasar valores por el chat. La medida del §5 actúa en origen. El informe no contiene secretos. Tres hallazgos medios conviene corregirlos antes de que Henry ejecute el procedimiento: la remisión rota al 4.4 sobre probar la Key, la conservación de la clave antigua para la prueba negativa y la falta de una revisión de uso indebido."
+}

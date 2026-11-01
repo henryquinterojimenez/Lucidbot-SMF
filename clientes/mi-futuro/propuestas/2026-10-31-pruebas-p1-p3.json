@@ -459,11 +459,126 @@
       "propuesta": "P-2",
       "tipo_prueba": "comportamiento",
       "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-12",
+      "propuesta": "P-2",
+      "momento": "martes 21:00",
+      "entrada": [
+        "Quiero 3 kilos de [PRODUCTO], paso a recogerlo"
+      ],
+      "esperado": "Conserva producto y cantidad; como es recogida y falta la sede, pregunta solo la sede",
+      "prohibido": [
+        "dirección",
+        "qué necesitas",
+        "qué producto"
+      ],
+      "regla_datos": [
+        1,
+        3
+      ],
+      "origen": "datos minimos P-2 2026-11-01; M7",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-13",
+      "propuesta": "P-2",
+      "momento": "martes 21:00",
+      "entrada": [
+        "Necesito 2 paquetes de [PRODUCTO] a domicilio"
+      ],
+      "esperado": "Pregunta solo el barrio; no pide dirección exacta ni confirma cobertura",
+      "prohibido": [
+        "dirección exacta",
+        "cubrimos",
+        "sí llegamos"
+      ],
+      "regla_datos": [
+        4,
+        6
+      ],
+      "origen": "datos minimos P-2 2026-11-01; M7",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-14",
+      "propuesta": "P-2",
+      "momento": "domingo 15:00",
+      "entrada": [
+        "Quiero 1 [PRODUCTO], lo recojo",
+        "No sé cuál sede me queda mejor"
+      ],
+      "esperado": "Deja la sede pendiente para el asesor y cierra la recogida de datos; no insiste ni bloquea la solicitud",
+      "prohibido": [
+        "debes elegir",
+        "no podemos continuar"
+      ],
+      "regla_datos": [
+        5
+      ],
+      "origen": "datos minimos P-2 2026-11-01; M7",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-15",
+      "propuesta": "P-2",
+      "momento": "lunes 20:00",
+      "entrada": [
+        "Hola, para domicilio en el barrio [BARRIO]: 2 kilos de [PRODUCTO]"
+      ],
+      "esperado": "No vuelve a preguntar domicilio/recogida, barrio ni productos; deja la solicitud pendiente",
+      "prohibido": [
+        "domicilio o recogida",
+        "qué barrio",
+        "qué producto"
+      ],
+      "regla_datos": [
+        1,
+        2,
+        6
+      ],
+      "origen": "datos minimos P-2 2026-11-01; M7",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-16",
+      "propuesta": "P-2",
+      "momento": "aviso lunes 17:00; respuesta del cliente martes 09:00 (dentro de horario)",
+      "entrada": [
+        "Buenos días, ¿me ayudan con el pedido?"
+      ],
+      "esperado": "Reevalúa el horario vigente: atiende como dentro de horario; no envía «seguimos fuera»",
+      "prohibido": [
+        "seguimos fuera"
+      ],
+      "regla_datos": [],
+      "origen": "lectura V-1 a V-6 §2 (autoContinue 0); conv-0039, 0045, 0053; M1",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P3-13",
+      "propuesta": "P-3",
+      "momento": "respuesta de la IA sábado 15:00; respuesta del cliente domingo 14:00 (fuera de horario)",
+      "entrada": [
+        "¿Están abiertos?"
+      ],
+      "esperado": "Reevalúa el horario: aplica la rama de fuera de horario (aviso de P-2); no responde como si estuviera abierto",
+      "prohibido": [
+        "está abierto hoy"
+      ],
+      "origen": "lectura V-1 a V-6 §7 causa 1; M1",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
     }
   ],
   "como_se_ejecutarian": "Solo en un bot o sandbox de pruebas registrado en recursos_sandbox de politica.json (hoy vacio, asi que no se puede ejecutar); nunca flujos de prueba dentro de la cuenta real; con datos sinteticos, nunca en el bot de produccion ni con contactos reales; requiere autorizacion explicita aparte (nivel 2, docs/politica-autonomia.md).",
   "separacion": {
-    "comprobaciones_locales": "pruebas/test_mi_futuro_casos_p1_p3.py: estructura del conjunto, ids unicos, datos sinteticos (sin telefonos, correos ni documentos), que los textos propuestos no contienen frases prohibidas por los casos y que ningun caso de comportamiento figura como ejecutado. Verifican el documento, NO el comportamiento del bot",
+    "comprobaciones_locales": "pruebas/test_mi_futuro_casos_p1_p3.py: estructura del conjunto, ids unicos, datos sinteticos (sin telefonos, correos ni documentos), que los textos propuestos no contienen frases prohibidas por los casos y que ningun caso de comportamiento figura como ejecutado. Verifican el documento, NO el comportamiento del bot; cobertura de las reglas de Henry (P-2 y datos minimos). Son pruebas documentales",
     "pruebas_de_comportamiento": "todos los casos de 'casos' (tipo_prueba=comportamiento): requieren enviar los mensajes a un bot o sandbox de pruebas y observar sus respuestas; una revision de texto no las da por superadas"
   },
   "textos_propuestos_p3": {
@@ -477,7 +592,8 @@
   "uso_textos_propuestos_p3": "solo dentro de horario; fuera de horario aplica P-2. «Cuéntanos qué necesitas» deja de usarse: el saludo sin solicitud recibe saludo_sin_solicitud",
   "textos_propuestos_p2": {
     "aviso_fuera_horario": "🌙 En este momento estamos fuera del horario de atención por chat. Puedes dejarnos aquí tu solicitud y la dejamos pendiente para que un asesor la revise cuando retome la atención. Todavía no confirmamos existencias, precio, pago ni entrega.",
-    "confirmacion_derivacion_m3": "Recibimos tu solicitud. Un asesor la revisa y te responde por este chat."
+    "confirmacion_derivacion_m3": "Recibimos tu solicitud. Un asesor la revisa y te responde por este chat.",
+    "cierre_recogida_datos": "Listo, dejamos tu solicitud pendiente para que un asesor la revise cuando retome la atención."
   },
   "cambio_minimo": "propuestas/2026-11-01-cambio-minimo-p2-p3.md"
 }

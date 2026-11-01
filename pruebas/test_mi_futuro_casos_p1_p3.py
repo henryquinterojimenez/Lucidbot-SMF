@@ -103,6 +103,13 @@ class CasosP1P3(unittest.TestCase):
     def test_cada_regla_de_henry_tiene_caso(self):
         cubiertas = {r for c in self.casos for r in c.get("regla_henry", [])}
         self.assertEqual(cubiertas, {1, 2, 3, 4, 5, 6})
+        # Datos minimos fuera de horario (Henry, 2026-11-01).
+        datos = {r for c in self.casos for r in c.get("regla_datos", [])}
+        self.assertEqual(datos, {1, 2, 3, 4, 5, 6})
+
+    def test_respuesta_tardia_reevalua_horario(self):
+        ids = {c["id"] for c in self.casos}
+        self.assertTrue({"P2-05", "P2-16", "P3-13"} <= ids)
 
     def test_casos_p3_nuevos_y_uso_de_textos(self):
         ids = {c["id"] for c in self.casos}

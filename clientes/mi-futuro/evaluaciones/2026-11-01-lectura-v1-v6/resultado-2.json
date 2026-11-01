@@ -1,0 +1,46 @@
+{
+  "tarea": "T-20261101-04",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "fecha": "2026-11-01",
+  "evaluacion": 2,
+  "objeto": "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md (2.a version)",
+  "aprobado": true,
+  "recursos": [
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md",
+    "clientes/mi-futuro/evaluaciones/2026-11-01-lectura-v1-v6/resultado.json",
+    "clientes/mi-futuro/autorizaciones/2026-11-01-p2-decision-y-lectura-v1-v6.md (par. 4)",
+    "clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md (solo comprobacion de procedimiento y de ausencia de valores; sin leer ni buscar valores)",
+    "conocimiento/lucidbot/capacidades.md fila 7",
+    "evidencia-mi-futuro/auditoria-conversaciones (muestra-2026-10.txt, bloque-02..10.txt, plantillas.txt; 200 conversaciones, analisis con scripts temporales ya borrados)",
+    "python -m unittest discover -s pruebas: 743 pruebas OK (1 omitida)"
+  ],
+  "hallazgos_previos": [
+    {"n": 1, "gravedad_previa": "alta", "estado": "resuelto", "evidencia": "Lineas 21, 63, 72: conexiones leidas de nextStep; el momento del Continuar y la espera de 10 min quedan como [Hipotesis]. Lineas 119 y 148-152 registran conv-0039 (51 min), conv-0045 (15,1 h) y conv-0053 (18,5 h) dentro de horario, y la causa se anade a par. 7 con impacto en P-2. Verificado en la muestra."},
+    {"n": 2, "gravedad_previa": "media", "estado": "resuelto", "evidencia": "Linea 153: la bienvenida se repite 'cada vez que la conversacion vuelve a Inicial', ya no 'en cada mensaje'. Las esperas sin caducidad estan en par. 7.1. Excepciones (muestra #11 y #12, conv-0044, conv-0096; inicios sin bienvenida en conv-0136, 0157 y 0160) verificadas."},
+    {"n": 3, "gravedad_previa": "media", "estado": "resuelto", "evidencia": "Linea 127: conv-0036 aparece como caso sin explicar y el Default Agent como candidato hipotetico. V-2 queda como Parcial (linea 133). Texto, dia (miercoles 2026-10-28) y hora 12:51 verificados."},
+    {"n": 4, "gravedad_previa": "media", "estado": "resuelto", "evidencia": "Linea 135: se registran las reentradas conv-0040, 0053, 0056, 0092 y 0167. Todas ocurren entre 0 y 2 min despues de 'seguimos fuera', dentro de la ventana de 12 h. V-4 queda como Parcial/no demostrado. Ver nuevo hallazgo M1 sobre la redaccion del recuento de 20."},
+    {"n": 5, "gravedad_previa": "media", "estado": "resuelto", "evidencia": "Lineas 137-145: se resume el contenido de InicialV2 y el estado acota que la conexion completa no se recorrio. Ningun texto propio aparece en la muestra ('Te estamos conectando', 'CERRADO', 'mayorista'; 'Don Campo' solo en presentaciones de asesor)."},
+    {"n": 6, "gravedad_previa": "baja", "estado": "resuelto", "evidencia": "Lineas 75-83: tabla de correcciones con documento de origen, la correccion de V-6/H5 y una columna 'Por que prevalece'."},
+    {"n": 7, "gravedad_previa": "baja", "estado": "resuelto", "evidencia": "Lineas 46-50: InicialV2, ajustes, funciones y agentes se declaran no cubiertos. La fecha se presenta como indicio, no como prueba, conforme a Henry par. 4."},
+    {"n": 8, "gravedad_previa": "baja", "estado": "resuelto", "evidencia": "Lineas 15-20 y el informe del incidente: credencial tratada como comprometida, procedimiento de sustitucion para Henry, ubicacion del transcript identificada sin valor y filtros en origen. No se encontraron valores secretos ni correos en el entregable."},
+    {"n": 9, "gravedad_previa": "baja", "estado": "resuelto", "evidencia": "Linea 153: duplicados conv-0046, 0133, 0147 y 0174 ligados a la agrupacion de 15 s. Verificados en la muestra."}
+  ],
+  "verificado": [
+    "Derivaciones: tras un texto de ASESOR, VENTAS, COTIZAR o VACANTES, cuando el cliente vuelve a escribir antes de cualquier otro mensaje, responde un asesor en 21 ocurrencias (20 conversaciones; conv-0010 dos veces) y el bot en ninguna. En otras 3 (VACANTES: conv-0031, 0091 y 0122) nadie responde.",
+    "InicialV2: ninguno de sus textos aparece en mensajes del bot.",
+    "'seguimos fuera': 13 mensajes en 12 conversaciones, siempre tras aviso y respuesta del cliente. Dentro de horario solo en conv-0039 (dom 06:19), conv-0045 (mar 08:19) y conv-0053 (dom 11:20). Las 11 respuestas directas a un aviso sin asesor intermedio reciben 'seguimos fuera'.",
+    "conv-0036: dos respuestas sin bienvenida (saludo de asistente generico y remision a un correo), miercoles 12:51. Se describe como sin explicar.",
+    "Tras textos de VENTAS no hay respuestas generativas del bot sin una bienvenida nueva (se excluye 'Quedate pendiente').",
+    "No se declara nada probado en ejecucion (linea 28). V-1, V-3 y V-6 se acotan como texto, ruta o destino. Par. 7 esta marcado como Hipotesis y el momento del Continuar se deja como hipotesis (linea 72).",
+    "Aislamiento: el entregable solo cita mi-futuro y conocimiento comun. Sin correos, URL, telefonos ni datos personales de la muestra.",
+    "Se ejecutaron 743 pruebas: OK."
+  ],
+  "hallazgos": [
+    {"id": "M1", "gravedad": "media", "lineas": "135", "hallazgo": "Falta acotar el recuento de V-4. La frase 'en los 20 casos en que el cliente vuelve a escribir despues de una derivacion ... contesta un asesor' solo es cierta si el cliente escribe antes de que intervenga un asesor: 21 ocurrencias en 20 conversaciones. Tomada literalmente, la muestra la contradice: cuando el cliente escribe tras la derivacion y la respuesta de un asesor, el bot responde con una bienvenida nueva a los pocos minutos (conv-0011 a las 11:53 del 25-10, conv-0012 a las 11:35 del 22-10 y a las 08:52 del 23-10, conv-0096 a las 15:27 y conv-0118 a las 16:45). Ademas, en conv-0173 el bot responde a +12,9 h de 'seguimos fuera', cuando por par. 3 ya deberia estar activo el modo humano. Casi todos estos casos siguen a un mensaje de cierre del asesor, asi que son compatibles con 'Cerrar', pero no se mencionan. Son relevantes para la pregunta de Henry sobre si la asignacion silencia al bot.", "correccion": "Cambiar a 'en las 21 ocurrencias (20 conversaciones) en que el cliente vuelve a escribir tras la derivacion y antes de que intervenga un asesor'. Anadir que en conv-0011, 0012, 0096, 0118 y 0173 el bot vuelve a responder tras la intervencion de un asesor, lo que es compatible con un cierre por el asesor pero no esta determinado."},
+    {"id": "M2", "gravedad": "media", "lineas": "71 (y 134, 148)", "hallazgo": "Se extiende autoContinue: 0 mas alla de lo que muestra. La frase 'Al responder, el cliente sigue desde ese punto del flujo ... por muchas horas que hayan pasado' se presenta sin matiz bajo [Ruta]. La muestra solo la respalda si nadie intervino: 11 de 11. Cuando un asesor intervino entre el aviso y la respuesta del cliente, ninguna respuesta recibe 'seguimos fuera': 7 reentran con bienvenida (conv-0010, 0099, 0108, 0137, 0151, 0164 y 0165) y en 5 responde un asesor. autoContinue: 0 solo indica que no hay continuacion por tiempo; no implica que la espera sobreviva a la intervencion o al cierre de un asesor.", "correccion": "Matizar la linea 71: '[Ruta + muestra] mientras ningun asesor intervenga o cierre la conversacion (11 de 11 en la muestra). Con intervencion de un asesor, la respuesta no sigue la espera (7 bienvenidas y 5 respuestas de asesor). Que lo cause el cierre no esta demostrado.'"},
+    {"id": "B1", "gravedad": "baja", "lineas": "115", "hallazgo": "'Se explican por las esperas sin caducidad (par. 2)' se afirma sin marca de hipotesis. Ademas, los inicios sin bienvenida (conv-0136, 0157 y 0160) dependerian de esperas anteriores a la muestra, que no se observan.", "correccion": "Cambiar 'Se explican' por 'Compatibles con las esperas sin caducidad [Hipotesis]'."},
+    {"id": "B2", "gravedad": "baja", "lineas": "119, 135", "hallazgo": "Hay dos imprecisiones menores. La linea 119 dice 'Llega horas despues' e incluye conv-0039 a los 51 min. La linea 135 no explica por que, en conv-0039 (07:35) y conv-0045, el cliente escribe dentro de la ventana de 12 h en modo bot y el bot no reentra; responde un asesor que ya habia intervenido. Esto sugiere que el mensaje de un asesor tambien cambia el estado.", "correccion": "Cambiar a 'Llega mas tarde (de 51 min a 18,5 h)'. Anadir en V-4 que, con un asesor ya activo, el bot no reentra dentro de la ventana de 12 h (conv-0039, 0045), lo que es compatible con un paso a modo humano por la intervencion del asesor y no esta demostrado."}
+  ],
+  "resumen": "APROBADO. Los 9 hallazgos de la 1.a evaluacion estan resueltos. Tambien se cumplen las indicaciones de Henry (par. 4): revisar InicialV2 y MifuturoV2, las respuestas tardias a las esperas, conv-0036 y si la asignacion silencia al bot; separar texto, ruta y muestra; y tratar la fecha como indicio. Las afirmaciones verificables coinciden con la muestra: derivaciones, ausencia de textos de InicialV2, 'seguimos fuera' tardios y conv-0036. Nada se declara probado en ejecucion y el momento del Continuar queda como hipotesis. No hay hallazgos altos. Quedan dos medios de precision: acotar el recuento de 20 y anadir los casos en que el bot vuelve tras la intervencion de un asesor (M1), y limitar el alcance de autoContinue: 0 a los casos sin intervencion de un asesor (M2). Se recomienda corregirlos antes de usar V-4 y V-3 para disenar P-2."
+}
