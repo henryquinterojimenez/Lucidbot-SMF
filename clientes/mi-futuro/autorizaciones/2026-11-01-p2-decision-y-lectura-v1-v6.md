@@ -48,3 +48,22 @@ Responde a la pregunta «¿qué datos mínimos debe pedir el bot fuera de horari
   - preparar el procedimiento de sustitución para que lo ejecute Henry, sin rotar ni revocar nada por cuenta propia;
   - en las próximas lecturas, no recuperar campos sensibles desde el origen.
 - Sin modificar producción.
+
+## 5. Regla de bienvenida y correcciones del cambio mínimo (Henry, 2026-11-03)
+Responde a la pregunta «¿cuántas horas sin actividad deben pasar para repetir la bienvenida?»:
+1. Umbral: **24 horas sin mensajes del cliente ni del asesor**.
+2. Los avisos automáticos del bot no reinician ese contador.
+3. No se repite la bienvenida si hay una solicitud pendiente o atención humana en curso, aunque hayan pasado 24 horas.
+4. Si el nuevo mensaje trae una petición concreta, se responde directamente; se puede saludar brevemente sin volver a preguntar qué necesita.
+5. Es una regla interna de atención: no autoriza envíos ni define la ventana de WhatsApp.
+
+**Correcciones pedidas antes de la segunda evaluación**
+1. P2-01, P2-02 y P2-03: sin prometer hora, sin pedir medios de pago en esta etapa y conservando los datos aportados.
+2. Añadir el caso sin domicilio ni recogida y los casos de bienvenida.
+3. Precisar las salidas de cada espera (respuesta del cliente, vencimiento, atención humana). No activar la continuación automática sin definir qué ocurre.
+4. Toda respuesta tardía comprueba el horario vigente antes de emitir un aviso de fuera de horario.
+5. No copiar plantillas ni crear flujos en producción; procedimiento para un entorno de pruebas separado.
+6. Comprobar que propuesta, casos y validaciones coinciden; no presentar pruebas documentales como pruebas del bot.
+7. Mantener separadas las causas verificadas en configuración de las hipótesis compatibles con la muestra.
+
+**No autoriza cambios en producción ni rotar claves.**

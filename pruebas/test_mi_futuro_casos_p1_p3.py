@@ -10,9 +10,28 @@ import unittest
 from base import RAIZ
 
 RUTA = RAIZ / "clientes" / "mi-futuro" / "propuestas" / "2026-10-31-pruebas-p1-p3.json"
+RUTA_CAMBIO = RAIZ / "clientes" / "mi-futuro" / "propuestas" / "2026-11-01-cambio-minimo-p2-p3.md"
 CAMPOS = ("id", "propuesta", "momento", "entrada", "esperado", "origen",
           "tipo_prueba", "estado_ejecucion")
 NUEVOS = ("P1-05", "P2-05", "P2-06", "P3-06", "P3-07")
+CONFIRMA = (r"\b(confirmad[oa]|s[ií] (hay|tenemos)|est[aá] listo|llega hoy|ya sali[oó]|"
+            r"pago (recibido|confirmado))")
+PROMETE_HORA = r"\b(a las \d|en \d+ (minutos|horas?)|mañana|en breve|pronto)\b"
+PIDE_PAGO = r"\b(medio de pago|n[uú]mero de cuenta|transfi[eé]re)"
+
+
+def _instrucciones_d():
+    texto = RUTA_CAMBIO.read_text(encoding="utf-8")
+    bloque = texto.split("### 2.3 Instrucciones D", 1)[1].split("\n## ", 1)[0]
+    return [l[1:].strip() for l in bloque.splitlines() if l.startswith(">")]
+
+
+def _expandir(ref):
+    # «P3-14 a P3-19» -> P3-14..P3-19
+    m = re.fullmatch(r"(P[123])-(\d{2}) a P[123]-(\d{2})", ref)
+    if m:
+        return [f"{m[1]}-{n:02d}" for n in range(int(m[2]), int(m[3]) + 1)]
+    return [ref]
 
 
 def _textos(caso):
@@ -66,6 +85,7 @@ class CasosP1P3(unittest.TestCase):
     def test_datos_sinteticos(self):
         textos = [(c["id"], t) for c in self.casos for t in (*_textos(c), c["origen"])]
         textos += list(self.datos["textos_propuestos_p3"].items())
+        textos += list(self.datos["textos_propuestos_p2"].items())
         for nombre, texto in textos:
             self.assertNotIn("@", texto, nombre)
             sin_fechas = re.sub(r"\b\d{4}-\d{2}-\d{2}\b", "", texto)
@@ -91,14 +111,29 @@ class CasosP1P3(unittest.TestCase):
         # Reglas 3 y 4 de la decision de P-2 (2026-11-01): sin confirmar ni prometer hora.
         textos = list(self.datos["textos_propuestos_p2"].items())
         textos += list(self.datos["textos_propuestos_p3"].items())
+        # Tambien los oraculos de los casos P-2 y las instrucciones D.
+        textos += [(c["id"], c["esperado"]) for c in self.casos if c["propuesta"] == "P-2"]
+        textos += [(f"D: {l[:30]}", l) for l in _instrucciones_d()]
         for nombre, texto in textos:
             t = texto.lower()
-            self.assertIsNone(re.search(
-                r"\b(confirmad[oa]|s[ií] (hay|tenemos)|est[aá] listo|llega hoy|ya sali[oó]|"
-                r"pago (recibido|confirmado))", t), nombre)
-            self.assertIsNone(re.search(
-                r"\b(a las \d|en \d+ (minutos|horas?)|mañana|en breve|pronto)\b", t), nombre)
+            self.assertIsNone(re.search(CONFIRMA, t), nombre)
+            self.assertIsNone(re.search(PROMETE_HORA, t), nombre)
             self.assertNotIn("vuelve a escribirnos", t, nombre)
+            self.assertNotIn("proxima_apertura", t, nombre)
+
+    def test_p2_no_pide_datos_de_pago(self):
+        # Esta etapa no pide medios de pago (Henry, 2026-11-03).
+        for nombre, texto in self.datos["textos_propuestos_p2"].items():
+            self.assertIsNone(re.search(PIDE_PAGO, texto.lower()), nombre)
+        for c in self.casos:
+            if c["propuesta"] == "P-2" and re.search(PIDE_PAGO, c["esperado"].lower()):
+                self.assertRegex(c["esperado"].lower(), r"\bno (pide|entrega)", c["id"])
+        self.assertTrue(any("datos de pago" in l for l in _instrucciones_d()))
+
+    def test_instrucciones_d_cubren_datos_minimos(self):
+        d = " ".join(_instrucciones_d()).lower()
+        for frase in ("domicilio o recogida", "sede", "barrio", "dirección exacta", "hora de respuesta"):
+            self.assertIn(frase, d)
 
     def test_cada_regla_de_henry_tiene_caso(self):
         cubiertas = {r for c in self.casos for r in c.get("regla_henry", [])}
@@ -106,10 +141,57 @@ class CasosP1P3(unittest.TestCase):
         # Datos minimos fuera de horario (Henry, 2026-11-01).
         datos = {r for c in self.casos for r in c.get("regla_datos", [])}
         self.assertEqual(datos, {1, 2, 3, 4, 5, 6})
+        # Bienvenida (Henry, 2026-11-03); la regla 5 no es de comportamiento.
+        bienvenida = {r for c in self.casos for r in c.get("regla_bienvenida", [])}
+        self.assertEqual(bienvenida, {1, 2, 3, 4})
+
+    def test_regla_datos_2_sin_modalidad_en_la_entrada(self):
+        casos = [c for c in self.casos if 2 in c.get("regla_datos", [])]
+        self.assertTrue(casos)
+        for c in casos:
+            entrada = " ".join(c["entrada"]).lower()
+            self.assertIsNone(re.search(r"domicilio|recog|recoj|paso a|enviar", entrada), c["id"])
+
+    def test_casos_de_bienvenida_declaran_actividad(self):
+        for c in self.casos:
+            if c.get("regla_bienvenida"):
+                self.assertRegex(c["momento"], r"\d+ h", c["id"])
+        self.assertIn("24 h", self.datos["regla_bienvenida"])
 
     def test_respuesta_tardia_reevalua_horario(self):
+        tardias = ("P2-05", "P2-16", "P2-18", "P2-19", "P3-13")
+        casos = {c["id"]: c for c in self.casos}
+        for i in tardias:
+            self.assertIn(i, casos)
+            self.assertIn("horario", casos[i]["esperado"].lower(), i)
+        for i in ("P2-05", "P2-16", "P2-18", "P2-19"):
+            self.assertTrue(any("seguimos fuera" in p for p in casos[i]["prohibido"]), i)
+
+    def test_propuesta_y_casos_coinciden(self):
+        texto = RUTA_CAMBIO.read_text(encoding="utf-8")
         ids = {c["id"] for c in self.casos}
-        self.assertTrue({"P2-05", "P2-16", "P3-13"} <= ids)
+        citados = set()
+        for ref in re.findall(r"P[123]-\d{2}(?: a P[123]-\d{2})?", texto):
+            citados.update(_expandir(ref))
+        self.assertTrue(citados)
+        self.assertEqual(citados - ids, set())
+        filas = re.findall(r"^\| (M\d) \|.*\| ([^|]+) \|$", texto, re.M)
+        self.assertEqual([m for m, _ in filas], [f"M{n}" for n in range(1, 10)])
+        for m, casos in filas:
+            refs = [i for r in re.findall(r"P[123]-\d{2}(?: a P[123]-\d{2})?", casos) for i in _expandir(r)]
+            self.assertTrue(refs, m)
+        self.assertIn("confirmacion_derivacion_m4", self.datos["textos_propuestos_p2"])
+        self.assertIn(self.datos["textos_propuestos_p2"]["aviso_fuera_horario"], texto)
+        self.assertIn(self.datos["textos_propuestos_p2"]["confirmacion_derivacion_m4"], texto)
+        self.assertIn(self.datos["textos_propuestos_p2"]["cierre_recogida_datos"], texto)
+        self.assertIn(f"los {len(self.casos)} casos", texto)
+
+    def test_m1_no_activa_continuacion_automatica(self):
+        texto = RUTA_CAMBIO.read_text(encoding="utf-8")
+        seccion = texto.split("### 2.1 Salidas de cada espera", 1)[1].split("### 2.2", 1)[0]
+        for salida in ("Respuesta del cliente", "Vencimiento", "Atención humana"):
+            self.assertIn(salida, seccion)
+        self.assertIn("No se activa `autoContinue`", texto)
 
     def test_casos_p3_nuevos_y_uso_de_textos(self):
         ids = {c["id"] for c in self.casos}

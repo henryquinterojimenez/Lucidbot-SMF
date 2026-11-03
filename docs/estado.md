@@ -74,6 +74,7 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 - **2026-11-01 (R-20261101-01, P79)**: objetivo de 200 conversaciones cerrado; consolidado con precisiones de lectura; propuesta de implementación de P-3 preparada (origen de las respuestas no determinado, con lectura previa V-1 a V-6) y casos de prueba ampliados con comprobaciones locales. Nada aplicado ni probado en un bot.
 - **2026-11-01 (R-20261101-02, P80)**: decisión comercial de P-2 registrada; lectura V-1 a V-6 hecha en solo lectura pero no aprobada aún (1 evaluación fallida); borrador del cambio mínimo y del entorno de pruebas. Nada aplicado en producción.
 - **2026-11-01 (R-20261101-03, P81)**: lectura V-1 a V-6 aprobada; informe del incidente de la clave para Henry; cambio mínimo P-2/P-3 sobre causas comprobadas, no aprobado aún (1 evaluación fallida, pendiente de corregir). Nada aplicado en producción.
+- **2026-11-03 (R-20261103, P82)**: regla de bienvenida de 24 h registrada; cambio mínimo P-2/P-3 corregido pero no aprobado en la 2.ª y última evaluación (N1-N4 medios); pendiente H27 de Henry. Nada aplicado en producción.
 
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):

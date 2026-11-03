@@ -1,0 +1,131 @@
+{
+  "tarea": "T-20261101-05",
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-03",
+  "evaluador": "evaluador-independiente",
+  "evaluacion": "2.a (ultima permitida)",
+  "aprobado": false,
+  "recursos": [
+    "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "pruebas/test_mi_futuro_casos_p1_p3.py",
+    "clientes/mi-futuro/autorizaciones/2026-11-01-p2-decision-y-lectura-v1-v6.md",
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md",
+    "clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md",
+    "clientes/mi-futuro/auditorias/2026-10-30-muestra-real.md",
+    "clientes/mi-futuro/evaluaciones/2026-11-01-cambio-minimo/resultado.json",
+    "herramientas/botops/politica.py",
+    "conocimiento/lucidbot/capacidades.md"
+  ],
+  "ejecucion": {
+    "suite_casos": "python -m unittest discover -s pruebas -p test_mi_futuro_casos_p1_p3.py -v (sin -X utf8): Ran 20 tests, OK",
+    "suite_completa": "python -m unittest discover -s pruebas (sin -X utf8): Ran 749 tests in 115 s, OK (skipped=1)",
+    "casos_json": "43 casos, todos tipo_prueba=comportamiento y estado_ejecucion=no_ejecutada; ninguno ejecutable hoy (recursos_sandbox vacio; politica.py exige el recurso en recursos_sandbox para prueba_sandbox, linea 117)",
+    "secretos": "Sin patrones de clave, tokens, correos, telefonos ni cadenas largas en los 3 entregables. Solo aparecen ids de flujo (configuracion, no datos personales), conv-XXXX seudonimos y marcadores [PRODUCTO], [BARRIO], [SEDE], [DIRECCION SINTETICA]",
+    "aislamiento": "Los entregables solo referencian clientes/mi-futuro/ y conocimiento comun. No se leyo privado/ ni archivos de entorno, no se uso navegador ni API"
+  },
+  "verificacion_por_criterio": {
+    "1_hallazgos_previos": "Los 11 hallazgos E1-E11 se resolvieron en lo que pedian (detalle en estado_hallazgos_previos). Las correcciones de M1 y M7 abren dos huecos nuevos (N1, N2).",
+    "2_correcciones_henry_s5": {
+      "c1_p2_01_02_03": "Cumple. Sin hora, sin pedir medios de pago y conservando lo aportado; los prohibidos incluyen 'a las 6' y 'mañana'. Defecto menor en los prohibidos de P2-01 (N6).",
+      "c2_casos_nuevos": "Cumple. P2-17 es el caso sin domicilio ni recogida y P3-14 a P3-19 cubren las reglas de bienvenida 1 a 4. La parte del asesor de la regla 1 no tiene caso propio (N7).",
+      "c3_salidas_de_espera": "Parcial. El §2.1 define respuesta, vencimiento y atencion humana para las 3 esperas existentes y no activa autoContinue. La recogida de varios turnos de OpenAI D (M7) necesita una espera nueva cuyas salidas no se definen (N2).",
+      "c4_respuesta_tardia_comprueba_horario": "Parcial. Cumple para las 3 esperas existentes, pero no para la espera nueva de D (N2).",
+      "c5_sin_plantillas_ni_flujos_en_produccion": "Cumple. El §4 prohibe plantillas, duplicados y exportaciones desde la cuenta real, prevé reconstruirlos a mano en una cuenta aparte y registrarla en recursos_sandbox.",
+      "c6_coherencia_y_documentales": "Parcial. Las pruebas documentales se presentan honestamente ('no prueban el bot'; 'Probado con simulaciones: nada'). Sin embargo, el diseño de M7 solo llega a D desde la respuesta a la espera del aviso, y los casos P2-02, P2-07, P2-12, P2-13, P2-15 y P2-17 esperan que D actue sobre el primer mensaje (N1). Ademas, hay referencias a M que no coinciden con la tabla y metadatos del JSON desactualizados (N6, N8).",
+      "c7_causas_e_hipotesis": "Cumple en estructura: §1.1 (verificadas en configuracion, K1-K7) y §1.2 (hipotesis H-a a H-f). Hay una cifra mal citada en H-c (N5)."
+    },
+    "3_contraste_con_lectura": "K1-K7 coinciden con la lectura: §2 (esperas con autoContinue 0, bienvenida sin condicion, rama B sin contador), §3 (FLUJO FUERA DE HORARIO), V-3, V-4 y §7. Ninguna hipotesis se presenta como verificada. Excepcion: H-c resume la evidencia como '21 de 21', mientras la lectura dice 21 ocurrencias en 20 conversaciones, mas 3 de vacantes sin respuesta, siempre antes de que intervenga un asesor, y menciona contraejemplos tras la respuesta del asesor (N5). El diseño de M2 no tiene en cuenta el orden de las acciones iniciales verificado en la lectura §2 (N3).",
+    "4_sin_inventos": "No inventa horarios: M6 quita el horario de domicilios. Los textos de M4, M6 y D figuran como pendientes de Henry. Versiones del Flujo, la comparacion de fechas, la condicion de asignacion, el registro de mensajes del asesor y el guardado de la salida de IA estan marcados [por comprobar]. Quedan sin marcar: que una salida vacia de OpenAI no envie mensaje (D-8) y como se sustituye la bienvenida cuando hay una peticion concreta (N4, N9).",
+    "5_pruebas": "Las dos suites pasan. Las pruebas documentales mejoraron: revisan el esperado de los casos P-2 y las instrucciones D, la entrada de los casos de la regla de datos 2 y la existencia de los casos citados. Quedan huecos de menor alcance (N6).",
+    "6_secretos_y_datos_personales": "Sin hallazgos."
+  },
+  "estado_hallazgos_previos": {
+    "E1": "resuelto: P2-02 y P2-03 no dan hora, tienen 'a las 6' y 'mañana' como prohibidos y regla_henry [1,3,4]; nota_variantes_p2 corregida.",
+    "E2": "resuelto: P2-01 sin horario, sin medio de pago y sin DATO_PENDIENTE; 'medio de pago' como prohibido (defecto menor en N6).",
+    "E3": "resuelto: P2-17 con regla_datos [1,2]; P2-15 pasa a [1,6]; test_regla_datos_2_sin_modalidad_en_la_entrada lo comprueba.",
+    "E4": "resuelto: la salida 'Continuar' se conserva y su semantica queda como H-f, a comprobar en §3.3; M7 invoca FLUJO FUERA DE HORARIO al cerrar la recogida y P2-10 lo verifica de forma indirecta. Derivan de aqui los huecos nuevos N1 y N2.",
+    "E5": "resuelto: §4 y la linea 13 prohiben plantillas y duplicados en la cuenta real.",
+    "E6": "resuelto en lo pedido: regex aplicadas al esperado P-2 y a D, regla de datos 2 comprobada sobre la entrada, textos_propuestos_p2 en test_datos_sinteticos. Quedan huecos residuales (N6).",
+    "E7": "resuelto: condicion_previa actualizada; P2-07 pregunta solo el barrio; P2-13 prohibe 'dirección'.",
+    "E8": "resuelto: clave renombrada a confirmacion_derivacion_m4.",
+    "E9": "resuelto: Versiones del Flujo, la comparacion de fechas y el guardado de la salida de IA quedan [por comprobar] y figuran en §3.3.",
+    "E10": "resuelto: la ruta del 1 de enero queda fuera de alcance, para decision de Henry; P2-10 admite el reparto a un asesor del grupo 4.",
+    "E11": "resuelto: P2-18 cubre la intervencion previa de un asesor (precondicion mejorable, N7)."
+  },
+  "hallazgos": [
+    {
+      "id": "N1",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md; clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "md 56, 65-67; json 102-125 (P2-02), 400-425 (P2-07), 503-523 (P2-12), 524-544 (P2-13), 565-585 (P2-15), 617-638 (P2-17)",
+      "descripcion": "Segun M7 y §2.1, solo se llega a OpenAI D desde la respuesta del cliente a la espera 'Enviar mensaje #4'. La ruta verificada (lectura §2) es: entrada fuera de horario → BIENVENIDA → horario → aviso → espera. Si la solicitud llega en el primer mensaje, como en P2-02, P2-12, P2-13, P2-15 y P2-17 (un solo mensaje, sin aviso previo en 'momento'), el bot responde con el aviso ('Puedes dejarnos aqui tu solicitud…') y espera. D no pregunta el barrio ni la sede ni pone pendiente-apertura hasta que el cliente vuelva a escribir. Si no vuelve a escribir, la solicitud queda sin etiqueta y FLUJO FUERA DE HORARIO solo se invoca por la salida 'Continuar', cuya ejecucion es la hipotesis H-f. Los casos esperan que D actue en el primer turno. Tampoco se define que pasa con una entrada nueva fuera de horario cuando M8 suprime el aviso: la conversacion no esta en la espera, sino que reentra en 'Inicial' durante las 12 h en modo bot (lectura V-4). Esto incumple la coherencia entre propuesta y casos (correccion 6) y pone en riesgo las reglas 1 y 2 de Henry ('el bot recoge la solicitud').",
+      "correccion_minima": "Indicar en M7 y §2.1 que, en la rama fuera de horario de 'Inicial', despues del aviso (o en lugar de el, si M8 lo suprime) se pasa directamente a OpenAI D con los mensajes ya recibidos, y que la espera queda tras la pregunta de D. Otra opcion: declarar en los casos que el primer turno solo envia el aviso y ajustar su 'esperado'. Añadir un caso con la solicitud completa en un solo mensaje y sin respuesta posterior, en el que se compruebe la etiqueta y la invocacion de FLUJO FUERA DE HORARIO."
+    },
+    {
+      "id": "N2",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "56, 60-69, 83-93",
+      "descripcion": "D hace la recogida en varios turnos ('como maximo una pregunta por mensaje'), lo que obliga a enviar su pregunta y esperar la respuesta: es una espera nueva. El §2.1 solo define las salidas de las 3 esperas existentes. Para la de D faltan la respuesta del cliente (con la comprobacion del horario vigente, correccion 4: si el cliente contesta la pregunta del barrio al dia siguiente dentro de horario, D seguiria como si fuera fuera de horario), el vencimiento (autoContinue o no) y la atencion humana. Tambien falta que ocurre si la recogida no se cierra porque el cliente no responde: M7 solo invoca FLUJO FUERA DE HORARIO 'al cerrar la recogida', asi que una solicitud a medias no llega al grupo 4 y puede quedar sin atender (regla 5). Henry pidio expresamente precisar las salidas de cada espera (correccion 3).",
+      "correccion_minima": "Añadir al §2.1 una fila 'Espera de OpenAI D (M7)': respuesta → Reevaluar (dentro: rama de dentro de horario conservando lo recogido; fuera: D); vencimiento: autoContinue 0 sin cambio; atencion humana: fin sin mensaje. Indicar que pendiente-apertura y FLUJO FUERA DE HORARIO se aplican desde el primer turno de D y no solo al cierre. Añadir un caso en que la respuesta a la pregunta de D llegue dentro de horario."
+    },
+    {
+      "id": "N3",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "51, 72-79, 150",
+      "descripcion": "M2 pone la condicion de bienvenida 'previa a BIENVENIDA'. Segun la lectura §2 (ruta verificada en nextStep), antes de BIENVENIDA 'Inicial' ejecuta 'quitar tarea, desarchivar, desactivar atencion humana (modo bot)'. Por eso, al evaluar la condicion 3 ('asignada a un asesor y abierta, o en modo humano'), la conversacion ya esta abierta y en modo bot. Solo puede detectar la asignacion, y tampoco se sabe si 'quitar tarea' la conserva. La regla 3 de bienvenida de Henry y el caso P3-18 dependen de esa condicion. El riesgo del §6 solo contempla que la condicion 'no se pueda leer', no que el propio flujo la anule.",
+      "correccion_minima": "Indicar que la condicion de atencion humana se evalua antes de las acciones iniciales de 'Inicial' (o que esas acciones pasan a depender de ella), o declarar la limitacion. Añadir a §3.3 la comprobacion de si 'quitar tarea' o 'desarchivar' alteran la asignacion."
+    },
+    {
+      "id": "N4",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md; clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "md 77; json 765-782 (P3-19)",
+      "descripcion": "La regla 4 de bienvenida de Henry (si el mensaje trae una peticion concreta, se responde directamente) se resuelve con 'la bienvenida se sustituye por un saludo breve'. Pero BIENVENIDA es un nodo fijo situado antes del horario y de la IA, y sus 3 condiciones (§2.2) no incluyen 'sin peticion concreta'. No se dice que componente detecta la peticion antes de BIENVENIDA ni se marca como por comprobar. Con el flujo descrito, P3-19 (25 h sin actividad) enviaria la bienvenida completa, cuyo texto exacto sigue siendo DATO_PENDIENTE, y despues la respuesta de la IA. Ademas, P3-19 excluye en su esperado el texto saludo_sin_solicitud, pero no lo pone entre los prohibidos.",
+      "correccion_minima": "Describir el mecanismo, por ejemplo mover BIENVENIDA detras de la IA o hacer que la IA decida el saludo, o marcarlo [por comprobar] en §2.2 y §3.3. Añadir '¿En qué te podemos ayudar?' a los prohibidos de P3-19."
+    },
+    {
+      "id": "N5",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "34",
+      "descripcion": "H-c resume la compatibilidad como '21 de 21: tras una derivacion, responde un asesor'. La lectura V-4 dice: 21 ocurrencias en 20 conversaciones, mas 3 de vacantes en las que no contesta nadie, siempre antes de que intervenga un asesor. Y si el cliente escribe despues de la respuesta del asesor, el bot vuelve con bienvenida (conv-0011, 0012, 0096, 0118, 0173). El denominador '21' no esta en la lectura, y se omiten la acotacion y los contraejemplos, que ya se habian corregido en T-20261101-04. Sigue marcada como hipotesis, por eso la gravedad es baja.",
+      "correccion_minima": "Sustituir por: '21 ocurrencias en 20 conv. (mas 3 de vacantes sin respuesta), antes de que intervenga un asesor; tras la respuesta del asesor, el bot vuelve con bienvenida en 5 conv.'"
+    },
+    {
+      "id": "N6",
+      "gravedad": "baja",
+      "archivo": "pruebas/test_mi_futuro_casos_p1_p3.py; clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "test 95-100, 124-131, 170-187; json 91-96 (P2-01), 417, 443 (P2-07, P2-08)",
+      "descripcion": "Quedan huecos en las pruebas documentales: (a) PIDE_PAGO no se aplica a las instrucciones D, solo se comprueba que contengan 'datos de pago'; (b) no se cruza el origen 'M…' de cada caso con la tabla M: P2-07 cita M6, que no lo lista, y P2-08 cita M7, que tampoco lo lista; (c) test_textos_propuestos_sin_frases_prohibidas no recorre textos_propuestos_p2, lo que se justifica en parte porque el aviso contiene la frase que P2-11 prohibe repetir, pero no esta documentado; (d) P2-01 espera 'sin horario de domicilios', pero no prohibe horas como '6:00' o '4:30', y un bot que repita el horario actual pasaria.",
+      "correccion_minima": "Aplicar PIDE_PAGO a D excluyendo la negacion; comprobar que cada 'M#' del origen lista el caso en su fila; documentar o acotar la exclusion de textos_propuestos_p2; añadir a P2-01 prohibidos como '6:00' y '4:30'."
+    },
+    {
+      "id": "N7",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "639-655 (P2-18), 693-710 (P3-15)",
+      "descripcion": "P2-18 tiene silencio_esperado y 'con atencion humana en curso', pero en 'momento' solo dice que el asesor escribio, no que la conversacion siga asignada y abierta (P3-18 si lo dice). Tampoco hay ningun caso que separe la parte del asesor de la regla de bienvenida 1, la que el §2.2 deja por comprobar: cliente sin escribir mas de 24 h, asesor hace menos de 24 h y sin atencion en curso.",
+      "correccion_minima": "Precisar en P2-18 'conversacion asignada al asesor y abierta'. Añadir un caso para el mensaje del asesor dentro de las 24 h, con el esperado condicionado a la capacidad de §3.3."
+    },
+    {
+      "id": "N8",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "5, 786",
+      "descripcion": "El campo 'datos' conserva '(cambio posterior a la aprobacion, no evaluado)'. separacion.comprobaciones_locales describe un conjunto de comprobaciones anterior, sin el esperado P-2, D, la regla de datos 2 ni la coherencia con la propuesta.",
+      "correccion_minima": "Actualizar las dos cadenas para que reflejen las comprobaciones vigentes."
+    },
+    {
+      "id": "N9",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "57, 73-74, 93",
+      "descripcion": "Faltan detalles de diseño: (a) fecha_ultima_actividad se guarda 'al entrar cada mensaje del cliente' sin decir que se compara antes de actualizarla; si se actualiza antes, nunca habra 24 h; (b) no se dice quien quita pendiente-apertura, y si nadie la quita, la condicion 2 de M2 bloquea la bienvenida para siempre; (c) D-8 ('no respondas nada') supone que una salida vacia de OpenAI no envia mensaje, y no esta marcado por comprobar; (d) M8 no define 'mismo periodo de cierre'.",
+      "correccion_minima": "Precisar el orden comparar-y-despues-actualizar, la retirada de pendiente-apertura (por ejemplo, al cerrar el asesor) y la definicion de periodo. Añadir a §3.3 'salida vacia de OpenAI'."
+    }
+  ],
+  "resumen": "NO APROBADO. Los 11 hallazgos de la 1.a evaluacion estan resueltos y no hay hallazgos altos. Las dos suites pasan (20/20 de casos; 749 OK, 1 omitida) y no hay secretos ni datos personales. La separacion entre causas verificadas e hipotesis es correcta salvo una cifra de H-c (baja). Quedan 4 hallazgos medios que afectan a reglas de Henry: N1, OpenAI D solo se alcanza al responder a la espera, y los casos esperan que recoja la solicitud del primer mensaje (correccion 6, reglas 1 y 2); N2, la espera nueva de D no tiene salidas definidas ni comprueba el horario (correcciones 3 y 4, regla 5); N3, la condicion de atencion humana de M2 se evalua despues de que 'Inicial' desarchive y pase a modo bot (bienvenida 3); N4, no se dice como se sustituye la bienvenida ante una peticion concreta (bienvenida 4). Las correcciones son de redaccion del diseño y de los casos, sin tocar produccion. Nada se aplico ni se ejecuto en LucidBot."
+}
