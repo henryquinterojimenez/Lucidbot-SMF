@@ -1,0 +1,119 @@
+{
+  "tarea": "T-20261101-05",
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-03",
+  "evaluador": "evaluador-independiente",
+  "evaluacion": "3.a (ultima, autorizada por Henry en H27 A y acotada a N1-N9)",
+  "aprobado": false,
+  "recursos": [
+    "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+    "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+    "pruebas/test_mi_futuro_casos_p1_p3.py",
+    "clientes/mi-futuro/evaluaciones/2026-11-01-cambio-minimo/resultado.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-01-cambio-minimo/resultado-2.json",
+    "clientes/mi-futuro/autorizaciones/2026-11-01-p2-decision-y-lectura-v1-v6.md",
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md",
+    "conocimiento/lucidbot/capacidades.md",
+    "conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md",
+    "herramientas/botops/politica.py",
+    "clientes/mi-futuro/politica.json",
+    "tareas/supervisor/estado.json (solo H27)"
+  ],
+  "ejecucion": {
+    "suite_casos": "python -m unittest discover -s pruebas -p test_mi_futuro_casos_p1_p3.py (sin -X utf8): Ran 22 tests, OK",
+    "suite_completa": "python -m unittest discover -s pruebas (sin -X utf8): Ran 751 tests in 105.9 s, OK (skipped=1), exit 0",
+    "casos_json": "49 casos, todos tipo_prueba=comportamiento y estado_ejecucion=no_ejecutada; ninguno ejecutable hoy: recursos_sandbox esta vacio en politica.json (linea 5) y politica.py exige el recurso en recursos_sandbox para prueba_sandbox (linea 117)",
+    "recorrido_manual": "El evaluador recorrio contra el diagrama del §2.1 y la tabla del §2.2 los casos P2-02, P2-08, P2-10, P2-16, P2-18, P2-20, P2-21, P2-23, P2-24, P3-13, P3-15 y P3-17, mas variantes (respuesta 'Gracias' u 'Hola' en ESPERA D; asesor que toma la conversacion durante las 12 h de FLUJO FUERA DE HORARIO; conversacion larga con asesor seguida de un saludo). Resultado en verificacion_por_criterio.7 y hallazgos O1-O8",
+    "secretos": "Sin claves, tokens, correos, telefonos, URL ni cadenas largas en los 3 entregables. Solo ids de flujo (configuracion), seudonimos conv-XXXX y marcadores [PRODUCTO], [BARRIO], [SEDE], [DIRECCION SINTETICA]",
+    "aislamiento": "Los entregables solo referencian clientes/mi-futuro/ y conocimiento comun. No se leyo privado/ ni archivos de entorno; no se uso navegador, LucidBot ni API; no se hizo commit ni se modificaron los entregables"
+  },
+  "verificacion_por_criterio": {
+    "1_N1_primer_mensaje": "Cumple. En la rama FUERA, una peticion pasa por el aviso (o sin el, si M8 lo suprime) y despues [D] procesa el mismo mensaje (md 75-78, M7 en 139). D conserva lo aportado y solo pregunta lo que falte (instrucciones 1-6). P2-02 y P2-15 cubren el pedido completo en un solo mensaje y sin respuesta posterior. Excepcion: la salida 'consulta' de [D] no deja nada pendiente (O2).",
+    "2_N2_salidas_de_esperas_nuevas": "Cumple en lo esencial. ESPERA D tiene respuesta, vencimiento (T, C-6 por comprobar), intervencion humana y cambio de horario (md 82-84, fila E2 en 97). La etiqueta y el grupo 4 se ponen antes de la espera, asi que una solicitud incompleta queda pendiente sin confirmar ni archivar. P2-22, P2-23 y P2-24 lo cubren. Quedan huecos menores (O4).",
+    "3_N3_atencion_humana_primero": "Parcial. [H] es el primer nodo de 'Inicial', despues de PruebaLucidSales y antes de quitar tarea, desarchivar y pasar a modo bot. Tambien va al inicio de FLUJO FUERA DE HORARIO y en la salida de respuesta de cada espera. K8 lo justifica con la lectura §2 y el test lo comprueba. Pero FLUJO FUERA DE HORARIO cambia el estado de atencion a las 12 h ('modo humano + reparto') sin volver a comprobar [H] (O1).",
+    "4_N4_saludo_y_peticion_concreta": "Cumple. [C] Clasificar va antes de [B], y [B] exige tipo_mensaje = saludo. Una peticion no recibe la bienvenida fija y va directa a A/B (dentro) o al aviso y [D] (fuera), con las reglas comerciales de D. C-4 queda por comprobar. P3-19 prohibe saludo_sin_solicitud con prohibido_texto_propuesto.",
+    "5_N5_N9": "N5, N6, N7 y N8 resueltos. N9 resuelto en lo pedido, pero la correccion de (a) deja sin actualizar fecha_ultima_actividad en varias rutas (O3), y (d) tiene una afirmacion inexacta (O7). Detalle en estado_hallazgos_previos.",
+    "6_diagrama_tabla_y_evidencia": "Hay un unico diagrama (§2.1), una tabla de estados E0-E6 con las 4 columnas (§2.2) y una tabla de capacidades (§4) que separa lo verificado en configuracion, lo documentado (quitar etiqueta R2-31, Fallo de OpenAI R2 §3.8, Versiones R2-17) y lo que esta por comprobar (C-1 a C-11). El contraste con la lectura V-1 a V-6 coincide en lo principal. Dos inexactitudes menores en lo dado por verificado: K6 omite la ruta 'Continuar' leida en la configuracion, y la 'salida a un campo' solo se vio para {{Respuesta}} (O6).",
+    "7_recorrido_de_casos": "Primer mensaje con pedido completo (P2-02): coherente. Mensajes fragmentados (P2-21): coherente. Segundo pedido el mismo dia (P2-20): coherente, sin bienvenida, sin aviso repetido y con la peticion añadida; evitar la bienvenida no impide la solicitud nueva (md 103). Intervencion humana en una espera (P2-18, P2-24): coherente, a falta de C-1, salvo la reasignacion de las 12 h (O1). Respuesta tardia (P2-05, P2-16, P2-23, P3-13): no hay 'seguimos fuera' y se reevalua el horario, pero la simulacion cita estados que no corresponden y da 'Cumple' sin condiciones a una derivacion que depende de A (O5). Contradicciones encontradas: P2-08 se simula por la salida 'consulta', que no deja la solicitud pendiente aunque su esperado lo exige (O2), y la regla de 24 h deja de contar los mensajes del cliente que llegan con atencion humana o en una espera (O3).",
+    "8_tipos_de_prueba_y_cuenta_separada": "Cumple. El documento separa revision documental (§6.1, 'no prueba el bot'), simulacion manual (§5, 'no es ejecucion') y ejecucion real (§6.2 y §7, 'No se ha hecho ninguna'). El §7 da pasos concretos (cuenta, canal y clave propios de Henry; registro en recursos_sandbox con verificacion permitir; capacidades primero; linea base reconstruida a mano; registro en evaluaciones/) y prohibe plantillas, duplicados y exportaciones desde la cuenta real. Nada en produccion.",
+    "9_secretos_y_datos_personales": "Sin hallazgos."
+  },
+  "estado_hallazgos_previos": {
+    "N1": "resuelto: [D] procesa el primer mensaje tras el aviso o sin el (md 75-78, M7). Solo se pregunta lo que falta y la espera va despues de la pregunta de D. P2-02 y P2-15 son pedidos completos en un mensaje. Residual en la salida 'consulta' (O2).",
+    "N2": "resuelto: ESPERA D tiene salidas de respuesta, vencimiento, intervencion humana y cambio de horario, y la etiqueta y el grupo 4 se ponen desde el primer turno. P2-23 cubre la respuesta dentro de horario. Residuales menores en O4.",
+    "N3": "parcialmente resuelto: [H] va antes de las acciones iniciales de 'Inicial' y en FLUJO FUERA DE HORARIO y las esperas. Falta en el cambio de estado de las 12 h de FLUJO FUERA DE HORARIO (O1).",
+    "N4": "resuelto: Clasificar va antes de BIENVENIDA, que solo sale con tipo_mensaje = saludo. C-4 queda por comprobar. P3-19 prohibe saludo_sin_solicitud.",
+    "N5": "resuelto: H-c reproduce la lectura V-4 (21 ocurrencias en 20 conversaciones, 3 de vacantes sin respuesta, antes de que intervenga un asesor) y cita los contraejemplos conv-0011, 0012, 0096, 0118 y 0173.",
+    "N6": "resuelto: (a) PIDE_PAGO se aplica a las lineas de D (test 142-143); (b) test_cambios_m_citados_en_su_fila cruza el origen M de cada caso con su fila; (c) textos_propuestos_p2 entra en la comprobacion de frases prohibidas, con exencion documentada mediante prohibido_texto_propuesto; (d) P2-01 prohibe '6:00', '4:30' y '16:30'.",
+    "N7": "resuelto: P2-18 precisa 'sigue abierta y asignada a ese asesor'; P3-20 cubre la parte del asesor de la regla 1, condicionada a C-5, y la simulacion admite que falla sin ella.",
+    "N8": "resuelto: 'datos' ya no dice 'no evaluado' y separacion.comprobaciones_locales describe las comprobaciones vigentes.",
+    "N9": "resuelto en lo pedido: (a) se compara y despues se actualiza (md 66); (b) se dice quien quita pendiente-apertura (md 103); (c) D-8 desaparece y el 'cierre' lo absorbe un nodo; (d) el periodo queda definido como < 6 h y justificado. Quedan defectos derivados: O3 (medio, rutas sin actualizacion), O7 y O8 (bajos)."
+  },
+  "hallazgos": [
+    {
+      "id": "O1",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "88, 98 (E3), 141 (M9)",
+      "descripcion": "FLUJO FUERA DE HORARIO comprueba [H] solo al principio: '[H] sí → FIN │ no → embudo, grupo 4, modo bot → 12 h → modo humano + reparto → FIN'. A las 12 h ejecuta 'activar atencion humana + reparto equitativo' sin volver a comprobar la atencion humana ni si la solicitud sigue pendiente. Caso realista: un pedido completo a las 21:00 hace que el reparto se ejecute a las 09:00. Para entonces un asesor puede haber tomado la conversacion al abrir a las 06:00 (P2-04), o haberla cerrado (E6, «Cerrar» quita la etiqueta y vuelve a modo bot). El reparto puede reasignarla a otro asesor o devolver a modo humano una conversacion ya cerrada. En ese caso el bot calla ante una peticion nueva, porque [H] da 'sí'. Esto incumple la instruccion de Henry en H27 A (N3): 'la atencion humana se comprueba antes de cualquier nodo que cambie ese estado'. Que «Cerrar» o la intervencion del asesor cancelen la espera de 12 h no esta comprobado (lectura §2: 'no esta demostrado'), y ni C-8 ni C-11 lo cubren.",
+      "correccion_minima": "Añadir tras la espera de 12 h una condicion '[H] no ∧ etiqueta pendiente-apertura' antes de 'modo humano + reparto' (si no se cumple, FIN). Añadir a §4 la capacidad 'que «Cerrar» o la intervencion de un asesor cancelen una espera en curso', por comprobar, y un caso con el asesor que toma la conversacion antes de las 12 h."
+    },
+    {
+      "id": "O2",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md; clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+      "lineas": "md 85, 110, 122, 173; json 429-450 (P2-08), 451-470 (P2-09)",
+      "descripcion": "La salida 'consulta' de [D] solo 'envía {{Respuesta}} (o VACANTE) → FIN': no pone pendiente-apertura, no asigna al grupo 4 ni invoca FLUJO FUERA DE HORARIO. Sin embargo, la simulacion pasa P2-08 ('¿Tienen [PRODUCTO]? Lo quiero para hoy') por 'consulta' y le da 'Cumple', aunque su esperado es 'Deja la solicitud pendiente de revision'. Ademas, la instruccion 8 de D hace decir al bot que 'un asesor revisara su solicitud cuando retome la atencion' (P2-09), cuando en esa salida nada queda en la cola de ningun asesor. Esto contradice la regla 3 de P-2 (aclarar que la solicitud esta pendiente), la decision del §1 ('la deja pendiente para que un asesor la atienda al abrir') y la honestidad de la simulacion. D-estado tampoco define si una pregunta por existencias de un producto es 'consulta' o 'incompleta'.",
+      "correccion_minima": "Elegir una de dos: (a) que la salida 'consulta', salvo vacantes, ponga la etiqueta y el grupo 4 e invoque FLUJO FUERA DE HORARIO; o (b) clasificar en D-estado las preguntas por productos o existencias como 'incompleta' y corregir la simulacion de P2-08. En los dos casos, alinear la instruccion 8 de D con lo que realmente queda pendiente."
+    },
+    {
+      "id": "O3",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "56, 63-66, 71, 83, 97, 152 (C-5), 188-189",
+      "descripcion": "fecha_ultima_actividad solo se actualiza en la ruta de 'Inicial' que no tiene atencion humana y pasa por [B] (md 66). No se actualiza: (1) con atencion humana, porque '[H] sí → FIN: sin mensaje y sin tocar ningun estado' (md 56), y si C-10 se cumple 'Inicial' ni siquiera corre; (2) en las respuestas a la espera A/B, que van '[H] → [C] → horario vigente' (md 71) sin pasar por C-3. La regla 1 de bienvenida de Henry cuenta los mensajes del cliente. Caso realista: pedido el lunes a las 21:00 (campo = lunes 21:00); el asesor lo atiende el martes de 09:00 a 10:00 y lo cierra; el cliente escribe 'Hola' el martes a las 21:30. [B] ve 24,5 h y envia la bienvenida, aunque el cliente escribio hace 11,5 h. Es justo la repeticion que M2 quiere eliminar. El documento solo declara esta limitacion para los mensajes del asesor (C-5), y la simulacion de P3-14 a P3-16 dice '≥ 24 h desde el ultimo mensaje del cliente' sin condicion.",
+      "correccion_minima": "Actualizar fecha_ultima_actividad con cada mensaje del cliente, tambien en la rama '[H] sí' (un campo no es estado de atencion) y en las salidas de respuesta de todas las esperas, siempre despues de cualquier comparacion. Si C-10 impide que 'Inicial' corra en modo humano, ampliar C-5 a 'hora del ultimo mensaje del cliente o del asesor' y condicionar a esa capacidad la simulacion de los casos de bienvenida."
+    },
+    {
+      "id": "O4",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "72-74, 83-84, 97, 153 (C-6), 160",
+      "descripcion": "Si la respuesta en ESPERA D es 'Gracias' (cierre) o 'Hola' (saludo), [C] la lleva fuera de horario a 'FIN sin mensaje' o a la invitacion, y FLUJO FUERA DE HORARIO no se invoca nunca. La fila E2 dice en cambio 'fuera → [D] con memoria', sin distinguir. La etiqueta y el grupo 4 se conservan, asi que no se incumple la regla 5, pero la conversacion no llega al reparto. Lo mismo ocurre si C-6 no existe, y el §4 y el §8 no dan alternativa para C-6.",
+      "correccion_minima": "Invocar FLUJO FUERA DE HORARIO en el primer turno de 'incompleta' (antes de ESPERA D) o desde las ramas cierre y saludo cuando haya pendiente-apertura. Alinear la fila E2 con el diagrama."
+    },
+    {
+      "id": "O5",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "97 (E2), 170, 181, 190",
+      "descripcion": "La simulacion de P2-05 y P2-16 cita 'E0 o E1/E2'. Tras un aviso, E1 no aplica. E2 al dia siguiente solo existe si T no vencio: con T = 30 min, la conversacion habria pasado por FLUJO FUERA DE HORARIO y a la mañana podria estar en E5, donde el bot calla. Ademas, P2-23, P3-17 y la fila E2 dan como determinista que 'A/B deriva la solicitud pendiente (M4)', cuando Conectar_Asesor solo esta en las herramientas de A (lectura §4) y la derivacion depende del modelo. Aun asi, la simulacion da 'Cumple' sin condicion.",
+      "correccion_minima": "Corregir los estados citados en la simulacion de P2-05 y P2-16 y añadir 'depende de A; en B, la funcion de derivacion por identificar' a P2-23, P3-17 y E2."
+    },
+    {
+      "id": "O6",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "31 (K6), 146",
+      "descripcion": "Hay dos inexactitudes en lo dado por verificado. (1) K6 afirma que 'solo una respuesta del cliente lleva a FLUJO FUERA DE HORARIO'. La lectura §2 tambien muestra en la configuracion la ruta 'Continuar → Esperar 10 min → FLUJO FUERA DE HORARIO', cuya ejecucion es H-f. (2) 'OpenAI ... salida a un campo' figura como verificada, pero en la cuenta solo se vio la salida a {{Respuesta}}. Guardarla en campos propios (tipo_mensaje, estado_solicitud) esta documentado [R2-60, R2-64], no visto. No cambia el diseño, porque C-4 ya condiciona su uso.",
+      "correccion_minima": "En K6, decir 'la ruta configurada tras el aviso pasa por la espera; la salida Continuar existe y su ejecucion es H-f'. En §4, separar 'salida a {{Respuesta}}' (verificada) de 'salida a un campo con nombre propio' (documentada)."
+    },
+    {
+      "id": "O7",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "73-76, 140 (M8)",
+      "descripcion": "M8 dice que en un cierre largo (13,5 a 17,5 h) el aviso 'puede repetirse una vez'. Con una ventana de 6 h, un cliente que escribe a lo largo de la noche puede recibirlo hasta 3 veces (por ejemplo, 16:31, 22:31 y 04:31). El diagrama tampoco muestra donde se fija fecha_ultimo_aviso al enviar el aviso, y el razonamiento de los 6,5 h depende de los horarios actuales, pendientes de P-1.",
+      "correccion_minima": "Decir 'como maximo un aviso cada 6 h (hasta 3 en un cierre largo)', añadir 'fecha_ultimo_aviso = ahora' tras AVISO M6 y anotar que hay que revisar la ventana cuando se fije P-1."
+    },
+    {
+      "id": "O8",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-01-cambio-minimo-p2-p3.md",
+      "lineas": "103, 133-141, 207, 233-238",
+      "descripcion": "La retirada de pendiente-apertura por «Cerrar» exige modificar el flujo Cerrar, que no figura en la tabla M ni en la de reversion. «Espera» solo aparece como componente de M4. Por otro lado, el criterio de paso de §6.2 menciona 'esperado', 'prohibido' y 'silencio_esperado', pero no 'prohibido_texto_propuesto' ni 'prohibido_repetido', que los casos usan como prohibiciones (P2-11, P2-23, P2-24, P3-19; P3-04 a P3-06, P3-12).",
+      "correccion_minima": "Incluir «Cerrar» (quitar pendiente-apertura) en la tabla M y en la de reversion, y añadir los dos campos al criterio de paso de §6.2."
+    }
+  ],
+  "resumen": "NO APROBADO (3.a evaluacion). Las dos suites pasan: 22/22 de casos y 751 OK con 1 omitida, sin -X utf8. No hay secretos ni datos personales y nada se ejecuto en LucidBot. De N1-N9, quedan resueltos N1, N2, N4, N5, N6, N7, N8 y N9 en lo pedido; N3, solo en parte. El diseño tiene un unico diagrama, tabla de estados y transiciones y tabla de capacidades que separa lo verificado, lo documentado y lo que esta por comprobar. Separa revision documental, simulacion manual y ejecucion real, y da pasos concretos para la cuenta separada sin tocar produccion. Al recorrer los casos aparecen 3 hallazgos medios que afectan a reglas de Henry o a la honestidad de la simulacion. O1: a las 12 h, FLUJO FUERA DE HORARIO pasa a modo humano y reparte sin comprobar [H], contra la instruccion N3 de H27 A. O2: la salida 'consulta' de D no deja nada pendiente, aunque P2-08 se da por cumplido y D dice que un asesor revisara la solicitud. O3: fecha_ultima_actividad no cuenta los mensajes del cliente con atencion humana ni en la espera A/B, y eso reabre la bienvenida repetida (regla 1). Hay ademas 5 hallazgos bajos (O4-O8). Las correcciones son de redaccion del diseño, sin tocar produccion."
+}

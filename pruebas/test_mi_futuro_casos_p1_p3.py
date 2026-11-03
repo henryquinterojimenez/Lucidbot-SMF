@@ -22,7 +22,7 @@ PIDE_PAGO = r"\b(medio de pago|n[uú]mero de cuenta|transfi[eé]re)"
 
 def _instrucciones_d():
     texto = RUTA_CAMBIO.read_text(encoding="utf-8")
-    bloque = texto.split("### 2.3 Instrucciones D", 1)[1].split("\n## ", 1)[0]
+    bloque = texto.split("### 2.3 Instrucciones de IA", 1)[1].split("\n## ", 1)[0]
     return [l[1:].strip() for l in bloque.splitlines() if l.startswith(">")]
 
 
@@ -93,11 +93,21 @@ class CasosP1P3(unittest.TestCase):
                               f"{nombre}: posible telefono o documento")
 
     def test_textos_propuestos_sin_frases_prohibidas(self):
-        prohibidas = {p.lower() for c in self.casos for p in c.get("prohibido", [])}
-        self.assertTrue(prohibidas)
-        for nombre, texto in self.datos["textos_propuestos_p3"].items():
-            for frase in prohibidas:
-                self.assertNotIn(frase, texto.lower(), f"{nombre}: contiene «{frase}»")
+        # Un caso puede prohibir un texto propuesto entero (p. ej. que no se repita el aviso):
+        # sus frases no cuentan para ese texto, pero el texto debe existir.
+        textos = {**self.datos["textos_propuestos_p3"], **self.datos["textos_propuestos_p2"]}
+        hay = False
+        for c in self.casos:
+            exentos = c.get("prohibido_texto_propuesto", [])
+            for clave in exentos:
+                self.assertIn(clave, textos, c["id"])
+            for frase in c.get("prohibido", []):
+                hay = True
+                for nombre, texto in textos.items():
+                    if nombre not in exentos:
+                        self.assertNotIn(frase.lower(), texto.lower(),
+                                         f"{nombre}: contiene «{frase}» ({c['id']})")
+        self.assertTrue(hay)
 
     def test_textos_propuestos_no_confirman_sin_asesor(self):
         # Los mensajes del bot no confirman existencias, precio ni entrega.
@@ -129,6 +139,8 @@ class CasosP1P3(unittest.TestCase):
             if c["propuesta"] == "P-2" and re.search(PIDE_PAGO, c["esperado"].lower()):
                 self.assertRegex(c["esperado"].lower(), r"\bno (pide|entrega)", c["id"])
         self.assertTrue(any("datos de pago" in l for l in _instrucciones_d()))
+        for l in _instrucciones_d():
+            self.assertIsNone(re.search(PIDE_PAGO, l.lower()), l)
 
     def test_instrucciones_d_cubren_datos_minimos(self):
         d = " ".join(_instrucciones_d()).lower()
@@ -186,12 +198,35 @@ class CasosP1P3(unittest.TestCase):
         self.assertIn(self.datos["textos_propuestos_p2"]["cierre_recogida_datos"], texto)
         self.assertIn(f"los {len(self.casos)} casos", texto)
 
-    def test_m1_no_activa_continuacion_automatica(self):
+    def test_diseno_completo(self):
+        # Diagrama, estados con sus 4 salidas y capacidades por comprobar (H27, 2026-11-03).
         texto = RUTA_CAMBIO.read_text(encoding="utf-8")
-        seccion = texto.split("### 2.1 Salidas de cada espera", 1)[1].split("### 2.2", 1)[0]
-        for salida in ("Respuesta del cliente", "Vencimiento", "Atención humana"):
-            self.assertIn(salida, seccion)
-        self.assertIn("No se activa `autoContinue`", texto)
+        self.assertIn("### 2.1 Diagrama único", texto)
+        estados = texto.split("### 2.2 Estados y transiciones", 1)[1].split("###", 1)[0]
+        for salida in ("Mensaje del cliente", "Vencimiento", "Intervención humana", "Cambio de horario"):
+            self.assertIn(salida, estados)
+        capacidades = texto.split("## 4. Capacidades", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Por comprobar", capacidades)
+        self.assertIn("No se activa `autoContinue` en las esperas A/B", texto)
+        # [H] va antes de las acciones que cambian el modo de atención.
+        diagrama = texto.split("### 2.1 Diagrama único", 1)[1].split("###", 1)[0]
+        self.assertLess(diagrama.index("[H]"), diagrama.index("modo bot"))
+
+    def test_cambios_m_citados_en_su_fila(self):
+        texto = RUTA_CAMBIO.read_text(encoding="utf-8")
+        filas = dict(re.findall(r"^\| (M\d) \|.*\| ([^|]+) \|$", texto, re.M))
+        por_m = {m: {i for r in re.findall(r"P[123]-\d{2}(?: a P[123]-\d{2})?", v) for i in _expandir(r)}
+                 for m, v in filas.items()}
+        for c in self.casos:
+            for n in re.findall(r"\bM(\d)\b", c["origen"]):
+                self.assertIn(c["id"], por_m[f"M{n}"], f"{c['id']} cita M{n}")
+
+    def test_simulacion_recorre_todos_los_casos(self):
+        texto = RUTA_CAMBIO.read_text(encoding="utf-8")
+        sim = texto.split("## 5. Simulación manual", 1)[1].split("\n## ", 1)[0]
+        citados = {i for r in re.findall(r"P[123]-\d{2}(?: a P[123]-\d{2})?", sim) for i in _expandir(r)}
+        self.assertEqual({c["id"] for c in self.casos} - citados, set())
+        self.assertIn("no es ejecución", sim)
 
     def test_casos_p3_nuevos_y_uso_de_textos(self):
         ids = {c["id"] for c in self.casos}

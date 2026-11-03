@@ -22077,7 +22077,8 @@
     "T-20261101-04"
    ],
    "decisiones": [
-    "H27"
+    "H27",
+    "H28"
    ],
    "alcance": "clientes/mi-futuro",
    "responsable": "coordinador",
@@ -22095,12 +22096,14 @@
     "revisión entregada: huella 7010c5f04aec1ce9",
     "Henry autoriza nueva ronda 2026-11-03 con regla de bienvenida 24 h y correcciones 1-6",
     "pruebas ejecutadas al entregar: Ran 749 tests in 109.046s · OK (skipped=1)",
-    "revisión entregada: huella 635659b617fcda17"
+    "revisión entregada: huella 635659b617fcda17",
+    "pruebas ejecutadas al entregar: Ran 751 tests in 121.781s · OK (skipped=1)",
+    "revisión entregada: huella 0b7308128ff143fd"
    ],
    "estimacion_min": 40,
    "estado": "bloqueada_humano",
-   "intentos": 2,
-   "evaluaciones_fallidas": 2,
+   "intentos": 3,
+   "evaluaciones_fallidas": 3,
    "fallos": [
     {
      "firma": "0551bf44c146",
@@ -22113,10 +22116,16 @@
      "evidencias": "63307bbc60fe",
      "hallazgo": "2a eval: E1-E11 resueltos; nuevos medios N1 (OpenAI D solo se alcanza tras responder al aviso), N2 (espera de D sin salidas), N3 (Inicial desactiva modo humano antes de BIENVENIDA), N4 (regla 4 de bienvenida sin mecanismo); bajos N5-N9",
      "evaluador": "evaluador-independiente"
+    },
+    {
+     "firma": "0303dfcc3682",
+     "evidencias": "f63b14c48b89",
+     "hallazgo": "3a eval: N1, N2, N4-N9 resueltos; N3 parcial. Medios: O1 (reparto a las 12 h sin recomprobar atencion humana), O2 (salida consulta de D no deja pendiente), O3 (fecha_ultima_actividad no se actualiza con atencion humana ni en espera A/B); bajos O4-O8",
+     "evaluador": "evaluador-independiente"
     }
    ],
    "resultado": "",
-   "motivo_bloqueo": "",
+   "motivo_bloqueo": "límite de correcciones",
    "verificar_efectos": false,
    "siguiente_accion": "",
    "historial": [
@@ -22179,13 +22188,49 @@
      "de": "lista",
      "a": "bloqueada_humano",
      "nota": "espera H27"
+    },
+    {
+     "fecha": "2026-11-03T13:50:48-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-11-03T13:50:48-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-03T13:50:57-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-11-03T14:00:45-05:00",
+     "de": "en_ejecucion",
+     "a": "en_evaluacion",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-03T14:07:07-05:00",
+     "de": "en_evaluacion",
+     "a": "bloqueada_tecnica",
+     "nota": "límite de correcciones"
+    },
+    {
+     "fecha": "2026-11-03T14:07:08-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "bloqueada_humano",
+     "nota": "espera H28"
     }
    ],
-   "ronda": "R-20261103-01",
+   "ronda": "R-20261103-02",
    "entrega": {
-    "fecha": "2026-11-03T13:23:38-05:00",
-    "pruebas": "Ran 749 tests in 109.046s · OK (skipped=1)",
-    "huella": "635659b617fcda17"
+    "fecha": "2026-11-03T13:58:42-05:00",
+    "pruebas": "Ran 751 tests in 121.781s · OK (skipped=1)",
+    "huella": "0b7308128ff143fd"
    },
    "evaluaciones": [
     {
@@ -22201,6 +22246,13 @@
      "aprobado": false,
      "independiente": true,
      "hallazgo": "2a eval: E1-E11 resueltos; nuevos medios N1 (OpenAI D solo se alcanza tras responder al aviso), N2 (espera de D sin salidas), N3 (Inicial desactiva modo humano antes de BIENVENIDA), N4 (regla 4 de bienvenida sin mecanismo); bajos N5-N9"
+    },
+    {
+     "fecha": "2026-11-03T14:07:07-05:00",
+     "evaluador": "evaluador-independiente",
+     "aprobado": false,
+     "independiente": true,
+     "hallazgo": "3a eval: N1, N2, N4-N9 resueltos; N3 parcial. Medios: O1 (reparto a las 12 h sin recomprobar atencion humana), O2 (salida consulta de D no deja pendiente), O3 (fecha_ultima_actividad no se actualiza con atencion humana ni en espera A/B); bajos O4-O8"
     }
    ]
   },
@@ -22767,6 +22819,23 @@
    "alternativas": [
     "A: tercera entrega y evaluacion",
     "B: aceptar la version actual como borrador no aprobado y pasar al entorno de pruebas",
+    "C: pausar P-2/P-3"
+   ],
+   "tareas": [
+    "T-20261101-05"
+   ],
+   "estado": "respondida",
+   "respuesta": "opción A (Henry 2026-11-03): tercera entrega y tercera evaluación independiente acotadas a N1-N9",
+   "fecha_respuesta": "2026-11-03T13:50:48-05:00"
+  },
+  "H28": {
+   "id": "H28",
+   "titulo": "Cambio minimo P-2/P-3: tercera evaluacion fallida",
+   "motivo": "T-20261101-05 fallo la 3a y ultima evaluacion autorizada (H27 A): quedan 3 medios O1-O3 (reparto de las 12 h, consultas sin dejar pendiente, fecha de actividad sin actualizar). Henry pidio no abrir otra ronda de correcciones automaticamente",
+   "recomendacion": "A: adoptar la alternativa sencilla (FLUJO FUERA DE HORARIO solo asigna al grupo 4, toda peticion fuera de horario queda pendiente, la fecha de actividad se registra en el primer nodo) y llevarla directamente a la cuenta de pruebas",
+   "alternativas": [
+    "A: alternativa sencilla y cuenta de pruebas",
+    "B: una cuarta entrega acotada a O1-O8",
     "C: pausar P-2/P-3"
    ],
    "tareas": [
@@ -23917,6 +23986,20 @@
    "resultado": "bloqueo_humano",
    "completadas": [],
    "autorizacion": "Henry 2026-11-03: Continúa con las correcciones del cambio mínimo y su segunda evaluación; regla de bienvenida 24 h",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261103-02",
+   "inicio": "2026-11-03T13:50:49-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-03: H27 A, tercera entrega y evaluación de T-20261101-05 acotadas a N1-N9",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60

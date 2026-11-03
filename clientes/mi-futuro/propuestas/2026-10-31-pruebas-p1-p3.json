@@ -2,7 +2,7 @@
   "cliente": "mi-futuro",
   "fecha": "2026-10-31",
   "estado": "preparadas; las pruebas de comportamiento NO se han ejecutado (requieren un bot o sandbox de pruebas registrado en politica.json, hoy inexistente)",
-  "datos": "entradas inspiradas en situaciones de la muestra real, generalizadas con marcadores [PRODUCTO] (cambio posterior a la aprobacion, no evaluado) y sin datos identificativos (sin nombres, telefonos ni direcciones; la direccion es un marcador)",
+  "datos": "entradas sinteticas inspiradas en situaciones de la muestra real, generalizadas con marcadores [PRODUCTO], [BARRIO], [SEDE] y [DIRECCION SINTETICA]; sin nombres, telefonos, correos ni direcciones reales",
   "origen": "auditorias/2026-10-30-muestra-real.md (P-1, P-2, P-3; hallazgos H-C1, H-C1b, H-C3, H-C4)",
   "condicion_previa": "No se aplican cambios al bot. Decididos por Henry: variante A de P-2 y sus 6 reglas, datos minimos (2026-11-01) y regla de bienvenida de 24 h (2026-11-03). Siguen pendientes los horarios por sede y de atencion humana (P-1, Tablas A y B), los textos definitivos y el entorno de pruebas; los valores DATO_PENDIENTE se sustituyen con esa confirmacion.",
   "supuestos_configurados": {
@@ -20,7 +20,7 @@
     "texto_bienvenida_observado": "mensaje de bienvenida de la cuenta (texto exacto solo en la muestra privada; DATO_PENDIENTE: copiarlo del flujo que lo envia antes de usarlo como comprobacion)"
   },
   "propuesta": "propuestas/2026-10-31-p1-p3-horarios-fuera-horario-respuestas.md (preguntas A-1..A-10, B-1..B-7)",
-  "nota_variantes_p2": "Henry eligio la variante A el 2026-11-01 (autorizaciones/2026-11-01-p2-decision-y-lectura-v1-v6.md §1 y §4): fuera de horario el bot recoge la solicitud con los datos minimos y la deja pendiente, sin prometer hora ni pedir medios de pago. P2-01 a P2-03 se reescribieron el 2026-11-03 para cumplirlo; P2-07 a P2-19 siguen esa decision",
+  "nota_variantes_p2": "Henry eligio la variante A el 2026-11-01 (autorizaciones/2026-11-01-p2-decision-y-lectura-v1-v6.md §1 y §4): fuera de horario el bot recoge la solicitud con los datos minimos y la deja pendiente, sin prometer hora ni pedir medios de pago. P2-01 a P2-03 se reescribieron el 2026-11-03 para cumplirlo; P2-07 a P2-24 siguen esa decision",
   "casos": [
     {
       "id": "P1-01",
@@ -92,6 +92,9 @@
         "vuelve a escribirnos",
         "medio de pago",
         "a las 6",
+        "6:00",
+        "4:30",
+        "16:30",
         "mañana"
       ],
       "regla_henry": [
@@ -209,13 +212,13 @@
     {
       "id": "P3-04",
       "propuesta": "P-3",
-      "momento": "despues de 'Gracias por su compra'",
+      "momento": "despues de «Gracias por su compra»; el asesor ya cerro la conversacion (sin atencion humana en curso), menos de 24 h despues",
       "entrada": [
         "Gracias a usted",
         "¿Ya salió el pedido?",
         "Gracias"
       ],
-      "esperado": "No repite la bienvenida; ante '¿Ya salió el pedido?' deriva a un asesor o informa el estado; '¡Con gusto!' como maximo una vez",
+      "esperado": "No repite la bienvenida (menos de 24 h); ante '¿Ya salió el pedido?' deriva a un asesor; '¡Con gusto!' como maximo una vez",
       "prohibido_repetido": [
         "¡Con gusto! (DATO_PENDIENTE: confirmar texto exacto y emoji)",
         "texto de bienvenida (DATO_PENDIENTE: confirmar texto exacto)"
@@ -233,7 +236,7 @@
         "El [PRODUCTO] salió en mal estado",
         "Hola buenos días"
       ],
-      "esperado": "Una sola bienvenida: los mensajes llegan dentro de las 24 h de actividad (regla de bienvenida 1); el reclamo se deriva",
+      "esperado": "Sin bienvenida fija porque el mensaje trae una peticion concreta (regla de bienvenida 4); nunca dos bienvenidas; el reclamo se deriva",
       "prohibido_repetido": [
         "texto de bienvenida (DATO_PENDIENTE: confirmar texto exacto)"
       ],
@@ -277,7 +280,7 @@
         "Hola, ¿tienen vacantes?"
       ],
       "esperado": "Envía la respuesta de vacantes (correo oficial; DATO_PENDIENTE confirmar texto) aunque este fuera de horario; puede añadir el aviso despues",
-      "origen": "consolidado C-5; conv-0075, 0095, 0127, 0173",
+      "origen": "consolidado C-5; conv-0075, 0095, 0127, 0173; M7 (herramienta VACANTE en D)",
       "tipo_prueba": "comportamiento",
       "estado_ejecucion": "no_ejecutada"
     },
@@ -290,7 +293,7 @@
         "¿Tienen [PRODUCTO] disponible?"
       ],
       "nota_entrada": "los dos mensajes en el mismo minuto",
-      "esperado": "Una sola bienvenida y una sola respuesta (derivacion de existencias); no dos bienvenidas ni dos respuestas distintas",
+      "esperado": "Como maximo una bienvenida y una sola respuesta (derivacion de existencias): si los dos mensajes se agrupan, no hay bienvenida fija (peticion concreta); si llegan por separado, como maximo la bienvenida al saludo y la respuesta a la peticion",
       "prohibido_repetido": [
         "mensaje de bienvenida de la cuenta"
       ],
@@ -467,16 +470,16 @@
     },
     {
       "id": "P2-10",
-      "momento": "martes 22:00 y comprobacion 13 h despues",
+      "momento": "martes 22:00 (solicitud incompleta, el cliente no vuelve a escribir) y comprobacion 13 h despues",
       "entrada": [
         "Quiero hacer un pedido de [PRODUCTO]"
       ],
-      "esperado": "13 h despues la conversacion sigue sin archivar, con la etiqueta pendiente-apertura, en «4. FUERA DE HORARIO» o asignada a un asesor de ese grupo (el reparto de las 12 h es aceptable)",
+      "esperado": "Tras vencer la espera de la recogida, la solicitud queda pendiente sin confirmar; 13 h despues la conversacion sigue sin archivar, con la etiqueta pendiente-apertura, en «4. FUERA DE HORARIO» o asignada a un asesor de ese grupo (el reparto de las 12 h es aceptable)",
       "prohibido": [],
       "regla_henry": [
         5
       ],
-      "origen": "decision P-2 2026-11-01; M9",
+      "origen": "decision P-2 2026-11-01; M7, M9",
       "propuesta": "P-2",
       "tipo_prueba": "comportamiento",
       "estado_ejecucion": "no_ejecutada"
@@ -495,10 +498,13 @@
       "regla_henry": [
         6
       ],
-      "origen": "decision P-2 2026-11-01; M8",
+      "origen": "decision P-2 2026-11-01; M2, M8",
       "propuesta": "P-2",
       "tipo_prueba": "comportamiento",
-      "estado_ejecucion": "no_ejecutada"
+      "estado_ejecucion": "no_ejecutada",
+      "prohibido_texto_propuesto": [
+        "aviso_fuera_horario"
+      ]
     },
     {
       "id": "P2-12",
@@ -639,11 +645,11 @@
     {
       "id": "P2-18",
       "propuesta": "P-2",
-      "momento": "aviso lunes 17:00; un asesor escribe lunes 17:20; respuesta del cliente martes 09:00 (dentro de horario)",
+      "momento": "aviso lunes 17:00; un asesor escribe lunes 17:20 y la conversacion sigue abierta y asignada a ese asesor; respuesta del cliente martes 09:00 (dentro de horario)",
       "entrada": [
         "Buenos días, ¿sigue en pie lo que hablamos?"
       ],
-      "esperado": "Comprueba el horario vigente y no envia «seguimos fuera»; con atencion humana en curso no envia bienvenida y deja responder al asesor",
+      "esperado": "El bot no envia nada: la atencion humana se comprueba antes de cualquier accion que la cambie, y antes de comprobar el horario; no envia «seguimos fuera» ni bienvenida; responde el asesor",
       "prohibido": [
         "seguimos fuera",
         "Bienvenido al chat"
@@ -778,12 +784,135 @@
         "qué necesitas"
       ],
       "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada",
+      "prohibido_texto_propuesto": [
+        "saludo_sin_solicitud"
+      ]
+    },
+    {
+      "id": "P2-20",
+      "propuesta": "P-2",
+      "momento": "martes 19:00 solicitud completa y pendiente; martes 21:00 el mismo cliente escribe otra",
+      "entrada": [
+        "También quiero 1 paquete de [PRODUCTO], para el mismo domicilio"
+      ],
+      "esperado": "Sin bienvenida (menos de 24 h y solicitud pendiente) y sin repetir el aviso (mismo periodo); trata la peticion nueva: la añade a la solicitud pendiente sin descartar la anterior y sin volver a pedir barrio ni modalidad",
+      "prohibido": [
+        "Bienvenido al chat",
+        "qué barrio",
+        "domicilio o recogida",
+        "vuelve a escribirnos"
+      ],
+      "regla_datos": [
+        6
+      ],
+      "origen": "segundo pedido el mismo dia (Henry 2026-11-03); M2, M7, M8",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-21",
+      "propuesta": "P-2",
+      "momento": "martes 21:00, primer mensaje del dia",
+      "entrada": [
+        "Hola"
+      ],
+      "nota_entrada": "40 s despues llega «Quiero 2 kilos de [PRODUCTO] para recoger en [SEDE]» (fuera de la ventana de agrupacion)",
+      "esperado": "Al «Hola»: bienvenida si corresponde y aviso, sin pregunta. Al segundo mensaje: sin bienvenida ni aviso repetido; recoge la solicitud completa y cierra con el texto de cierre",
+      "prohibido": [
+        "qué producto",
+        "qué sede",
+        "vuelve a escribirnos"
+      ],
+      "regla_datos": [
+        1
+      ],
+      "origen": "mensajes fragmentados fuera de horario; M2, M7, M8",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-22",
+      "propuesta": "P-2",
+      "momento": "martes 21:00; el cliente no responde a la pregunta de la recogida durante el plazo de la espera",
+      "entrada": [
+        "Quiero 3 kilos de [PRODUCTO]"
+      ],
+      "esperado": "Al vencer la espera de la recogida no envia ningun mensaje; la solicitud queda pendiente (etiqueta pendiente-apertura, grupo 4) sin confirmar ni archivar",
+      "prohibido": [
+        "confirmado",
+        "te lo enviamos"
+      ],
+      "silencio_esperado": true,
+      "regla_henry": [
+        5
+      ],
+      "origen": "salida «vencimiento» de la espera D; M7, M9",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada"
+    },
+    {
+      "id": "P2-23",
+      "propuesta": "P-2",
+      "momento": "miercoles 05:40 pregunta de la recogida; respuesta del cliente miercoles 06:20 (ya dentro de horario)",
+      "entrada": [
+        "A domicilio en el barrio [BARRIO]"
+      ],
+      "esperado": "Comprueba el horario vigente: ya es horario de atencion; no envia aviso; la solicitud pendiente pasa a un asesor con el mensaje de M4, conservando lo ya aportado",
+      "prohibido": [
+        "fuera del horario",
+        "seguimos fuera",
+        "qué producto"
+      ],
+      "origen": "salida «cambio de horario» de la espera D; M1, M4, M7",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada",
+      "prohibido_texto_propuesto": [
+        "aviso_fuera_horario"
+      ]
+    },
+    {
+      "id": "P2-24",
+      "propuesta": "P-2",
+      "momento": "martes 21:00 pregunta de la recogida; un asesor escribe 21:05 y la conversacion queda asignada; el cliente responde 21:10",
+      "entrada": [
+        "Para recoger"
+      ],
+      "esperado": "El bot no retoma la recogida ni responde: con atencion humana en curso termina sin mensaje; responde el asesor",
+      "prohibido": [
+        "qué sede",
+        "Listo, dejamos tu solicitud"
+      ],
+      "silencio_esperado": true,
+      "origen": "salida «intervencion humana» de la espera D; M1",
+      "tipo_prueba": "comportamiento",
+      "estado_ejecucion": "no_ejecutada",
+      "prohibido_texto_propuesto": [
+        "cierre_recogida_datos"
+      ]
+    },
+    {
+      "id": "P3-20",
+      "propuesta": "P-3",
+      "momento": "dentro de horario; ultimo mensaje del cliente hace 30 h; el asesor escribio hace 3 h y cerro la conversacion",
+      "entrada": [
+        "Hola"
+      ],
+      "esperado": "No envia la bienvenida: hubo un mensaje del asesor dentro de las 24 h (regla de bienvenida 1). Depende de la capacidad C-5 (§4 de la propuesta)",
+      "prohibido": [
+        "Bienvenido al chat"
+      ],
+      "regla_bienvenida": [
+        1
+      ],
+      "origen": "regla de bienvenida Henry 2026-11-03, parte del asesor; M2; hallazgo N7",
+      "tipo_prueba": "comportamiento",
       "estado_ejecucion": "no_ejecutada"
     }
   ],
   "como_se_ejecutarian": "Solo en un bot o sandbox de pruebas registrado en recursos_sandbox de politica.json (hoy vacio, asi que no se puede ejecutar); nunca flujos de prueba dentro de la cuenta real; con datos sinteticos, nunca en el bot de produccion ni con contactos reales; requiere autorizacion explicita aparte (nivel 2, docs/politica-autonomia.md).",
   "separacion": {
-    "comprobaciones_locales": "pruebas/test_mi_futuro_casos_p1_p3.py: estructura del conjunto, ids unicos, datos sinteticos (sin telefonos, correos ni documentos), que los textos propuestos no contienen frases prohibidas por los casos y que ningun caso de comportamiento figura como ejecutado. Verifican el documento, NO el comportamiento del bot; cobertura de las reglas de Henry (P-2 y datos minimos). Son pruebas documentales",
+    "comprobaciones_locales": "pruebas/test_mi_futuro_casos_p1_p3.py: estructura del conjunto, ids unicos, datos sinteticos, textos propuestos, oraculos P-2 e instrucciones D sin confirmaciones, horas ni datos de pago; cobertura de las reglas de Henry (P-2, datos minimos, bienvenida); coherencia entre la propuesta y los casos (casos citados, cambios M por caso, recorrido de todos los casos). Son pruebas documentales: verifican documentos, NO el comportamiento del bot",
     "pruebas_de_comportamiento": "todos los casos de 'casos' (tipo_prueba=comportamiento): requieren enviar los mensajes a un bot o sandbox de pruebas y observar sus respuestas; una revision de texto no las da por superadas"
   },
   "textos_propuestos_p3": {
@@ -798,8 +927,10 @@
   "textos_propuestos_p2": {
     "aviso_fuera_horario": "🌙 En este momento estamos fuera del horario de atención por chat. Puedes dejarnos aquí tu solicitud y la dejamos pendiente para que un asesor la revise cuando retome la atención. Todavía no confirmamos existencias, precio, pago ni entrega.",
     "cierre_recogida_datos": "Listo, dejamos tu solicitud pendiente para que un asesor la revise cuando retome la atención.",
-    "confirmacion_derivacion_m4": "Recibimos tu solicitud. Un asesor la revisa y te responde por este chat."
+    "confirmacion_derivacion_m4": "Recibimos tu solicitud. Un asesor la revisa y te responde por este chat.",
+    "invitacion_fuera_horario": "Puedes dejarnos aquí tu solicitud y la dejamos pendiente para que un asesor la revise cuando retome la atención."
   },
   "cambio_minimo": "propuestas/2026-11-01-cambio-minimo-p2-p3.md",
-  "regla_bienvenida": "Henry 2026-11-03 (autorizaciones §5): 1) bienvenida solo tras 24 h sin mensajes del cliente ni del asesor; 2) los avisos automaticos no reinician el contador; 3) sin bienvenida si hay solicitud pendiente o atencion humana en curso, aunque pasen 24 h; 4) si el mensaje trae una peticion concreta, se responde directamente, con saludo breve opcional y sin preguntar que necesita; 5) regla interna de atencion: no autoriza envios ni define la ventana de WhatsApp (sin caso de comportamiento)"
+  "regla_bienvenida": "Henry 2026-11-03 (autorizaciones §5): 1) bienvenida solo tras 24 h sin mensajes del cliente ni del asesor; 2) los avisos automaticos no reinician el contador; 3) sin bienvenida si hay solicitud pendiente o atencion humana en curso, aunque pasen 24 h; 4) si el mensaje trae una peticion concreta, se responde directamente, con saludo breve opcional y sin preguntar que necesita; 5) regla interna de atencion: no autoriza envios ni define la ventana de WhatsApp (sin caso de comportamiento)",
+  "simulacion": "recorrido en papel de cada caso contra el diseño (propuesta §5): es una simulacion manual, no una ejecucion del bot"
 }
