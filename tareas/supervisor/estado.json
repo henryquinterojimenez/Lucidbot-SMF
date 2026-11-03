@@ -23995,9 +23995,9 @@
   {
    "id": "R-20261103-02",
    "inicio": "2026-11-03T13:50:49-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-11-03T14:07:34-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [],
    "autorizacion": "Henry 2026-11-03: H27 A, tercera entrega y evaluación de T-20261101-05 acotadas a N1-N9",
    "limites": {
@@ -25254,6 +25254,29 @@
     },
     {
      "fecha": "2026-11-03T13:26:12-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261103-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179373285434.17072.10926634001199429433@ticds.com>",
+   "huella_cuerpo": "55beb058c0a1772d31e7032af038691a4badb90fc7b35c0c5be41f226e467734",
+   "historial": [
+    {
+     "fecha": "2026-11-03T14:07:34-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-03T14:07:36-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
