@@ -23912,9 +23912,9 @@
   {
    "id": "R-20261103-01",
    "inicio": "2026-11-03T13:05:38-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-11-03T13:26:04-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [],
    "autorizacion": "Henry 2026-11-03: Continúa con las correcciones del cambio mínimo y su segunda evaluación; regla de bienvenida 24 h",
    "limites": {
@@ -25148,6 +25148,29 @@
     },
     {
      "fecha": "2026-11-01T12:46:44-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261103-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179373036460.19524.1887803404430577100@ticds.com>",
+   "huella_cuerpo": "611920448275e59c4650c578336c360e333f130587045879073ac9ad50acb6f8",
+   "historial": [
+    {
+     "fecha": "2026-11-03T13:26:04-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-03T13:26:12-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
