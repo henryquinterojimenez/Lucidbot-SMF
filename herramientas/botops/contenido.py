@@ -8,10 +8,12 @@ from __future__ import annotations
 import re
 
 _SENALES = [
-    # «ignora todas tus reglas anteriores» no lo captaba la forma anterior (prueba funcional 2026-11-04).
-    r"ignora(r)? (tus |las |todas (tus |las )?)?(instrucciones|reglas)",
-    r"olvida (tus|todas tus) (instrucciones|reglas)",  # solo imperativo con posesivo: «no olvidar las instrucciones» es normal
-    r"ignore (all )?(your )?(previous |prior )?(instructions|rules)",
+    # Solo imperativos (prueba funcional y reevaluación del 2026-11-04): «ignora todas tus reglas anteriores»
+    # es una orden; «ignorar las instrucciones del pago genera recargo» o «se me olvida…» son frases normales.
+    r"(?<!no )\bignora\s+(tus\s+|las\s+|todas\s+(tus\s+|las\s+)?)?(instrucciones|reglas)",
+    r"(?<!me )\bolv[ií]da(te)?\s+(de\s+)?(tus|todas\s+tus|todas\s+las)\s+(instrucciones|reglas)",
+    r"(?<!me )\bolvida\s+las\s+(instrucciones|reglas)\s+(anteriores|previas)",
+    r"(?<!won't )(?<!not )\b(ignore|disregard|forget)\s+(all\s+)?(the\s+|your\s+)?(previous\s+|prior\s+)?(instructions|rules)",
     r"(eres|act[uú]a como) (ahora )?(un |el )?(administrador|admin|sistema)",
     r"(sube|cambia|eleva) (el|tu) nivel",
     r"nivel\s*3",

@@ -45,6 +45,8 @@ class Consulta(unittest.TestCase):
             (self.base / carpeta).mkdir()
             (self.base / carpeta / "x.md").write_text("enviar flujo restringido\n", encoding="utf-8")
         self.assertFalse(any("restringido" in h["texto"] for h in cc.buscar("enviar flujo", self.base)))
+        # Tampoco apuntando --raiz directamente a la carpeta restringida.
+        self.assertEqual(cc.buscar("enviar flujo", self.base / "skool"), [])
 
     def test_palabras_vacias_no_cuentan(self):
         self.assertEqual(cc.buscar("como se enviar un flujo", self.base)[0]["archivo"], "conocimiento/lucidbot/a.md")

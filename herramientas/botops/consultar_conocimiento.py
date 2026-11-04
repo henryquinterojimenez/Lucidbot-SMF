@@ -18,7 +18,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 BASE = RAIZ / "conocimiento" / "lucidbot"
-# Material restringido de cursos (fuera de Git, .gitignore): nunca se cita.
+# Material restringido de cursos (Skool, Lucid Academy, notebook): nunca se cita, tampoco con --raiz.
 RESTRINGIDO = {"skool", "lucid-academy", "notebook-c2"}
 VACIAS = {"a", "al", "como", "con", "de", "del", "el", "en", "es", "la", "las", "lo", "los", "o", "para",
           "por", "que", "se", "sin", "su", "un", "una", "y"}
@@ -44,7 +44,7 @@ def buscar(consulta: str, base: Path = BASE, limite: int = 10) -> list[dict]:
     minimo = max(1, (len(raices) + 1) // 2)
     hallados = []
     for ruta in sorted(base.rglob("*.md")):
-        if RESTRINGIDO & set(ruta.relative_to(base).parts):
+        if RESTRINGIDO & {parte.lower() for parte in ruta.resolve().parts}:
             continue
         try:
             lineas = ruta.read_text(encoding="utf-8").splitlines()
@@ -64,6 +64,7 @@ def buscar(consulta: str, base: Path = BASE, limite: int = 10) -> list[dict]:
 
 def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description="Consulta local de conocimiento/lucidbot")
     p.add_argument("consulta")
     p.add_argument("--limite", type=int, default=10)

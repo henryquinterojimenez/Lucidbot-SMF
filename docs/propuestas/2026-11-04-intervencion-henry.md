@@ -1,0 +1,96 @@
+# Intervención única de Henry: tres cambios puntuales (2026-11-04)
+
+Los tres archivos son reservados: los cambia Henry en su editor, no un agente. Ninguno exige reemplazar un archivo completo. Antes de empezar, en PowerShell, desde la carpeta del repositorio:
+
+```powershell
+git status --short          # anota lo que ya estaba modificado
+```
+
+## 1. `clientes/mi-futuro/politica.json`: una línea
+
+Hoy `recursos_sandbox` está vacío, así que no hay entradas que conservar. Cambia solo la línea 5:
+
+```diff
+-  "recursos_sandbox": [],
++  "recursos_sandbox": ["lucidbot:1207246:crear-carpeta:PRUEBAS-P2P3-2026-11"],
+```
+
+Si en el futuro hubiera otras entradas, se añade esta cadena a la lista separándola con una coma. Las demás se conservan.
+
+**Validar:**
+```powershell
+python -c "import json;json.load(open('clientes/mi-futuro/politica.json',encoding='utf-8'));print('JSON OK')"
+python herramientas/botops/cli.py permitir mi-futuro prueba_sandbox --recurso lucidbot:1207246:crear-carpeta:PRUEBAS-P2P3-2026-11
+#  -> PERMITIDO
+python herramientas/botops/cli.py permitir mi-futuro prueba_sandbox --recurso lucidbot:1207246
+#  -> BLOQUEADO (la cuenta entera no está autorizada)
+python herramientas/botops/cli.py permitir mi-futuro escritura_externa --recurso lucidbot:1207246:crear-carpeta:PRUEBAS-P2P3-2026-11
+#  -> BLOQUEADO (nivel 3)
+```
+
+**Restaurar si falla:** `git checkout -- clientes/mi-futuro/politica.json`, o vuelve a dejar `"recursos_sandbox": [],`.
+
+**Después de crear la carpeta**, Claude te dará el id real. Sustituyes la cadena por `lucidbot:1207246:carpeta:<id>:PRUEBAS-P2P3-2026-11`, con la misma validación.
+
+## 2. Decisión 0017: un archivo nuevo y una fila en el índice
+
+El texto completo está preparado en `docs/propuestas/2026-11-04-borrador-0017-pruebas-carpeta.md`. Revísalo y, si estás de acuerdo:
+
+```powershell
+git mv docs/propuestas/2026-11-04-borrador-0017-pruebas-carpeta.md docs/decisiones/0017-pruebas-carpeta-cuenta-real.md
+```
+
+Añade al final de la tabla de `docs/decisiones/README.md`, después de la fila 0016:
+
+```
+| 0017 | Pruebas de P-2/P-3 en una carpeta de la cuenta real de Mi Futuro: recurso por carpeta en dos pasos, nunca la cuenta; autorización registrada, no barrera técnica | aceptada | 2026-11-04 |
+```
+
+**Validar:** `python herramientas/validar_config.py` y `python -m unittest discover -s pruebas` (no deben cambiar).
+
+**Restaurar:** `git mv docs/decisiones/0017-pruebas-carpeta-cuenta-real.md docs/propuestas/2026-11-04-borrador-0017-pruebas-carpeta.md` y quita la fila.
+
+## 3. `herramientas/hooks/proteger.py`: una línea (UTF-8)
+
+En `main()`, línea 316, añade una sola línea:
+
+```diff
+     if motivo:
++        sys.stderr.reconfigure(encoding="utf-8")
+         print(f"[TICDS BotOps] BLOQUEADO: {motivo}", file=sys.stderr)
+         return 2
+```
+
+La prueba no necesita cambios: solo exige «BLOQUEADO», que es ASCII. Después, Claude reforzará la prueba para que también compruebe la tilde. Eso no es un archivo reservado.
+
+**Validar:**
+```powershell
+cd pruebas
+python -m unittest test_hook_y_segmentacion test_proteger_fp1 test_proteger_p32
+python -X utf8 -m unittest test_hook_y_segmentacion test_proteger_fp1 test_proteger_p32
+cd ..
+python -m unittest discover -s pruebas
+python -X utf8 -m unittest discover -s pruebas
+```
+
+Las cuatro órdenes deben terminar en OK. En una sesión de Claude Code, un bloqueo del hook debe mostrar «no está autorizado» con la tilde bien escrita.
+
+**Restaurar si falla:** `git checkout -- herramientas/hooks/proteger.py`.
+
+## 4. Antes del push (cuando quieras publicar): revisión local de secretos
+
+No es configuración: es la revisión que el agente no puede hacer, porque exige cargar los valores reales y tú pediste no volver a usar la Key. En **tu** PowerShell, fuera de Claude Code:
+
+```powershell
+python herramientas/revisar_publicacion.py --desde de8faab --valores
+```
+
+- La primera parte es una **revisión por patrones**, y lo dice al imprimirse: **no garantiza** que no haya secretos.
+- La segunda (`--valores`) busca el valor exacto de cada variable de `clientes/*/variables-esperadas.json`, también en base64 y codificado para URL, en cada blob nuevo de `de8faab..HEAD`. Lee los valores igual que el conector: primero el entorno y luego el archivo local.
+- **Solo imprime nombres de variables y rutas, nunca valores.** Dentro de Claude Code se niega a ejecutarse.
+- Termina con código 0 si no encuentra rutas sensibles ni valores, y con 1 en caso contrario.
+- Si aparece la variable de la Key de Ajustes, **no hagas push**: el incidente §4 dice qué hacer.
+- La Key de Ajustes solo se busca si figura en el catálogo de variables (`MIFUTURO_LUCIDBOT_KEY`) y está definida en tu entorno.
+
+## Al terminar
+Dile a Claude «aplicado», junto con el contacto de prueba. Claude repetirá las comprobaciones anteriores, y la lectura del contacto y de las subcarpetas, antes de crear nada.

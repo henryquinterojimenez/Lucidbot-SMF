@@ -178,3 +178,24 @@ La carpeta no existe, así que no tiene id. Se proponen **dos entradas sucesivas
 - **B.** No existe, o prefieres no apagarlo. Tu primer mensaje recorre producción: puede recibir la bienvenida real y, en horario, quedar asignado al grupo 4, donde lo verían los asesores reales.
 
 Sin esa decisión, la sonda no se ejecuta.
+
+## 8. Comprobaciones previas a la ejecución (2026-11-04, solo lectura)
+
+- **Contacto de prueba:** indicado por Henry, que autorizó la opción A. **Existe en la cuenta**: un solo resultado al buscar el número, y el identificador de la bandeja coincide con el número completo. El número y su estado previo están en el registro local fuera de Git (`DESARROLLOS_IA/evidencia-mi-futuro/pruebas-p2p3/`).
+- **Estado previo:**
+  - bot activo para el contacto;
+  - conversación archivada;
+  - sin asignar;
+  - 1 etiqueta de producción (`DesactivarMenu`);
+  - etapa de CRM «Cierre EXITOSO»;
+  - último mensaje del 2026-08-10, así que la **ventana de 24 h de WhatsApp está cerrada**.
+- **Qué implica la ventana cerrada:** fuera de las 24 h, la bandeja solo permite plantillas (`PuAodKZy2Vk` [13:59]). Para enviar la sonda, Henry tiene que escribir antes desde su WhatsApp.
+  - Con la opción A, el bot se apaga **antes** solo para ese contacto. Su mensaje no recorre ningún flujo de producción y abre la ventana.
+  - Efecto visible: la conversación aparece en la bandeja compartida, donde la ven los asesores, sin respuesta del bot y sin asignación.
+  - No se usan funciones de asignación.
+- **La etiqueta `DesactivarMenu`** es de producción. Su uso no está documentado y se conserva tal cual. Si algún flujo de producción la consulta, no afecta, porque la sonda no pasa por ellos.
+- **Interferencias, recorrido completo:**
+  - Disparadores: las 33 carpetas y subcarpetas están vacías. Solo la raíz tiene reglas, 12 y **todas inactivas**.
+  - Secuencias: las 33 carpetas están vacías. Solo la raíz tiene 2 («Mensajes remarketing - LucidSales», «Salir de UpSell - LucidSales»), cuyo estado de activación no se ve en la lista. Solo afectan a contactos suscritos; la sonda no suscribe a nadie.
+  - Las carpetas son las mismas en todas las secciones (ids compartidos).
+- **Permiso:** `permitir mi-futuro prueba_sandbox --recurso lucidbot:1207246:crear-carpeta:PRUEBAS-P2P3-2026-11` sigue **BLOQUEADO**. Por eso **no se ha cambiado nada**, ni siquiera el estado del contacto, aunque la opción A esté autorizada en el chat. AGENTS.md, regla 2, exige que lo permita la política.

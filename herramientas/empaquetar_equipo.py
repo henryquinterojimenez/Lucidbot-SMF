@@ -23,7 +23,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 INCLUIR = [
     "AGENTS.md", "CLAUDE.md", ".gitignore", ".claude/settings.json", ".claude/agents", ".claude/skills",
     "herramientas/botops", "herramientas/hooks", "herramientas/validar_config.py",
-    "herramientas/extraer_estructura_n8n.py",
+    "herramientas/extraer_estructura_n8n.py", "herramientas/revisar_publicacion.py",
     "conectores", "motores",
     "conocimiento/claude-code", "conocimiento/herramientas-externas",
     "conocimiento/lucidbot/capacidades.md", "conocimiento/lucidbot/fuentes.md",

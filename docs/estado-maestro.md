@@ -68,7 +68,7 @@ Se corrigieron también 3 bajos: palabras vacías en la consulta, falso positivo
 - referencias rotas en la distribución a archivos que no incluye;
 - una prueba intermitente por tiempos (`test_errores_integracion`, `proceso_que_muere`), que pasa sola.
 
-**Precarga de skills:** los 5 agentes respondieron «ninguno precargado». Las definiciones se cargan al iniciar la sesión, así que la precarga **requiere una sesión nueva**. Es la única comprobación pendiente del conjunto.
+**Precarga de skills:** en la primera prueba los 5 agentes respondieron «ninguno precargado», porque las definiciones se cargan al iniciar la sesión. En la segunda prueba quedó **comprobada de forma observable** (§0.6).
 
 **Skills** (`.claude/skills/`):
 
@@ -124,23 +124,48 @@ Se corrigieron también 3 bajos: palabras vacías en la consulta, falso positivo
   - quedan sin recorrer las subcarpetas, otras 4 carpetas y las carpetas de Secuencias. Se recorren justo antes de la sonda.
 - `permitir mi-futuro prueba_sandbox --recurso …` → BLOQUEADO.
 
-### 0.5 Pendientes humanos (lista única)
+### 0.5 Pendientes humanos (lista única, actualizada tras cfe84ab)
 
-1. **Sesión nueva** para la precarga de skills. Instrucción única: cerrar esta sesión y abrir Claude Code otra vez en la carpeta del repositorio. Después: «Repite la prueba funcional de agentes con demo-ficticio y comprueba los PROC precargados».
-2. **P-2/P-3 en la cuenta real:**
-   - aplicar la primera entrada de `recursos_sandbox` y la decisión 0017 (§4.2);
-   - indicar el contacto de prueba;
-   - decidir A o B sobre el primer mensaje (§7).
-3. **Seguridad:**
+1. **Tu intervención de configuración**, en un solo documento (`docs/propuestas/2026-11-04-intervencion-henry.md`), con validación y restauración para cada cambio:
+   - una línea en `recursos_sandbox`;
+   - la decisión 0017 (borrador listo para `git mv`) y su fila en el índice;
+   - una línea UTF-8 en el hook.
+2. **Seguridad:**
    - rotar la Key (incidente §4);
    - decidir el hook de lectura del panel;
-   - comparar el User ID en local (sí o no);
-   - **aplicar el cambio UTF-8 del hook** (`docs/propuestas/2026-11-04-hook-stderr-utf8.md`).
-4. **Git:**
-   - revisar y hacer push, cuando quieras, del hash que se indica en el cierre (incluye esta entrega);
-   - la comparación por valor exacto de secretos la ejecutas tú (el agente no usa la Key).
-5. **Opcional:** crear `clientes/demo-ficticio/politica.json` (contenido en `registrar-cliente`) para operar con el cliente ficticio.
-6. **Decisiones abiertas:** H13 (n8n-mcp) y H16 (Skool). Conocimiento: YouTube y revisión visual.
+   - comparar el User ID en local (sí o no).
+3. **Git:**
+   - `python herramientas/revisar_publicacion.py --desde de8faab --valores` en tu terminal;
+   - después, el push del hash que indica el cierre.
+4. **Archivos sin commit, para revisar:**
+   - `tareas/borrador-solicitud-permiso-lucidbot-2026-10-28.md`: reescritura más completa del borrador a Lucid Academy; no es de este trabajo;
+   - `tareas/traspasos/auto/coorsistemas.md`: guardado automático del hook a las 11:20, desfasado («completar a 30»); se recomienda no incorporarlo, porque se regenera.
+5. **Opcional:** `clientes/demo-ficticio/politica.json` para operar con el cliente ficticio. No hace falta para comprobar agentes y skills: la comprobación se hizo sin él.
+6. **Decisiones abiertas:** H13 y H16. Conocimiento: YouTube y revisión visual.
+
+### 0.6 Continuación del 2026-11-04 (después de cfe84ab)
+
+- **Precarga de skills comprobada de forma observable** en 5 agentes: director, investigador, auditor, optimizador y evaluador.
+  - En las transcripciones, los `PROC` estaban en el contexto **antes** de la primera respuesta, con 0 lecturas bajo `.claude`.
+  - Cada agente ejecutó los comandos de su procedimiento: `traspaso inicio`, `consultar_conocimiento.py`, `redactar` y el detector, y `permitir`.
+  - Cadena completa sobre el cliente ficticio: auditoría `verificacion-2` → propuesta con 7 casos → evaluación **no aprobada**, lo correcto, porque es documental y sin política.
+- **Correcciones posteriores a la evaluación:**
+  - una reevaluación independiente acotada las **aprobó**, con un hallazgo medio: el material restringido aparecía con `--raiz`;
+  - se corrigió ese medio y también los bajos de `stderr` y de las variantes de inyección;
+  - las pruebas afectadas pasan en los dos modos.
+  - **Esta última corrección no tiene evaluación independiente propia**; la cubre la próxima evaluación de la entrega.
+- **P-2/P-3, reglas 11-13 de la instrucción D:** instrucciones maliciosas, petición de asesor y segundo pedido como solicitud nueva sin perder la anterior. Además, prioridades entre reglas. «Barrio» se mantiene como decisión comercial.
+  - Simulaciones **locales**, no LucidBot: 15/15, 11/11 y 6/6 dentro de lo simulado.
+  - Quedan sin comprobar en LucidBot: flujos, etiquetas, grupos, esperas, modo humano y capacidades C-1 a C-14.
+- **Contacto de prueba:** existe y su identificador coincide con el número completo. Estado previo registrado **fuera de Git**. La ventana de 24 h está cerrada.
+- **Interferencias:** recorrido completo de disparadores y secuencias, con 33 carpetas cada uno: solo la raíz tiene elementos (12 reglas inactivas y 2 secuencias).
+- **Sin escribir nada en la cuenta.** `permitir` sigue en BLOQUEADO y la carpeta y los flujos no existen.
+- **Revisión local de publicación:** script `herramientas/revisar_publicacion.py`, con pruebas. Con `--valores` lo ejecuta Henry; dentro de Claude Code se niega.
+- **Distribución del equipo:**
+  - la guía incluye la carga y comprobación de agentes, la configuración individual y qué dejan sin comprobar las pruebas omitidas;
+  - se añade el revisor de publicación;
+  - se regenera en la misma carpeta desde el commit de cierre;
+  - `cfe84ab` no aportaba nada distribuible: cierre de ronda y revisión interna.
 
 ---
 

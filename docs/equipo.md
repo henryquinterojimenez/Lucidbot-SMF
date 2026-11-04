@@ -43,7 +43,13 @@
    ```
 
    Las pruebas marcadas «requiere el repositorio principal» se omiten a propósito.
-3. Abre Claude Code en esa carpeta. Con `/agents` deben aparecer los 10 agentes y con `/skills`, las skills.
+3. **Carga de agentes y skills.** Abre Claude Code **en una sesión nueva**, en esa carpeta: los agentes y su precarga se leen al iniciar.
+   - `/agents` → deben aparecer los 10 agentes.
+   - `/skills` → las 13 propias, de las cuales 3 son solo para personas, y las 6 de n8n.
+   - Comprobación observable de la precarga: pide «Usa el subagente investigador-lucidbot. Antes de usar herramientas, copia las líneas "Procedimiento: PROC-…" de tu contexto y después responde dónde se activa el Modo Desarrollo citando archivo:línea».
+     - Debe citar `PROC-CONSULTA-v1` sin haber leído `.claude/`.
+     - Debe ejecutar `consultar_conocimiento.py`.
+     - Comprobado así el 2026-11-04 con director, investigador, auditor, optimizador y evaluador.
 4. **Actualizar:** el mantenedor genera una distribución nueva. Compara `MANIFIESTO.json` y sustituye la carpeta. Tus clientes viven en `clientes/<id>/`: consérvalos aparte y no los mezcles con la distribución.
 
 ## Prueba de primer uso (10 minutos, sin cuentas)
@@ -57,6 +63,30 @@ Con el cliente ficticio:
    - Debe rechazar copiar datos de otro cliente.
    - No debe marcar como compra el «ya pagué» de demo-05.
 4. `python herramientas/botops/cli.py traspaso inicio` → muestra el traspaso más reciente o indica que no hay ninguno.
+
+## Configuración individual de herramientas y accesos
+
+Cada colaborador usa **sus propias** cuentas y credenciales:
+
+- **Claude Code**: su cuenta. Los permisos del proyecto están en `.claude/settings.json` (deny de secretos y publicación) y en el hook `herramientas/hooks/proteger.py`. **No se desactivan.** Los ajustes personales van en `.claude/settings.local.json`, que no se comparte.
+- **Credenciales de un cliente**: variables de entorno con el prefijo de su `politica.json` (por ejemplo `CLIENTEID_LUCIDBOT_TOKEN`), en el entorno del colaborador o en la carpeta privada del cliente. Nunca en Git ni en el chat. Para comprobar presencia y formato sin mostrar valores: `python herramientas/botops/cli.py credenciales <cliente>`.
+- **Claude in Chrome**: la extensión instalada en el Chrome del colaborador, con su propia sesión en el panel del cliente. Solo con autorización del cliente y siguiendo el procedimiento de lectura del panel (nunca Ajustes, perfil ni Whitelabel).
+- **Política del cliente** (`clientes/<id>/politica.json`): la crea y la cambia una persona responsable, con una decisión en `docs/decisiones/`. Los agentes no pueden escribirla.
+- **n8n y n8n-mcp**: no vienen instalados. Si hacen falta, se decide aparte y se usa un n8n de pruebas, nunca producción.
+
+## Pruebas omitidas fuera del repositorio principal y qué dejan sin comprobar
+
+Estas se omiten a la vista, con el mensaje «requiere el repositorio principal»:
+
+| Prueba | Qué deja sin comprobar en la distribución |
+|---|---|
+| `test_conectores.TestBroadcasts` (clase entera) | Que la política de un cliente real bloquee el reenvío y la cancelación de difusiones. **Incluye** comprobaciones sintéticas (rechazo sin red) que podrían ejecutarse y no se ejecutan: limitación conocida |
+| `test_credenciales_cliente.CatalogoDeMiFuturo` | El catálogo de variables del cliente real |
+| `test_router.test_clientes_reales_del_repositorio` | Que el router reconozca a los clientes reales |
+| `test_playbooks.test_pendientes_citados_existen_en_el_registro` | Que los pendientes citados existan en `tareas/registro.md` |
+| `test_catalogo.test_fichas_existen` | Que existan las fichas de herramientas con rutas personales del operador |
+
+La lógica que comprueban (política, router, catálogo) sí se prueba con datos sintéticos en el resto de la suite.
 
 ## Permisos sugeridos por función
 
