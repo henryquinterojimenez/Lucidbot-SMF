@@ -24051,9 +24051,9 @@
   {
    "id": "R-20261104-01",
    "inicio": "2026-11-04T09:57:40-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-11-04T10:06:12-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [],
    "autorizacion": "H28: A. Adoptar la alternativa sencilla y avanzar a pruebas aisladas; corregir O4-O8; sin produccion, push ni rotar claves (Henry 2026-11-04)",
    "limites": {
@@ -25333,6 +25333,29 @@
     },
     {
      "fecha": "2026-11-03T14:07:36-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261104-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179380477231.10940.17843382451312364156@ticds.com>",
+   "huella_cuerpo": "96ac42d523cf4d7d64fcc926d718b6433e3e5e4c0a676be2ec46e558b626f6df",
+   "historial": [
+    {
+     "fecha": "2026-11-04T10:06:12-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-04T10:06:15-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
