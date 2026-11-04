@@ -5,6 +5,8 @@ argument-hint: [tarea_id]
 ---
 # Traspaso
 
+Procedimiento: PROC-TRASPASO-v2
+
 Formato y reglas: `docs/decisiones/0011-traspaso-persistente.md`.
 
 1. Comprueba el estado real antes de escribir: `git status` y `python herramientas/botops/cli.py traspaso inicio`.
@@ -25,3 +27,10 @@ Formato y reglas: `docs/decisiones/0011-traspaso-persistente.md`.
    - Opcionales: `ronda` (`R-AAAAMMDD-NN`, debe existir en el supervisor) y `huellas`, una **lista de etiquetas** (`["settings", "cuerpo_aviso"]`): el traspaso calcula cada huella desde su artefacto y no acepta valores. En el texto libre, una huella o un identificador de ronda se siguen redactando.
 5. Guarda con `python herramientas/botops/cli.py traspaso guardar`, pasando el JSON por la entrada estándar. Cada guardado crea un archivo nuevo en `tareas/traspasos/` y nunca sobrescribe otro.
 6. Informa al usuario de la ruta y del estado de sincronización que devuelve el comando. Guardar **no** sube nada a GitHub. No hagas commit ni push sin que te lo pidan.
+
+## Ficha
+- **Alcance**: continuidad entre sesiones, agentes y equipos. No sincroniza con GitHub.
+- **Entradas**: tarea, cliente o `comun`, y el estado real comprobado en Git y en los archivos.
+- **Herramientas**: Bash (`cli.py traspaso inicio|guardar`, `git status`).
+- **Entregables**: un archivo nuevo en `tareas/traspasos/` (nunca sobrescribe) y la ruta que devuelve el comando.
+- **Límites**: sin secretos, sin datos personales y sin contenido de conversaciones. En `pruebas`, solo resultados vistos. Al retomar, el estado vigente está en `docs/estado-maestro.md` §0 y `HANDOFF.md`.

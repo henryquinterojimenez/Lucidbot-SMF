@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from base import RAIZ
+from base import RAIZ, REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL
 from botops.router import TIPOS
 
 PLAYBOOKS = RAIZ / "docs" / "playbooks.md"
@@ -52,6 +52,7 @@ class Playbooks(unittest.TestCase):
                 self.assertIn("**Artefacto**", cuerpo)
                 self.assertIn("**Entrada**", cuerpo)
 
+    @unittest.skipUnless(REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL)
     def test_pendientes_citados_existen_en_el_registro(self):
         registro = REGISTRO.read_text(encoding="utf-8")
         existentes = set(re.findall(r"^\| ([UP]\d+) \|", registro, flags=re.M))

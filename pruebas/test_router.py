@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from base import DATOS, politica
+from base import DATOS, politica, REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL
 from botops.router import TIPOS, enrutar
 
 CLIENTES = ["cliente-alfa", "cliente-beta"]
@@ -89,6 +89,7 @@ class Reglas(unittest.TestCase):
             if d["skill"]:
                 self.assertIn(d["skill"], skills, nombre)
 
+    @unittest.skipUnless(REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL)
     def test_clientes_reales_del_repositorio(self):
         r = enrutar("Audita los chats de Mi Futuro")
         self.assertEqual(r.cliente, "mi-futuro")

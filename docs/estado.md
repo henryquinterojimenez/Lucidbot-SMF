@@ -77,6 +77,7 @@ Política y catálogo en `conocimiento/herramientas-externas/`. Watch: **instala
 - **2026-11-03 (R-20261103, P82)**: regla de bienvenida de 24 h registrada; cambio mínimo P-2/P-3 corregido pero no aprobado en la 2.ª y última evaluación (N1-N4 medios); pendiente H27 de Henry. Nada aplicado en producción.
 - **2026-11-03 (R-20261103-02, P83)**: 3.ª entrega del cambio mínimo P-2/P-3, no aprobada (O1-O3 medios); límite de correcciones alcanzado; pendiente H28 de Henry. Nada aplicado en producción.
 - **2026-11-04 (R-20261104-01, P84)**: H28 A registrada; alternativa sencilla P-2/P-3 preparada con O4-O8 corregidos; sin cuenta de pruebas, ninguna ejecución ni evaluación; pendiente H29 (habilitar la cuenta). Nada aplicado en producción.
+- **2026-11-04 (R-20261104-02, P85-P86)**: estado maestro corregido (§0), agentes y skills reparados y probados con el cliente ficticio, fallo UTF-8 explicado, alcance de la política de pruebas comprobado, distribución para el equipo en local. P-2/P-3 sin construir en LucidBot: espera la entrada de `recursos_sandbox`, el contacto de prueba y la decisión A/B. Nada aplicado en producción.
 
 ## Siguiente paso
 **Ronda R-20261025-01** (resumen en `tareas/supervisor/rondas/`, se escribe al cerrar; las aprobaciones de cada tarea constan en la cola):

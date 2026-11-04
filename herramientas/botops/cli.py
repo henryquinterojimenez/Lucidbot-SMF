@@ -168,7 +168,12 @@ def main(argv=None) -> int:
     if args.cmd == "redactar":
         sys.stdout.write(redactar(sys.stdin.read()))
         return 0
-    politica = cargar_politica(args.cliente)
+    try:
+        politica = cargar_politica(args.cliente)
+    except FileNotFoundError:
+        # Sin política no hay nada autorizado: se bloquea con un motivo legible, no con una traza.
+        print(f"BLOQUEADO: el cliente '{args.cliente}' no tiene politica.json (la crea una persona)")
+        return 1
     if args.cmd == "permitir":
         d = permitir(politica, args.operacion, args.recurso)
     else:

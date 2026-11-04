@@ -2,6 +2,8 @@
 y aprobaciones ligadas a un commit completo."""
 import re
 import unittest
+
+from base import REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -35,6 +37,7 @@ class Catalogo(unittest.TestCase):
             estado = f["estado"].split(" (")[0]
             self.assertIn(estado, ESTADOS, f["herramienta"])
 
+    @unittest.skipUnless(REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL)
     def test_fichas_existen(self):
         for f in filas():
             for ruta in re.findall(r"`([^`]+\.md)`", f["ficha"]):

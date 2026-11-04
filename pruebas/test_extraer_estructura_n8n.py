@@ -396,12 +396,12 @@ class EndurecimientoTest(unittest.TestCase):
         self.assertIn("--sin-nombres", ex.__doc__)
 
     def test_nombres_sin_la_opcion_quitan_correo_dominio_y_tokens_mixtos(self):
-        datos = self.wf([self.nodo(name="Enviar a laura.diaz@mifuturo.com.co"),
-                         self.nodo(name="Clave Xy7Qw9Lp en mifuturo.com.co"),
+        datos = self.wf([self.nodo(name="Enviar a ana.ficticia@tiendaficticia.com.co"),
+                         self.nodo(name="Clave Xy7Qw9Lp en tiendaficticia.com.co"),
                          self.nodo(name="Llamar a Pedro Perez Gomez")],
                         name="Bot de juan@gmail.com")
         texto = self.salida(datos)
-        for s in ("laura.diaz", "mifuturo", "com.co", "Xy7Qw9Lp", "juan", "gmail", "Pedro", "Perez", "Gomez"):
+        for s in ("ana.ficticia", "tiendaficticia", "com.co", "Xy7Qw9Lp", "juan", "gmail", "Pedro", "Perez", "Gomez"):
             self.assertNotIn(s, texto)
 
     def test_claves_que_no_son_camelcase_se_sustituyen(self):

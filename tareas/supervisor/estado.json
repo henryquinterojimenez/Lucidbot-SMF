@@ -22102,7 +22102,7 @@
     "revisión entregada: huella 0b7308128ff143fd"
    ],
    "estimacion_min": 40,
-   "estado": "bloqueada_humano",
+   "estado": "lista",
    "intentos": 4,
    "evaluaciones_fallidas": 3,
    "fallos": [
@@ -22249,6 +22249,18 @@
      "de": "en_ejecucion",
      "a": "bloqueada_humano",
      "nota": "espera H29"
+    },
+    {
+     "fecha": "2026-11-04T10:14:41-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-11-04T10:14:41-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
     }
    ],
    "ronda": "R-20261104-01",
@@ -22613,9 +22625,9 @@
     "B: pendiente"
    ],
    "tareas": [],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null,
+   "estado": "respondida",
+   "respuesta": "superada por instrucciones posteriores de Henry (U20 el 2026-10-30, H26 y ampliacion a 200 de P76-P78)",
+   "fecha_respuesta": "2026-11-04T12:03:57-05:00",
    "historial": [
     {
      "fecha": "2026-10-26T10:52:11-05:00",
@@ -22883,9 +22895,9 @@
    "tareas": [
     "T-20261101-05"
    ],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null
+   "estado": "respondida",
+   "respuesta": "A (preparar la cuenta de pruebas",
+   "fecha_respuesta": "2026-11-04T10:14:41-05:00"
   }
  },
  "rondas": [
@@ -24056,6 +24068,20 @@
    "resultado": "bloqueo_humano",
    "completadas": [],
    "autorizacion": "H28: A. Adoptar la alternativa sencilla y avanzar a pruebas aisladas; corregir O4-O8; sin produccion, push ni rotar claves (Henry 2026-11-04)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261104-02",
+   "inicio": "2026-11-04T10:14:40-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [],
+   "autorizacion": "H29: A. Preparar la cuenta independiente de pruebas (chat web, datos y horarios sinteticos); presentar el coste antes de contratar; tras habilitarla, construir flujos de prueba, mensajes sinteticos y actuar como asesor; sin produccion (Henry 2026-11-04)",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60

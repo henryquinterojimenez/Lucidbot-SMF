@@ -19,6 +19,8 @@ Configuración: `.claude/agents/`, `.claude/skills/`, `.claude/settings.json`, h
 
 ## Skills (se invocan con `/nombre`)
 
+Varios agentes las tienen precargadas con el campo `skills:` de su definición: director, investigador, auditor, optimizador y evaluador. La precarga solo se aplica en sesiones iniciadas después del cambio. Distribución para el equipo: `docs/equipo.md`.
+
 | Skill | Paso del ciclo | Solo por persona |
 |---|---|---|
 | `registrar-cliente` | alta de cliente | |
@@ -32,6 +34,8 @@ Configuración: `.claude/agents/`, `.claude/skills/`, `.claude/settings.json`, h
 | `revertir` | reversión | sí |
 | `informar` | informar | |
 | `traspaso` | traspaso entre sesiones y computadores (ADR 0011) | |
+| `consultar-conocimiento` | consultar el conocimiento local de LucidBot con citas | |
+| `construir-en-sandbox` | construir y probar en un recurso de prueba autorizado (`recursos_sandbox`) y con decisión registrada | sí |
 
 ## Ejemplos de uso
 - `/registrar-bot mi-futuro "Bot ventas WhatsApp"`

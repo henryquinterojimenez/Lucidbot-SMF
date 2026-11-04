@@ -1,0 +1,180 @@
+# Pruebas de P-2/P-3 en una carpeta de la cuenta real: comprobación previa
+
+- **Cliente:** mi-futuro · **Tarea:** T-20261101-05 · **Fecha:** 2026-11-04
+- **Autorización (Henry, 2026-11-04):**
+  - crear una carpeta nueva de flujos en la cuenta SupermercadoMiFuturo (Account ID 1207246) y construir en ella los flujos nuevos de P-2/P-3;
+  - no autoriza modificar los flujos que atienden a clientes, el respaldo, las palabras clave, los disparadores, las secuencias ni los ajustes;
+  - tampoco Modo Desarrollo, contactos o conversaciones reales, ni abrir Ajustes, perfil o Whitelabel.
+- **Estado:** **ejecución detenida antes de crear nada.**
+  - La separación del contacto de prueba no se puede garantizar con lo documentado (§2).
+  - La política bloquea hoy cualquier escritura (§4).
+  - **No se creó ni modificó nada en la cuenta.** Todo este documento es comprobación documental; no hay pruebas ejecutadas.
+
+## 1. Cómo iniciar solo los flujos de prueba con un contacto de prueba
+
+| Mecanismo | Fuente | Qué inicia |
+|---|---|---|
+| **«Enviar flujo» desde la bandeja**, sobre la conversación de un contacto concreto | R2-15 (artículo 9524458); H-8895344; vídeo `jqKdQLHKlhI` | Solo el flujo elegido y solo para ese contacto, sin disparador. El flujo tiene que estar activo (publicado) para poder enviarse (ficha `EMP9L_6Ygs4`) |
+| «Obtener enlace» del flujo | Vídeo `NEDeh3kQeHw` | Inicia el flujo a quien abra el enlace. **Cualquiera que tenga el enlace** puede iniciarlo, así que no es exclusivo de un contacto |
+| «Vista previa» del editor | Vídeos `J9KE6FLc748` y `Gpuff5iKUIA` | **No documentado** qué hace ni a quién envía |
+
+**Mecanismo elegido:** «Enviar flujo» desde la bandeja al contacto de prueba. Es el único documentado que se dirige a un solo contacto.
+
+## 2. ¿Puede activar también flujos, disparadores o secuencias existentes?
+
+**Sí, o no está descartado.** Una carpeta no aísla nada. Los puntos concretos son estos:
+
+1. **Mensajes entrantes del contacto.** Todo mensaje que no capture un paso de espera de un flujo de prueba recorre la entrada de producción:
+   - palabra clave «MifuturoV2» → InicialV2;
+   - después la IA (Default Agent);
+   - después el respaldo «Inicial» 1778196538813.
+
+   Fuentes: `auditorias/2026-10-30-recorrido-y-confirmacion.md` §1 y `auditorias/2026-11-01-lectura-v1-v6.md` V-6. Esto incluye:
+   - **el primer mensaje**, que hace falta para abrir la conversación: en WhatsApp por la ventana de 24 h, y en el chat web porque el contacto se crea al escribir;
+   - cualquier mensaje que llegue después de que termine el flujo de prueba.
+
+   Ese recorrido puede enviar la bienvenida real, asignar el grupo 4 y transferir a asesores reales.
+2. **No está documentado si una palabra clave o la IA se adelantan** a un paso «Esperar respuesta» de un flujo enviado a mano.
+3. **No está documentado si «Enviar flujo» funciona con el bot apagado** para ese contacto. El interruptor por conversación aparece en el vídeo `PuAodKZy2Vk` [11:42]. Esa sería la forma de impedir el punto 1.
+4. **Acciones de los flujos de prueba con efecto en la cuenta.** P-2/P-3 asigna el grupo 4 y transfiere a humano, y eso pondría al contacto de prueba en la cola de asesores reales. En la réplica habría que sustituirlo por una etiqueta propia de prueba. Además:
+   - las etiquetas y los campos nuevos podrían activar reglas de «Desencadenadores y acciones». Las 11 estaban inactivas el 2026-10-30 (`auditoria-tecnica.md` H8); hay que volver a mirarlas el día de la prueba, solo leyendo;
+   - las 2 secuencias tienen un estado de activación que no se ve en la lista.
+   - **Observado el 2026-11-04, solo leyendo** (`rules`, `sequences` y `chatgpt-triggers`, con la URL comprobada antes de cada captura):
+     - la raíz de «Desencadenadores y acciones» tiene **12 reglas, todas inactivas** (las 11 de antes más «Valor cambiado»);
+     - las 9 carpetas no se revisaron una por una; «Mi Futuro v3» solo contiene subcarpetas;
+     - en la raíz de Secuencias hay 2, «Mensajes remarketing - LucidSales» y «Salir de UpSell - LucidSales»;
+     - las Funciones de IA incluyen ASESOR y Conectar_Asesor. Por eso los flujos de prueba **no deben usar el agente de producción ni sus funciones**, sino una acción de OpenAI propia y sin funciones.
+5. **Casos que dependen de producción.** Se dejan como no ejecutables en esta modalidad, o solo como aproximación:
+   - G5, intervención humana durante una espera;
+   - G6, cierre por un asesor con «Cerrar»;
+   - G9, bienvenida tras actividad de un asesor.
+
+   El motivo: necesitan la entrada real por el respaldo, el modo humano y mensajes de asesor desde la bandeja real. Actuar como asesor en la bandeja real significa **enviar mensajes desde los canales reales de Mi Futuro** al contacto de prueba, y eso no está autorizado de forma explícita.
+
+## 3. Canal para los mensajes sintéticos
+
+- Canales conectados según la lectura del 2026-10-30: WhatsApp, Messenger e Instagram. El canal web aparece «sin estado claro».
+- El enlace del chat web se obtiene en *Ajustes > Canales > Chatbot Web > «Obtener enlace»* (H-9508895). Es zona prohibida para agentes (incidente §7.3), así que **lo comprueba Henry**. Si el chat web estuviera publicado en un sitio de clientes, no serviría como canal aislado.
+- Sin chat web, el canal sería el **WhatsApp de Henry escribiendo al número real de Mi Futuro**. Los mensajes los envía Henry; Claude no puede escribir desde ese teléfono.
+
+## 4. Ajuste mínimo de la política (lo aplica Henry)
+
+Hoy `permitir mi-futuro prueba_sandbox --recurso …` da BLOQUEADO (`recursos_sandbox: []`). Crear flujos en la cuenta real es `escritura_externa`, de nivel 3, y la etapa máxima es 2 (`politica.py`), así que también está bloqueado.
+
+**Propuesta mínima, sin registrar la cuenta entera:** declarar como recurso de prueba solo la carpeta y el contacto de prueba.
+
+```diff
+-  "recursos_sandbox": [],
++  "recursos_sandbox": ["lucidbot:1207246:carpeta:PRUEBAS-P2P3-2026-11"],
+```
+
+La decisión `docs/decisiones/0017-…` tiene que decir:
+
+- que es una **excepción** sobre la cuenta real;
+- que cubre solo:
+  - crear la carpeta «PRUEBAS-P2P3-2026-11» y flujos dentro de ella;
+  - publicarlos sin conectarlos a palabras clave, disparadores ni al respaldo;
+  - enviarlos desde la bandeja únicamente al contacto de prueba;
+  - leer, sin cambios, los disparadores y las secuencias;
+- que no cubre:
+  - otros flujos;
+  - mensajes del bot o de asesores a cualquier otro contacto;
+  - ajustes;
+  - Modo Desarrollo.
+
+**Salvedad:** así la operación pasa por `prueba_sandbox` (nivel 2) aunque el recurso esté dentro de producción. La alternativa fiel sería subir la etapa y el nivel a 3 con una autorización con alcance. Eso cambia el techo de todo el proyecto, así que no se recomienda. La elección es tuya.
+
+`bots.json` no cambia, porque no hay una cuenta nueva.
+
+### 4.1 Alcance real comprobado
+
+Comprobado con pruebas locales y una política ficticia: `pruebas/test_politica_alcance_carpeta.py`, 6 pruebas OK.
+
+| Pregunta | Respuesta comprobada |
+|---|---|
+| ¿Cómo interpreta la cadena? | Como una **cadena opaca**, con coincidencia exacta y sensible a mayúsculas. No extrae la cuenta ni la carpeta |
+| ¿Qué operaciones permite? | Solo `prueba_sandbox` (nivel 2). `escritura_externa`, `envio_mensaje`, `publicacion` y `campana` siguen bloqueadas (nivel 3 > etapa 2) |
+| ¿Comprueba la cuenta y la carpeta reales? | **No.** Nada en el código relaciona la cadena con la URL del panel, el `acc` ni el id de una carpeta |
+| ¿Impide actuar sobre otra carpeta? | Solo si quien actúa consulta `permitir` con la cadena de la otra carpeta, que sale BLOQUEADO. **Las acciones con Claude in Chrome no pasan por `politica.py`**: un clic en otra carpeta no lo para el código |
+| ¿Y los flujos que llaman a recursos externos? | `prueba_sandbox` no lleva detalle de lo que hace el flujo. Una solicitud a una API externa, un envío a otro contacto o una transferencia a asesores pasaría la misma comprobación |
+| ¿Qué queda solo en el procedimiento? | La URL y la carpeta donde se hace clic, el contacto al que se envía, el contenido de los flujos, no usar el agente de producción ni sus funciones, no conectar los flujos a entradas y no abrir Ajustes |
+
+**Límite que hay que conocer:** con estas comprobaciones, la entrada en `recursos_sandbox` es una **autorización registrada y comprobable**, no una barrera técnica sobre el panel. Una barrera real exigiría:
+
+- que toda escritura en el panel pasara por un conector de código que comprobara el `acc` y la carpeta de destino, cosa que no existe para el editor de flujos;
+- o un hook sobre las herramientas del navegador, que no ve la URL de cada clic (incidente §7.3).
+
+No se elude ningún bloqueo: sin la entrada, `permitir` da BLOQUEADO y no se crea nada.
+
+### 4.2 Creación inicial de la carpeta sin conceder la cuenta
+
+La carpeta no existe, así que no tiene id. Se proponen **dos entradas sucesivas**, nunca la cuenta:
+
+1. **Para crearla:**
+
+   ```diff
+   -  "recursos_sandbox": [],
+   +  "recursos_sandbox": ["lucidbot:1207246:crear-carpeta:PRUEBAS-P2P3-2026-11"],
+   ```
+
+   Cubre una sola acción: crear la carpeta de flujos con ese nombre. Claude anota el id que muestre el panel (la URL con `folder=`), sin inventarlo.
+2. **Después, Henry sustituye la entrada** por la de la carpeta ya identificada:
+
+   ```diff
+   -  "recursos_sandbox": ["lucidbot:1207246:crear-carpeta:PRUEBAS-P2P3-2026-11"],
+   +  "recursos_sandbox": ["lucidbot:1207246:carpeta:<id observado>:PRUEBAS-P2P3-2026-11"],
+   ```
+
+   Antes de cada acción, Claude ejecuta `permitir mi-futuro prueba_sandbox --recurso <cadena>` y comprueba en `tabs_context` que la URL contiene `acc=1207246` y `folder=<id>`.
+
+**Decisión 0017:** su texto es el de la lista anterior al §4.1, más el §4.1 como límite aceptado.
+
+## 5. Verificación de identidad
+
+- La cuenta 1207246 coincide con el Account ID que se observó en el panel de Mi Futuro el 2026-11-04 y con el `acc` de la URL que dio Henry.
+- **User ID 1000550197:** no se ha comparado con el registrado. El User ID que muestra Ajustes es, con toda probabilidad, el del usuario administrador con la sesión abierta, no el de la cuenta [Inferido]. Por eso un valor distinto puede significar otro administrador en la misma cuenta.
+  - Henry lo compara en local con un comando que solo imprima `iguales: sí/no`, como en el §1.2 del incidente.
+  - No se sobrescribe ninguna credencial.
+
+## 6. Lo que falta para ejecutar
+
+1. **Henry:**
+   - aplica el §4 (la entrada en `politica.json` y la decisión 0017);
+   - comprueba en Ajustes si el chat web existe, si no está publicado para clientes y cuál es su enlace;
+   - indica el contacto de prueba.
+2. **Claude:**
+   - comprueba con `permitir`;
+   - lee los disparadores y las secuencias;
+   - crea la carpeta y **un único flujo sonda**, con un solo texto y una espera.
+3. **Prueba de aislamiento,** antes de cualquier caso:
+   - se apaga el bot para el contacto de prueba;
+   - se envía la sonda;
+   - se responde;
+   - se comprueba que no se ejecuta ningún flujo de producción y que no hay asignación a asesores.
+
+   Si falla, se detiene la ejecución y se informa.
+4. **El primer mensaje del contacto sigue pasando por producción** (§2.1). Henry decide si acepta ese único recorrido de entrada para su contacto. Sin esa aceptación no hay forma documentada de abrir la conversación.
+   - **Excepción:** si su contacto ya existe en la cuenta y su ventana de 24 h sigue abierta, se puede apagar el bot para ese contacto antes de escribir. Para localizarlo se busca solo por el dato que dé Henry, sin abrir otras conversaciones.
+
+## 7. Ficha de la prueba acotada con «Enviar flujo» (antes de ejecutarla)
+
+| Punto | Contenido |
+|---|---|
+| **Contacto exclusivo de prueba** | **Pendiente: lo indica Henry.** Nunca un contacto de clientes. Se localiza buscando solo por ese dato, sin abrir otras conversaciones |
+| **Qué exige «Enviar flujo»** | El contacto tiene que existir en la bandeja y el flujo tiene que estar publicado (R2-15; ficha `EMP9L_6Ygs4`). En WhatsApp, fuera de las 24 h desde el último mensaje del cliente solo se pueden enviar plantillas (`PuAodKZy2Vk` [13:59]). Por eso tu contacto tiene que haber escrito en las últimas 24 h |
+| **Flujo que se enviará** | «PRUEBA-SONDA-01», en la carpeta de pruebas: un texto «[PRUEBA] Sonda 1: responde con cualquier texto», una espera de respuesta que guarda la respuesta en un campo propio de prueba, un texto «[PRUEBA] Recibido» y fin. **Sin IA, sin agente, sin funciones, sin etiquetas, sin grupos ni transferencias, sin solicitudes externas** |
+| **Usuario asesor** | No hay un usuario asesor separado en la cuenta real. Las acciones del panel quedan a nombre del administrador con la sesión abierta en Chrome. Actuar como asesor (escribir desde la bandeja) **no** forma parte de esta sonda |
+| **Estado inicial del contacto** | Antes de tocar nada se registra: bot encendido o apagado, etiquetas, campos de prueba, asignación (asesor o grupo), si está archivado y la hora del último mensaje. Solo de ese contacto |
+| **Qué significa apagar el bot para ese contacto** | El interruptor de la conversación (`PuAodKZy2Vk` [11:42]) detiene las respuestas automáticas **solo para ese contacto**. No es el Modo Desarrollo ni afecta a la cuenta. **No está documentado** si «Enviar flujo» y su espera funcionan con el bot apagado: eso es justo lo que comprueba la sonda |
+| **Efectos posibles** | (1) Su mensaje aparece en la bandeja compartida y lo ven los asesores reales. (2) Si el bot está encendido al escribir, recorre la entrada de producción: palabra clave, IA y «Inicial» (bienvenida, y en horario posible asignación al grupo 4). (3) La sonda escribe en un campo de prueba de ese contacto |
+| **Restauración** | Volver a poner el interruptor como estaba, vaciar el campo de prueba, quitar cualquier asignación que no tuviera, devolverlo a archivado si lo estaba. Los flujos de la carpeta se despublican; no se borran sin tu permiso |
+| **Condiciones de parada** | Cualquier mensaje de un flujo de producción; cualquier asignación a un asesor o grupo; cualquier efecto en otro contacto; una URL sin `acc=1207246` o fuera de la carpeta; `permitir` en BLOQUEADO; un disparador o una secuencia que se activen. Ante cualquiera, se para, se restaura y se informa |
+| **Evidencias** | Capturas solo de la conversación de prueba, con hora; el estado del contacto antes y después; la analítica de la sonda. Se registra en `evaluaciones/2026-11-04-alternativa-sencilla/ejecuciones.json` |
+| **Interferencias por revisar el día de la prueba** | Raíz de disparadores: 12 inactivos. Carpetas revisadas el 2026-11-04: «Campañas» vacía; «Flujos Mi Futuro» y «Lucid Sales (V3 Pro)» solo con subcarpetas, sin reglas en su nivel; «Mi Futuro v3» igual. **Quedan sin recorrer:** las subcarpetas y las carpetas «LucidCalls - LucidSales», «Mi Futuro Nuevo», «Mi Futuro v2» y «Sedes», y las carpetas de Secuencias. El buscador del listado no filtra entre carpetas. Se recorren justo antes de la sonda, solo leyendo |
+
+**Decisión que se pide una sola vez:**
+
+- **A.** Tu contacto ya existe en la cuenta. Apago el bot solo para él antes de que escribas. Tu mensaje aparece en la bandeja compartida, sin respuesta del bot.
+- **B.** No existe, o prefieres no apagarlo. Tu primer mensaje recorre producción: puede recibir la bienvenida real y, en horario, quedar asignado al grupo 4, donde lo verían los asesores reales.
+
+Sin esa decisión, la sonda no se ejecuta.

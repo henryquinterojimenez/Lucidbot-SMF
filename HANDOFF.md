@@ -1,4 +1,20 @@
-# HANDOFF — estado para retomar
+# HANDOFF — punto de entrada para retomar
+
+> **Vigente: 2026-11-04.** La fuente del estado es **`docs/estado-maestro.md` §0**: correcciones, estado por frente, agentes y skills, Mi Futuro y pendientes humanos. Este archivo solo orienta. Al iniciar: `python herramientas/botops/cli.py traspaso inicio`, luego `git status`, y después el §0.
+
+## Al retomar, en este orden
+1. **Estado:** `docs/estado-maestro.md` §0.0, con las correcciones de lo que estaba desfasado, y §0.2, estado por frente.
+2. **Mi Futuro, nuevo chatbot P-2/P-3:** «Diseño preparado; implementación pendiente; pruebas de comportamiento no ejecutadas».
+   - Pruebas en una carpeta de la cuenta real: `clientes/mi-futuro/propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md`, con el alcance de la política (§4.1-4.2) y la ficha de la prueba acotada (§7).
+   - Espera a Henry: la entrada de `recursos_sandbox`, el contacto de prueba y la decisión A/B sobre el primer mensaje.
+3. **Auditoría de Mi Futuro:** 200 conversaciones, aprobada (`clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md`). No se vuelve a pedir U20 ni la ampliación.
+4. **Agentes y skills:** catálogo en `motores/claude/README.md`, distribución en `docs/equipo.md` y prueba funcional con el cliente ficticio `demo-ficticio`. La precarga de skills en los agentes requiere una sesión nueva.
+5. **Incidente de la Key:** `clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md`. El §7.3 es obligatorio antes de leer el panel. La rotación la hace Henry.
+6. **Git:** remoto `de8faab`; todo lo posterior es local. El push lo hace Henry.
+
+---
+
+## Historial: corte del 2026-10-31 (sustituido; no usar como estado)
 
 > Resumen corto que pidió Henry. La fuente completa son los traspasos de `tareas/traspasos/` (ADR 0011). Al iniciar: `python herramientas/botops/cli.py traspaso inicio`.
 > Última actualización: 2026-10-31 (P75): solo se añadió el bloque «Mi Futuro, 2026-10-31»; el resto sigue como el 2026-10-30, ronda R-20261030-05 (P72).

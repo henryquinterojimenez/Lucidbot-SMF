@@ -73,7 +73,7 @@ class Escenario:
         env = dict(os.environ, BOTOPS_MAIL_TO=SECRETO, N8N_API_KEY=SECRETO, N8N_KIARA_API_KEY=SECRETO,
                    NODE_OPTIONS="--require=x", N8N_MCP_TELEMETRY_URL=SECRETO, NODE_DB_PATH=SECRETO)
         return subprocess.run(argv, cwd=self.repo, env=env, input=entrada, capture_output=True,
-                              text=True, timeout=60)
+                              encoding="utf-8", timeout=60)
 
     def cerrar(self):
         self.tmp.cleanup()

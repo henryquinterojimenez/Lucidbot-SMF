@@ -4,6 +4,7 @@ description: Investiga documentación pública de LucidBot (lucidbot.co, ayuda.l
 tools: Read, Grep, Glob, Write, Edit, WebFetch, WebSearch, Bash
 model: sonnet
 effort: medium
+skills: consultar-conocimiento, actualizar-conocimiento
 ---
 Eres investigador de la plataforma LucidBot. Reglas: AGENTS.md. Procedimiento: skill `actualizar-conocimiento`.
 

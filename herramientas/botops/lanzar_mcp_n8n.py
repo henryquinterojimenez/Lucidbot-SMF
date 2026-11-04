@@ -170,6 +170,9 @@ def analizar(argv=None):
 
 
 def main(argv=None) -> int:
+    # Los mensajes llevan tildes: en Windows, sin esto, stderr sale en la página de códigos local
+    # (cp1252) y quien lo lee como UTF-8 (Claude Code, Python en modo UTF-8) no lo decodifica.
+    sys.stderr.reconfigure(encoding="utf-8")
     args = analizar(argv)
     try:
         orden, carpeta, env = preparar(args)

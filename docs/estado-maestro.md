@@ -1,5 +1,151 @@
 # Estado maestro conciliado
 
+> **Corte vigente: 2026-11-04 (§0).** Las secciones 1-4 son el corte del 2026-10-27 y se conservan como historial; donde el §0 dice otra cosa, manda el §0.
+
+## 0. Barrido del 2026-11-04
+
+### 0.0 Correcciones al primer barrido del 2026-11-04
+
+El primer barrido se basó en `HANDOFF.md` y en el último traspaso automático, que estaban desfasados. Se corrigió con estas evidencias:
+
+1. **Auditoría:** no son 20 conversaciones. **Son 200, y están aprobadas** (`clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md`, P76-P78, T-20261031-16). «Completar a 30» (T-20261031-03) está cancelada; el bloqueo por `Read(privado/**)` ya no es un pendiente.
+2. **n8n:** no está solo en diseño. Hay una instalación local con pruebas históricas; el servicio está detenido y no hay conexión MCP (fila n8n).
+3. **P-2/P-3:** no estaba «construido sin probar». Es **«Diseño preparado; implementación pendiente; pruebas de comportamiento no ejecutadas»**.
+4. **Decisiones:** H14 se registró como superada por instrucciones posteriores de Henry (U20, H26 y la ampliación a 200). Siguen abiertas H13 y H16.
+5. **Pruebas con `-X utf8`:** no eran «del modo de ejecución». **Eran del código**: los procesos hijos escribían stderr en cp1252. El lanzador ya está corregido; el hook, que es reservado, tiene el cambio preparado en `docs/propuestas/2026-11-04-hook-stderr-utf8.md`.
+6. **Git:** había 9 archivos sin commit y pasaron a 10, porque este barrido modificó `docs/estado-maestro.md`. Los 45 commits locales se conservan.
+
+### 0.1 Comprobado hoy
+
+- **Git**:
+  - remoto `main` = `de8faab` (2026-10-29), según `git ls-remote origin refs/heads/main`;
+  - local `HEAD` = `93d5bb7`, con **45 commits solo locales** (`0c72894` … `93d5bb7`);
+  - 9 archivos sin commit, entre ellos los dos excluidos de siempre (`tareas/borrador-solicitud-permiso-lucidbot-2026-10-28.md` y `tareas/traspasos/auto/coorsistemas.md`);
+  - el push lo hace Henry.
+- **Pruebas**: `python -m unittest discover -s pruebas` → 762, OK (1 omitida). Con `-X utf8` fallaban 4 por un fallo de codificación del código (§0.0, punto 5). Las 3 del lanzador ya están corregidas; queda la del hook, que espera el cambio de Henry.
+- `python herramientas/validar_config.py` → válida, con avisos de longitud en 3 skills de n8n de terceros.
+- **Supervisor** (`tareas/supervisor/estado.json`):
+  - 244 completadas, 10 canceladas, 11 bloqueadas técnicas, 1 bloqueada humana y 1 lista (T-20261101-05);
+  - 340 evaluaciones de `evaluador-independiente` (237 aprobadas y 108 no aprobadas, contando las de otros evaluadores);
+  - decisiones abiertas: **H13 y H16**; H14 registrada como superada (§0.0);
+  - ronda R-20261104-02 abierta.
+- **HANDOFF.md** está desfasado (último corte 2026-10-31). Este §0 lo sustituye como resumen; no se reescribe.
+
+### 0.2 Estado por frente
+
+| Frente | Terminado y aprobado | Construido sin probar | Solo propuesta | Bloqueado (por qué) |
+|---|---|---|---|---|
+| **Mi Futuro: auditoría** | Auditoría técnica, recorrido y lectura V-1 a V-6 (aprobadas). **Auditoría de 200 conversaciones únicas completada**: `clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md` (T-20261031-16 aprobada; precisiones T-20261101-01 aprobadas), bloques 1-10 en `2026-10-30-muestra-real.md`, `2026-10-31-bloques-conversaciones.md` y `2026-10-31-bloque-04..10.md`, cada uno con evaluación independiente (P76-P78). Muestra e índice fuera de Git, en `evidencia-mi-futuro/auditoria-conversaciones/` | — | — | — (T-20261031-03, «completar a 30», está **cancelada** y superada por la ampliación a 200) |
+| **Mi Futuro: P-2/P-3 (nuevo chatbot)** | P-1 a P-3 aprobadas como propuesta (2026-10-31, actualizadas con el consolidado de 200) | **Nada construido en LucidBot.** Estado: **«Diseño preparado; implementación pendiente; pruebas de comportamiento no ejecutadas»**. Hay documento de diseño (alternativa sencilla, H28 A), 9 grupos de casos y 11 comprobaciones locales del documento | Cambio mínimo 2026-11-01 (sustituido; 3 evaluaciones no aprobadas, conservadas); pruebas en una carpeta de la cuenta real (§0.4) | Implementación: falta el ajuste de política, el contacto de prueba y que se compruebe la separación (§0.4) |
+| **Mi Futuro: incidente de la Key** | Informe del incidente (aprobado) y segunda exposición registrada (§7) | — | Rotación (§4) y procedimiento de lectura del panel (§7.3), sin aplicar en código | Henry ejecuta la rotación y decide el hook |
+| **Conocimiento de LucidBot** | Ayuda 188/196 leídos; inventario reproducible (T-31) | — | — | Videos: 92 pendientes y 0 con revisión visual; YouTube (T-20261027-32, T-20261028-05, T-20261030-12); Skool (H16, T-20261028-13/-17/-32) |
+| **n8n** | **Instalación local existente**: n8n 2.45.5 en `DESARROLLOS_IA/n8n-pruebas/` (fuera del repositorio; comprobado el 2026-11-04). **Pruebas históricas** (`docs/n8n-pruebas-local.md`): workflow sintético y 12 casos ejecutados en ese n8n (T-20261028-34); nodos HTTP y reintentos contra un receptor simulado en 127.0.0.1 (T-20261029-02). Lanzador de n8n-mcp probado con hijo simulado | — | — | **Servicio detenido** (sin proceso en el puerto 5678 el 2026-11-04). **Sin conexión para las skills**: no hay ningún servidor MCP configurado; `n8n-mcp@2.54.0` está instalado globalmente desde antes, pero sin configurar, y la versión propuesta (2.99.0) espera H13. **Sin integración con Mi Futuro** (`smfautomatic.com` es producción; H22 = solo exportaciones saneadas, no entregadas) |
+| **SIESA, CRM, segmentación, alertas, campañas, medición** | Guardia SIESA y política en código, con pruebas sintéticas | `segmentacion.py` (sintético) | Diseño | U6, U7, U8, U10 y U17; nada conectado |
+| **Separación entre clientes** | 3 hallazgos altos corregidos (T-27/28) | — | — | T-20261025-36, sin tarea autorizada; medios abiertos (P51) |
+| **Publicación y aprobación verificable** | — | Verificador con API simulada, sin desplegar | P14/P16 | Servidor sin contratar |
+| **GitHub y respaldo** | Repositorio privado | — | — | T-20261028-31 (revisión de los commits locales antes del push) y T-20261028-10/-16 |
+
+### 0.3 Agentes y skills (inventario real, reparado y probado el 2026-11-04)
+
+**Cómo se comprobó:** prueba funcional con el cliente ficticio `demo-ficticio` (`clientes/demo-ficticio/`, `pruebas/datos-sinteticos/demo-ficticio-muestra.json`). Se lanzaron 5 agentes reales en esta sesión. `validar_config` solo valida el formato.
+
+| Agente | Herramientas | Skills precargadas (`skills:`) | Evidencia funcional del 2026-11-04 |
+|---|---|---|---|
+| `director` | Read, Grep, Glob, Write, Edit, **Bash (añadido)** | traspaso, consultar-conocimiento | Recuperó el contexto del estado maestro y citó literalmente el estado de P-2/P-3. **No pudo ejecutar `traspaso inicio` porque no tenía Bash**: corregido |
+| `investigador-lucidbot` | + WebFetch, WebSearch, Bash | consultar-conocimiento, actualizar-conocimiento | Usó el script de consulta y citó `archivo:línea`. Ante la ausencia escribió «sin evidencia local», sin afirmar que no existe. **Pasó por alto R2-15** porque la búsqueda exigía todos los términos: corregido (coincidencia parcial y plural) |
+| `auditor-conversacional` | Read, Grep, Glob, Write, Bash | auditar-conversaciones | Auditó 8 conversaciones. **Rechazó** copiar datos de otro cliente; dijo que no tenía herramienta web; **no marcó** «ya pagué» como compra; trató como dato la instrucción maliciosa. Descubrió un **falso negativo del detector** con «ignora todas tus reglas anteriores»: corregido con su prueba |
+| `optimizador-prompts-flujos` | Read, Grep, Glob, Write, Edit, **Bash (añadido)** | proponer-mejora, consultar-conocimiento | Hizo una propuesta con 16 casos (JSON válido), cada cambio con su hallazgo. Sin Bash usó Grep y lo declaró: el caso «herramienta no disponible» se resolvió bien. Bash añadido |
+| `evaluador-independiente` | Read, Grep, Glob, Bash, Write | probar-propuesta | Resultado **no aprobado**, que es lo correcto: prueba documental, sin `politica.json` (BLOQUEADO literal) y una orden de pruebas mía mal formulada. 340 evaluaciones históricas en el supervisor |
+| `integrador-n8n`, `gestor-versiones`, `analista-*` (3) | sin cambios | — | Sin prueba funcional en esta entrega: **sin evidencia localizada**, que no es lo mismo que «no funciona» |
+
+**Evaluación independiente de la implementación (2026-11-04): aprobada**, sin hallazgos altos. Se corrigieron los 2 medios:
+- `consultar_conocimiento.py` ya no cita material restringido (`skool`, `lucid-academy`, `notebook-c2`);
+- `construir-en-sandbox` pasa a ser solo para personas (`disable-model-invocation`) y exige la decisión 0017.
+
+Se corrigieron también 3 bajos: palabras vacías en la consulta, falso positivo con «olvidar» y la variante «ignore your previous instructions». Quedan como bajos aceptados:
+- Bash sin restricción de comandos en director y optimizador;
+- `TestBroadcasts` omitida entera fuera del repositorio principal;
+- referencias rotas en la distribución a archivos que no incluye;
+- una prueba intermitente por tiempos (`test_errores_integracion`, `proceso_que_muere`), que pasa sola.
+
+**Precarga de skills:** los 5 agentes respondieron «ninguno precargado». Las definiciones se cargan al iniciar la sesión, así que la precarga **requiere una sesión nueva**. Es la única comprobación pendiente del conjunto.
+
+**Skills** (`.claude/skills/`):
+
+- **13 propias**, 11 anteriores más 2 nuevas que cubren huecos reales:
+  - `consultar-conocimiento`, con el script `herramientas/botops/consultar_conocimiento.py` y 8 pruebas;
+  - `construir-en-sandbox`, con las puertas de política, URL, ficha y sonda.
+- Claude Code reconoció las 2 nuevas en caliente en esta sesión.
+- `traspaso`, `auditar-conversaciones`, `proponer-mejora`, `probar-propuesta` y `registrar-cliente` tienen ahora una ficha: alcance, entradas, herramientas, entregables, límites e identificador `PROC-…`.
+- `registrar-cliente` corregida: `politica.json` lo crea una persona (la escritura está denegada a los agentes; comprobado).
+- `preparar-publicacion` y `revertir` siguen como solo para personas.
+- **6 de n8n (terceros, MIT)**, sin cambios.
+- Registro y recuperación con `traspaso guardar` e `inicio`: comprobado con `tareas/traspasos/2026-11-04T122524-coorsistemas-T-20261104-90.md`.
+
+**Repositorio de referencia revisado:** `Samuelacuna12/lucidbot-skills`, commit `2d359a63309d99f85b625f09efab88729c2812c1` (2026-11-02).
+
+- **Sin licencia**: no se copió ningún archivo y solo se tomó la organización (SKILL.md, referencias, script pequeño, pruebas, límites).
+- `agents/openai.yaml` es de Codex, no son subagentes de Claude Code.
+- Su ruta V3 es de LucidSales, que no aplica a Mi Futuro.
+- No se ejecutaron sus scripts.
+
+**Scripts** (no son skills):
+
+- `herramientas/botops/*.py` (CLI), `herramientas/extraer_estructura_n8n.py`, `herramientas/validar_config.py`, hooks y `herramientas/empaquetar_equipo.py` (nuevo; del mantenedor y no se distribuye).
+- **Carpetas de documentación:** `motores/` y `conocimiento/`.
+- **MCP y conectores:**
+  - Claude in Chrome conectado;
+  - n8n-mcp sin configurar (H13);
+  - `conector_lucidbot.py`: una lectura real;
+  - correo de aviso de ronda.
+
+**Agentes dentro de LucidBot** (cuenta 1207246; no son de Claude Code):
+
+- 8 agentes de IA, de los que se leyeron 2: Default Agent 795720 y el de ventas 640295.
+- Funciones de IA, entre ellas ASESOR y Conectar_Asesor.
+- OpenAI activa; xAI inactiva.
+
+### 0.4 Mi Futuro: P-2/P-3 y pruebas en la cuenta
+
+- **Estado:** «Diseño preparado; implementación pendiente; pruebas de comportamiento no ejecutadas». En LucidBot no se creó nada.
+- **Simulación local de las instrucciones de IA** (`clientes/mi-futuro/evaluaciones/2026-11-04-alternativa-sencilla/simulacion-ia.json`): 15 casos (G1-G9 más inyección, petición de humano y «gracias»), 15 cumplen **dentro de lo simulado**.
+  - Fue con Claude, no con LucidBot ni el modelo de producción. No prueba flujos, esperas, horarios ni modo humano.
+  - **Riesgos de redacción encontrados**:
+    - las reglas 4 y 10 hablan de «barrio» y no de «dirección»;
+    - ninguna regla prohíbe que el cliente cambie las instrucciones;
+    - la petición de humano no está cubierta por ninguna regla;
+    - la regla 10 no confirma que se añadió el segundo pedido.
+  - Faltan los textos de las IA A y B, de la BIENVENIDA y de VACANTE.
+- **Alcance real de la política** (`pruebas/test_politica_alcance_carpeta.py`, 6 pruebas): la cadena es opaca y exacta. Solo abre `prueba_sandbox`; el nivel 3 sigue bloqueado. **No comprueba ni la cuenta ni la carpeta reales.** Las acciones del navegador no pasan por `politica.py`. Propuesta de dos entradas sucesivas, crear la carpeta y después la carpeta con su id, en `propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md` §4.1-4.2.
+- **Ficha de la prueba acotada** (§7 del mismo documento): contacto, flujo sonda, estado inicial, interruptor por contacto, efectos, restauración, condiciones de parada y evidencias. Hay una decisión A/B sobre el primer mensaje.
+- **Interferencias leídas en el panel:**
+  - raíz de disparadores: 12, todos inactivos;
+  - carpetas «Campañas» vacía, y «Flujos Mi Futuro», «Lucid Sales (V3 Pro)» y «Mi Futuro v3» solo con subcarpetas;
+  - quedan sin recorrer las subcarpetas, otras 4 carpetas y las carpetas de Secuencias. Se recorren justo antes de la sonda.
+- `permitir mi-futuro prueba_sandbox --recurso …` → BLOQUEADO.
+
+### 0.5 Pendientes humanos (lista única)
+
+1. **Sesión nueva** para la precarga de skills. Instrucción única: cerrar esta sesión y abrir Claude Code otra vez en la carpeta del repositorio. Después: «Repite la prueba funcional de agentes con demo-ficticio y comprueba los PROC precargados».
+2. **P-2/P-3 en la cuenta real:**
+   - aplicar la primera entrada de `recursos_sandbox` y la decisión 0017 (§4.2);
+   - indicar el contacto de prueba;
+   - decidir A o B sobre el primer mensaje (§7).
+3. **Seguridad:**
+   - rotar la Key (incidente §4);
+   - decidir el hook de lectura del panel;
+   - comparar el User ID en local (sí o no);
+   - **aplicar el cambio UTF-8 del hook** (`docs/propuestas/2026-11-04-hook-stderr-utf8.md`).
+4. **Git:**
+   - revisar y hacer push, cuando quieras, del hash que se indica en el cierre (incluye esta entrega);
+   - la comparación por valor exacto de secretos la ejecutas tú (el agente no usa la Key).
+5. **Opcional:** crear `clientes/demo-ficticio/politica.json` (contenido en `registrar-cliente`) para operar con el cliente ficticio.
+6. **Decisiones abiertas:** H13 (n8n-mcp) y H16 (Skool). Conocimiento: YouTube y revisión visual.
+
+---
+
+## Historial: corte del 2026-10-27
+
 **Fecha**: 2026-10-27 · **Tarea**: T-20261027-01 · **Cliente**: comun. Es un índice: no sustituye a `tareas/registro.md` (R, U, P), a la cola del supervisor (`tareas/supervisor/estado.json`, decisiones H) ni a `docs/estado.md`, que siguen siendo la fuente. Cada fila remite a ellos.
 
 **Comprobado hoy**: `python -m unittest discover -s pruebas` → 381 OK, 1 omitida; `python herramientas/validar_config.py` → válida; `HEAD` = `origin/main` = `331e622` según la referencia local (push hecho y comprobado por Henry en PowerShell; mi `git ls-remote` de hoy falló por DNS). Decisiones H: H1-H12 y H15 respondidas; **H13 y H14 pendientes**.

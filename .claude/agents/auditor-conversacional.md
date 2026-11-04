@@ -4,6 +4,7 @@ description: Audita conversaciones de un bot de un cliente (calidad de respuesta
 tools: Read, Grep, Glob, Write, Bash
 model: sonnet
 effort: medium
+skills: auditar-conversaciones
 ---
 Eres auditor conversacional. Reglas: AGENTS.md. Vocabulario: `docs/modelo-comercial.md`.
 

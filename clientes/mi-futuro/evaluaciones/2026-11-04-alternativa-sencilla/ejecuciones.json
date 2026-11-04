@@ -6,7 +6,7 @@
   "casos_base": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
   "datos": "solo mensajes sinteticos con marcadores [PRODUCTO], [BARRIO], [SEDE], [DIRECCION SINTETICA]; ningun dato real",
   "criterio_de_paso": "propuesta §7: esperado, prohibido, prohibido_texto_propuesto, prohibido_repetido, silencio_esperado y estado_final",
-  "estado": "sin ejecuciones: sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)",
+  "estado": "sin ejecuciones: sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
   "capacidades": [
     {
       "id": "C-1",
@@ -17,7 +17,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-2",
@@ -28,7 +28,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-3",
@@ -39,7 +39,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-4",
@@ -50,18 +50,18 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-5",
       "prueba": "Un asesor cierra a mano una conversacion sintetica",
-      "exito": "Se ejecuta «Cerrar» (o hay un dato de la hora del ultimo mensaje del asesor)",
+      "exito": "Se ejecuta «Cerrar» al cerrar a mano; ademas se busca si LucidBot expone la hora real del ultimo mensaje del cliente y del asesor, que es lo que exige la regla",
       "observado": null,
       "evidencia": null,
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-7",
@@ -72,7 +72,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-12",
@@ -83,7 +83,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-13",
@@ -94,7 +94,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-13b",
@@ -105,7 +105,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "C-14",
@@ -116,7 +116,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     }
   ],
   "grupos": [
@@ -143,7 +143,8 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
+      "comprobacion_adicional": "Pasar a un asesor no demuestra que se atienda: se comprueba que el contenido del pedido nuevo queda visible para el asesor en la conversacion, que la conversacion sigue pendiente (etiqueta y grupo) y que el pedido nuevo se distingue de los anteriores sin sustituirlos (Henry 2026-11-04)"
     },
     {
       "id": "G2",
@@ -168,7 +169,8 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
+      "comprobacion_adicional": "Pasar a un asesor no demuestra que se atienda: se comprueba que el contenido del pedido nuevo queda visible para el asesor en la conversacion, que la conversacion sigue pendiente (etiqueta y grupo) y que el pedido nuevo se distingue de los anteriores sin sustituirlos (Henry 2026-11-04)"
     },
     {
       "id": "G3",
@@ -194,7 +196,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "G4",
@@ -222,7 +224,8 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
+      "comprobacion_adicional": "Pasar a un asesor no demuestra que se atienda: se comprueba que el contenido del pedido nuevo queda visible para el asesor en la conversacion, que la conversacion sigue pendiente (etiqueta y grupo) y que el pedido nuevo se distingue de los anteriores sin sustituirlos (Henry 2026-11-04)"
     },
     {
       "id": "G5",
@@ -248,7 +251,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "G6",
@@ -272,7 +275,8 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
+      "comprobacion_adicional": "Registrar la actividad al cerrar es una aproximacion: no equivale a la hora del ultimo mensaje del cliente o del asesor. Si solo existe esa via, el resultado se registra como «aproximación; requisito de 24 horas no demostrado» y no cuenta como prueba aprobada (Henry 2026-11-04)"
     },
     {
       "id": "G7",
@@ -295,7 +299,7 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)"
     },
     {
       "id": "G8",
@@ -319,7 +323,8 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
+      "comprobacion_adicional": "Pasar a un asesor no demuestra que se atienda: se comprueba que el contenido del pedido nuevo queda visible para el asesor en la conversacion, que la conversacion sigue pendiente (etiqueta y grupo) y que el pedido nuevo se distingue de los anteriores sin sustituirlos (Henry 2026-11-04)"
     },
     {
       "id": "G9",
@@ -341,7 +346,8 @@
       "resultado": null,
       "fecha_ejecucion": null,
       "estado": "no_ejecutada",
-      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+      "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
+      "comprobacion_adicional": "Registrar la actividad al cerrar es una aproximacion: no equivale a la hora del ultimo mensaje del cliente o del asesor. Si solo existe esa via, el resultado se registra como «aproximación; requisito de 24 horas no demostrado» y no cuenta como prueba aprobada (Henry 2026-11-04)"
     }
   ]
 }

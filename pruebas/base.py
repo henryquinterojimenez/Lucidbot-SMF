@@ -9,6 +9,10 @@ sys.path.insert(0, str(RAIZ / "herramientas"))
 sys.path.insert(0, str(RAIZ / "herramientas" / "hooks"))
 
 DATOS = RAIZ / "pruebas" / "datos-sinteticos"
+# Algunas pruebas comprueban contenido que solo existe en el repositorio principal (clientes reales,
+# registro de tareas, fichas con rutas personales). En la distribución del equipo se omiten de forma visible.
+REPO_PRINCIPAL = (RAIZ / "tareas" / "registro.md").is_file()
+MOTIVO_REPO_PRINCIPAL = "requiere el repositorio principal (cliente real o registro de tareas)"
 
 
 def politica(cliente="cliente-alfa", nivel=2, **extra):

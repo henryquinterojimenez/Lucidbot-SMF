@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from base import RAIZ, politica
+from base import RAIZ, politica, REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL
 from botops.conector_lucidbot import ESPEC, ConectorLucidBot, ErrorConector, cargar_operaciones
 from botops.politica import NIVEL_MINIMO
 from botops.siesa_guard import ErrorSiesa, cargar_permitidas, preparar
@@ -63,6 +63,7 @@ class TestConectorLucidBot(unittest.TestCase):
         self.assertTrue(self.transporte.llamadas[0][1].endswith("/contacts/..%2Faccounts%2Fme"))
 
 
+@unittest.skipUnless(REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL)
 class TestBroadcasts(unittest.TestCase):
     """Operaciones /broadcasts (S-02 del 2026-10-24). Solo transporte simulado."""
 

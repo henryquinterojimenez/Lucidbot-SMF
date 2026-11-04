@@ -6,6 +6,8 @@ import io
 import json
 import tempfile
 import unittest
+
+from base import REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
@@ -128,6 +130,7 @@ class PrefijoYProveedor(Base):
         self.assertFalse(any(v["presente"] for v in r["variables"].values()))
 
 
+@unittest.skipUnless(REPO_PRINCIPAL, MOTIVO_REPO_PRINCIPAL)
 class CatalogoDeMiFuturo(unittest.TestCase):
     """Solo lee el catálogo y la política (sin valores): el proveedor es un diccionario vacío."""
 

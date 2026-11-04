@@ -1,7 +1,7 @@
 # Incidente: el campo «Key» del panel de LucidBot quedó expuesto en una sesión de IA
 
 - **Cliente:** mi-futuro · **Tarea:** T-20261101-06 · **Fecha:** 2026-11-01
-- **Estado:** informe y procedimiento propuesto. **No se ha rotado ni revocado nada.** Ejecuta Henry.
+- **Estado:** informe y procedimiento propuesto. **No se ha rotado ni revocado nada.** Ejecuta Henry. **Segunda exposición el 2026-11-04 (§7)**; la rotación del §4 sigue pendiente y sin ejecutar.
 - **Este documento no contiene ningún valor secreto.** Tampoco se leyó ninguno para escribirlo: no se abrió `privado/`, `.env` ni el transcript, no se buscaron cadenas con aspecto de clave y no se accedió a LucidBot ni a n8n.
 - **Marcas:** **[Documentado]** = con fuente citada · **[Inferido]** = deducción propia, no comprobada · **[Por comprobar]** = sin fuente; lo comprueba Henry en el panel o en la ayuda.
 
@@ -215,3 +215,43 @@ Estos cambios no se hacen en esta tarea; requieren aprobación (decisión H).
 >   - la regla no cubre capturas, zoom ni find;
 >   - los permisos de las herramientas del navegador no pueden filtrar por dominio, así que haría falta un hook;
 >   - el lector de secretos lee por defecto también el archivo local de la raíz.
+
+## 7. Segunda exposición (2026-11-04)
+
+### 7.1 Qué pasó
+
+- **Cuándo y dónde:** 2026-11-04, durante la revisión de las opciones de cuentas y suscripción que pidió Henry (H29), en la cuenta de **producción** de Mi Futuro (panel.lucidbot.co).
+- **Cómo:** el agente abrió *Ajustes* para llegar a la pestaña Facturación. La página cargó desplazada al final de *Ajustes > General*, y la **primera captura de pantalla** incluyó el campo «Key» junto a User ID y Account ID.
+- **Por qué no lo impidió nada:** el §5.1 ya prohibía *Ajustes > General* para agentes, pero era una propuesta sin aprobar ni aplicar en código. Además no cubría las capturas (baja abierta al final del §6). Tras el hecho, el agente se desplazó arriba y guardó una nota en su memoria para evitar esa zona. **Henry la consideró insuficiente**: una nota no impide la captura.
+
+### 7.2 Alcance
+
+- Es el **mismo campo de la misma cuenta** que en la primera exposición, así que el valor que hay que rotar no cambia. Si el valor no se ha regenerado desde entonces, la clave a sustituir sigue siendo la misma.
+- La captura (una imagen) está en el transcript local de la sesión y **se envió al proveedor del modelo**, igual que en el §3.
+- El agente **no copió, repitió ni guardó el valor** en ningún archivo, informe, memoria ni mensaje. Este apartado tampoco lo contiene.
+- La ventana de revisión de uso indebido del §4.6 bis («desde el 2026-11-01 hasta la rotación») ya la cubre.
+- **No se ha rotado ni revocado nada.** El procedimiento del §4 sigue pendiente y lo ejecuta Henry.
+
+### 7.3 Procedimiento obligatorio antes de cualquier lectura del panel con el navegador
+
+Rige para cualquier cuenta de LucidBot, **incluida la futura cuenta de pruebas**, que también tiene su propia Key en Ajustes. El agente lo cumple antes de cada lectura; si un paso no se puede cumplir, no lee.
+
+1. **Zona prohibida para agentes:** toda la sección *Ajustes* (`/settings` y cualquier pestaña suya: General, Canales, Integraciones, Administradores, Facturación), además de perfil de usuario y Whitelabel.
+   - Lo que haga falta de ahí lo lee, lo transcribe o lo cambia Henry. Por ejemplo: el plan y el coste, crear el administrador asesor, o activar Modo Desarrollo en la cuenta de pruebas.
+2. **Navegar solo a URL explícitas** de la lista permitida: flujos, conversaciones o chat, contactos, campos, etiquetas y la página del chat web de pruebas.
+   - Prohibido hacer clic en «Ajustes», en el engranaje o en el selector de cuenta, y abrir enlaces del menú lateral por clic.
+3. **Comprobar la URL antes de cada captura, zoom, `find` o `read_page`:** llamar a `tabs_context_mcp` y confirmar que la URL de la pestaña no contiene `settings`, `profile` ni `whitelabel`.
+   - Si la contiene, o no se puede comprobar, no se captura y se cierra la pestaña.
+4. **Después de cualquier clic que pueda cambiar de página**, repetir el paso 3 antes de capturar.
+5. **Siguen prohibidos los volcados del §5.1:** `get_page_text`, `read_page` sin filtro, `javascript_tool` sobre objetos globales o almacenamiento, y `read_network_requests`.
+6. **Si a pesar de todo aparece un valor con aspecto de secreto:**
+   - parar;
+   - no volver a capturar esa zona;
+   - avisar a Henry;
+   - registrarlo en este informe sin el valor.
+
+**Límite técnico:** este procedimiento sigue siendo una regla de conducta.
+
+- Un hook podría bloquear `navigate` hacia URL con `/settings` y los volcados de texto en `panel.lucidbot.co`.
+- Pero no puede ver la URL de la pestaña en una captura (la llamada solo lleva el id de la pestaña), así que tampoco impediría del todo una captura tras un clic.
+- Instalar ese hook o cambiar `.claude/settings.json` es decisión de Henry; el agente no lo hace.
