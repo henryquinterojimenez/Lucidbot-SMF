@@ -10,6 +10,8 @@
 
 **Sustituye** la sección 4 de `2026-11-01-p3-implementacion.md`.
 
+> **2026-11-04 (H28 A)**: su diseño (§2, §3 y §5) queda sustituido por la alternativa sencilla, `2026-11-04-alternativa-sencilla-p2-p3.md`. Este documento se conserva como historial de las tres evaluaciones.
+
 **No se modifica producción. No se crean copias, plantillas ni flujos en la cuenta real. No se rota ninguna clave.**
 
 **Tres tipos de prueba, que no se mezclan**:
@@ -28,7 +30,7 @@ Ninguna causa está demostrada en ejecución.
 | K3. La rama B no tiene contador ni salida a «Espera» | «Inicial» v3 | M3 |
 | K4. Conectar_Asesor deriva a «Espera», que no envía mensaje | Función y flujo «Espera» (valor de `{{Mensaje}}` sin comprobar) | M4 |
 | K5. Retraso de respuesta (agrupación) de 15 s | Ajustes > General | M5, **solo prueba comparativa** |
-| K6. El aviso sale en cada entrada fuera de horario, pide volver a escribir y, tras él, solo una **respuesta** del cliente lleva a FLUJO FUERA DE HORARIO; el primer mensaje no se procesa | «Inicial» v3 | M6, M7, M8 |
+| K6. El aviso sale en cada entrada fuera de horario, pide volver a escribir y el primer mensaje no se procesa. Tras él, una **respuesta** del cliente lleva a FLUJO FUERA DE HORARIO; también está configurada la ruta «Continuar → Esperar 10 min → FLUJO FUERA DE HORARIO», cuya ejecución es H-f (corregido 2026-11-04, O6) | «Inicial» v3 | M6, M7, M8 |
 | K7. FLUJO FUERA DE HORARIO: desactiva la atención humana, 12 h en modo bot, modo humano con reparto, 11 h y «Cerrar» (archiva) | Flujo 1786314177338 | M1, M9 |
 | K8. «Inicial» desactiva la atención humana (modo bot) y desarchiva **antes** de la bienvenida y de cualquier condición | «Inicial» v3, acciones del paso inicial | M1 |
 
@@ -143,7 +145,7 @@ Todos se harían primero en la cuenta separada (§7). Componentes por nombre e i
 ## 4. Capacidades de LucidBot que usa el diseño
 | # | Condición o acción | Estado |
 |---|---|---|
-| — | Condición por etiqueta; condición de festivos y horario; condición sobre campo numérico (`Intentos > 1`); fijar campo numérico; añadir etiqueta; asignar a grupo; transferir a humano o a bot; reparto equitativo; esperar 12 h; ir a otro flujo; enviar texto fijo; enviar `{{Respuesta}}` con espera de respuesta; OpenAI con `{{ai.queued.messages}}`, memoria y salida a un campo; herramientas de IA en una acción OpenAI; «Cerrar»; retraso de respuesta | **Verificadas en la configuración** de la cuenta (lectura V-1 a V-6) |
+| — | Condición por etiqueta; condición de festivos y horario; condición sobre campo numérico (`Intentos > 1`); fijar campo numérico; añadir etiqueta; asignar a grupo; transferir a humano o a bot; reparto equitativo; esperar 12 h; ir a otro flujo; enviar texto fijo; enviar `{{Respuesta}}` con espera de respuesta; OpenAI con `{{ai.queued.messages}}`, memoria y salida a `{{Respuesta}}` (la salida a un campo propio solo está documentada [R2-60, R2-64], O6); herramientas de IA en una acción OpenAI; «Cerrar»; retraso de respuesta | **Verificadas en la configuración** de la cuenta (lectura V-1 a V-6) |
 | — | Quitar etiqueta | Documentada [R2-31]; no vista en la cuenta |
 | C-1 | Condición «modo humano activo» o «asignada a un asesor concreto», distinguiéndola del grupo 4 | **Por comprobar** (la condición tiene más de 50 criterios [R2-21], no leídos). Alternativa si no existe: etiqueta `atencion-humana` que ponen los flujos que transfieren a humano y quita «Cerrar»; no detectaría que un asesor tome la conversación a mano |
 | C-2 | Comparar la fecha de un campo con la hora actual (≥ 24 h, < 6 h) | **Por comprobar** |

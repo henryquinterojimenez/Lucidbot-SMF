@@ -22078,7 +22078,8 @@
    ],
    "decisiones": [
     "H27",
-    "H28"
+    "H28",
+    "H29"
    ],
    "alcance": "clientes/mi-futuro",
    "responsable": "coordinador",
@@ -22102,7 +22103,7 @@
    ],
    "estimacion_min": 40,
    "estado": "bloqueada_humano",
-   "intentos": 3,
+   "intentos": 4,
    "evaluaciones_fallidas": 3,
    "fallos": [
     {
@@ -22224,9 +22225,33 @@
      "de": "bloqueada_tecnica",
      "a": "bloqueada_humano",
      "nota": "espera H28"
+    },
+    {
+     "fecha": "2026-11-04T09:57:40-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-11-04T09:57:40-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-04T10:03:37-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 4"
+    },
+    {
+     "fecha": "2026-11-04T10:03:37-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_humano",
+     "nota": "espera H29"
     }
    ],
-   "ronda": "R-20261103-02",
+   "ronda": "R-20261104-01",
    "entrega": {
     "fecha": "2026-11-03T13:58:42-05:00",
     "pruebas": "Ran 751 tests in 121.781s · OK (skipped=1)",
@@ -22836,6 +22861,23 @@
    "alternativas": [
     "A: alternativa sencilla y cuenta de pruebas",
     "B: una cuarta entrega acotada a O1-O8",
+    "C: pausar P-2/P-3"
+   ],
+   "tareas": [
+    "T-20261101-05"
+   ],
+   "estado": "respondida",
+   "respuesta": "A (alternativa sencilla y pruebas aisladas",
+   "fecha_respuesta": "2026-11-04T09:57:40-05:00"
+  },
+  "H29": {
+   "id": "H29",
+   "titulo": "Cuenta de pruebas de LucidBot para la alternativa sencilla P-2/P-3",
+   "motivo": "H28 A exige ejecutar los casos en una cuenta separada y evaluar esas ejecuciones. No existe ninguna: recursos_sandbox vacio, bots.json vacio y permitir prueba_sandbox BLOQUEADO. Claude no puede crearla, contratarla, editar politica.json ni usar produccion",
+   "recomendacion": "A: Henry habilita la cuenta segun la propuesta 2026-11-04 §6.2 (cuenta sin contactos reales, chat web de pruebas, clave OpenAI propia configurada en el panel, un usuario asesor, registro en recursos_sandbox con decision, sesion iniciada en Chrome y autorizacion para operar alli, horario sintetico)",
+   "alternativas": [
+    "A: habilitar la cuenta de pruebas (§6.2)",
+    "B: mantener la alternativa preparada sin ejecutar hasta nueva orden",
     "C: pausar P-2/P-3"
    ],
    "tareas": [
@@ -24000,6 +24042,20 @@
    "resultado": "bloqueo_humano",
    "completadas": [],
    "autorizacion": "Henry 2026-11-03: H27 A, tercera entrega y evaluación de T-20261101-05 acotadas a N1-N9",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261104-01",
+   "inicio": "2026-11-04T09:57:40-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [],
+   "autorizacion": "H28: A. Adoptar la alternativa sencilla y avanzar a pruebas aisladas; corregir O4-O8; sin produccion, push ni rotar claves (Henry 2026-11-04)",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60

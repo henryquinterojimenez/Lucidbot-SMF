@@ -67,3 +67,32 @@ Responde a la pregunta «¿cuántas horas sin actividad deben pasar para repetir
 7. Mantener separadas las causas verificadas en configuración de las hipótesis compatibles con la muestra.
 
 **No autoriza cambios en producción ni rotar claves.**
+
+## 6. H28 A: alternativa sencilla y pruebas aisladas (Henry, 2026-11-04)
+Henry adopta la alternativa sencilla y autoriza avanzar a pruebas aisladas. Se conservan las tres evaluaciones anteriores.
+- **No declara aprobado el diseño.**
+- **No reinicia la tarea bloqueada para recuperar intentos.**
+
+1. **Fuera de horario**:
+   - sin las esperas de 12 h y 11 h, sin reparto automático y sin cierre automático;
+   - toda petición, incluidas las consultas, queda pendiente para atención humana;
+   - se conserva lo aportado desde el primer mensaje y se pregunta solo lo que falta;
+   - un agradecimiento sin petición nueva no crea otra solicitud pendiente;
+   - si un asesor ya atiende, el bot no envía mensajes ni cambia la asignación.
+2. **Bienvenida y actividad**:
+   - se mantiene la regla de §5;
+   - la bienvenida se evalúa con la actividad anterior y después se registra la nueva;
+   - también se comprueban los mensajes que llegan durante la atención humana o que reanudan una espera, sin suponer que pasan por «Inicial»;
+   - una solicitud pendiente impide repetir la bienvenida, pero nunca recibir un pedido nuevo;
+   - lo que LucidBot no permita se documenta con una alternativa concreta.
+3. **Entorno de pruebas**:
+   - verificar primero si existe una cuenta separada y si hay acceso autorizado;
+   - si no existe, dar solo los pasos y datos imprescindibles, sin crear cuentas, contratar servicios ni usar producción;
+   - con el entorno disponible: primero las capacidades, con mensajes sintéticos, y después la alternativa mínima, sin datos reales ni cambios en la cuenta de Mi Futuro.
+4. **Validación**:
+   - casos prioritarios con lo esperado, lo observado y la evidencia;
+   - la evaluación independiente revisa las ejecuciones, no solo los documentos.
+
+Se corrigen O4–O8 dentro de este alcance, sin otra ronda general de documentación.
+
+**No autoriza cambios en producción, push ni rotar claves.**

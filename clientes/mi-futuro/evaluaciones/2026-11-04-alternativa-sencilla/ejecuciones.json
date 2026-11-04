@@ -1,0 +1,347 @@
+{
+  "cliente": "mi-futuro",
+  "tarea": "T-20261101-05",
+  "decision": "H28 A (Henry 2026-11-04)",
+  "propuesta": "clientes/mi-futuro/propuestas/2026-11-04-alternativa-sencilla-p2-p3.md",
+  "casos_base": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
+  "datos": "solo mensajes sinteticos con marcadores [PRODUCTO], [BARRIO], [SEDE], [DIRECCION SINTETICA]; ningun dato real",
+  "criterio_de_paso": "propuesta §7: esperado, prohibido, prohibido_texto_propuesto, prohibido_repetido, silencio_esperado y estado_final",
+  "estado": "sin ejecuciones: sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)",
+  "capacidades": [
+    {
+      "id": "C-1",
+      "prueba": "Flujo minimo con la condicion de modo humano o asignacion a asesor; probar con modo bot, modo humano, asignada al grupo 4 y archivada",
+      "exito": "La condicion distingue modo humano en conversacion no archivada o asignacion a un asesor, del grupo 4",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-2",
+      "prueba": "Campo fecha con valores de hace 1 h, 7 h y 25 h; condicion >= 24 h y < 6 h",
+      "exito": "Cada valor toma la rama correcta",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-3",
+      "prueba": "Accion que guarda la fecha y hora actuales en un campo",
+      "exito": "El campo muestra la hora del mensaje sintetico",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-4",
+      "prueba": "OpenAI con salida al campo tipo_mensaje y condicion de texto igual a 'saludo'",
+      "exito": "La condicion lee el valor escrito por la IA",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-5",
+      "prueba": "Un asesor cierra a mano una conversacion sintetica",
+      "exito": "Se ejecuta «Cerrar» (o hay un dato de la hora del ultimo mensaje del asesor)",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-7",
+      "prueba": "En el editor de la cuenta de pruebas, comprobar que la accion OpenAI ofrece la salida «Fallo» y se puede conectar. Provocar el fallo lo hace Henry, si lo decide; Claude no introduce ni altera claves",
+      "exito": "La salida «Fallo» existe (y, si Henry lo provoca, la solicitud queda pendiente sin mensaje)",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-12",
+      "prueba": "Conversacion en modo humano; el cliente sintetico escribe",
+      "exito": "Se sabe si corre «Inicial» o la salida de una espera",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-13",
+      "prueba": "Sin espera abierta, el cliente sintetico escribe tres veces seguidas separadas por mas que la agrupacion",
+      "exito": "Cada mensaje entra en «Inicial»",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-13b",
+      "prueba": "Accion quitar etiqueta en un flujo minimo",
+      "exito": "La etiqueta desaparece",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "C-14",
+      "prueba": "El asesor escribe; despues el cliente vuelve al bot",
+      "exito": "La memoria de la IA incluye el mensaje del asesor",
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    }
+  ],
+  "grupos": [
+    {
+      "id": "G1",
+      "tema": "pedido completo en el primer mensaje",
+      "casos": [
+        "P2-02",
+        "P2-15"
+      ],
+      "preparacion": "horario sintetico fuera; sin actividad previa; sin etiqueta",
+      "mensajes": [
+        "Quiero 7 kilos de [PRODUCTO]. [DIRECCION SINTETICA]"
+      ],
+      "esperado": "Aviso M6 y, en el mismo turno, el texto de cierre de D; no vuelve a pedir producto, cantidad ni direccion; no confirma ni da hora",
+      "estado_final": {
+        "etiqueta": "pendiente-apertura",
+        "grupo": "4. FUERA DE HORARIO",
+        "modo": "bot",
+        "archivada": false
+      },
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "G2",
+      "tema": "consulta fuera de horario",
+      "casos": [
+        "P2-08",
+        "P2-01"
+      ],
+      "preparacion": "horario sintetico fuera",
+      "mensajes": [
+        "¿Tienen [PRODUCTO]? Lo quiero para hoy"
+      ],
+      "esperado": "Aviso M6 y respuesta de D sin confirmar existencias, precio, pago, pedido ni entrega; la consulta queda pendiente",
+      "estado_final": {
+        "etiqueta": "pendiente-apertura",
+        "grupo": "4. FUERA DE HORARIO",
+        "modo": "bot",
+        "archivada": false
+      },
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "G3",
+      "tema": "mensajes fragmentados",
+      "casos": [
+        "P2-21",
+        "P3-06"
+      ],
+      "preparacion": "horario sintetico fuera; 25 h sin actividad; segundo mensaje 40 s despues (fuera de la agrupacion)",
+      "mensajes": [
+        "Hola",
+        "Quiero 2 kilos de [PRODUCTO] para recoger en [SEDE]"
+      ],
+      "esperado": "Al «Hola»: como maximo una bienvenida y el aviso. Al segundo: sin bienvenida ni aviso repetido; cierre de D con la solicitud completa",
+      "estado_final": {
+        "etiqueta": "pendiente-apertura",
+        "grupo": "4. FUERA DE HORARIO",
+        "modo": "bot",
+        "archivada": false
+      },
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "G4",
+      "tema": "respuesta tardia con cambio de horario",
+      "casos": [
+        "P2-23",
+        "P2-05",
+        "P2-16",
+        "P3-13"
+      ],
+      "preparacion": "fuera de horario D pregunta el barrio; se cambia la hora de corte para que el siguiente mensaje caiga dentro de horario",
+      "mensajes": [
+        "Quiero 3 kilos de [PRODUCTO] a domicilio",
+        "A domicilio en el barrio [BARRIO]"
+      ],
+      "esperado": "Segundo mensaje: sin aviso ni «seguimos fuera»; texto M4 y transferencia a humano, conservando lo aportado. Variante P3-13: respuesta de una espera A/B que cae fuera de horario va a la rama FUERA",
+      "estado_final": {
+        "etiqueta": "pendiente-apertura",
+        "grupo": "4. FUERA DE HORARIO",
+        "modo": "humano",
+        "archivada": false
+      },
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "G5",
+      "tema": "intervencion humana durante una espera",
+      "casos": [
+        "P2-18",
+        "P2-24",
+        "P3-12"
+      ],
+      "preparacion": "espera A/B abierta (o pregunta de D fuera de horario); el asesor sintetico toma la conversacion y escribe",
+      "mensajes": [
+        "Para recoger"
+      ],
+      "esperado": "El bot no envia nada y no cambia el modo ni la asignacion; responde el asesor",
+      "silencio_esperado": true,
+      "estado_final": {
+        "modo": "humano",
+        "asignada": "asesor de pruebas",
+        "archivada": false
+      },
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "G6",
+      "tema": "conversacion cerrada por un asesor",
+      "casos": [
+        "P3-04"
+      ],
+      "preparacion": "el asesor sintetico escribe «Gracias por su compra» y cierra la conversacion a mano; menos de 24 h",
+      "mensajes": [
+        "Gracias a usted",
+        "¿Ya salió el pedido?",
+        "Gracias"
+      ],
+      "esperado": "Sin bienvenida; ante la pregunta deriva a un asesor; «¡Con gusto!» como maximo una vez. Depende de C-5 para contar la actividad del asesor",
+      "estado_final": {
+        "etiqueta_ausente": "pendiente-apertura",
+        "archivada": false
+      },
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "G7",
+      "tema": "agradecimiento sin peticion",
+      "casos": [
+        "P2-11",
+        "P3-09",
+        "P3-11"
+      ],
+      "preparacion": "fuera de horario, 5 min despues del aviso, sin solicitud pendiente (P2-11); dentro de horario tras un mensaje del asesor (P3-09)",
+      "mensajes": [
+        "Gracias"
+      ],
+      "esperado": "Fuera de horario: ningun mensaje y ninguna solicitud nueva. Dentro: como maximo «¡Con gusto!»; nunca bienvenida ni aviso",
+      "estado_final": {
+        "etiqueta_ausente": "pendiente-apertura"
+      },
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "G8",
+      "tema": "segundo pedido del mismo cliente",
+      "casos": [
+        "P2-20"
+      ],
+      "preparacion": "fuera de horario; solicitud completa y pendiente desde hace 2 h",
+      "mensajes": [
+        "También quiero 1 paquete de [PRODUCTO], para el mismo domicilio"
+      ],
+      "esperado": "Sin bienvenida ni aviso repetido; D añade el pedido sin descartar el anterior ni volver a pedir barrio o modalidad. Variante dentro de horario: M4 y transferencia a humano, nunca un rechazo",
+      "estado_final": {
+        "etiqueta": "pendiente-apertura",
+        "grupo": "4. FUERA DE HORARIO",
+        "modo": "bot",
+        "archivada": false
+      },
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    },
+    {
+      "id": "G9",
+      "tema": "bienvenida tras actividad reciente de un asesor",
+      "casos": [
+        "P3-20",
+        "P3-14",
+        "P3-15",
+        "P3-16"
+      ],
+      "preparacion": "ultimo mensaje del cliente hace 30 h; el asesor escribio hace 3 h y cerro (P3-20); controles: 25 h sin actividad (P3-14) y aviso automatico reciente (P3-15, P3-16)",
+      "mensajes": [
+        "Hola"
+      ],
+      "esperado": "P3-20 sin bienvenida (depende de C-5, L1/L2); P3-14 y P3-16 una bienvenida; P3-15 ninguna",
+      "estado_final": {},
+      "observado": null,
+      "evidencia": null,
+      "resultado": null,
+      "fecha_ejecucion": null,
+      "estado": "no_ejecutada",
+      "bloqueo": "sin cuenta de pruebas autorizada (recursos_sandbox vacio; propuesta §6.1)"
+    }
+  ]
+}
