@@ -28,6 +28,20 @@ Mismo método, sobre los 200 blobs de los commits posteriores a la revisión ant
 ### 1.2 Revisión incremental de `84a3700..331e622` (2026-10-27)
 Mismo método, 6 blobs del commit `331e622`, antes del segundo push de Henry. Sin rutas sensibles ni valores secretos; solo el nombre visible y el servidor SMTP ya aceptados en H12. Las coincidencias de patrones eran nombres de archivo y una línea de texto de `docs/estado.md`. Los commits posteriores necesitan su propia revisión antes del siguiente push.
 
+### 1.3 Revisión incremental de `de8faab..2539be9` y posteriores (2026-11-04)
+
+- **Alcance:** 46 commits y 260 blobs nuevos. Solo se imprimieron rutas, tipos y recuentos.
+- **Sin rutas sensibles.**
+- **Coincidencias de patrones, todas comprobadas sin mostrar valores:**
+  - correos: dominio corporativo de TICDS y una dirección personal de Henry en `tareas/supervisor/estado.json`, ya aceptadas en H12;
+  - «teléfonos»: cadenas sintéticas de pruebas y del supervisor;
+  - una cadena con forma de clave de OpenAI: es el vector ficticio de una prueba de redacción, presente desde `e21eefe`;
+  - alta entropía: rutas, slugs y hashes.
+- **No se hizo la comparación con los valores reales de las variables secretas.** Exige cargar en memoria la Key expuesta, y Henry ordenó no volver a usarla.
+  - Henry la ejecuta en local con el mismo método del §1, sobre `de8faab..HEAD`, antes del push.
+  - Comprueba en especial que el valor de la Key de Ajustes no esté en ningún blob (incidente §3 y §7).
+- Los commits posteriores a esta revisión necesitan la suya.
+
 ## 2. Qué se versiona (decisión propuesta)
 | Contenido | Propuesta | Motivo |
 |---|---|---|

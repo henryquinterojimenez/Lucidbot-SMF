@@ -24077,16 +24077,17 @@
   {
    "id": "R-20261104-02",
    "inicio": "2026-11-04T10:14:40-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-11-04T12:42:10-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
    "completadas": [],
    "autorizacion": "H29: A. Preparar la cuenta independiente de pruebas (chat web, datos y horarios sinteticos); presentar el coste antes de contratar; tras habilitarla, construir flujos de prueba, mensajes sinteticos y actuar como asesor; sin produccion (Henry 2026-11-04)",
    "limites": {
     "tareas_ronda": 10,
     "minutos_ronda": 60
    },
-   "exceso_min": 0
+   "exceso_min": 87.5,
+   "limite_excedido": true
   }
  ],
  "avisos": {
@@ -25382,6 +25383,29 @@
     },
     {
      "fecha": "2026-11-04T10:06:15-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261104-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179381413044.14728.1453882749855224235@ticds.com>",
+   "huella_cuerpo": "48c9ac26abb60fe15bc400504722d7787d90c9b9c89400196ffa3fbaf87b3108",
+   "historial": [
+    {
+     "fecha": "2026-11-04T12:42:10-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-04T12:42:14-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
