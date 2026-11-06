@@ -44,9 +44,9 @@ python herramientas/botops/cli.py permitir mi-futuro escritura_externa --recurso
 #  -> BLOQUEADO (nivel 3)
 ```
 
-**Restaurar si falla:** `git checkout -- clientes/mi-futuro/politica.json`, o vuelve a dejar `"recursos_sandbox": [],`.
+**Restaurar sin perder cambios posteriores:** usa el respaldo fechado de este archivo (`..\respaldos-intervencion\clientes__mi-futuro__politica.json.<fecha-hora>`). Antes, compáralo con el actual: `git diff --no-index ..\respaldos-intervencion\clientes__mi-futuro__politica.json.<fecha-hora> clientes/mi-futuro/politica.json`. Si la diferencia es **solo** la línea de `recursos_sandbox`, copia el respaldo encima. Si aparece cualquier otra diferencia, alguien cambió el archivo después: no lo restaures entero; deshaz a mano solo la línea de `recursos_sandbox`. No uses `git checkout` sobre un archivo con trabajo ajeno.
 
-**Después de crear la carpeta**, Claude te dará el id real. Sustituyes la cadena por `lucidbot:1207246:carpeta:<id>:PRUEBAS-P2P3-2026-11`, con la misma validación.
+**Esta entrada autoriza exclusivamente crear la carpeta.** Claude la crea, te da su id real y se detiene. Tú sustituyes la cadena por `lucidbot:1207246:carpeta:<id>:PRUEBAS-P2P3-2026-11`, con la misma validación. Solo entonces Claude construye el flujo mínimo.
 
 ## 2. Decisión 0017: un archivo nuevo y una fila en el índice
 
@@ -64,7 +64,7 @@ Añade al final de la tabla de `docs/decisiones/README.md`, después de la fila 
 
 **Validar:** `python herramientas/validar_config.py` y `python -m unittest discover -s pruebas` (no deben cambiar).
 
-**Restaurar:** `git mv docs/decisiones/0017-pruebas-carpeta-cuenta-real.md docs/propuestas/2026-11-04-borrador-0017-pruebas-carpeta.md` y quita la fila.
+**Restaurar sin perder cambios posteriores:** comprueba con `git diff -- docs/decisiones/0017-pruebas-carpeta-cuenta-real.md` que nadie la editó después; si no, haz `git mv docs/decisiones/0017-pruebas-carpeta-cuenta-real.md docs/propuestas/2026-11-04-borrador-0017-pruebas-carpeta.md`. Para el índice, usa el respaldo fechado de este archivo (`..\respaldos-intervencion\docs__decisiones__README.md.<fecha-hora>`). Antes, compáralo con el actual: `git diff --no-index ..\respaldos-intervencion\docs__decisiones__README.md.<fecha-hora> docs/decisiones/README.md`. Si la diferencia es **solo** la fila 0017, copia el respaldo encima. Si aparece cualquier otra diferencia, alguien cambió el archivo después: no lo restaures entero; deshaz a mano solo la fila 0017. No uses `git checkout` sobre un archivo con trabajo ajeno.
 
 ## 3. `herramientas/hooks/proteger.py`: una línea (UTF-8)
 
@@ -91,7 +91,7 @@ python -X utf8 -m unittest discover -s pruebas
 
 Las cuatro órdenes deben terminar en OK. En una sesión de Claude Code, un bloqueo del hook debe mostrar «no está autorizado» con la tilde bien escrita.
 
-**Restaurar si falla:** `git checkout -- herramientas/hooks/proteger.py`.
+**Restaurar sin perder cambios posteriores:** usa el respaldo fechado de este archivo (`..\respaldos-intervencion\herramientas__hooks__proteger.py.<fecha-hora>`). Antes, compáralo con el actual: `git diff --no-index ..\respaldos-intervencion\herramientas__hooks__proteger.py.<fecha-hora> herramientas/hooks/proteger.py`. Si la diferencia es **solo** la línea `sys.stderr.reconfigure(...)`, copia el respaldo encima. Si aparece cualquier otra diferencia, alguien cambió el archivo después: no lo restaures entero; deshaz a mano solo la línea `sys.stderr.reconfigure(...)`. No uses `git checkout` sobre un archivo con trabajo ajeno.
 
 ## 4. Antes del push (cuando quieras publicar): revisión local de secretos
 

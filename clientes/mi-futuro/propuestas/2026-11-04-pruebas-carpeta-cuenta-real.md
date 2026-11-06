@@ -145,7 +145,7 @@ La carpeta no existe, así que no tiene id. Se proponen **dos entradas sucesivas
 2. **Claude:**
    - comprueba con `permitir`;
    - lee los disparadores y las secuencias;
-   - crea la carpeta y **un único flujo sonda**, con un solo texto y una espera.
+   - crea la carpeta y, tras la entrada por id, **un único flujo sonda** con un solo texto (§8.1).
 3. **Prueba de aislamiento,** antes de cualquier caso:
    - se apaga el bot para el contacto de prueba;
    - se envía la sonda;
@@ -162,12 +162,12 @@ La carpeta no existe, así que no tiene id. Se proponen **dos entradas sucesivas
 |---|---|
 | **Contacto exclusivo de prueba** | **Pendiente: lo indica Henry.** Nunca un contacto de clientes. Se localiza buscando solo por ese dato, sin abrir otras conversaciones |
 | **Qué exige «Enviar flujo»** | El contacto tiene que existir en la bandeja y el flujo tiene que estar publicado (R2-15; ficha `EMP9L_6Ygs4`). En WhatsApp, fuera de las 24 h desde el último mensaje del cliente solo se pueden enviar plantillas (`PuAodKZy2Vk` [13:59]). Por eso tu contacto tiene que haber escrito en las últimas 24 h |
-| **Flujo que se enviará** | «PRUEBA-SONDA-01», en la carpeta de pruebas: un texto «[PRUEBA] Sonda 1: responde con cualquier texto», una espera de respuesta que guarda la respuesta en un campo propio de prueba, un texto «[PRUEBA] Recibido» y fin. **Sin IA, sin agente, sin funciones, sin etiquetas, sin grupos ni transferencias, sin solicitudes externas** |
+| **Flujo que se enviará** | «PRUEBA-SONDA-01», en la carpeta de pruebas: un solo texto «[PRUEBA] Sonda 1» y fin (§8.1, 2026-11-05). **Sin campos, sin IA, sin agente, sin funciones, sin etiquetas, sin grupos ni transferencias, sin solicitudes externas** |
 | **Usuario asesor** | No hay un usuario asesor separado en la cuenta real. Las acciones del panel quedan a nombre del administrador con la sesión abierta en Chrome. Actuar como asesor (escribir desde la bandeja) **no** forma parte de esta sonda |
 | **Estado inicial del contacto** | Antes de tocar nada se registra: bot encendido o apagado, etiquetas, campos de prueba, asignación (asesor o grupo), si está archivado y la hora del último mensaje. Solo de ese contacto |
 | **Qué significa apagar el bot para ese contacto** | El interruptor de la conversación (`PuAodKZy2Vk` [11:42]) detiene las respuestas automáticas **solo para ese contacto**. No es el Modo Desarrollo ni afecta a la cuenta. **No está documentado** si «Enviar flujo» y su espera funcionan con el bot apagado: eso es justo lo que comprueba la sonda |
-| **Efectos posibles** | (1) Su mensaje aparece en la bandeja compartida y lo ven los asesores reales. (2) Si el bot está encendido al escribir, recorre la entrada de producción: palabra clave, IA y «Inicial» (bienvenida, y en horario posible asignación al grupo 4). (3) La sonda escribe en un campo de prueba de ese contacto |
-| **Restauración** | Volver a poner el interruptor como estaba, vaciar el campo de prueba, quitar cualquier asignación que no tuviera, devolverlo a archivado si lo estaba. Los flujos de la carpeta se despublican; no se borran sin tu permiso |
+| **Efectos posibles** | (1) Su mensaje aparece en la bandeja compartida y lo ven los asesores reales. (2) Si el bot está encendido al escribir, recorre la entrada de producción: palabra clave, IA y «Inicial» (bienvenida, y en horario posible asignación al grupo 4). (3) La sonda no escribe campos ni etiquetas. (4) Integraciones o efectos externos que no se ven en el panel |
+| **Restauración** | Solo lo que cambió la prueba: el interruptor como estaba y archivado si lo estaba, salvo que un asesor lo haya cambiado después (se conserva y se registra). Una asignación inesperada se registra como incidencia; no se borran mensajes. Los flujos de la carpeta se despublican; no se borran sin tu permiso |
 | **Condiciones de parada** | Cualquier mensaje de un flujo de producción; cualquier asignación a un asesor o grupo; cualquier efecto en otro contacto; una URL sin `acc=1207246` o fuera de la carpeta; `permitir` en BLOQUEADO; un disparador o una secuencia que se activen. Ante cualquiera, se para, se restaura y se informa |
 | **Evidencias** | Capturas solo de la conversación de prueba, con hora; el estado del contacto antes y después; la analítica de la sonda. Se registra en `evaluaciones/2026-11-04-alternativa-sencilla/ejecuciones.json` |
 | **Interferencias por revisar el día de la prueba** | Raíz de disparadores: 12 inactivos. Carpetas revisadas el 2026-11-04: «Campañas» vacía; «Flujos Mi Futuro» y «Lucid Sales (V3 Pro)» solo con subcarpetas, sin reglas en su nivel; «Mi Futuro v3» igual. **Quedan sin recorrer:** las subcarpetas y las carpetas «LucidCalls - LucidSales», «Mi Futuro Nuevo», «Mi Futuro v2» y «Sedes», y las carpetas de Secuencias. El buscador del listado no filtra entre carpetas. Se recorren justo antes de la sonda, solo leyendo |
@@ -205,8 +205,9 @@ Sin esa decisión, la sonda no se ejecuta.
 Sustituye al orden anterior de §7-§8 donde difieran. El contacto y la opción A ya están autorizados; no se vuelven a pedir.
 
 1. Henry aplica los cambios 1 y 2 de `docs/propuestas/2026-11-04-intervencion-henry.md`; `permitir` debe dar PERMITIDO.
-2. Claude crea la carpeta y el flujo mínimo **sin enviarlo**. Anota el id real y entrega a Henry la sustitución de la entrada provisional; **no continúa** hasta que `permitir` dé PERMITIDO con la entrada por id.
-3. Claude comprueba, solo leyendo, el estado de activación de las 2 secuencias de la raíz y si el contacto tiene secuencias o seguimientos pendientes. El intento del 2026-11-05 no se pudo hacer: el panel respondió «File not found» en `sequences` y `flows` (3 intentos; no se insistió).
+2. Claude crea **solo la carpeta**, anota su id real y entrega a Henry la sustitución de la entrada. **Se detiene** hasta que `permitir` dé PERMITIDO con la entrada por id.
+3. Claude construye el flujo mínimo **sin enviarlo**: un solo texto, sin campos, etiquetas ni grupos.
+3b. Claude comprueba, solo leyendo, el estado de activación de las 2 secuencias de la raíz y si el contacto tiene secuencias o seguimientos pendientes. **Si no puede comprobarlo, no se pide el mensaje ni se envía nada**; sigue el trabajo local independiente. El intento del 2026-11-05 falló: el panel respondió «File not found» en `sequences` y `flows` (3 intentos; no se insistió).
 4. Claude apaga el bot **solo** para el contacto, recarga la conversación y comprueba que el cambio persistió. Solo entonces pide a Henry el mensaje sintético.
 5. Ante cualquier respuesta de producción, asignación o efecto inesperado: se detiene, se registra lo ocurrido y no se borran mensajes.
 6. Al terminar se restauran **solo** los estados que cambió la prueba. Si un asesor cambió algo después, se conserva y se registra.
@@ -216,4 +217,10 @@ Sustituye al orden anterior de §7-§8 donde difieran. El contacto y la opción 
 - Comprobado (lectura del panel, 2026-11-04): todos los disparadores están inactivos; las carpetas de secuencias están vacías salvo la raíz.
 - Documentado, **no comprobado** en esta cuenta: el bot se pausa **por conversación** desde la bandeja (artículo 9524503, R1-19, `conocimiento/lucidbot/sintesis-plataforma-api-crm.md:37`). No está documentado qué automatismos detiene exactamente ni si «Enviar flujo» funciona con el bot apagado (§1, punto 3).
 - Documentado: una conversación archivada **se desarchiva sola** si el contacto escribe (artículo 8896371, `conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md:50`). El mensaje de Henry cambiará ese estado; la restauración vuelve a archivarla solo si nadie la ha tocado después.
-- **No comprobado:** que apagar el bot detenga secuencias ya suscritas, disparadores por evento, solicitudes externas, integraciones (n8n, Google Sheets, MasterShop) ni las automatizaciones de CRM. Lo verificará la prueba observando que no haya mensajes, asignaciones ni cambios de etiqueta o de etapa.
+- **No comprobado:** que apagar el bot detenga secuencias ya suscritas, disparadores por evento, solicitudes externas, integraciones (n8n, Google Sheets, MasterShop) ni las automatizaciones de CRM. La prueba solo puede observar lo visible en el panel durante la prueba (mensajes, asignaciones, etiquetas, etapa). **Que no aparezca nada no prueba** que no se ejecutaran integraciones o efectos externos (n8n, Sheets, MasterShop, solicitudes externas); solo se registra lo observado.
+
+**Campos y etiquetas:** son recursos de la cuenta, no de la carpeta. La documentación dice que se pueden ordenar en carpetas (`conocimiento/lucidbot/sintesis-plataforma-api-crm.md:152`), pero una carpeta no impide que otro flujo los lea o los cambie. [Documentado e inferido; no comprobado en el panel]. Quedan fuera de la autorización inicial. Lo que necesitaría P-2/P-3, para pedirlo aparte:
+- campos `actividad_24h`, `fecha_ultima_actividad`, `fecha_ultimo_aviso`, `tipo_mensaje` (con prefijo `PRUEBA-` en la prueba);
+- etiqueta `pendiente-apertura` (y `atencion-humana` si se adopta L3);
+- grupo «4. FUERA DE HORARIO» y la acción transferir a humano: **son de producción y avisan a asesores reales**. En la prueba no se usan; harían falta un grupo de prueba sin asesores o dejar esos pasos fuera de los casos;
+- acción OpenAI de C y D: consume la clave y el saldo de IA de la cuenta (recurso compartido).
