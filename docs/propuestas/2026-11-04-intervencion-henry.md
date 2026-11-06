@@ -1,10 +1,26 @@
 # Intervención única de Henry: tres cambios puntuales (2026-11-04)
 
-Los tres archivos son reservados: los cambia Henry en su editor, no un agente. Ninguno exige reemplazar un archivo completo. Antes de empezar, en PowerShell, desde la carpeta del repositorio:
+Los tres archivos son reservados: los cambia Henry en su editor, no un agente. **Los cambios 1 y 2 habilitan la prueba; el 3 solo corrige la salida UTF-8 del hook** y se puede aplicar antes o después. Ninguno exige reemplazar un archivo completo. Antes de empezar, en PowerShell, desde la carpeta del repositorio:
 
 ```powershell
 git status --short          # anota lo que ya estaba modificado
 ```
+
+## Respaldo puntual (antes de cada cambio)
+
+Cada respaldo lleva fecha y hora en el nombre y la orden se niega a escribir si ya existe, así que nunca sobrescribe uno anterior. Se guardan fuera del repositorio:
+
+```powershell
+$d = "..\respaldos-intervencion"; New-Item -ItemType Directory -Force $d | Out-Null
+$s = Get-Date -Format "yyyyMMdd-HHmmss"
+foreach ($f in "clientes/mi-futuro/politica.json","herramientas/hooks/proteger.py","docs/decisiones/README.md") {
+  $dst = Join-Path $d ((($f -replace "[/\\]","__")) + ".$s")
+  if (Test-Path $dst) { throw "ya existe $dst" } else { Copy-Item $f $dst }
+}
+Get-ChildItem $d
+```
+
+Además, los tres archivos están confirmados en Git (`1cd185e`): `git diff -- <ruta>` muestra exactamente lo que cambiaste.
 
 ## 1. `clientes/mi-futuro/politica.json`: una línea
 
@@ -52,7 +68,7 @@ Añade al final de la tabla de `docs/decisiones/README.md`, después de la fila 
 
 ## 3. `herramientas/hooks/proteger.py`: una línea (UTF-8)
 
-En `main()`, línea 316, añade una sola línea:
+En `main()`, entre la línea 316 (`if motivo:`) y la 317 (`print(...)`), añade una sola línea con 8 espacios de sangría. El archivo usa finales de línea CRLF; tu editor los conserva:
 
 ```diff
      if motivo:
@@ -93,4 +109,4 @@ python herramientas/revisar_publicacion.py --desde de8faab --valores
 - La Key de Ajustes solo se busca si figura en el catálogo de variables (`MIFUTURO_LUCIDBOT_KEY`) y está definida en tu entorno.
 
 ## Al terminar
-Dile a Claude «aplicado», junto con el contacto de prueba. Claude repetirá las comprobaciones anteriores, y la lectura del contacto y de las subcarpetas, antes de crear nada.
+Dile a Claude «aplicado». El contacto y la opción A ya están autorizados. El orden posterior está en la ficha, §8.1 (`clientes/mi-futuro/propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md`).

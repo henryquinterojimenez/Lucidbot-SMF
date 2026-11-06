@@ -199,3 +199,21 @@ Sin esa decisión, la sonda no se ejecuta.
   - Secuencias: las 33 carpetas están vacías. Solo la raíz tiene 2 («Mensajes remarketing - LucidSales», «Salir de UpSell - LucidSales»), cuyo estado de activación no se ve en la lista. Solo afectan a contactos suscritos; la sonda no suscribe a nadie.
   - Las carpetas son las mismas en todas las secciones (ids compartidos).
 - **Permiso:** `permitir mi-futuro prueba_sandbox --recurso lucidbot:1207246:crear-carpeta:PRUEBAS-P2P3-2026-11` sigue **BLOQUEADO**. Por eso **no se ha cambiado nada**, ni siquiera el estado del contacto, aunque la opción A esté autorizada en el chat. AGENTS.md, regla 2, exige que lo permita la política.
+
+### 8.1 Orden acordado con Henry (2026-11-05)
+
+Sustituye al orden anterior de §7-§8 donde difieran. El contacto y la opción A ya están autorizados; no se vuelven a pedir.
+
+1. Henry aplica los cambios 1 y 2 de `docs/propuestas/2026-11-04-intervencion-henry.md`; `permitir` debe dar PERMITIDO.
+2. Claude crea la carpeta y el flujo mínimo **sin enviarlo**. Anota el id real y entrega a Henry la sustitución de la entrada provisional; **no continúa** hasta que `permitir` dé PERMITIDO con la entrada por id.
+3. Claude comprueba, solo leyendo, el estado de activación de las 2 secuencias de la raíz y si el contacto tiene secuencias o seguimientos pendientes. El intento del 2026-11-05 no se pudo hacer: el panel respondió «File not found» en `sequences` y `flows` (3 intentos; no se insistió).
+4. Claude apaga el bot **solo** para el contacto, recarga la conversación y comprueba que el cambio persistió. Solo entonces pide a Henry el mensaje sintético.
+5. Ante cualquier respuesta de producción, asignación o efecto inesperado: se detiene, se registra lo ocurrido y no se borran mensajes.
+6. Al terminar se restauran **solo** los estados que cambió la prueba. Si un asesor cambió algo después, se conserva y se registra.
+7. P-2/P-3 y sus casos solo si la sonda salió limpia.
+
+**Qué está comprobado y qué no:**
+- Comprobado (lectura del panel, 2026-11-04): todos los disparadores están inactivos; las carpetas de secuencias están vacías salvo la raíz.
+- Documentado, **no comprobado** en esta cuenta: el bot se pausa **por conversación** desde la bandeja (artículo 9524503, R1-19, `conocimiento/lucidbot/sintesis-plataforma-api-crm.md:37`). No está documentado qué automatismos detiene exactamente ni si «Enviar flujo» funciona con el bot apagado (§1, punto 3).
+- Documentado: una conversación archivada **se desarchiva sola** si el contacto escribe (artículo 8896371, `conocimiento/lucidbot/videos/sintesis-videos-2026-10-26.md:50`). El mensaje de Henry cambiará ese estado; la restauración vuelve a archivarla solo si nadie la ha tocado después.
+- **No comprobado:** que apagar el bot detenga secuencias ya suscritas, disparadores por evento, solicitudes externas, integraciones (n8n, Google Sheets, MasterShop) ni las automatizaciones de CRM. Lo verificará la prueba observando que no haya mensajes, asignaciones ni cambios de etiqueta o de etapa.
