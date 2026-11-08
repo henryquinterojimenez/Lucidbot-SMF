@@ -207,7 +207,7 @@ Sustituye al orden anterior de §7-§8 donde difieran. El contacto y la opción 
 1. Henry aplica los cambios 1 y 2 de `docs/propuestas/2026-11-04-intervencion-henry.md`; `permitir` debe dar PERMITIDO.
 2. Claude crea **solo la carpeta**, anota su id real y entrega a Henry la sustitución de la entrada. **Se detiene** hasta que `permitir` dé PERMITIDO con la entrada por id.
 3. Claude construye el flujo mínimo **sin enviarlo**: un solo texto, sin campos, etiquetas ni grupos.
-3b. Claude comprueba, solo leyendo, el estado de activación de las 2 secuencias de la raíz y si el contacto tiene secuencias o seguimientos pendientes. **Si no puede comprobarlo, no se pide el mensaje ni se envía nada**; sigue el trabajo local independiente. El intento del 2026-11-05 falló: el panel respondió «File not found» en `sequences` y `flows` (3 intentos; no se insistió).
+3b. Claude comprueba, solo leyendo, el estado de activación de las 2 secuencias de la raíz y si el contacto tiene secuencias o seguimientos pendientes. **Si no puede comprobarlo, no se pide el mensaje ni se envía nada**; sigue el trabajo local independiente. El intento del 2026-11-05 falló por una URL mal formada (sin `/en/`, §8.2); se repite antes de pedir el mensaje.
 4. Claude apaga el bot **solo** para el contacto, recarga la conversación y comprueba que el cambio persistió. Solo entonces pide a Henry el mensaje sintético.
 5. Ante cualquier respuesta de producción, asignación o efecto inesperado: se detiene, se registra lo ocurrido y no se borran mensajes.
 6. Al terminar se restauran **solo** los estados que cambió la prueba. Si un asesor cambió algo después, se conserva y se registra.
@@ -224,3 +224,12 @@ Sustituye al orden anterior de §7-§8 donde difieran. El contacto y la opción 
 - etiqueta `pendiente-apertura` (y `atencion-humana` si se adopta L3);
 - grupo «4. FUERA DE HORARIO» y la acción transferir a humano: **son de producción y avisan a asesores reales**. En la prueba no se usan; harían falta un grupo de prueba sin asesores o dejar esos pasos fuera de los casos;
 - acción OpenAI de C y D: consume la clave y el saldo de IA de la cuenta (recurso compartido).
+
+### 8.2 Carpeta creada (2026-11-08)
+
+- **Configuración comprobada antes:** `politica.json` solo cambia en `recursos_sandbox`; `permitir … crear-carpeta:PRUEBAS-P2P3-2026-11` PERMITIDO; la cuenta entera y `escritura_externa` siguen BLOQUEADO; la decisión 0017 está en `docs/decisiones/` sin cambios de texto y con su fila en el índice; `validar_config.py` OK.
+- **Sin duplicados:** la raíz de Flujos tenía 9 carpetas más la Papelera, ninguna con ese nombre (en el recorrido del 2026-11-04 tampoco había subcarpetas con él).
+- **Acción única:** «Nueva Carpeta» en la raíz de Flujos (`/en/flows?acc=1207246`), nombre `PRUEBAS-P2P3-2026-11`.
+- **Id observado:** `20150` (URL `https://panel.lucidbot.co/en/flows?acc=1207246&folder=20150`). La carpeta está vacía. Por los ids compartidos, aparece también en Disparadores (`rules?…&folder=20150`), vacía.
+- **No se creó nada más**: ni flujos, ni campos, ni etiquetas; no se tocó el contacto ni se envió nada. Siguiente paso: Henry sustituye la entrada por `lucidbot:1207246:carpeta:20150:PRUEBAS-P2P3-2026-11`.
+- Nota: el «File not found» del 2026-11-05 se debía a una URL sin el prefijo `/en/`; no era un fallo del panel.
