@@ -106,3 +106,16 @@ La lógica que comprueban (política, router, catálogo) sí se prueba con datos
 - Los agentes **no pueden escribir** `politica.json` ni leer `privado/`. Es intencionado: lo hace una persona.
 - La precarga de skills en los agentes (`skills:` en su definición) **solo se aplica en una sesión iniciada después del cambio**.
 - **Credenciales:** cada colaborador usa las suyas. Van en su entorno o en `clientes/<id>/privado/`, nunca en Git ni en el chat.
+
+## Prueba de instalación limpia local (2026-11-08)
+
+- **Qué es:** el paquete se generó con `herramientas/empaquetar_equipo.py` desde `d47c9f8` (257 archivos) y se copió a una carpeta nueva **del mismo computador**. Allí se hizo `git init` y se ejecutaron los pasos de esta guía.
+- **Resultado:**
+  - `python herramientas/validar_config.py`: sin errores; 4 avisos de longitud en skills de terceros;
+  - `python -m unittest discover -s pruebas`: OK, 13 omitidas (las de la tabla anterior);
+  - con `-X utf8`: 1 error, la prueba del hook, que espera el cambio UTF-8 reservado a Henry.
+- **Correcciones que salieron de la prueba:**
+  - la decisión 0017, que es de un cliente real, queda fuera del paquete;
+  - se incluye `conocimiento/lucidbot/comprobaciones`;
+  - el validador acepta que una instalación nueva aún no tenga sus registros propios (`tareas/registro.md`, `docs/estado.md`, `docs/estado-maestro.md`, `tareas/supervisor/estado.json`, `tareas/entrevista-fase2.md`).
+- **Qué no demuestra:** que funcione en **otro computador**, con otro usuario y sin los archivos del equipo original. Esa prueba sigue pendiente: Henry indica el equipo y la persona que lo instala.
