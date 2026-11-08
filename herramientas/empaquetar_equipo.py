@@ -32,7 +32,7 @@ INCLUIR = [
     "conocimiento/lucidbot/api-swagger.md", "conocimiento/lucidbot/api-panel-2026-10-27.md",
     "conocimiento/lucidbot/api-voice-2026-10-27.md", "conocimiento/lucidbot/swagger-variantes.md",
     "conocimiento/lucidbot/tienda-y-herramientas.md", "conocimiento/lucidbot/ecosistema",
-    "conocimiento/lucidbot/especificaciones",
+    "conocimiento/lucidbot/especificaciones", "conocimiento/lucidbot/comprobaciones",
     "docs/arquitectura.md", "docs/contrato-tareas.md", "docs/modelo-comercial.md", "docs/monitoreo.md",
     "docs/politica-autonomia.md", "docs/playbooks.md", "docs/formato-conversaciones.md",
     "docs/aislamiento-clientes.md", "docs/decisiones", "docs/equipo.md",
