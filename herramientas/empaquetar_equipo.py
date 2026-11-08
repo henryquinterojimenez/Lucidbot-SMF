@@ -45,7 +45,9 @@ EXCLUIR_NOMBRES_PREFIJO = ("test_mi_futuro_",)
 # Archivos concretos con rutas o cuentas personales del operador (revisados el 2026-11-04).
 EXCLUIR_RUTAS = {"conocimiento/herramientas-externas/claude-video/instalacion-2026-10-24.md",
                  "conocimiento/herramientas-externas/n8n/inventario-2026-10-24.md",
-                 "docs/decisiones/0008-repositorio-github.md"}
+                 "docs/decisiones/0008-repositorio-github.md",
+                 # Decisión específica de las pruebas de un cliente real (cuenta y carpeta); no es común.
+                 "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md"}
 # Identificadores personales o de producción que no pueden salir en la distribución.
 # Este script no se distribuye: es la herramienta del mantenedor y contiene la propia lista.
 MARCAS = ("henryquintero", "h.quintero", "1207246", "smfautomatic", "@mifuturo", "laura.diaz")
@@ -95,6 +97,19 @@ def construir(destino: Path) -> dict:
         manifiesto[rel.as_posix()] = hashlib.sha256(dst.read_bytes()).hexdigest()
     for vacia in ("clientes/_plantilla/privado", "tareas/traspasos"):
         (destino / vacia).mkdir(parents=True, exist_ok=True)
+    # Registros propios de cada instalación, vacíos: las skills (p. ej. traspaso) los citan.
+    for rel, cabecera in (("tareas/registro.md", "# Registro de tareas
+
+| # | Tarea | Pendiente |
+|---|---|---|
+"),
+                          ("docs/estado-maestro.md", "# Estado maestro
+
+Instalación nueva: sin trabajo registrado todavía.
+")):
+        if not (destino / rel).exists():
+            (destino / rel).parent.mkdir(parents=True, exist_ok=True)
+            (destino / rel).write_text(cabecera, encoding="utf-8")
     try:
         commit = subprocess.run(["git", "-C", str(RAIZ), "rev-parse", "HEAD"], capture_output=True,
                                 encoding="utf-8", check=True).stdout.strip()
