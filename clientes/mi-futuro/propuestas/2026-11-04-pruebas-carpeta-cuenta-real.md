@@ -233,3 +233,20 @@ Sustituye al orden anterior de §7-§8 donde difieran. El contacto y la opción 
 - **Id observado:** `20150` (URL `https://panel.lucidbot.co/en/flows?acc=1207246&folder=20150`). La carpeta está vacía. Por los ids compartidos, aparece también en Disparadores (`rules?…&folder=20150`), vacía.
 - **No se creó nada más**: ni flujos, ni campos, ni etiquetas; no se tocó el contacto ni se envió nada. Siguiente paso: Henry sustituye la entrada por `lucidbot:1207246:carpeta:20150:PRUEBAS-P2P3-2026-11`.
 - Nota: el «File not found» del 2026-11-05 se debía a una URL sin el prefijo `/en/`; no era un fallo del panel.
+
+### 8.3 Sonda de aislamiento ejecutada (2026-11-08)
+
+- **Permisos:** `permitir … carpeta:20150:PRUEBAS-P2P3-2026-11` PERMITIDO; la entrada `crear-carpeta`, la cuenta y el nivel 3, BLOQUEADO.
+- **Flujo:** `PRUEBA-SONDA-01` (id 1794150558452) en la carpeta 20150: un solo «Enviar mensaje» con «[PRUEBA] Sonda 1» y «Continuar» sin conectar. Publicado; Estado y «Bandeja de Entrada» activos por defecto. Sin campos, etiquetas, grupos ni acciones.
+- **Antes de pedir el mensaje:** las 2 secuencias de la raíz no tienen interruptor de activación en el panel (actúan sobre suscritos); el contacto no tenía secuencias suscritas ni marca de seguimiento; su estado coincidía con §8.
+- **Ejecución:** bot apagado solo para la conversación (persistió tras recargar) → Henry escribió (10:16) → «Enviar flujo» → `PRUEBA-SONDA-01` (10:18:09).
+- **Observado:**
+  - con el bot apagado, el mensaje entrante **no ejecutó ningún flujo** («Flujos/Pasos Ejecutados» del día: solo la sonda);
+  - **«Enviar flujo» funciona con el bot apagado** (resuelve el punto 3 de §1); el mensaje figura como «Visto»;
+  - el mensaje entrante **desarchivó** la conversación, como dice la documentación;
+  - sin asignación, sin cambios de etiqueta ni de etapa, sin suscripciones.
+- **Restauración:** archivar y después «Transferir conversación a bot». Comprobado tras recargar: bot activo, archivada, sin asignar, misma etiqueta y etapa; al reactivar el bot no se ejecutó ningún flujo en ~25 s. Ningún asesor intervino.
+- **Límite:** solo se observó lo visible en el panel durante la prueba. No descarta integraciones o efectos externos.
+- **Observación de producción (no causada por la prueba):** el historial del contacto muestra «FLUJO FUERA DE HORARIO – Enviar mensaje #1» 8 veces entre las 16:43 y las 16:58 del 2026-08-10. Coincide con C-3 de `auditorias/2026-10-31-consolidado-200.md` (aviso repetido).
+- **Pendiente de decisión:** `PRUEBA-SONDA-01` queda publicado y aparece el primero en la lista «Enviar flujo» de los asesores. Riesgo bajo, pero un asesor podría enviarlo por error.
+- **Para P-2/P-3:** la sonda permite continuar, pero sus casos necesitan campos, etiquetas, grupos e IA, que están fuera de la autorización inicial (§8.1). Hace falta la autorización recurso por recurso.

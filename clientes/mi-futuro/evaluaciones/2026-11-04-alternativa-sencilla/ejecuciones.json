@@ -6,7 +6,7 @@
   "casos_base": "clientes/mi-futuro/propuestas/2026-10-31-pruebas-p1-p3.json",
   "datos": "solo mensajes sinteticos con marcadores [PRODUCTO], [BARRIO], [SEDE], [DIRECCION SINTETICA]; ningun dato real",
   "criterio_de_paso": "propuesta §7: esperado, prohibido, prohibido_texto_propuesto, prohibido_repetido, silencio_esperado y estado_final",
-  "estado": "sin ejecuciones: sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
+  "estado": "sonda de aislamiento ejecutada el 2026-11-08 (ver sonda_aislamiento); casos sin ejecutar: campos, etiquetas, grupos e IA fuera de la autorizacion inicial (ficha §8.1)",
   "capacidades": [
     {
       "id": "C-1",
@@ -349,5 +349,28 @@
       "bloqueo": "sin entorno permitido: carpeta en la cuenta real pendiente de politica y de prueba de aislamiento (propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md)",
       "comprobacion_adicional": "Registrar la actividad al cerrar es una aproximacion: no equivale a la hora del ultimo mensaje del cliente o del asesor. Si solo existe esa via, el resultado se registra como «aproximación; requisito de 24 horas no demostrado» y no cuenta como prueba aprobada (Henry 2026-11-04)"
     }
-  ]
+  ],
+  "sonda_aislamiento": {
+    "fecha": "2026-11-08",
+    "entorno": "cuenta 1207246, carpeta PRUEBAS-P2P3-2026-11 (id 20150); politica: lucidbot:1207246:carpeta:20150:PRUEBAS-P2P3-2026-11",
+    "flujo": "PRUEBA-SONDA-01 (id 1794150558452): un Enviar mensaje '[PRUEBA] Sonda 1'; Continuar sin conectar",
+    "contacto": "contacto de prueba autorizado por Henry (identificador solo en el registro local, fuera de Git)",
+    "pasos": [
+      "bot apagado solo para la conversacion; persistio tras recargar",
+      "Henry envio un mensaje sintetico desde WhatsApp (10:16)",
+      "Enviar flujo desde la bandeja: PRUEBA-SONDA-01 (10:18:09)",
+      "restauracion: archivar y despues Transferir conversacion a bot"
+    ],
+    "observado": [
+      "con el bot apagado, el mensaje entrante no ejecuto ningun flujo (Flujos/Pasos Ejecutados del dia: solo PRUEBA-SONDA-01)",
+      "Enviar flujo funciona con el bot apagado; el mensaje se entrego y figura como Visto",
+      "el mensaje entrante desarchivo la conversacion (documentado, ahora observado)",
+      "sin asignacion, sin cambios de etiqueta ni de etapa CRM, sin suscripcion a secuencias",
+      "tras restaurar: bot activo, archivada, sin asignar; ningun flujo nuevo ejecutado al reactivar el bot (observado ~25 s)"
+    ],
+    "no_demostrado": "solo se observo lo visible en el panel durante la prueba; no descarta integraciones o efectos externos (n8n, Sheets, MasterShop, solicitudes externas)",
+    "incidencias": "ninguna",
+    "resultado": "sonda limpia en lo observado",
+    "pendiente": "PRUEBA-SONDA-01 sigue publicado y visible en la lista Enviar flujo de la bandeja; despublicarlo o desactivar Bandeja de Entrada si Henry lo decide"
+  }
 }
