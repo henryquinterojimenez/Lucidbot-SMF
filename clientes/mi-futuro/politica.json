@@ -2,7 +2,7 @@
   "cliente": "mi-futuro",
   "nivel": 2,
   "prefijo_entorno": "MIFUTURO_",
-  "recursos_sandbox": [],
+  "recursos_sandbox": ["lucidbot:1207246:carpeta:20150:PRUEBAS-P2P3-2026-11"],
   "operaciones_deshabilitadas": [],
   "aprobadores": [],
   "notas": "Editar solo por una persona, con decision registrada en docs/decisiones/. El hook de Claude bloquea su edicion automatica."
