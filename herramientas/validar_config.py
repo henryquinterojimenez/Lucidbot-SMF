@@ -72,7 +72,8 @@ def frontmatter(ruta: Path) -> tuple[dict, str]:
 
 
 # Registros propios de cada instalación: en una instalación nueva (paquete del equipo) aún no existen.
-REGISTROS_DE_INSTALACION = {"tareas/registro.md", "docs/estado.md", "docs/estado-maestro.md"}
+REGISTROS_DE_INSTALACION = {"tareas/registro.md", "docs/estado.md", "docs/estado-maestro.md",
+                            "tareas/supervisor/estado.json", "tareas/entrevista-fase2.md"}
 
 
 def rutas_citadas(ruta: Path, cuerpo: str) -> None:
