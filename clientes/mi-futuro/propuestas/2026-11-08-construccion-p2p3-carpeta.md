@@ -135,3 +135,66 @@ Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recurs
 
 ### 9.3 Criterio de cierre
 El envío manual prueba partes del flujo (lógica, IA, campos, etiqueta, equipo), **no** la entrada automática ni el comportamiento completo del chatbot. P-2/P-3 no se declara terminado mientras C-13, los tiempos y los casos con asesor estén pendientes.
+
+## 10. Condiciones nativas probadas en la cuenta (2026-11-08) y simplificación
+
+**Ejecutado** (sin IA ni recursos nuevos; `evaluaciones/2026-11-04-alternativa-sencilla/ejecuciones.json`, `condiciones_nativas`):
+- `PRUEBA-CONDICIONES-01` (id 1794156069924) en la carpeta 20150, enviado con «Enviar flujo» al contacto de prueba en dos escenarios:
+  - bot activo: «humano = NO», «24h = SÍ»;
+  - bot apagado solo para el contacto: «humano = SÍ», «24h = SÍ».
+- Restaurado y comprobado: bot activo, archivada, sin asignar. Sin ejecuciones de producción. El flujo quedó apagado y fuera de «Enviar flujo».
+
+**Qué demuestra y qué no:**
+- «Conversación transferida a humano» **existe y refleja el modo humano** de la conversación. **Cubre la primera mitad de C-1.** No distingue si la conversación está asignada a un asesor o a un grupo: esa mitad, y el caso de un asesor que toma la conversación sin cambiar el modo, siguen pendientes (§9.1).
+- «Interactuado en las últimas 24h» **existe** y dio SÍ con un mensaje del cliente de hace 1 h 30 min. **No equivale** todavía a nuestra regla de bienvenida:
+  - nuestra regla (`actividad_24h`, [T] en §2.1 del diseño) mide 24 h desde la última actividad, incluido el cierre de un asesor (S9, L1), y se evalúa **antes** de registrar el mensaje que acaba de entrar;
+  - no sabemos si la condición nativa cuenta solo los mensajes del cliente, también los salientes o los del asesor, ni si cuenta el mensaje que acaba de llegar. Si lo cuenta, al entrar un mensaje siempre daría SÍ y no serviría para decidir la bienvenida.
+  - **Prueba que lo decide** (guion §11, bloque B): con más de 24 h sin mensajes del cliente, Henry escribe y, con el bot apagado, se envía `PRUEBA-CONDICIONES-01` enseguida. Si da SÍ, la condición cuenta el mensaje actual y no sustituye a `actividad_24h`. Si da NO, mide la actividad anterior y podría sustituirlo, salvo en la actividad del asesor (P3-20), que habría que comprobar aparte.
+
+**Simplificación del diseño (conserva los requisitos):**
+- **Se elimina** la etiqueta `atencion-humana` de L3: para saber si la conversación está en modo humano basta la condición nativa, comprobada. Sigue sin detectarse que un asesor escriba sin cambiar el modo (L3, sin cambios).
+- **Se mantiene por ahora** `PRUEBA-actividad_24h` / `fecha_ultima_actividad`, hasta la prueba del bloque B. Si la condición nativa mide la actividad anterior, se elimina `actividad_24h` y queda `fecha_ultima_actividad` solo para la actividad del asesor (S9).
+- Se mantienen `fecha_ultimo_aviso` (supresión de 6 h, que la condición nativa no cubre), `tipo_mensaje` (necesita IA) y `pendiente-apertura`.
+
+**C-2, C-3 y C-13b:** necesitan un campo de fecha y la etiqueta de prueba, que la política todavía no permite (solo está declarada la carpeta). Los flujos están diseñados (§11, bloque C); se construyen y ejecutan cuando Henry aplique la intervención única (§12).
+
+## 11. Guion de sesión con Henry (un solo encuentro; nada se envía en su nombre)
+
+Reglas para todos los bloques: antes de cada bloque, estado del contacto y bot apagado solo para él, comprobado tras recargar. Henry escribe **solo texto** por WhatsApp; ninguna llamada. Al terminar cada bloque se restaura solo lo cambiado y se registra. Si aparece cualquier efecto inesperado, se para.
+
+**Bloque A: asesor de prueba** (sin recursos nuevos; Henry desde su sesión del panel en otro navegador o en la app, y su WhatsApp como cliente):
+1. Henry (cliente) escribe «PRUEBA A1 hola». Claude envía `PRUEBA-CONDICIONES-01` (bot apagado): se espera «humano = SÍ».
+2. Henry (asesor) usa «Asignar a mí» en la conversación. Claude envía otra vez el flujo: se observa si «humano» cambia; con eso se ve si la asignación altera el modo (parte de C-1).
+3. Henry (asesor) escribe «[PRUEBA] respuesta del asesor» y cierra la conversación a mano. Claude registra qué cambia en el panel (modo, archivo, asignación, ejecuciones). Prepara C-5 y P3-20: los completa el bloque D, con los campos.
+4. Henry (asesor) devuelve la conversación al bot (C-14, parte visible).
+5. Restauración: desasignar si no lo estaba, bot como estaba, archivar.
+
+**Bloque B: qué actividad cuenta en «Interactuado en las últimas 24h»** (después de las 10:16 del 2026-11-09, con más de 24 h sin mensajes de Henry):
+1. Bot apagado. Henry escribe «PRUEBA B1». Claude envía `PRUEBA-CONDICIONES-01` enseguida y registra «24h».
+2. Interpretación según §10. Restauración como en A.
+
+**Bloque C: C-2, C-3 y C-13b** (cuando la política declare los recursos; no necesita mensajes de Henry si la ventana de 24 h está abierta; si está cerrada, Henry escribe una vez):
+- C-3: flujo `PRUEBA-C3`: «Establecer campo» `PRUEBA-fecha_ultima_actividad` = fecha y hora actuales → mensaje con el valor.
+- C-2: flujo `PRUEBA-C2`: condición sobre `PRUEBA-fecha_ultima_actividad` (hace más de 24 h / menos de 6 h) con valores fijados a mano en el contacto de prueba, uno por envío → mensaje con el resultado.
+- C-13b: flujo `PRUEBA-C13B`: añadir `PRUEBA-pendiente-apertura` → mensaje → quitarla → mensaje; se comprueba la etiqueta en el panel después de cada paso.
+- Restauración: vaciar los campos de prueba del contacto y quitar la etiqueta de prueba.
+
+**Bloque D: casos con asesor que dependen de campos o IA** (G5, G6, P3-20 completos, G4 y G1-G9): pendientes de los recursos (§12) y, los que usan Clasificar o D, de la decisión de Henry sobre la IA.
+
+**Fuera del guion:** C-13 (entrada automática por «Inicial») y los tiempos de G3 no se pueden probar con envío manual (§9.2).
+
+## 12. Intervención única de Henry, versión sin IA (sustituye a §8 para esta fase)
+
+**a) `clientes/mi-futuro/politica.json`, línea 5** (conserva la carpeta; no incluye IA):
+```
+  "recursos_sandbox": ["lucidbot:1207246:carpeta:20150:PRUEBAS-P2P3-2026-11", "lucidbot:1207246:campo:PRUEBA-actividad_24h", "lucidbot:1207246:campo:PRUEBA-fecha_ultima_actividad", "lucidbot:1207246:campo:PRUEBA-fecha_ultimo_aviso", "lucidbot:1207246:campo:PRUEBA-tipo_mensaje", "lucidbot:1207246:etiqueta:PRUEBA-pendiente-apertura", "lucidbot:1207246:equipo:PRUEBA-FUERA-DE-HORARIO"],
+```
+
+**b) Al final de `docs/decisiones/0017-pruebas-carpeta-cuenta-real.md`:**
+```markdown
+
+## Ampliación (2026-11-08, Henry)
+Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recursos nuevos de la cuenta, con prefijo `PRUEBA-` y declarados uno a uno en `recursos_sandbox`: los campos `PRUEBA-actividad_24h` (Número), `PRUEBA-fecha_ultima_actividad` y `PRUEBA-fecha_ultimo_aviso` (Fecha y Hora) y `PRUEBA-tipo_mensaje` (Texto); la etiqueta `PRUEBA-pendiente-apertura`; y el equipo `PRUEBA-FUERA-DE-HORARIO`, sin miembros ni notificaciones a personas, que crea Henry. Son recursos compartidos de la cuenta aunque lleven prefijo. Esta ampliación no autoriza acciones de IA: el consumo de IA queda pendiente de una decisión aparte de Henry sobre el presupuesto. Siguen excluidos los recursos de producción, el equipo «4. FUERA DE HORARIO», el agente de producción y sus funciones, y cualquier conexión a entradas, palabras clave, disparadores, secuencias o canales. Los casos que necesitan un asesor se ejecutan con Henry como asesor de prueba desde su sesión del panel. Reversión: se quitan estas entradas; los recursos se dejan de usar y no se borran sin una decisión de Henry.
+```
+
+**c) Equipo vacío (Ajustes, solo Henry):** crear el equipo `PRUEBA-FUERA-DE-HORARIO` sin miembros y sin activar asignación automática ni notificaciones. Si exige un miembro o avisos que no se pueden desactivar, no crearlo y avisar. Comprobación: aparece en la bandeja, en «Equipos», con 0 conversaciones.

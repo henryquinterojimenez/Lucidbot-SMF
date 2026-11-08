@@ -372,5 +372,28 @@
     "incidencias": "ninguna",
     "resultado": "sonda limpia en lo observado",
     "pendiente": "PRUEBA-SONDA-01 sigue publicado y visible en la lista Enviar flujo de la bandeja; despublicarlo o desactivar Bandeja de Entrada si Henry lo decide"
+  },
+  "condiciones_nativas": {
+    "fecha": "2026-11-08 11:45-11:47",
+    "flujo": "PRUEBA-CONDICIONES-01 (id 1794156069924), carpeta 20150: mensaje inicial -> Condicion #1 'Conversacion transferida a humano Es Si' -> mensaje 'humano = SI/NO' -> Condicion #2 'Interactuado en las ultimas 24h Es Si' -> mensaje '24h = SI/NO'. Sin IA, campos, etiquetas ni grupos.",
+    "existencia": "ambas condiciones existen en el selector de la cuenta 1207246 (comprobado)",
+    "ejecuciones": [
+      {
+        "escenario": "bot activo",
+        "observado": "humano = NO; 24h = SI",
+        "resultado": "aprobado"
+      },
+      {
+        "escenario": "bot apagado solo para el contacto (persistio tras recargar)",
+        "observado": "humano = SI; 24h = SI",
+        "resultado": "aprobado"
+      }
+    ],
+    "conclusion": [
+      "'Conversacion transferida a humano' refleja el modo humano (bot apagado) de la conversacion. No dice si esta asignada a un asesor ni a que grupo: la segunda mitad de C-1 sigue pendiente.",
+      "'Interactuado en las ultimas 24h' fue SI con el ultimo mensaje del contacto a las 10:16 del mismo dia. No se sabe aun que actividad cuenta (entrante, saliente, del asesor) ni si cuenta el mensaje que acaba de llegar."
+    ],
+    "restauracion": "bot activo; archivada y sin asignar (el envio saliente no desarchiva); al reactivar el bot no se ejecuto ningun flujo en ~20 s; flujo con Estado y Bandeja de Entrada apagados",
+    "limite": "solo lo visible en el panel durante la prueba; envio manual, no entrada automatica"
   }
 }
