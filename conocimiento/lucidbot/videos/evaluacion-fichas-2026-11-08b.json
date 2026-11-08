@@ -1,0 +1,310 @@
+{
+  "tarea": "T-20261108-02",
+  "cliente": "comun",
+  "fecha": "2026-11-08",
+  "evaluador": "evaluador-independiente",
+  "objeto": "18 fichas nuevas conocimiento/lucidbot/videos/fichas/2026-11-08-{eyZqTHVW_4c,-Y6OLwopPa8,zbtlc9Z_Zq8,Lji-J8Buo0o,s2BSz38-MVI,mcndZbEc4kw,18ypteDjfHc,OHK_-v4n69M,xQf203PLWrM,5zyXRAkv13c,4AotMmfks_g,LSE-IOGYaQI,sJTNGy3BWIg,GyPhetWI8IE,MuuNB1b6pUQ,1f0ZpcUWYto,CY5j5_hplJ0,UPm7TJ_ta4I}.md",
+  "veredicto_global": "aprobado con observaciones",
+  "aprobado": true,
+  "motivo_global": "Ningún hallazgo de gravedad alta. Las 132 citas entre «» son literales de la transcripción del propio video; no hay nombres de persona; nada visual se da por comprobado; segmentos y bloques coinciden en las 18. Observaciones: 1 de gravedad media (zbtlc9Z_Zq8 omite el conocimiento común de LucidSales y declara «No contrastado») y 4 de gravedad baja (referencia §4 en lugar de §3, punto 13, en 2 fichas; 2 interpretaciones no marcadas).",
+  "recursos": [],
+  "recuento": {
+    "fichas": 18,
+    "aprobado": 13,
+    "aprobado_con_observaciones": 5,
+    "no_aprobado": 0,
+    "hallazgos": {
+      "alta": 0,
+      "media": 1,
+      "baja": 4
+    }
+  },
+  "metodo": {
+    "criterio_1": "Script propio (eval_b.py en el scratchpad de la sesión): extrae las 132 citas «…» de las 18 fichas con su línea y las busca literalmente (marcas de tiempo quitadas, espacios normalizados, sin distinguir mayúsculas) en el .es.limpio.md del propio video; si no aparecen, en el .es.md crudo, en conocimiento/lucidbot/*.md y en las transcripciones de los demás videos. Las 132 aparecen en el .es.limpio.md del propio video; ninguna necesitó otra fuente. Los títulos de artículos van en cursiva, no entre «», y se cotejaron a mano con cobertura-2026-10-25/27 y sintesis-*.md: todos coinciden.",
+    "criterio_2": "Nombres presentes en las transcripciones (nombre y apellido del ponente en s2BSz38-MVI; nombres de pila ficticios en -Y6OLwopPa8 y zbtlc9Z_Zq8; parentesco en MuuNB1b6pUQ): grep en las 18 fichas sin resultados. Revisión de palabras con mayúscula poco frecuentes: ningún nombre de persona. «cofundador» (4AotMmfks_g) es un cargo sin nombre.",
+    "criterio_3": "Las 18 fichas llevan «Revisión visual: ninguna» y «Nada de esto está comprobado en una cuenta real.». Las menciones de pantalla están solo en «Pendiente de revisión visual» o dicen que el audio no las describe.",
+    "criterio_4": "Líneas que empiezan por «[» y dígito en cada .es.md, y bloques en cada .es.limpio.md: coinciden con la ficha en las 18 (también con la cabecera «Transcript: N segments»). Primer y último subtítulo y duración coinciden con Limitaciones. Huecos de 4 s o más calculados: los declarados (5zyXRAkv13c 00:34-00:39; GyPhetWI8IE 00:18-00:28; MuuNB1b6pUQ 00:11-00:16; xQf203PLWrM 00:20-00:27, con solo «[música]») son ciertos. Los rangos [mm:ss-mm:ss] están dentro de la duración. Algunos inicios de rango se desfasan 1-2 s (xQf203PLWrM L13, sJTNGy3BWIg L13, CY5j5_hplJ0 L14): no se cuentan como defecto.",
+    "criterio_5": "Cada número de artículo y código R citado (8908691, 8901122, 9524576, 9834337, 9524820/R2-18, 9528238/R2-32, 9528253/R2-33, 9530156, 8901240/R1-14, 9722085, 9524519/R2-60, 10258260/R2-64, 10847173/R1-05/R2-62, 9508935, 10908328, 10136038, 8900454, 8896331, 12386452, 9632335/R2-61, 9566054, 9816613, R1-01, R1-07, R1-23..25) existe con ese número y título. El estado citado es el vigente: el de cobertura-2026-10-27 donde figura (9722085 «Leída, pasos visuales pendientes»; 8900454, 8896331, 12386452 y 8901240 de Parcial a Leída; 10847173 sigue Parcial) y, si no figura, el de 10-25 o la síntesis. Secciones comprobadas: 10-27 §2, §3.1, §3.8 y §3.12; plataforma §2.1 y §2.5; flujos §3.8. 20261108-cruces.py, ejecutado con PYTHONIOENCODING=utf-8, no devuelve ninguna de las 18 fichas. Las búsquedas sin resultado que declaran las fichas (feria, Effix, Fix, testimonio, sorteo, garantías, novedades, comprobante) se repitieron en cobertura y síntesis y tampoco dan resultados. Al ampliar la búsqueda a conocimiento/lucidbot/ecosistema/ apareció lucidsales.md (hallazgo de gravedad media en zbtlc9Z_Zq8).",
+    "criterio_6": "Lectura completa de cada ficha frente a su transcripción y a las fuentes citadas: no se atribuye al audio ninguna función que no diga. Las interpretaciones van marcadas, salvo las dos observaciones de gravedad baja."
+  },
+  "pruebas_repositorio": "python -m unittest discover -s pruebas: 783 pruebas, OK (1 omitida).",
+  "hallazgos": [
+    {
+      "id": "-Y6OLwopPa8",
+      "linea": 16,
+      "seccion": "Qué explica",
+      "cita": null,
+      "criterio": 4,
+      "gravedad": "baja",
+      "motivo": "El encabezado «Tercero, contenidos multimedia» sigue la enumeración del audio («Primero…», «Segundo…»), pero el audio no dice «Tercero»: dice «Automatización de contenidos multimedia». Etiqueta propia que parece del audio; sin efecto en el contenido."
+    },
+    {
+      "id": "zbtlc9Z_Zq8",
+      "linea": 22,
+      "seccion": "Relación con la documentación",
+      "cita": null,
+      "criterio": 5,
+      "gravedad": "media",
+      "motivo": "Dice que no hay artículo de ayuda ni síntesis sobre Lucid Sales y lo declara «No contrastado», citando solo R1-07. Existe conocimiento común sobre el producto: conocimiento/lucidbot/ecosistema/lucidsales.md (2026-10-28), que documenta landings con IA (plan Pro), sincronización con Shopify y, en la fila «Límites», que en 2025 el carrito abandonado «no lo tenemos todavía» (ficha 2026-10-27-jMzwbzo2lZc). Es un contraste pertinente para lo que dice el audio sobre carritos abandonados con Shopify (líneas 14 y 24) y la ficha lo omite. Que no hay artículo de ayuda es cierto (no hay ayuda pública de LucidSales), pero «No contrastado» no lo es."
+    },
+    {
+      "id": "s2BSz38-MVI",
+      "linea": 22,
+      "seccion": "Relación con la documentación",
+      "cita": null,
+      "criterio": 5,
+      "gravedad": "baja",
+      "motivo": "Atribuye a «sintesis-plataforma-api-crm.md §4 (punto 13)» que el límite real de mensajes lo pone Meta (ventana de 24 h, calidad del número). El contenido es cierto, pero está en §3 «Contradicciones, contenido posiblemente desactualizado y dudas», punto 13 (línea 312); el §4 punto 13 es «Auditoría de seguridad» (api_key y solicitudes externas). Referencia de sección errónea; no cambia la conclusión."
+    },
+    {
+      "id": "18ypteDjfHc",
+      "linea": 21,
+      "seccion": "Relación con la documentación",
+      "cita": null,
+      "criterio": 5,
+      "gravedad": "baja",
+      "motivo": "Atribuye a «sintesis-plataforma-api-crm.md §4 (punto 13)» que el límite real de mensajes lo pone Meta (ventana de 24 h, calidad del número). El contenido es cierto, pero está en §3 «Contradicciones, contenido posiblemente desactualizado y dudas», punto 13 (línea 312); el §4 punto 13 es «Auditoría de seguridad» (api_key y solicitudes externas). Referencia de sección errónea; no cambia la conclusión."
+    },
+    {
+      "id": "MuuNB1b6pUQ",
+      "linea": 14,
+      "seccion": "Qué explica",
+      "cita": null,
+      "criterio": 4,
+      "gravedad": "baja",
+      "motivo": "«de una persona de la familia que atendía»: el audio solo dice «nos ahorramos un salario mínimo e que era el de mi prima»; que esa persona atendía los chats es una inferencia no marcada como interpretación."
+    }
+  ],
+  "fichas": [
+    {
+      "id": "eyZqTHVW_4c",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-eyZqTHVW_4c.md",
+      "segmentos_crudos": 57,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 8,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "-Y6OLwopPa8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08--Y6OLwopPa8.md",
+      "segmentos_crudos": 66,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 16,
+          "seccion": "Qué explica",
+          "cita": null,
+          "criterio": 4,
+          "gravedad": "baja",
+          "motivo": "El encabezado «Tercero, contenidos multimedia» sigue la enumeración del audio («Primero…», «Segundo…»), pero el audio no dice «Tercero»: dice «Automatización de contenidos multimedia». Etiqueta propia que parece del audio; sin efecto en el contenido."
+        }
+      ]
+    },
+    {
+      "id": "zbtlc9Z_Zq8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-zbtlc9Z_Zq8.md",
+      "segmentos_crudos": 51,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 8,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 22,
+          "seccion": "Relación con la documentación",
+          "cita": null,
+          "criterio": 5,
+          "gravedad": "media",
+          "motivo": "Dice que no hay artículo de ayuda ni síntesis sobre Lucid Sales y lo declara «No contrastado», citando solo R1-07. Existe conocimiento común sobre el producto: conocimiento/lucidbot/ecosistema/lucidsales.md (2026-10-28), que documenta landings con IA (plan Pro), sincronización con Shopify y, en la fila «Límites», que en 2025 el carrito abandonado «no lo tenemos todavía» (ficha 2026-10-27-jMzwbzo2lZc). Es un contraste pertinente para lo que dice el audio sobre carritos abandonados con Shopify (líneas 14 y 24) y la ficha lo omite. Que no hay artículo de ayuda es cierto (no hay ayuda pública de LucidSales), pero «No contrastado» no lo es."
+        }
+      ]
+    },
+    {
+      "id": "Lji-J8Buo0o",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-Lji-J8Buo0o.md",
+      "segmentos_crudos": 41,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "s2BSz38-MVI",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-s2BSz38-MVI.md",
+      "segmentos_crudos": 37,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 6,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 22,
+          "seccion": "Relación con la documentación",
+          "cita": null,
+          "criterio": 5,
+          "gravedad": "baja",
+          "motivo": "Atribuye a «sintesis-plataforma-api-crm.md §4 (punto 13)» que el límite real de mensajes lo pone Meta (ventana de 24 h, calidad del número). El contenido es cierto, pero está en §3 «Contradicciones, contenido posiblemente desactualizado y dudas», punto 13 (línea 312); el §4 punto 13 es «Auditoría de seguridad» (api_key y solicitudes externas). Referencia de sección errónea; no cambia la conclusión."
+        }
+      ]
+    },
+    {
+      "id": "mcndZbEc4kw",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-mcndZbEc4kw.md",
+      "segmentos_crudos": 35,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "18ypteDjfHc",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-18ypteDjfHc.md",
+      "segmentos_crudos": 22,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 6,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 21,
+          "seccion": "Relación con la documentación",
+          "cita": null,
+          "criterio": 5,
+          "gravedad": "baja",
+          "motivo": "Atribuye a «sintesis-plataforma-api-crm.md §4 (punto 13)» que el límite real de mensajes lo pone Meta (ventana de 24 h, calidad del número). El contenido es cierto, pero está en §3 «Contradicciones, contenido posiblemente desactualizado y dudas», punto 13 (línea 312); el §4 punto 13 es «Auditoría de seguridad» (api_key y solicitudes externas). Referencia de sección errónea; no cambia la conclusión."
+        }
+      ]
+    },
+    {
+      "id": "OHK_-v4n69M",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-OHK_-v4n69M.md",
+      "segmentos_crudos": 23,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 5,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "xQf203PLWrM",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-xQf203PLWrM.md",
+      "segmentos_crudos": 17,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 5,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "5zyXRAkv13c",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-5zyXRAkv13c.md",
+      "segmentos_crudos": 56,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 8,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "4AotMmfks_g",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-4AotMmfks_g.md",
+      "segmentos_crudos": 55,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 12,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "LSE-IOGYaQI",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-LSE-IOGYaQI.md",
+      "segmentos_crudos": 51,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 10,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "sJTNGy3BWIg",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-sJTNGy3BWIg.md",
+      "segmentos_crudos": 42,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "GyPhetWI8IE",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-GyPhetWI8IE.md",
+      "segmentos_crudos": 34,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 10,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "MuuNB1b6pUQ",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-MuuNB1b6pUQ.md",
+      "segmentos_crudos": 31,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 8,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 14,
+          "seccion": "Qué explica",
+          "cita": null,
+          "criterio": 4,
+          "gravedad": "baja",
+          "motivo": "«de una persona de la familia que atendía»: el audio solo dice «nos ahorramos un salario mínimo e que era el de mi prima»; que esa persona atendía los chats es una inferencia no marcada como interpretación."
+        }
+      ]
+    },
+    {
+      "id": "1f0ZpcUWYto",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-1f0ZpcUWYto.md",
+      "segmentos_crudos": 24,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 8,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "CY5j5_hplJ0",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-CY5j5_hplJ0.md",
+      "segmentos_crudos": 28,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 5,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "UPm7TJ_ta4I",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-UPm7TJ_ta4I.md",
+      "segmentos_crudos": 6,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 5,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    }
+  ],
+  "notas": [
+    "No se usó la web ni YouTube. No se modificó ninguna ficha.",
+    "Las fichas de contenido promocional o de eventos (feria, sorteo, agradecimiento, humor) declaran bien «No contrastado» y no proponen una aplicación directa.",
+    "En las 18, la fecha «sin dato» y la falta de duración coinciden con videos/inventario.md; la duración citada es la del informe de la caché."
+  ]
+}
