@@ -1,6 +1,6 @@
 # Estado maestro conciliado
 
-> **Corte vigente: 2026-11-04 (§0).** Las secciones 1-4 son el corte del 2026-10-27 y se conservan como historial; donde el §0 dice otra cosa, manda el §0.
+> **Corte vigente: 2026-11-08 (§0.7, sobre §0).** Las secciones 1-4 son el corte del 2026-10-27 y se conservan como historial; donde el §0 dice otra cosa, manda el §0.
 
 ## 0. Barrido del 2026-11-04
 
@@ -168,6 +168,17 @@ Se corrigieron también 3 bajos: palabras vacías en la consulta, falso positivo
   - `cfe84ab` no aportaba nada distribuible: cierre de ronda y revisión interna.
 
 ---
+
+### 0.7 Corte del 2026-11-08 (encargo en seis fases)
+
+| Fase | Estado | Evidencia | Limitación o pendiente |
+|---|---|---|---|
+| 1. Conocimiento | **Abierta** | YouTube: 273 analizados, 14 parciales, 1 bloqueado (sin subtítulos) y 28 pendientes (`conocimiento/lucidbot/videos/inventario.md`). 63 fichas nuevas, evaluadas de forma independiente y aprobadas tras una corrección (`evaluacion-fichas-2026-11-08*.json`). **Revisión visual parcial** de los 15 videos priorizados, por fotogramas, con su instante en cada ficha | YouTube **parado por un 429** (WFWgfAKAApA) tras 18 descargas: no se hacen más solicitudes. Skool: los subtítulos funcionan, pero solo en tiempo real (244 videos únicos). Loom: el panel de transcripción no es accesible desde la lección. Comunidad: lectura de las 382 pendientes en curso (ver traspaso) |
+| 2. P-2/P-3 | **Abierta** | Carpeta 20150; sonda limpia; condiciones nativas «Conversación transferida a humano» e «Interactuado en las últimas 24h» probadas en la cuenta (`ejecuciones.json`, `condiciones_nativas`); diseño simplificado y guion de sesión (`propuestas/2026-11-08-construccion-p2p3-carpeta.md` §10-§12) | Faltan la intervención única sin IA (§12), la decisión de IA, los bloques A-D con Henry como asesor y la entrada automática (C-13), que no se puede probar con envío manual |
+| 3. Integraciones | **Bloqueada** | Fichas en `propuestas/2026-11-08-fichas-integraciones.md`; lo local, reutilizado | Sin lecturas reales autorizadas de n8n de producción (H22) ni de SIESA (U6, U17) |
+| 4. Agentes y skills | Evidencia vigente | Precarga, rechazo de inyecciones y separación entre clientes comprobados el 2026-11-04 (§0.6); los agentes y skills no han cambiado desde entonces. Prueba de herramienta no disponible: T-20261108-03 | La prueba en otro computador va con la fase 5 |
+| 5. Otro computador | **Pendiente** | Paquete `d47c9f8` (257 archivos) instalado en limpio **en este equipo**: validador sin errores, pruebas OK (13 omitidas) (`docs/equipo.md`) | Henry indica el computador y la persona que instala |
+| 6. Publicación | Preparada | Revisión de rutas y patrones de `de8faab..HEAD`: sin rutas sensibles; sin el número de prueba | Revisión `--valores` y push, a cargo de Henry |
 
 ## Historial: corte del 2026-10-27
 
