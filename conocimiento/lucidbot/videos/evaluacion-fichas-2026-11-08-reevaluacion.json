@@ -1,0 +1,133 @@
+{
+  "tarea": "T-20261108-01",
+  "tipo": "reevaluacion acotada",
+  "cliente": "comun",
+  "fecha": "2026-11-08",
+  "evaluador": "evaluador-independiente",
+  "evaluacion_previa": "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-08.json",
+  "objeto": "7 fichas conocimiento/lucidbot/videos/fichas/2026-11-08-{7EHCrghp1V8,tuCGJVZYz_g,Crtjn5VL5Is,gecNODJJ_Co,QO29D-GJ8uo,a1mXRlcLqGo,WJ-OJSZn-eE}.md",
+  "veredicto_global": "aprobado",
+  "aprobado": true,
+  "motivo_global": "Los 3 defectos de gravedad alta (citas no literales) están corregidos y las 91 citas entre «» de las 7 fichas son literales de la transcripción del propio video (78) o títulos o términos de artículos de conocimiento/lucidbot (13). Las 2 observaciones de gravedad media (estado de 9722085) están corregidas. De las 5 observaciones de gravedad baja, 4 están corregidas y 1 (WJ-OJSZn-eE) lo está solo en parte. No hay hallazgos de gravedad alta ni media. Quedan 2 hallazgos de gravedad baja que no bloquean.",
+  "recuento": {
+    "fichas": 7,
+    "aprobado": 5,
+    "aprobado_con_observaciones": 2,
+    "no_aprobado": 0,
+    "defectos_previos": {"total": 10, "corregidos": 9, "corregidos_en_parte": 1, "sin_corregir": 0},
+    "hallazgos_nuevos_o_residuales": {"alta": 0, "media": 0, "baja": 2},
+    "citas": {"total": 91, "literales_transcripcion": 78, "titulos_o_terminos_de_documentacion": 13, "no_halladas": 0}
+  },
+  "metodo": {
+    "criterio_1_correcciones": "Cada defecto de la evaluación previa se volvió a leer en su línea y se contrastó con la transcripción (.es.limpio.md) y con la cobertura.",
+    "criterio_2_citas": "Script propio (en el scratchpad de la sesión, no en el repositorio): extrae todas las citas «…» con su número de línea y las busca de forma literal en el .es.limpio.md (marcas [mm:ss] quitadas y espacios normalizados) y en el texto del .es.md. Las que no aparecen se buscan en los .md de conocimiento/lucidbot (coberturas, síntesis, fuentes). Resultado: 78 literales en la transcripción del propio video (76 exactas y 2 que solo difieren en mayúsculas: «Me gusta» y «Automatización de comentarios en Instagram», que además son literales de cobertura-2026-10-27.md §3.1 y del título de 9529874 en cobertura-2026-10-25.md), 13 títulos o términos de documentación, 0 no halladas. Cada título se comprobó contra su ID.",
+    "criterio_3_afirmaciones_nuevas": "Lectura completa de las 7 fichas frente a sus transcripciones completas. Las fichas no están en Git (sin seguimiento), así que no se pudo comparar con la versión anterior mediante un diff. Se revisó todo el texto, no solo las líneas corregidas.",
+    "criterio_4_estado_9722085": "cobertura-2026-10-27.md §2.1, línea 57: «Parcial → Leída (pasos visuales pendientes)». Las dos fichas dicen «Leída según cobertura-2026-10-27.md §2.1». Coincide. Omiten el matiz «(pasos visuales pendientes)», igual que mtSsnTTLJ40, P9zeA4KEXj8 y QKVqzc-dNu0, que la evaluación previa aceptó."
+  },
+  "pruebas_repositorio": "python -m unittest discover -s pruebas: 783 pruebas, OK (1 omitida).",
+  "fichas": [
+    {
+      "id": "7EHCrghp1V8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-7EHCrghp1V8.md",
+      "citas_literales_en_transcripcion": 25,
+      "citas_de_documentacion": 5,
+      "veredicto": "aprobado",
+      "defectos_previos": [
+        {"linea_previa": 32, "gravedad_previa": "alta", "estado": "corregido", "evidencia": "Línea 32: ahora es una paráfrasis sin comillas, marcada «(paráfrasis)»."},
+        {"linea_previa": 38, "gravedad_previa": "alta", "estado": "corregido", "evidencia": "Línea 38: «plantilla de respaldo» ya no va entre comillas y se marca «(paráfrasis)»."},
+        {"linea_previa": 9, "gravedad_previa": "baja", "estado": "corregido", "evidencia": "Línea 9: ahora nombra Meta, Shopify y WhatsApp, como el audio ([03:04], [13:36])."}
+      ],
+      "defectos": [],
+      "notas": ["Línea 22: la cita nueva «se va a intentar enviar en la ventana de 24 horas y si falla se envía la plantilla» es literal ([12:49]).", "Línea 9: marca «Luit Sales B3 Pro» como «(cita parcial)» aunque el nombre está completo. No tiene efecto."]
+    },
+    {
+      "id": "tuCGJVZYz_g",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-tuCGJVZYz_g.md",
+      "citas_literales_en_transcripcion": 13,
+      "citas_de_documentacion": 3,
+      "veredicto": "aprobado",
+      "defectos_previos": [
+        {"linea_previa": 26, "gravedad_previa": "alta", "estado": "corregido", "evidencia": "Línea 26: «rastrear si un usuario etiqueta a otros usuarios» es literal ([01:31]). La línea 16 lo dice con una paráfrasis marcada."}
+      ],
+      "defectos": [],
+      "notas": ["Línea 26: la lista de opciones de 8900454 y 8896331 coincide con cobertura-2026-10-27.md §3.1, y las tres cosas que el audio añade no aparecen en esa sección."]
+    },
+    {
+      "id": "Crtjn5VL5Is",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-Crtjn5VL5Is.md",
+      "citas_literales_en_transcripcion": 6,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado con observaciones",
+      "defectos_previos": [
+        {"linea_previa": 20, "gravedad_previa": "media", "estado": "corregido", "evidencia": "Línea 20: «Leída según cobertura-2026-10-27.md §2.1». Coincide con la línea 57 de esa cobertura."}
+      ],
+      "defectos": [
+        {
+          "linea": 20,
+          "seccion": "Relación con la documentación",
+          "criterio": 3,
+          "gravedad": "baja",
+          "motivo": "Afirma sin matiz que 9722085 «trata de la app de Shopify, no de esta plantilla de confirmación». Según cobertura-2026-10-27.md §3.8, en ese artículo se elige el flujo que se envía cuando se hace un pedido en Shopify, y la opción que nombra el audio es «confirmación landing lucit sale Shopify». La relación queda sin determinar, así que conviene marcar la frase como interpretación. Puede que no sea nueva: la evaluación previa solo señaló el estado en esta línea."
+        }
+      ]
+    },
+    {
+      "id": "gecNODJJ_Co",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-gecNODJJ_Co.md",
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos_previos": [
+        {"linea_previa": 21, "gravedad_previa": "media", "estado": "corregido", "evidencia": "Línea 21: «Leída según cobertura-2026-10-27.md §2.1». Lo de «ese resumen no menciona» la coincidencia de nombres es cierto también para §3.8."},
+        {"linea_previa": 13, "gravedad_previa": "baja", "estado": "corregido", "evidencia": "Línea 13: ahora solo atribuye al bot el envío de videos, como dice el audio ([00:46]). Los testimonios ya no aparecen como algo que el bot envía."}
+      ],
+      "defectos": [],
+      "notas": ["Línea 21: el título lleva un punto final, como en cobertura-2026-10-25.md (línea 193). En cobertura-2026-10-27.md §2.1 va sin el punto. Es literal de una fuente de conocimiento y no tiene efecto."]
+    },
+    {
+      "id": "QO29D-GJ8uo",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-QO29D-GJ8uo.md",
+      "citas_literales_en_transcripcion": 3,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos_previos": [
+        {"linea_previa": 9, "gravedad_previa": "baja", "estado": "corregido", "evidencia": "Línea 9: «pregunta y respuesta que parecen leídas de la pantalla; interpretación». Es coherente con la línea 13."}
+      ],
+      "defectos": []
+    },
+    {
+      "id": "a1mXRlcLqGo",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-a1mXRlcLqGo.md",
+      "citas_literales_en_transcripcion": 18,
+      "citas_de_documentacion": 2,
+      "veredicto": "aprobado",
+      "defectos_previos": [
+        {"linea_previa": 13, "gravedad_previa": "baja", "estado": "corregido", "evidencia": "Línea 13: el token se pega en «otra pantalla que el audio solo señala con «acá»; por el contexto, probablemente de Lucid Sales (interpretación, no comprobada)». La línea 24 también lo marca: «una pantalla que parece de Lucid Sales (…; interpretación)»."}
+      ],
+      "defectos": []
+    },
+    {
+      "id": "WJ-OJSZn-eE",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-WJ-OJSZn-eE.md",
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 2,
+      "veredicto": "aprobado con observaciones",
+      "defectos_previos": [
+        {"linea_previa": "9 y 16", "gravedad_previa": "baja", "estado": "corregido en parte", "evidencia": "Línea 16 corregida: «Pantalla donde se pega el identificador (el audio no nombra la plataforma)». La línea 9 no se corrigió (ver defecto)."}
+      ],
+      "defectos": [
+        {
+          "linea": 9,
+          "seccion": "Limitaciones",
+          "criterio": 1,
+          "gravedad": "baja",
+          "motivo": "Defecto previo que sigue en parte. La frase «El audio no dice dónde se pega el identificador dentro de LucidBot» da por hecho que se pega en LucidBot, y el audio no nombra ninguna plataforma. Además contradice la línea 16. Línea 16: dos paréntesis seguidos «(el audio no nombra la plataforma) (el audio solo dice «Copio, pego, enter»)». Es un detalle de redacción."
+        }
+      ]
+    }
+  ],
+  "notas": [
+    "No se usó la web ni YouTube. No se modificó ninguna ficha. El script de búsqueda de citas está fuera del repositorio, en el scratchpad de la sesión.",
+    "Sin hallazgos de aislamiento ni de secretos: las 7 fichas no contienen datos de clientes, y los nombres de persona de los ejemplos del audio (7EHCrghp1V8, Crtjn5VL5Is) no aparecen en ellas."
+  ]
+}

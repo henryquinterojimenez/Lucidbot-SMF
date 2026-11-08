@@ -92,3 +92,10 @@ Ninguna (no hay fotogramas).
 
 ## Transcripción revisada
 pendiente; la transcripción completa queda en la caché local.
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. Duración mostrada por el reproductor: **1:02:10**. **Instantes vistos (5):** 11:45, 11:56, 34:38, 34:45 y 61:00. Son fotogramas sueltos; el resto no se ha visto. Se evitó a propósito el tramo de Integraciones (≈55:30), donde el audio menciona un token. No se transcriben nombres de personas.
+- **11:45-11:56, interruptor del bot:** en el encabezado del chat hay un icono de robot con la ayuda emergente **«Transferir conversación a bot»**, y **no** aparece la franja lila «El bot está activo». Eso aclara el subtítulo confuso: la franja solo se ve con el bot encendido; con el bot apagado, el icono sirve para encenderlo. **Coincide con lo observado en la cuenta de Mi Futuro el 2026-11-08** (sonda, ficha de pruebas §8.3).
+- **34:38-34:45, editor del agente:** «Mensaje del sistema (Prompt)», «Mensajes del prompt» con ejemplos Usuario/Asistente y, al desplegar las herramientas, una lista con funciones del agente, entre ellas **`connect_user_to_human`** («Function») y «Web Search».
+- **61:00, tramo final sin texto:** tarjeta de cierre con dos códigos QR: «Soporte LucidBot» (de 3:00pm a 5:00pm) y «Soporte Lucid-Meta» (de 9:00am a 11:00am y de 4:00pm a 6:00pm), y «¡GRACIAS POR ACOMPAÑARNOS!». No contiene instrucciones de la plataforma.
+- **Sigue sin verse:** dónde se quita exactamente `connect_user_to_human` en el agente (solo se vio la lista desplegada) y el interruptor de IA de Integraciones (no se revisó adrede).

@@ -68,3 +68,8 @@ Ids de `conocimiento/lucidbot/cobertura-2026-10-25.md`:
 - Plantilla con botón: ¿hay etiqueta y espera de 1 s antes de iniciar el flujo con IA? [57:13]
 - Disparador de «confirmación de datos»: comprobar que el prompt obliga a pedir los datos y que el disparador los guarda [28:08].
 - Tamaño del prompt (≈150 000 caracteres con «4 mini», según el ponente) como referencia para revisar prompts muy largos [59:18].
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. Son fotogramas sueltos; el resto no se ha visto. No se transcriben nombres de personas. Duración: **1:04:40**. **Instantes vistos (2):** 10:03 y 10:44.
+- **10:03-10:44, acción OpenAI:** «Generar texto», modelo **«GPT-5 mini»**, prompt con la regla del cupón y `{{first_name}}`, «Mensaje de Usuario» con una frase fija de prueba, «Guardar respuesta» en «Respuesta», «Herramientas de IA» vacía, «Recordar conversación» Sí, **«Temperatura» 0,4** y un máximo de tokens de salida de **250**.
+- **Sigue sin verse:** la operación «incrementar», la lista de variables y los nodos de espera.

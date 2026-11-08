@@ -41,3 +41,10 @@ Pantallas del editor de flujos (bloques, condiciones y conexión del disparador)
 - **Riesgo de datos**: con varias oportunidades por contacto en el mismo pipeline, la acción modifica la última. Se pueden sobrescribir valores o estados de un pedido anterior (recompra). Hay que verificar si ya existe la selección por ID.
 - Revisar el formato del valor (sin separadores) en los flujos que capturan el total del pedido. Si no, el valor del embudo puede quedar mal.
 - Si el *prompt* de IA está activo, puede saltarse el flujo por defecto que crea el *lead*. Conviene revisarlo al auditar por qué faltan oportunidades.
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. Son fotogramas sueltos; el resto no se ha visto. No se transcriben nombres de personas. Duración: **17:14**. **Instantes vistos (3):** 01:18, 06:28 y 07:08. El reproductor ofrecía audio doblado al inglés.
+- **01:18, acción «Pipelines» > «Agregar contacto al pipeline»:** Pipeline · Nombre de la Oportunidad (texto con variables) · Valor · Descripción (opcional) · Administradores asignados (opcional) · Prioridad.
+- **06:28, Ajustes > Canales > Webchats:** lista de webchats con columna **«Activo»** y botón «Añadir».
+- **07:08, prueba en el webchat:** el bot pide nombre, ciudad y valor, los resume y termina con «He enviado tu pedido a un agente humano…»; el ponente dice que no le pidió responder así. Es coherente con la herramienta por defecto `connect_user_to_human` (interpretación, no comprobada).
+- **Para Mi Futuro:** existe un canal Webchat con su propio interruptor «Activo» (ver P-2/P-3 §9.2). No comprobado en la cuenta 1207246.

@@ -41,3 +41,11 @@ Lista de comprobación para auditar un asistente de ventas en LucidBot:
 4. ¿Qué hace con audios, imágenes y comprobantes de pago? Un comprobante leído por IA **no** es una compra verificada.
 5. ¿Hay reintento ante un fallo de OpenAI? Sin él, un fallo deja al cliente sin respuesta.
 6. ¿El límite de 50 palabras y el corte texto/audio afectan a la calidad o a la claridad de precios?
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. Duración: **22:35**. **Instantes vistos (4):** 02:31, 05:34, 10:03 y 11:44. Son fotogramas sueltos; el resto no se ha visto.
+- **02:31:** acción OpenAI recién creada: «Información de la empresa (Prompt)» con «Eres un asistente útil», «Mensaje de Usuario» `{{last_input}}` y **«Disparadores de AI» con `connect_user_to_human` por defecto**.
+- **05:34, prompt de ventas (fragmento):** modelo «GPT-4o mini»; el prompt incluye una sección «Flujo de conversación» con turnos numerados del tipo «1- Usuario: [Elige producto]» / «1- Bot: [Envía una pregunta breve y personalizada sobre el producto específico]», «2 -Usuario: [Quiere mas información]», «3-Usuario: [Quiero hacer un pedido]», «4- Usuario: [Proporciona los detalles del pedido]». Solo se vio esta parte: **el texto completo del prompt no se ha visto**.
+- **10:03, condición:** el selector de reglas permite elegir variables como «Idioma», grupos «Ecommerce» («Se compraron los artículos», «El Carrito de Compra Contiene Artículos») y «Campos Personalizados»; operador «Es».
+- **11:44, bloques:** «Condición #1» con «Tipo de último mensaje Es Texto» → «Enviar mensaje #1» con `{{Respuesta}}`, y «Tipo de último mensaje Es Audio / Voice» → acción OpenAI **«Convertir texto a voz»** con salidas Éxito y Fallo. Abajo a la izquierda aparece un aviso «No fue posible guardar».
+- **Sigue sin verse:** las opciones de voz y la configuración del reintento por fallo.

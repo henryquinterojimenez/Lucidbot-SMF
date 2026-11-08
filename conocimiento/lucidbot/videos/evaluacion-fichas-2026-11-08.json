@@ -1,0 +1,574 @@
+{
+  "tarea": "T-20261108-01",
+  "cliente": "comun",
+  "fecha": "2026-11-08",
+  "evaluador": "evaluador-independiente",
+  "objeto": "45 fichas conocimiento/lucidbot/videos/fichas/2026-11-08-*.md",
+  "veredicto_global": "no aprobado",
+  "aprobado": false,
+  "motivo_global": "3 citas entre «» no literales (criterio 1, gravedad alta): 2 en 7EHCrghp1V8 y 1 en tuCGJVZYz_g. El resto de criterios se cumple en las 45 fichas, con 2 observaciones de gravedad media (estado no vigente de 9722085) y 6 de gravedad baja.",
+  "recuento": {
+    "fichas": 45,
+    "aprobado": 38,
+    "aprobado_con_observaciones": 5,
+    "no_aprobado": 2,
+    "hallazgos": {
+      "alta": 3,
+      "media": 2,
+      "baja": 6
+    }
+  },
+  "metodo": {
+    "criterio_1": "Script propio: extrae todas las citas «…» de cada ficha (con número de línea) y las busca literalmente en el .es.limpio.md (marcas de tiempo quitadas y espacios normalizados). Las que no aparecen se buscan en cobertura-2026-10-25/27, sintesis-*.md e inventario.md (títulos de artículos) y se revisan a mano. 377 citas literales en la transcripción del propio video, 65 títulos o términos de documentación, 7 no halladas en la transcripción del propio video: 4 son literales de la transcripción de 5tOVSeR2cXw y se atribuyen a ese video (multimensaje x2, mensaje de agradecimiento, solo texto) y 3 no son literales (defectos).",
+    "criterio_2": "grep de los nombres de persona presentes en las transcripciones (ejemplos de 7EHCrghp1V8, Crtjn5VL5Is y fhrcXXl7FTo) y revisión de palabras con mayúscula poco frecuentes: ninguno aparece en las fichas.",
+    "criterio_3": "Lectura de las 45 fichas: todas llevan «Revisión visual: ninguna» y «Nada de esto está comprobado en una cuenta real.».",
+    "criterio_4": "Segmentos contados en cada .es.md (líneas que empiezan por «[» y un dígito) y bloques en cada .es.limpio.md: coinciden con la ficha en las 45. Último subtítulo a menos de 8 s del final en todas; huecos máximos de 22 s (7EHCrghp1V8, 11:42-12:04) y 20 s (WaxTeWlzZbQ, 00:22-00:42) sin frase cortada: pausas, no texto perdido. Rangos [mm:ss-mm:ss] dentro de la duración. Afirmaciones de Limitaciones leídas contra la transcripción.",
+    "criterio_5": "Cada número de artículo y código R citado se buscó en cobertura-2026-10-25.md, cobertura-2026-10-27.md y sintesis-*.md (título y estado). 20261108-cruces.py no devuelve ninguna ficha 2026-11-08. Afirmaciones sobre hallazgos y secciones (hallazgos 1, 8, 10 y 17 y §4.3 de 10-25; §6 punto 8 de 10-25; hallazgo 4, §3.1 y §3.8 de 10-27; §3.4 y §3.8 de la síntesis de flujos; R1-01, R1-07, R2-38, R2-57, R2-64) comprobadas.",
+    "criterio_6": "Lectura completa de cada ficha frente a su transcripción."
+  },
+  "pruebas_repositorio": "python -m unittest discover -s pruebas: 783 pruebas, OK (1 omitida).",
+  "notas": [
+    "Las citas tomadas de otro video (5STAOen_Bp8 y v9Xc-y_KdvE citan «multimensaje» y «solo texto»; fhrcXXl7FTo cita «mensaje de agradecimiento») son literales de la transcripción de 5tOVSeR2cXw y se atribuyen a ese video: no se cuentan como defecto.",
+    "Formato de fecha no uniforme entre fichas («fecha sin dato» frente a «sin dato (fecha no registrada en el inventario)»); ambas coinciden con el inventario. Sin efecto en el veredicto.",
+    "No se usó la web ni YouTube. No se modificó ninguna ficha."
+  ],
+  "fichas": [
+    {
+      "id": "4d84jmpKPtw",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-4d84jmpKPtw.md",
+      "segmentos_crudos": 61,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 9,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "5Dd8DZgzDwM",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-5Dd8DZgzDwM.md",
+      "segmentos_crudos": 17,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 4,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "5STAOen_Bp8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-5STAOen_Bp8.md",
+      "segmentos_crudos": 23,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 4,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "5tOVSeR2cXw",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-5tOVSeR2cXw.md",
+      "segmentos_crudos": 350,
+      "bloques_fusionados": 9,
+      "citas_literales_en_transcripcion": 39,
+      "citas_de_documentacion": 6,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "7EHCrghp1V8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-7EHCrghp1V8.md",
+      "segmentos_crudos": 626,
+      "bloques_fusionados": 19,
+      "citas_literales_en_transcripcion": 25,
+      "citas_de_documentacion": 5,
+      "veredicto": "no aprobado",
+      "defectos": [
+        {
+          "linea": 32,
+          "seccion": "Relación con la documentación",
+          "cita": "mensaje normal y, si falla, plantilla",
+          "criterio": 1,
+          "gravedad": "alta",
+          "motivo": "Cita entre «» que no es literal. El audio dice «un mensaje normal. Es decir, se va a intentar enviar en la ventana de 24 horas y si falla se envía la plantilla». Es una paráfrasis entre comillas, sin marcar como tal."
+        },
+        {
+          "linea": 38,
+          "seccion": "Aplicación a la auditoría",
+          "cita": "mensaje normal + plantilla de respaldo",
+          "criterio": 1,
+          "gravedad": "alta",
+          "motivo": "Cita entre «» que no aparece en la transcripción («plantilla de respaldo» no se dice). Es una etiqueta propia entre comillas angulares."
+        },
+        {
+          "linea": 9,
+          "seccion": "Limitaciones",
+          "cita": null,
+          "criterio": 4,
+          "gravedad": "baja",
+          "motivo": "Dice que el audio «solo nombra» el flujo Luit Sales B3 Pro y Meta, pero el audio también nombra Shopify («confirmación de Shopify», «carrito de landing de Shopify») y WhatsApp."
+        }
+      ]
+    },
+    {
+      "id": "907bYilpmzo",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-907bYilpmzo.md",
+      "segmentos_crudos": 72,
+      "bloques_fusionados": 3,
+      "citas_literales_en_transcripcion": 11,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "9mLfmQGPrk4",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-9mLfmQGPrk4.md",
+      "segmentos_crudos": 49,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 2,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "a1mXRlcLqGo",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-a1mXRlcLqGo.md",
+      "segmentos_crudos": 198,
+      "bloques_fusionados": 6,
+      "citas_literales_en_transcripcion": 15,
+      "citas_de_documentacion": 2,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 13,
+          "seccion": "Qué explica",
+          "cita": null,
+          "criterio": 4,
+          "gravedad": "baja",
+          "motivo": "Dice que el token de Dropi «se pega en Lucid Sales». El audio solo dice «lo vamos a pegar acá» tras «ajustes integraciones … gestionar Dropy», sin decir en qué aplicación. Es una interpretación no marcada (igual en la línea 24, «una pantalla de Lucid Sales»)."
+        }
+      ]
+    },
+    {
+      "id": "aDDdC2gken8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-aDDdC2gken8.md",
+      "segmentos_crudos": 45,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 6,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "BBfGVz-dTKM",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-BBfGVz-dTKM.md",
+      "segmentos_crudos": 25,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 4,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "C2kStlmWppo",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-C2kStlmWppo.md",
+      "segmentos_crudos": 43,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 6,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "CIQqNLUHHns",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-CIQqNLUHHns.md",
+      "segmentos_crudos": 21,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 4,
+      "citas_de_documentacion": 2,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "Crtjn5VL5Is",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-Crtjn5VL5Is.md",
+      "segmentos_crudos": 34,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 6,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 20,
+          "seccion": "Relación con la documentación",
+          "cita": null,
+          "criterio": 5,
+          "gravedad": "media",
+          "motivo": "Cita 9722085 como «Parcialmente revisada». Ese estado figura en cobertura-2026-10-25.md, pero cobertura-2026-10-27.md §2.1 lo pasó a «Leída (pasos visuales pendientes)», que es el estado vigente que pedía el encargo. Otras fichas del lote (mtSsnTTLJ40, P9zeA4KEXj8, QKVqzc-dNu0) ya usan el estado vigente."
+        }
+      ]
+    },
+    {
+      "id": "ESN2w1yyCrg",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-ESN2w1yyCrg.md",
+      "segmentos_crudos": 564,
+      "bloques_fusionados": 14,
+      "citas_literales_en_transcripcion": 33,
+      "citas_de_documentacion": 3,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "fhrcXXl7FTo",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-fhrcXXl7FTo.md",
+      "segmentos_crudos": 128,
+      "bloques_fusionados": 4,
+      "citas_literales_en_transcripcion": 15,
+      "citas_de_documentacion": 3,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "gecNODJJ_Co",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-gecNODJJ_Co.md",
+      "segmentos_crudos": 93,
+      "bloques_fusionados": 3,
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 21,
+          "seccion": "Relación con la documentación",
+          "cita": null,
+          "criterio": 5,
+          "gravedad": "media",
+          "motivo": "Cita 9722085 como «Parcialmente revisada» y se apoya en «ese resumen» de cobertura-2026-10-25.md. El estado vigente es «Leída» (cobertura-2026-10-27.md §2.1 y §3.8). La conclusión no cambia: §3.8 tampoco menciona que los nombres de producto deban coincidir."
+        },
+        {
+          "linea": 13,
+          "seccion": "Qué explica",
+          "cita": null,
+          "criterio": 6,
+          "gravedad": "baja",
+          "motivo": "Paráfrasis que dice que el bot envía testimonios y videos cuando se los piden. El audio solo dice eso de los videos («en videos agregan los videos que también el bot va a enviar»); de los testimonios solo dice que se pueden agregar imágenes."
+        }
+      ]
+    },
+    {
+      "id": "h0PakXYJM2I",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-h0PakXYJM2I.md",
+      "segmentos_crudos": 72,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 6,
+      "citas_de_documentacion": 2,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "I3lhS9rxaYw",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-I3lhS9rxaYw.md",
+      "segmentos_crudos": 77,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 8,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "iROTVvkEBuw",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-iROTVvkEBuw.md",
+      "segmentos_crudos": 19,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 2,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "iZdd6K_kjSA",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-iZdd6K_kjSA.md",
+      "segmentos_crudos": 242,
+      "bloques_fusionados": 7,
+      "citas_literales_en_transcripcion": 15,
+      "citas_de_documentacion": 5,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "k-NZ6IF-9LQ",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-k-NZ6IF-9LQ.md",
+      "segmentos_crudos": 24,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 2,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "kq-lMXWFFDs",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-kq-lMXWFFDs.md",
+      "segmentos_crudos": 33,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 3,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "l5eFU23c3jw",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-l5eFU23c3jw.md",
+      "segmentos_crudos": 37,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 3,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "m9QFMis9tFs",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-m9QFMis9tFs.md",
+      "segmentos_crudos": 39,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "mNHMQt_Jcos",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-mNHMQt_Jcos.md",
+      "segmentos_crudos": 63,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "mtSsnTTLJ40",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-mtSsnTTLJ40.md",
+      "segmentos_crudos": 35,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 9,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "MTU9Ox8oDlg",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-MTU9Ox8oDlg.md",
+      "segmentos_crudos": 19,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 3,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "NpBQ1ch6RLc",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-NpBQ1ch6RLc.md",
+      "segmentos_crudos": 131,
+      "bloques_fusionados": 4,
+      "citas_literales_en_transcripcion": 13,
+      "citas_de_documentacion": 2,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "nW5ovDgHdNU",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-nW5ovDgHdNU.md",
+      "segmentos_crudos": 53,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 3,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "P1jKAqj5Huc",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-P1jKAqj5Huc.md",
+      "segmentos_crudos": 23,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 4,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "P9zeA4KEXj8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-P9zeA4KEXj8.md",
+      "segmentos_crudos": 237,
+      "bloques_fusionados": 7,
+      "citas_literales_en_transcripcion": 24,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "QKVqzc-dNu0",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-QKVqzc-dNu0.md",
+      "segmentos_crudos": 140,
+      "bloques_fusionados": 4,
+      "citas_literales_en_transcripcion": 11,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "QO29D-GJ8uo",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-QO29D-GJ8uo.md",
+      "segmentos_crudos": 53,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 3,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 9,
+          "seccion": "Limitaciones",
+          "cita": null,
+          "criterio": 3,
+          "gravedad": "baja",
+          "motivo": "Afirma que las frases de ejemplo son «pregunta y respuesta escritas en pantalla» sin marcarlo como interpretación. En la línea 13 sí se marca como interpretación; en Limitaciones queda como hecho visual."
+        }
+      ]
+    },
+    {
+      "id": "R1aIWfjjNw8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-R1aIWfjjNw8.md",
+      "segmentos_crudos": 23,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 4,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "r6VW5DO0nI4",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-r6VW5DO0nI4.md",
+      "segmentos_crudos": 25,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 1,
+      "citas_de_documentacion": 2,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "RaqoFxpODWQ",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-RaqoFxpODWQ.md",
+      "segmentos_crudos": 74,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 11,
+      "citas_de_documentacion": 3,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "REo3GkKCf2I",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-REo3GkKCf2I.md",
+      "segmentos_crudos": 51,
+      "bloques_fusionados": 2,
+      "citas_literales_en_transcripcion": 2,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "rNhqbI11dLM",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-rNhqbI11dLM.md",
+      "segmentos_crudos": 15,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 2,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "RQg6osrjBCw",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-RQg6osrjBCw.md",
+      "segmentos_crudos": 27,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 3,
+      "citas_de_documentacion": 0,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "rxisF6BDxIo",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-rxisF6BDxIo.md",
+      "segmentos_crudos": 19,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 3,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "tuCGJVZYz_g",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-tuCGJVZYz_g.md",
+      "segmentos_crudos": 162,
+      "bloques_fusionados": 4,
+      "citas_literales_en_transcripcion": 11,
+      "citas_de_documentacion": 4,
+      "veredicto": "no aprobado",
+      "defectos": [
+        {
+          "linea": 26,
+          "seccion": "Relación con la documentación",
+          "cita": "rastrear etiquetas",
+          "criterio": 1,
+          "gravedad": "alta",
+          "motivo": "Cita entre «» que no es literal. El audio dice «rastrear si un usuario etiqueta a otros usuarios». Debe ir sin comillas como paráfrasis o con el texto literal."
+        }
+      ]
+    },
+    {
+      "id": "v9Xc-y_KdvE",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-v9Xc-y_KdvE.md",
+      "segmentos_crudos": 39,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 5,
+      "citas_de_documentacion": 3,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "WaxTeWlzZbQ",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-WaxTeWlzZbQ.md",
+      "segmentos_crudos": 201,
+      "bloques_fusionados": 7,
+      "citas_literales_en_transcripcion": 13,
+      "citas_de_documentacion": 1,
+      "veredicto": "aprobado",
+      "defectos": []
+    },
+    {
+      "id": "WJ-OJSZn-eE",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-WJ-OJSZn-eE.md",
+      "segmentos_crudos": 73,
+      "bloques_fusionados": 3,
+      "citas_literales_en_transcripcion": 7,
+      "citas_de_documentacion": 2,
+      "veredicto": "aprobado con observaciones",
+      "defectos": [
+        {
+          "linea": 9,
+          "seccion": "Limitaciones (y línea 16, Pendiente de revisión visual)",
+          "cita": null,
+          "criterio": 4,
+          "gravedad": "baja",
+          "motivo": "Habla de dónde se pega el identificador «dentro de LucidBot» y de la «Pantalla de LucidBot». El audio no nombra LucidBot ni Lucid Sales; la intro del módulo (r6VW5DO0nI4) sitúa el AD ID por producto en Lucid Sales. Suposición no marcada."
+        }
+      ]
+    },
+    {
+      "id": "XGzeS25Wu0k",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-08-XGzeS25Wu0k.md",
+      "segmentos_crudos": 21,
+      "bloques_fusionados": 1,
+      "citas_literales_en_transcripcion": 2,
+      "citas_de_documentacion": 3,
+      "veredicto": "aprobado",
+      "defectos": []
+    }
+  ]
+}

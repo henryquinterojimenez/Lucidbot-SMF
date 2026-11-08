@@ -75,3 +75,14 @@ Ids de `conocimiento/lucidbot/cobertura-2026-10-25.md`:
 - Mensaje inicial: etiqueta puesta una sola vez; contexto para el asistente si hay varios productos; máximo de tres archivos [50:22-58:24].
 - Borrado automático de contactos tras N días sin respuesta: revisar que no elimine casos abiertos [36:19].
 - Datos del campo «canal» como base de análisis de ventas por origen [22:13-24:14].
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. **Instantes vistos (7):** 0:40, 1:30, 8:50, 15:00, 16:40, 43:20 y 49:20. Son fotogramas sueltos; **el resto del video no se ha visto**. El reproductor ofrecía el audio doblado al inglés de forma automática; los subtítulos con que se hizo la ficha son los españoles.
+- **0:40, lista de flujos:** el flujo en borrador lleva un **icono amarillo** junto al nombre; columnas «Estado», «Bandeja de Entrada» y «Modificado». Coincide con lo observado en la cuenta de Mi Futuro el 2026-11-08 (punto amarillo en un borrador sin publicar).
+- **1:30, «Versiones del Flujo»:** diálogo con la fecha y hora de cada versión y un botón **«Restaurar»**; botón «Publicar» arriba a la derecha.
+- **8:50, «Obtener Información de Usuario»:** «Tipo de Respuesta» con Número, Texto, Dirección Email, Número de Teléfono, Imagen, Archivo, Enlace, Ubicación, Fecha, Fecha y Hora, Opciones Múltiples y QR Code Reader (Viber); debajo, campo personalizado de destino y mensaje de respuesta no válida.
+- **15:00, lista de acciones:** Claude · Añadir Etiqueta · Quitar Etiqueta · Notificar a Administradores · Establecer Campo Personalizado · Limpiar Campo Personalizado · Pipelines · Hojas de Google · Suscribir a Secuencia · Darse de baja de Secuencia · Registro de Eventos Personalizados · Email › · SMS › · Ecommerce · Messenger › · Instagram ›.
+- **16:40, acción OpenAI:** «Generar texto - Avanzado», modelo «GPT-4o mini», «Mensaje de Usuario» `{{last_input}}`, **«Disparadores de AI» con `connect_user_to_human` puesto por defecto**, y «Temperature».
+- **43:20, submenú «Bandeja de Entrada»:** Transferir conversación a humano · **Transferir conversación a bot** · Asignar conversación a un administrador · Asignación automática de conversación a un administrador · Quitar Tarea · (un elemento tapado) · Marcar Conversación como Continuación · Quitar Conversación De Continuación · Archivar · Desarchivar · Bloquear contacto.
+- **49:20, condición:** «Condición #1» con la regla «Etiquetas Es Mensaje_Inicial_Enviado_Ecommerce» y la salida «El usuario no cumple ninguna de estas condiciones».
+- **Sigue sin verse:** la pantalla de «respuesta por defecto» en Ajustes, el orden visual de varias condiciones y el límite de 15 MB en pantalla.

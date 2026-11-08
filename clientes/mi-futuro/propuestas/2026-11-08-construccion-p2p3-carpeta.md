@@ -125,5 +125,13 @@ Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recurs
   - incluso así prueba la entrada por palabra clave, **no** la de «Inicial». C-13 seguiría sin demostrarse para «Inicial».
 - **Si no se autoriza:** C-13 y el reparto temporal de G3 quedan **no ejecutados**, y P-2/P-3 **no se declara terminado**. Solo podrá activarse para clientes tras una decisión expresa de Henry que acepte ese riesgo, o tras probarlo en una entrada real.
 
+**Estudio de solo lectura de la prioridad de las palabras clave (2026-11-08; no se creó ni se conectó nada):**
+- [Visto en video] En Ajustes > General, el «Flujo de respaldo» se describe así: «Si el mensaje del usuario no coincide con ninguna palabra clave y la IA falla, se activará este flujo» (`conocimiento/lucidbot/videos/fichas/2026-10-25-9MhYFoERYWc.md`, revisión visual 04:30). Según ese texto, el orden es **palabra clave → IA → respaldo**.
+- [Leído en la cuenta, 2026-11-01] El respaldo de Mi Futuro es «Inicial» (Mi Futuro v3) y ya existe una palabra clave de producción («MifuturoV2») que apunta a otro flujo (`auditorias/2026-11-01-lectura-v1-v6.md:35`, `:81`).
+- [Visto en video] Los disparadores no tienen un evento de «mensaje recibido» (`fichas/2026-10-25-LGwaZCXByN0.md`, revisión visual 2:15-2:20): no sirven para la entrada automática.
+- **Consecuencia:** es plausible que una palabra clave de prueba tenga prioridad sobre «Inicial», pero **no está comprobado en esta cuenta**. No sustituye la prueba de «Inicial», que es la entrada real de los clientes. Esta alternativa queda como propuesta: no se crea ni se conecta nada.
+- Otra vía vista en un video, también sin comprobar: un **Webchat** propio con su interruptor «Activo» (Ajustes > Canales; `fichas/2026-10-25-druHoS6jJaY.md`, 06:28). Ajustes es zona de Henry, y no se sabe si el respaldo de la cuenta se aplicaría también a ese canal.
+- Las condiciones «Conversación transferida a humano» e «Interactuado en las últimas 24h», vistas en `fichas/2026-10-25-stHD9yO6cgA.md` (25:03), podrían simplificar C-1 y el campo `actividad_24h`. Se comprobarán en la carpeta 20150 sin consumir IA.
+
 ### 9.3 Criterio de cierre
 El envío manual prueba partes del flujo (lógica, IA, campos, etiqueta, equipo), **no** la entrada automática ni el comportamiento completo del chatbot. P-2/P-3 no se declara terminado mientras C-13, los tiempos y los casos con asesor estén pendientes.

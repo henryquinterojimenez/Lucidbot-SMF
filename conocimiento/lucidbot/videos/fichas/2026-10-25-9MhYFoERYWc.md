@@ -92,3 +92,19 @@ Ids de `conocimiento/lucidbot/cobertura-2026-10-25.md`:
 - Etiquetas o campos acumulados con «anexar» pueden servir para reconstruir el historial de productos por contacto; comprobar que existen y se usan [38:08].
 - Cambios drásticos de prompt sin borrar la memoria dejan a la IA con comportamientos anteriores [60:18].
 - Con vendedores humanos, comprobar la asignación automática equitativa y las notificaciones a administradores [30:02, 34:04].
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. **Instantes vistos (13):** 04:30, 08:50, 10:30, 11:10, 14:30, 16:50, 18:30, 19:20, 20:40, 21:30, 30:50, 31:40, 37:20, 38:50 y 59:00. Son fotogramas sueltos dentro de los tramos de la sección anterior; **el resto del video no se ha visto**. No se transcriben nombres de personas ni datos de la cuenta del ponente.
+- **04:30, Ajustes:** pestañas «General», «Canales», «Integraciones» y «Administradores». En General: **«Flujo de respaldo»**, con el texto «Si el mensaje del usuario no coincide con ninguna palabra clave y la IA falla, se activará este flujo»; «País»; «Color de Marca»; **«Modo Desarrollo»**, con el texto «Tu bot funcionará sólo para los administradores de bots…»; «Borrar Cuenta». No se vio la pestaña Integraciones (el audio la cita, la imagen no en este instante).
+- **08:50, botón de un mensaje:** el editor «Cuando se pulsa este botón» ofrece Enviar mensaje, Abrir sitio Web, Número de Llamada, Realizar Acción, Iniciar Otro Flujo, Iniciar Otro Paso e Iniciar Paso Externo.
+- **10:30:** pantalla de prueba del WebChat (en negro en ese instante). **11:10:** «Paso Inicial» con un botón «Saludame» conectado a «Enviar mensaje #1».
+- **14:30:** bandeja vacía («Elige un hilo para empezar»); el botón de «play» del paso inicial **no** se vio en este instante.
+- **16:50, acción OpenAI:** tipos Generar texto, Generar texto - Agentes, Analizar imagen, Generar imagen, Editar imagen, Convertir voz a texto, Convertir texto a voz y **Eliminar historial de mensajes**. Campos: Guardar respuesta en un campo personalizado, Herramientas de IA (con `connect_user_to_human` ya puesta), Recordar conversación, **Temperatura** (0,4) y un máximo de tokens (250).
+- **18:30-19:20:** modelo «GPT-4o mini»; «Mensaje de Usuario» = `{{last_input}}`; a las 19:20 «Herramientas de IA» ya está vacía (se quitó `connect_user_to_human`) y la respuesta se guarda en el campo «Respuesta».
+- **20:40-21:30:** la salida **«Éxito»** de la acción OpenAI se conecta a «Enviar mensaje #1», cuyo texto es `{{Respuesta}}`; también existe la salida «Fallo».
+- **30:50:** acción «Asignar conversación a un administrador» con un selector de administrador. **31:40:** diálogo «Asignación automática de conversación a un administrador»: lista de administradores y modo **«Distribuir equitativo (todo el tiempo)»**; la acción tiene salidas Éxito y Fallo.
+- **37:20:** en la bandeja, el panel del contacto muestra el campo «Producto de interés = Robot» y el aviso «El bot está activo».
+- **38:50:** diálogo **«Establecer Campo Personalizado»**: campo, **Operación «Anexar al final»** y Valor.
+- **59:00:** la página de campos personalizados tiene debajo una sección **«Campos de Bot»** (Nombre, Tipo, Valor), con un valor largo de texto.
+- **Diferencia con la cuenta de Mi Futuro (2026-11-08):** allí la acción OpenAI no mostró «Temperatura» y su máximo de salida por defecto era 8 000; el modelo por defecto era otro. La interfaz cambió o depende del modelo: no se da por igual.
+- **Sigue sin verse:** el icono de huella digital del ID de paso, el botón de «play», la barra de código de variables y la pestaña Integraciones.

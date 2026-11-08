@@ -30,3 +30,21 @@ Menú exacto, lista completa de eventos y acciones (el audio la resume con «etc
 - Si el estado «ganado» depende de una etiqueta («compra realizada») o del estado de la guía, la auditoría tiene que saber **quién o qué pone esa etiqueta**: un asesor, el bot o una integración. Sin eso, «ganado» no es una compra verificada (`docs/modelo-comercial.md`).
 - Los disparadores que transfieren a una persona o notifican a los administradores son puntos a revisar en la atención (escalados).
 - Lo ideal sería contrastar con SIESA las ventas marcadas como «ganado» por etiqueta.
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. **Instantes vistos (13):** 0:20, 0:50, 1:20, 1:50, 2:05, 2:10, 2:15, 2:20, 2:30, 2:50, 4:00, 5:30, 7:00 y 8:20. Son fotogramas sueltos, no un visionado continuo. No se transcriben nombres de personas.
+- **0:20, Herramientas:** tarjetas «Automatización de Anuncios de Leads», «Desencadenadores y acciones», «Secuencias de Mensajes», «Enlaces de punto de entrada», «Magic Links» y «Generador de Códigos QR».
+- **1:50-2:10:** lista de disparadores con carpetas y columna **«Activo»** (interruptor por disparador); «Añadir» abre el diálogo «Añadir Nuevo» con el nombre.
+- **2:15-2:20, lista de eventos («+ Disparadores»), completa en dos fotogramas:**
+  - Etiqueta Aplicada · Etiqueta Eliminada;
+  - Campos Personalizados: Valor del campo personalizado cambiado · Activación basada en fecha/hora;
+  - Chat en vivo habilitado · Conversación transferida al bot;
+  - Nuevo Contacto · Contacto desuscrito del bot · Archivado · Seguimiento;
+  - Pipelines: Nueva oportunidad/ticket creado · Oportunidad/ticket movido a la etapa · Valor de la oportunidad/ticket cambiado · Estado de la oportunidad/ticket cambiado · Prioridad de la oportunidad/ticket cambiada;
+  - Secuencias: … · Desuscrito de la secuencia (el primer elemento de este grupo quedó tapado).
+  - **No aparece ningún evento de «mensaje recibido».** [Visto en el video del 2025-03-04; no comprobado en la cuenta de Mi Futuro.]
+- **0:50:** el evento «Etiqueta Aplicada» pide elegir la etiqueta en un desplegable.
+- **2:30-4:00:** «Cuando esto sucede» → evento con sus parámetros (p. ej. «Estado de la oportunidad/ticket cambiado», pipeline y estado) y, a la derecha, «+ Acciones» (p. ej. «Iniciar Otro Flujo»).
+- **5:30, lista de acciones («+ Acciones»):** Iniciar Otro Flujo · Iniciar Paso Externo · Añadir Etiqueta · Quitar Etiqueta · Establecer Campo Personalizado · Limpiar Campo Personalizado · Notificar a Administradores · Transferir conversación a humano · Pipelines (la lista podría seguir por debajo).
+- **7:00-8:20:** bandeja con «El bot está activo» y los campos del contacto actualizados por el disparador.
+- **Para Mi Futuro (P-2/P-3 §9.2):** según este video, los disparadores no se activan por un mensaje entrante, así que no sirven para probar la entrada automática.

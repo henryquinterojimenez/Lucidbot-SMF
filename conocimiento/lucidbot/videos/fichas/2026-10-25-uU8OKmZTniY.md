@@ -69,3 +69,12 @@ Ids de `conocimiento/lucidbot/cobertura-2026-10-25.md`:
 - Acciones sensibles que se disparan por mover una tarjeta (subir pedidos a Dropi, etiquetas): auditar quién puede mover tarjetas y qué sucede después [44:51-46:51].
 - Campos de comprobante (banco, monto) como texto, no numérico, lo que limita sumas y filtros por valor [34:35].
 - Dato de roadmap dicho en directo: sincronización de métricas con Meta «quizá el jueves»; no asumir que existe [28:31].
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. Duración: **1:01:50**. **Instantes vistos (4):** 34:02, 47:33, 52:13 y 56:43. Son fotogramas sueltos; el resto no se ha visto. No se transcriben nombres de personas.
+- **34:02, flujo «Comprobante de pago»:** la acción **«Transferir conversación a humano»** tiene una casilla **«Notificar a Administradores»**; le sigue «Asignar conversación a un administrador» y la acción «Pipelines» con «Agregar contacto al pipeline» (Pipeline, Nombre de la Oportunidad, Valor, Descripción, Administradores asignados, Prioridad).
+- **47:33, acción «Pipelines»:** opciones Agregar contacto al pipeline · Mover el contacto a una etapa · Cambiar valor de la oportunidad · Asignar a administradores · Cambiar estado · Cambiar prioridad · Cambiar fecha de vencimiento.
+- **52:13, tablero del pipeline:** columnas por etapa («Comprobante Recibido», «Comprobante Revisado», «Pedido enviado»), botones Buscar, **Filtro**, Sort, **Analíticas** y Ajustes; tarjeta con contacto, valor, número de oportunidad y una bandera.
+- **56:43, Ajustes > Administradores > «Añadir Nuevo», permisos:** Super Administrador · Analíticas · Flujos · Contactos / Bandeja de Entrada · Ver email y teléfono de contactos · Retransmisiones · Ecommerce. La tabla de administradores tiene una columna **«Notificaciones»** (un valor visible «Desactivado»).
+- **Interés para Mi Futuro:** las notificaciones parecen configurarse **por administrador**, y la transferencia a humano puede avisar a los administradores con su propia casilla. Los flujos de prueba no deben marcarla. No se vio cómo se crean los **equipos**. Visto en un video, no comprobado en la cuenta.
+- **Sigue sin verse:** la acción de análisis de imagen, los rangos de fecha del filtro y la página de estado de OpenAI.

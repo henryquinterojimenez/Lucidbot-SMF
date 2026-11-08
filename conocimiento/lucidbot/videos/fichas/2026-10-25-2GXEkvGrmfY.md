@@ -84,3 +84,11 @@ Ids de `conocimiento/lucidbot/cobertura-2026-10-25.md`:
 - Cantidad de productos frente a disparadores y modelo; con muchos productos, el diseño de disparadores se tratará en el capítulo siguiente [60:45].
 - Cambios de prompt: ¿hay copia/backup y un entorno de prueba (número de teléfono interno) antes de cambiar el bot real? [10:15, 16:15]
 - Flujos del tipo «dividir tráfico»: comprobar si hay pruebas A/B activas y si el reparto está registrado con etiqueta [04:12].
+
+## Revisión visual (2026-11-08)
+- **Método:** Chrome de Henry (autorizado el 2026-11-08), video pausado y fotograma capturado. Duración: **1:07:20**. **Instantes vistos (6):** 05:00, 15:30, 38:00, 49:33, 52:03 y 55:03. Son fotogramas sueltos; el resto no se ha visto.
+- **05:00 y 52:03, flujo «Flujo con IA»:** «Condición #1» con las reglas «Tipo del Último mensaje Es Audio», «… Es Imagen» y la salida «El usuario no cumple ninguna de estas condiciones»; para imagen, «Establecer Campo Personalizado» `IMAGEN = {{last_input}}` seguido de la acción OpenAI «Analizar imagen»; para audio, OpenAI «Convertir texto a voz»; hay un bloque **«Dividir Tráfico»** en el lienzo (no se vio su configuración).
+- **15:30, Disparadores IA > «Add New»:** campos «Nombre», «¿Qué hace este disparador?», «¿Qué datos recopilar?» (con «Añadir Nuevo»), «¿Qué flujo se desencadena?» y «¿Qué mensaje se envía?».
+- **38:00, formulario de plantilla de WhatsApp:** «Nombre» (con contador hasta 512), «Idioma», **«Categoría»** (Marketing: «Envía promociones o información sobre tus productos, servicios o negocio») y «Pie de página de la plantilla»; vista previa a la derecha con «Subir imagen» y «+ Añadir Botón».
+- **49:33:** lista de flujos con columnas Estado, Bandeja de Entrada y Modificado. **55:03:** página «Campos Personalizados» (Nombre, Tipo, Bandeja de Entrada) y botón «Nueva Carpeta».
+- **Sigue sin verse:** la configuración de «Dividir Tráfico», Ajustes > Canales > Email, la condición con «y/o» de etiquetas y la variable del historial del chat.
