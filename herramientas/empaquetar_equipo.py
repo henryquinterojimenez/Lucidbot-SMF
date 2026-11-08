@@ -98,15 +98,8 @@ def construir(destino: Path) -> dict:
     for vacia in ("clientes/_plantilla/privado", "tareas/traspasos"):
         (destino / vacia).mkdir(parents=True, exist_ok=True)
     # Registros propios de cada instalación, vacíos: las skills (p. ej. traspaso) los citan.
-    for rel, cabecera in (("tareas/registro.md", "# Registro de tareas
-
-| # | Tarea | Pendiente |
-|---|---|---|
-"),
-                          ("docs/estado-maestro.md", "# Estado maestro
-
-Instalación nueva: sin trabajo registrado todavía.
-")):
+    for rel, cabecera in (("tareas/registro.md", "# Registro de tareas\n\n| # | Tarea | Pendiente |\n|---|---|---|\n"),
+                          ("docs/estado-maestro.md", "# Estado maestro\n\nInstalación nueva: sin trabajo registrado todavía.\n")):
         if not (destino / rel).exists():
             (destino / rel).parent.mkdir(parents=True, exist_ok=True)
             (destino / rel).write_text(cabecera, encoding="utf-8")
