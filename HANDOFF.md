@@ -1,17 +1,15 @@
 # HANDOFF — punto de entrada para retomar
 
-> **Vigente: 2026-11-04.** La fuente del estado es **`docs/estado-maestro.md` §0**: correcciones, estado por frente, agentes y skills, Mi Futuro y pendientes humanos. Este archivo solo orienta. Al iniciar: `python herramientas/botops/cli.py traspaso inicio`, luego `git status`, y después el §0.
+> **Vigente: 2026-11-08.** La fuente del estado es **`docs/estado-maestro.md` §0**: correcciones, estado por frente, agentes y skills, Mi Futuro y pendientes humanos. Este archivo solo orienta. Al iniciar: `python herramientas/botops/cli.py traspaso inicio`, luego `git status`, y después el §0.
 
 ## Al retomar, en este orden
 1. **Estado:** `docs/estado-maestro.md` §0.0, con las correcciones de lo que estaba desfasado, y §0.2, estado por frente.
-2. **Mi Futuro, nuevo chatbot P-2/P-3:** «Diseño preparado; implementación pendiente; pruebas de comportamiento no ejecutadas».
-   - Pruebas en una carpeta de la cuenta real: `clientes/mi-futuro/propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md`, con el alcance de la política (§4.1-4.2) y la ficha de la prueba acotada (§7).
-   - Comprobaciones previas hechas (§8 de ese documento):
-     - el contacto de prueba existe, con la opción A autorizada; su estado previo está fuera de Git, en `evidencia-mi-futuro/pruebas-p2p3/`;
-     - disparadores y secuencias recorridos al completo.
-   - Reglas 11-13 de D añadidas y simuladas **solo en local**.
-   - **Espera a Henry:** que aplique `docs/propuestas/2026-11-04-intervencion-henry.md`.
-   - **Siguiente paso:** cuando `permitir` dé PERMITIDO, apagar el bot solo para ese contacto, pedir a Henry que escriba, crear la carpeta y anotar su id, ejecutar la sonda y, si sale bien, construir P-2/P-3 y ejecutar los casos.
+2. **Mi Futuro, nuevo chatbot P-2/P-3** (encargo en 6 fases de Henry, 2026-11-08: conocimiento → P-2/P-3 → n8n/SIESA → agentes en sesión nueva → otro computador → publicación):
+   - Carpeta 20150 creada; sonda de aislamiento limpia y retirada (`clientes/mi-futuro/propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md` §8.2-§8.3).
+   - Recursos, presupuesto de IA (estimado: LucidBot solo limita la salida), bloques, casos pendientes y criterio de cierre: `clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md`.
+   - **Espera a Henry:** decisión de gasto estimado; nuevas entradas en `recursos_sandbox`; ampliación de 0017; equipo vacío en Ajustes. Opcional: palabra clave de prueba (§9.2) y Henry como asesor (§9.1).
+   - Sin esas decisiones, P-2/P-3 **no** se declara terminado.
+   - Fase 1 (conocimiento): cola de YouTube reanudada el 2026-11-08 (`estudio-videos/scripts/lotes_20261108.log`); revisión visual y Skool/Loom pendientes de decisión (ver último traspaso).
 3. **Auditoría de Mi Futuro:** 200 conversaciones, aprobada (`clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md`). No se vuelve a pedir U20 ni la ampliación.
 4. **Agentes y skills:** catálogo en `motores/claude/README.md`, distribución en `docs/equipo.md` y prueba funcional con el cliente ficticio `demo-ficticio`. La precarga de skills está comprobada de forma observable (estado maestro §0.6).
 5. **Incidente de la Key:** `clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md`. El §7.3 es obligatorio antes de leer el panel. La rotación la hace Henry.

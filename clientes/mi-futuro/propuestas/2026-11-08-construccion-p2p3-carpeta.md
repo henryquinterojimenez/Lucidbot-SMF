@@ -5,6 +5,14 @@
 ## 1. Hecho el 2026-11-08 (después de la sonda)
 
 - `PRUEBA-SONDA-01` (id 1794150558452) **retirada sin borrarla**: el panel no tiene la opción «Despublicar»; se apagaron sus interruptores «Estado» y «Bandeja de Entrada» en la lista de la carpeta 20150. Comprobado en «Enviar flujo» (conversación de prueba): ya no aparece y la búsqueda «PRUEBA» no devuelve nada. Se canceló el selector sin enviar.
+- **Opciones de la acción OpenAI, observadas** (2026-11-08, borrador `PRUEBA-LECTURA-OPCIONES-IA`, id 1794153050976, en la carpeta 20150; nunca publicado ni enviado; la acción se abrió, se canceló sin guardar y se quitó; el borrador quedó con «Estado» y «Bandeja de Entrada» apagados, comprobado tras recargar):
+  - tipo «Generar texto»; **Modelo** con nombres de LucidBot (GPT-6.1 Terra/Sol, GPT-6 Luna/Astra/Sol, GPT-5.6…) y también `GPT-5.4`, `GPT-5.4 mini`, `GPT-5.4 nano`, `GPT-5 nano`, `GPT-4.1`, `GPT-4o`…; **por defecto «GPT-6 Luna»**;
+  - «Información de la empresa (Prompt)», «Mensaje de Usuario» **`{{last_input}}` por defecto**, «Guardar respuesta en un campo personalizado»;
+  - **«Herramientas de IA» trae `connect_user_to_human` por defecto**: hay que quitarla en todos los flujos de prueba, porque asigna la conversación a asesores;
+  - «Recordar conversación» Sí/No (Sí por defecto); **«Maximum number of output tokens»** (8000 por defecto);
+  - salidas **«Éxito» y «Fallo»** visibles en el nodo (parte visible de C-7);
+  - **no hay** límite de tokens de entrada ni límite de gasto en la acción.
+- Al crearse, un flujo nuevo queda con «Estado» y «Bandeja de Entrada» **activados** por defecto: se apagan al crearlo.
 - Comprobación de existencia, solo leyendo:
   - **Campos** (`/en/user-custom-fields`): la búsqueda abarca subcarpetas (muestra la ruta de cada coincidencia). «PRUEBA» → sin resultados. Tipos disponibles: Texto, Número, Fecha y Hora. Hay campos de producción con nombres parecidos (`INACTIVIDAD`, `Tipo_Compra`, `Fecha datos guardados`…) que no se tocan.
   - **Etiquetas** (`/en/tags`): no existe `PRUEBA-pendiente-apertura`. Existen las de producción `Prueba001` (512 contactos) y `PruebaLucidSales` (la que consulta «Inicial»); **no se usan ni se modifican**.
@@ -34,15 +42,19 @@ Los flujos de prueba **no se conectan** a la entrada de mensajes. Cada caso se e
 - **No se puede probar así**: la entrada automática en «Inicial» (C-13) ni los tiempos de agrupación entre mensajes (parte de G3). Quedan **no ejecutados**: necesitarían conectar un flujo a la entrada, que no está autorizado.
 - El «horario sintético» se fija con la condición de horario del propio flujo de prueba (franja que incluya o excluya la hora del bloque); no hace falta otro recurso.
 
-## 4. Presupuesto de IA (pendiente de aprobación de Henry)
+## 4. Presupuesto de IA (pendiente de una decisión de Henry)
 
-- **Modelo:** `gpt-5.4-mini`, el mismo de las acciones OpenAI de producción (`auditorias/2026-11-01-lectura-v1-v6.md:96`), para que el resultado sea representativo.
-- **Precio oficial** (developers.openai.com/api/docs/pricing, consultado el 2026-11-08): 0,75 USD por millón de tokens de entrada; 4,50 USD por millón de salida.
-- **Llamadas:** Clasificar (C) como máximo 1 por mensaje y D como máximo 1 por mensaje con petición. Unos 40 mensajes entre G1-G9 y C-4/C-7. **Tope: 100 llamadas.**
-- **Tokens supuestos por llamada:** D 3 800 de entrada (instrucción de unos 12 000 caracteres más los mensajes) y 1 500 de salida, contando el razonamiento; C 600 y 500.
-- **Coste estimado:** D ≈ 0,0096 USD y C ≈ 0,0027 USD por llamada; 50 + 50 llamadas ≈ **0,62 USD**. **Techo propuesto: 1,50 USD**, con más del doble de margen.
-- **Corte:** Claude cuenta las ejecuciones de las acciones OpenAI en «Flujos/Pasos Ejecutados» y para al llegar a 100 o si una prueba se repite más de 2 veces. El consumo real solo lo ve Henry en la facturación de OpenAI.
-- Se consume con **la misma clave de OpenAI que producción** (Ajustes > Integraciones; Claude no la abre ni la muestra). No se usa el agente de producción ni sus funciones.
+- **Modelo:** `GPT-5.4 mini`, disponible en el selector y el mismo de producción (`auditorias/2026-11-01-lectura-v1-v6.md:96`). Precio oficial (developers.openai.com/api/docs/pricing, 2026-11-08): 0,75 USD por millón de tokens de entrada y 4,50 USD por millón de salida.
+- **Qué permite limitar LucidBot** (observado, §1):
+  - **salida**: «Maximum number of output tokens» por acción. Se fija en **300 en Clasificar** y **1 000 en D**. Es un límite duro por llamada; en los modelos con razonamiento el razonamiento cuenta dentro de ese máximo, así que un valor muy bajo puede cortar la respuesta (eso se vería como fallo y se registraría);
+  - **entrada**: **no hay límite**. Se acota de forma indirecta: Clasificar con «Recordar conversación = No» (solo instrucción y último mensaje, unos 700 tokens); D necesita memoria, así que su entrada crece con el historial de la conversación de prueba;
+  - **llamadas**: no hay límite en la plataforma. Claude las cuenta en «Flujos/Pasos Ejecutados» y para en 100.
+- **Conclusión: el gasto es estimado, no garantizado.**
+  - Estimación: Clasificar ≈ 700 de entrada y 300 de salida, 0,0019 USD; D ≈ 4 000 y 1 000, 0,0075 USD. Con 50 + 50 llamadas ≈ **0,47 USD**.
+  - Caso desfavorable, con un historial de D de 8 000 tokens: 0,0105 USD por llamada de D, ≈ **0,62 USD** en total.
+  - El único tope duro de gasto posible está fuera de LucidBot: el límite o la alerta de uso del proyecto en la cuenta de OpenAI, que solo puede configurar Henry. Claude no lo ha visto y no afirma que exista con esa forma.
+- **Controles disponibles:** límite de salida por acción; memoria apagada en Clasificar; parada en 100 llamadas o si un caso se repite más de 2 veces; Henry consulta el consumo real en OpenAI al terminar cada bloque.
+- Se consume con la misma clave de OpenAI que producción; Claude no la abre ni la muestra. No se usa el agente de producción ni sus funciones, y `connect_user_to_human` se quita de cada acción.
 
 ## 5. Bloques
 
@@ -81,7 +93,7 @@ Comprobado sin tocar el archivo, con una copia en memoria y `politica.permitir`:
 
 ```markdown
 ## Ampliación (2026-11-08, Henry)
-Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recursos nuevos de la cuenta, con prefijo `PRUEBA-` y declarados uno a uno en `recursos_sandbox`: los campos `PRUEBA-actividad_24h` (Número), `PRUEBA-fecha_ultima_actividad` y `PRUEBA-fecha_ultimo_aviso` (Fecha y Hora) y `PRUEBA-tipo_mensaje` (Texto); la etiqueta `PRUEBA-pendiente-apertura`; y el equipo `PRUEBA-FUERA-DE-HORARIO`, sin miembros ni notificaciones a personas, que crea Henry. Son recursos compartidos de la cuenta aunque lleven prefijo. Se autoriza la acción OpenAI con `gpt-5.4-mini` en los flujos de la carpeta, con un tope de 100 llamadas y 1,50 USD aprobado por Henry; la política solo registra esta autorización. Siguen excluidos los recursos de producción, el equipo «4. FUERA DE HORARIO», el agente de producción y sus funciones, y cualquier conexión a entradas, palabras clave, disparadores, secuencias o canales. Los casos que necesitan un asesor quedan pendientes hasta disponer de un participante de prueba autorizado. Reversión: se quitan estas entradas; los recursos se dejan de usar y no se borran sin una decisión de Henry.
+Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recursos nuevos de la cuenta, con prefijo `PRUEBA-` y declarados uno a uno en `recursos_sandbox`: los campos `PRUEBA-actividad_24h` (Número), `PRUEBA-fecha_ultima_actividad` y `PRUEBA-fecha_ultimo_aviso` (Fecha y Hora) y `PRUEBA-tipo_mensaje` (Texto); la etiqueta `PRUEBA-pendiente-apertura`; y el equipo `PRUEBA-FUERA-DE-HORARIO`, sin miembros ni notificaciones a personas, que crea Henry. Son recursos compartidos de la cuenta aunque lleven prefijo. Se autoriza la acción OpenAI con «GPT-5.4 mini» en los flujos de la carpeta, sin la herramienta `connect_user_to_human`, con un máximo de 100 llamadas y de 300 tokens de salida en Clasificar y 1 000 en D. El gasto es estimado (unos 0,47 USD; 0,62 USD en el caso desfavorable) porque LucidBot no limita los tokens de entrada; la política solo registra esta autorización. Siguen excluidos los recursos de producción, el equipo «4. FUERA DE HORARIO», el agente de producción y sus funciones, y cualquier conexión a entradas, palabras clave, disparadores, secuencias o canales. Los casos que necesitan un asesor quedan pendientes hasta disponer de un participante de prueba autorizado. Reversión: se quitan estas entradas; los recursos se dejan de usar y no se borran sin una decisión de Henry.
 ```
 
 **c) En Ajustes (solo Henry):** crea el equipo `PRUEBA-FUERA-DE-HORARIO` sin miembros. Si el panel pide al menos un miembro o activa avisos, no lo crees y dímelo.
@@ -89,3 +101,29 @@ Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recurs
 **Respaldo y restauración:** como en `docs/propuestas/2026-11-04-intervencion-henry.md` (respaldo con fecha y hora; comparar con `git diff --no-index` antes de restaurar).
 
 **Comprobar:** `python herramientas/botops/cli.py permitir mi-futuro prueba_sandbox --recurso <cada entrada>`, que debe dar PERMITIDO, y `python herramientas/validar_config.py`.
+
+## 9. Casos pendientes: propuesta (nada conectado)
+
+### 9.1 Intervención de un asesor (C-1, C-5, C-14, G5, G6, P3-20)
+- **Participante:** Henry, como asesor, desde su sesión del panel (otro navegador o la app de LucidBot), mientras su WhatsApp hace de cliente. No hace falta crear otro usuario ni hay coste.
+- **Qué haría Henry en cada caso** (Claude avisa antes de cada paso y comprueba el estado después):
+  - G5: con una espera abierta, «Asignar a mí» y escribir una respuesta corta marcada «[PRUEBA]»;
+  - G6 y P3-20: escribir «[PRUEBA] Gracias por su compra» y cerrar la conversación a mano;
+  - C-14: escribir como asesor y luego devolver la conversación al bot;
+  - C-1: asignarse la conversación para que la condición la distinga del equipo de prueba.
+- Claude no hace de asesor: así la intervención humana es real y no la simula el mismo agente que observa.
+- Alternativa, si Henry prefiere separar identidades: otro administrador de prueba creado por Henry en Ajustes, solo en `PRUEBA-FUERA-DE-HORARIO`. Debe confirmar en Ajustes si añadir un usuario tiene coste.
+
+### 9.2 Entrada automática y tiempos (C-13, reparto de G3)
+- **No existe un mecanismo verificado que limite la entrada automática exclusivamente a tu contacto** sin tocar la entrada de producción:
+  - la respuesta por defecto («Inicial») es de toda la cuenta y es producción;
+  - las palabras clave y los disparadores son de toda la cuenta; con el bot encendido, el mensaje de Henry también recorrería la entrada de producción;
+  - el filtro por etiqueta que ya existe (`PruebaLucidSales` en «Inicial») está dentro de un flujo de producción, que no se puede modificar.
+- **Alternativa sin afectar a clientes** (necesita una autorización nueva y concreta; no se conecta nada sin ella):
+  - una **palabra clave con un texto que ningún cliente escribiría** (por ejemplo `PRUEBAP2P3-7Q4Z`) conectada a un flujo de la carpeta 20150 cuyo primer paso compruebe que el contacto es el de prueba y, si no, termine sin hacer nada;
+  - antes habría que comprobar, solo leyendo, si una palabra clave tiene prioridad sobre la respuesta por defecto. Si no la tiene, el mensaje recorrería también producción y la alternativa se descarta;
+  - incluso así prueba la entrada por palabra clave, **no** la de «Inicial». C-13 seguiría sin demostrarse para «Inicial».
+- **Si no se autoriza:** C-13 y el reparto temporal de G3 quedan **no ejecutados**, y P-2/P-3 **no se declara terminado**. Solo podrá activarse para clientes tras una decisión expresa de Henry que acepte ese riesgo, o tras probarlo en una entrada real.
+
+### 9.3 Criterio de cierre
+El envío manual prueba partes del flujo (lógica, IA, campos, etiqueta, equipo), **no** la entrada automática ni el comportamiento completo del chatbot. P-2/P-3 no se declara terminado mientras C-13, los tiempos y los casos con asesor estén pendientes.
