@@ -71,8 +71,14 @@ def frontmatter(ruta: Path) -> tuple[dict, str]:
     return datos, texto[fin + 5:]
 
 
+# Registros propios de cada instalación: en una instalación nueva (paquete del equipo) aún no existen.
+REGISTROS_DE_INSTALACION = {"tareas/registro.md", "docs/estado.md", "docs/estado-maestro.md"}
+
+
 def rutas_citadas(ruta: Path, cuerpo: str) -> None:
     for citada in RUTA_CITADA.findall(cuerpo):
+        if citada.rstrip("/") in REGISTROS_DE_INSTALACION:
+            continue
         if not (RAIZ / citada.rstrip("/")).exists():
             errores.append(f"{ruta.relative_to(RAIZ)}: cita una ruta inexistente: {citada}")
 

@@ -97,12 +97,6 @@ def construir(destino: Path) -> dict:
         manifiesto[rel.as_posix()] = hashlib.sha256(dst.read_bytes()).hexdigest()
     for vacia in ("clientes/_plantilla/privado", "tareas/traspasos"):
         (destino / vacia).mkdir(parents=True, exist_ok=True)
-    # Registros propios de cada instalación, vacíos: las skills (p. ej. traspaso) los citan.
-    for rel, cabecera in (("tareas/registro.md", "# Registro de tareas\n\n| # | Tarea | Pendiente |\n|---|---|---|\n"),
-                          ("docs/estado-maestro.md", "# Estado maestro\n\nInstalación nueva: sin trabajo registrado todavía.\n")):
-        if not (destino / rel).exists():
-            (destino / rel).parent.mkdir(parents=True, exist_ok=True)
-            (destino / rel).write_text(cabecera, encoding="utf-8")
     try:
         commit = subprocess.run(["git", "-C", str(RAIZ), "rev-parse", "HEAD"], capture_output=True,
                                 encoding="utf-8", check=True).stdout.strip()
