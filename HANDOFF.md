@@ -3,20 +3,19 @@
 > **Vigente: 2026-11-08.** La fuente del estado es **`docs/estado-maestro.md` §0**: correcciones, estado por frente, agentes y skills, Mi Futuro y pendientes humanos. Este archivo solo orienta. Al iniciar: `python herramientas/botops/cli.py traspaso inicio`, luego `git status`, y después el §0.
 
 ## Al retomar, en este orden
-1. **Estado:** `docs/estado-maestro.md` §0.0, con las correcciones de lo que estaba desfasado, y §0.2, estado por frente.
-2. **Mi Futuro, nuevo chatbot P-2/P-3** (encargo en 6 fases de Henry, 2026-11-08: conocimiento → P-2/P-3 → n8n/SIESA → agentes en sesión nueva → otro computador → publicación):
-   - Carpeta 20150 creada; sonda de aislamiento limpia y retirada (`clientes/mi-futuro/propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md` §8.2-§8.3).
-   - Recursos, presupuesto de IA (estimado: LucidBot solo limita la salida), bloques, casos pendientes y criterio de cierre: `clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md`.
-   - **Espera a Henry:** decisión de gasto estimado; nuevas entradas en `recursos_sandbox`; ampliación de 0017; equipo vacío en Ajustes. Opcional: palabra clave de prueba (§9.2) y Henry como asesor (§9.1).
-   - Sin esas decisiones, P-2/P-3 **no** se declara terminado.
-   - Fase 1 (conocimiento), 2026-11-08: 45 fichas nuevas aprobadas; revisión visual **parcial** de 15 videos; inventario con 255 analizados, 14 parciales, 1 bloqueado y 46 pendientes (P93).
-     - YouTube parado por la marca `PARAR-YOUTUBE`, que puso un video sin subtítulos. La aparta Henry; la cola preparada es `scripts/lotes_20261108.sh`.
-     - Skool: los subtítulos en español funcionan, pero solo se leen en tiempo real. La Comunidad (392 publicaciones) se puede leer por la interfaz normal.
-   - IA: **no aprobada** por Henry (2026-11-08), porque no hay un máximo monetario garantizado. Henry hará de asesor de prueba.
-3. **Auditoría de Mi Futuro:** 200 conversaciones, aprobada (`clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md`). No se vuelve a pedir U20 ni la ampliación.
-4. **Agentes y skills:** catálogo en `motores/claude/README.md`, distribución en `docs/equipo.md` y prueba funcional con el cliente ficticio `demo-ficticio`. La precarga de skills está comprobada de forma observable (estado maestro §0.6).
-5. **Incidente de la Key:** `clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md`. El §7.3 es obligatorio antes de leer el panel. La rotación la hace Henry.
-6. **Git:** remoto `de8faab`; todo lo posterior es local. El push lo hace Henry.
+1. **Estado:** `docs/estado-maestro.md` §0.7 (corte del 2026-11-08, tabla por fase) y, para el detalle, §0.0-§0.6.
+2. **Lo que espera a Henry** (lista única en el último mensaje de cierre y en `tareas/registro.md` P94):
+   - P-2/P-3: intervención sin IA (`clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md` §12); decisión sobre el gasto estimado de IA; sesión de guion §11 (bloques A y B) con Henry como asesor.
+   - YouTube: parado por un **429** el 2026-11-08 (marca `estudio-videos/cache/PARAR-YOUTUBE`). No se reanuda sin una decisión nueva; la cola está en `scripts/pend_20261108.txt` (26) y se lanza con `scripts/lotes_20261108.sh`.
+   - Loom: el enlace loom.com de una lección narrada. Skool: se decide si se revisan por tramos los videos prioritarios con subtítulos en tiempo real.
+   - Integraciones: H22 (n8n) y U6/U17 (SIESA), según las fichas de `propuestas/2026-11-08-fichas-integraciones.md`.
+   - Otro computador para la prueba del paquete (`../paquetes/TICDS-BotOps-equipo-d47c9f8`).
+   - Cambio UTF-8 del hook, revisión `--valores` y push del hash revisado.
+3. **Siguiente paso de Claude, en cuanto Henry responda:** aplicar la intervención → crear los recursos `PRUEBA-` en la carpeta 20150 → bloque C (C-2, C-3, C-13b) sin mensajes de Henry si la ventana de 24 h está abierta → sesión de guion A/B con Henry.
+4. **Auditoría de Mi Futuro:** 200 conversaciones, aprobada (`clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md`). No se vuelve a pedir U20 ni la ampliación.
+5. **Agentes y skills:** catálogo en `motores/claude/README.md`, distribución en `docs/equipo.md` y prueba funcional con el cliente ficticio `demo-ficticio`. La precarga de skills está comprobada de forma observable (estado maestro §0.6).
+6. **Incidente de la Key:** `clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md`. El §7.3 es obligatorio antes de leer el panel. La rotación la hace Henry.
+7. **Git:** remoto `de8faab`; todo lo posterior es local. El push lo hace Henry.
 
 ---
 
