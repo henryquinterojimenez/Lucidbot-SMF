@@ -9,7 +9,10 @@
    - Recursos, presupuesto de IA (estimado: LucidBot solo limita la salida), bloques, casos pendientes y criterio de cierre: `clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md`.
    - **Espera a Henry:** decisión de gasto estimado; nuevas entradas en `recursos_sandbox`; ampliación de 0017; equipo vacío en Ajustes. Opcional: palabra clave de prueba (§9.2) y Henry como asesor (§9.1).
    - Sin esas decisiones, P-2/P-3 **no** se declara terminado.
-   - Fase 1 (conocimiento): cola de YouTube reanudada el 2026-11-08 (`estudio-videos/scripts/lotes_20261108.log`); revisión visual y Skool/Loom pendientes de decisión (ver último traspaso).
+   - Fase 1 (conocimiento), 2026-11-08: 45 fichas nuevas aprobadas; revisión visual **parcial** de 15 videos; inventario con 255 analizados, 14 parciales, 1 bloqueado y 46 pendientes (P93).
+     - YouTube parado por la marca `PARAR-YOUTUBE`, que puso un video sin subtítulos. La aparta Henry; la cola preparada es `scripts/lotes_20261108.sh`.
+     - Skool: los subtítulos en español funcionan, pero solo se leen en tiempo real. La Comunidad (392 publicaciones) se puede leer por la interfaz normal.
+   - IA: **no aprobada** por Henry (2026-11-08), porque no hay un máximo monetario garantizado. Henry hará de asesor de prueba.
 3. **Auditoría de Mi Futuro:** 200 conversaciones, aprobada (`clientes/mi-futuro/auditorias/2026-10-31-consolidado-200.md`). No se vuelve a pedir U20 ni la ampliación.
 4. **Agentes y skills:** catálogo en `motores/claude/README.md`, distribución en `docs/equipo.md` y prueba funcional con el cliente ficticio `demo-ficticio`. La precarga de skills está comprobada de forma observable (estado maestro §0.6).
 5. **Incidente de la Key:** `clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md`. El §7.3 es obligatorio antes de leer el panel. La rotación la hace Henry.
