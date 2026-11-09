@@ -198,3 +198,60 @@ Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recurs
 ```
 
 **c) Equipo vacío (Ajustes, solo Henry):** crear el equipo `PRUEBA-FUERA-DE-HORARIO` sin miembros y sin activar asignación automática ni notificaciones. Si exige un miembro o avisos que no se pueden desactivar, no crearlo y avisar. Comprobación: aparece en la bandeja, en «Equipos», con 0 conversaciones.
+
+## 13. Precisiones del 2026-11-08 (tarde): modo humano, 24 h, entrada automática y Webchat
+
+### 13.1 Modo humano no es «un asesor atiende»
+- «Conversación transferida a humano» = SÍ demuestra solo que el **bot está apagado** en esa conversación (comprobado, §10). **No** demuestra que un asesor la tenga asignada, la haya leído ni esté respondiendo.
+- En el diseño, «modo humano» y «asesor atendiendo» son estados distintos:
+  - modo humano: se lee con la condición nativa;
+  - asesor atendiendo: solo se acepta con evidencia de asignación a una persona o de un mensaje saliente del asesor. Todavía no hay una condición comprobada para eso (bloque A, §11).
+- Mientras no se compruebe, ninguna regla del diseño puede suponer que «humano = SÍ» implica atención real. Si el bot está apagado y nadie atiende, el caso es «pendiente sin atender» y sigue las reglas de pendientes (P3), no las de atención humana.
+
+### 13.2 Qué actividad mide la regla de 24 h y en qué zona horaria
+- **Zona horaria:** `America/Bogota` (UTC-5), la del perfil del cliente; todas las horas de este documento y del registro de pruebas están en esa zona.
+- **Actividad que mide nuestra regla** (`actividad_24h` / `fecha_ultima_actividad`): la última actividad relevante de la conversación **antes** del mensaje que acaba de entrar:
+  - mensaje entrante del cliente;
+  - mensaje saliente del bot o de un flujo;
+  - mensaje o cierre de un asesor (S9).
+  Los envíos de prueba `[PRUEBA]` cuentan como salientes.
+- **Qué no se sabe de la condición nativa:** si cuenta solo entrantes, también salientes o del asesor, y si incluye el mensaje actual. Por eso el bloque B exige más de 24 h sin **ninguna** de esas actividades, para que el resultado no dependa del tipo.
+- **Espera del bloque B:** se calcula desde la última actividad comprobada, no desde una hora fija.
+  - Última actividad registrada del contacto: los envíos salientes de `PRUEBA-CONDICIONES-01`, **2026-11-08 11:47**. El último entrante de Henry fue a las 10:16, así que esa hora ya no sirve.
+  - Inicio más temprano: **2026-11-09 11:48 (Bogotá)**. Si después de las 11:47 hay cualquier mensaje (de Henry, del bot, de una secuencia o de un asesor), la hora se recalcula desde ese mensaje.
+  - Justo antes del bloque, Claude lee en la bandeja la hora del último mensaje del contacto (solo esa conversación) y confirma que han pasado más de 24 h. Si no han pasado, el bloque se aplaza.
+- **Orden de la sesión:** el bloque B va **antes** que el A, porque en el A Henry escribe y vuelve a abrir la ventana.
+
+### 13.3 Entrada automática (C-13): forma acotada de comprobarla
+No se cierra C-13 aceptando el riesgo sin más. Hay una forma acotada, vista en el Toolbox de Skool (L7 «Flujo de pruebas», revisión parcial con subtítulos, nota fuera de Git): un **flujo maestro de desvío** puesto como «Flujo de respaldo».
+- **Diseño** (en la carpeta 20150, **sin IA** en la rama de prueba):
+  - `PRUEBA-ENTRADA-MAESTRO`: primer ítem, una Condición «número de teléfono = contacto de prueba» (o la etiqueta de prueba, si está autorizada);
+  - si se cumple, un flujo `[PRUEBA]` que solo envía un mensaje y registra la hora;
+  - si no se cumple, «Iniciar flujo» → **«Inicial»**, sin cambios.
+- **Prueba:**
+  1. Antes del cambio, enviar a mano el flujo maestro al contacto de prueba (rama de prueba) y revisarlo en el editor.
+  2. Henry cambia en Ajustes > General el «Flujo de respaldo» de «Inicial» a `PRUEBA-ENTRADA-MAESTRO`. Ajustes es solo de Henry.
+  3. Henry escribe un texto que no sea palabra clave. Se comprueba que entró la rama de prueba sin envío manual: eso es C-13.
+  4. Henry devuelve el respaldo a «Inicial» y se comprueba tras recargar.
+  - Ventana máxima de 15 min, en horas de poco tráfico, con Henry presente.
+- **Qué demuestra:** la entrada automática real por el respaldo para el contacto de prueba. **No** demuestra que la rama «no» se comporte igual que «Inicial» directo para los clientes. Por ejemplo, no se sabe si `{{last_input}}` llega igual por «Iniciar flujo».
+- **Riesgos:**
+  - durante la ventana **todos los clientes** pasan por el flujo maestro;
+  - si la condición o el «Iniciar flujo» fallan, un cliente puede quedarse sin respuesta;
+  - es un cambio de la entrada de producción, aunque sea temporal.
+- **Comprobar la rama «no»** exigiría ejecutar «Inicial» con un contacto que no sea el de prueba, o con una copia del maestro con otra condición enviada al contacto de prueba. Eso consume la IA de producción de «Inicial» y, por tanto, depende de la decisión de Henry sobre la IA.
+- **Autorización que necesitaría** (nada de esto está autorizado ni se ha hecho):
+  - ampliar la 0017 para permitir, una vez, el cambio temporal del «Flujo de respaldo» de la cuenta, hecho por Henry, con ventana, reversión y criterio de parada;
+  - declarar `PRUEBA-ENTRADA-MAESTRO` y el flujo de prueba en `recursos_sandbox`;
+  - fijar la fecha y hora de la ventana;
+  - decidir si se acepta probar la rama «no» con IA de producción o se deja sin probar.
+- **Alternativa más débil**, ya descrita en §9.2: una palabra clave única. Prueba la entrada por palabra clave, no por «Inicial».
+
+### 13.4 Webchat (Reportes > «Probar ahora»): inspección de solo lectura (2026-11-08)
+**Cómo se hizo:** se abrió solo la página de Reportes (`/en/dashboard?acc=1207246`); no se abrió Ajustes ni se inició ninguna conversación.
+- **Cuenta:** la tarjeta Webchat apunta a `/webchat/?p=1207246`, es decir, al canal webchat **de la cuenta de producción 1207246**. No es una cuenta ni un bot aparte.
+- **Agente y flujo:** el enlace no permite elegir flujo ni agente. Según la documentación y los videos (artículo 9508895; ficha `9MhYFoERYWc` 09:43; Toolbox L7), el webchat recibe el **flujo de respaldo de la cuenta («Inicial»)**, las palabras clave y la IA configurada en Ajustes, igual que WhatsApp. Esto no se ha comprobado en Ajustes, que es zona de Henry.
+- **Contactos y conversaciones reales:** en el Toolbox (L57, revisión parcial, 0:49), una prueba de Webchat crea en la bandeja un contacto «Guest NNNNN» con su conversación y el bot activo. En esta cuenta crearía un **contacto real** en los 6.693 de la cuenta, contaría en las métricas de Reportes y ejecutaría la entrada de producción.
+- **Flujo de la carpeta 20150:** no se puede elegir desde el webchat. Solo podría enviarse a mano con «Enviar flujo» al contacto Guest, igual que con WhatsApp. Si el respaldo es el flujo maestro de §13.3, la condición «canal actual = Webchat» lo desviaría, pero eso es el mismo cambio de producción.
+- **Herramientas, asignaciones e integraciones:** al ejecutar «Inicial», el webchat activaría lo mismo que con un cliente: el agente de OpenAI con la clave de producción (y `connect_user_to_human`, que puede asignar a asesores reales), las etiquetas, el CRM y las integraciones del flujo. **No es un entorno aislado.**
+- **Conclusión:** no sirve como sandbox. No resuelve C-13 para WhatsApp, porque es otro canal, sin ventana de 24 h ni plantillas. Su único uso posible sería un segundo contacto sintético, y abrirlo ya ejecutaría producción e IA. Por eso **no se abre** sin una autorización expresa y sin la decisión sobre la IA.
