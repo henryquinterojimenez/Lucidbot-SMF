@@ -21,7 +21,7 @@ No hereda nada de otro cliente: sin sandbox, sin aprobadores, sin autorizaciones
     "monitoreo_programado"
   ],
   "aprobadores": [],
-  "notas": "Nivel 1 (observacion). lectura_datos queda limitada por procedimiento a la configuracion tecnica del bot (auditorias/2026-11-10-alcance-inicial.md): sin conversaciones, sin datos de pacientes, sin Ajustes, perfil ni Whitelabel. Editar solo por una persona, con decision registrada en docs/decisiones/. El hook de Claude bloquea su edicion automatica."
+  "notas": "Nivel 1 (observacion). lectura_datos queda limitada por procedimiento a la configuracion tecnica del bot (auditorias/2026-11-10-alcance-inicial.md) y a reportes, metricas y exportaciones de metadatos (autorizaciones/2026-11-10-ampliacion-informe-gerencial.md, NEU-A01): sin abrir conversaciones, sin historias clinicas, diagnosticos ni adjuntos, sin Ajustes, perfil ni Whitelabel. Editar solo por una persona, con decision registrada en docs/decisiones/. El hook de Claude bloquea su edicion automatica."
 }
 ```
 

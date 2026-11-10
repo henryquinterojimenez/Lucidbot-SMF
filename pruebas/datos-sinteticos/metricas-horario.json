@@ -1,0 +1,15 @@
+{
+  "confirmado": true,
+  "zona": "America/Bogota",
+  "franjas": {
+    "lunes": [["08:00", "18:00"]],
+    "martes": [["08:00", "18:00"]],
+    "miercoles": [["08:00", "18:00"]],
+    "jueves": [["08:00", "18:00"]],
+    "viernes": [["08:00", "18:00"]],
+    "sabado": [["08:00", "12:00"]],
+    "domingo": []
+  },
+  "festivos": [],
+  "nota": "Horario inventado para pruebas sinteticas"
+}

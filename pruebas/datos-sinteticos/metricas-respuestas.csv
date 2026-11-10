@@ -1,0 +1,5 @@
+actor,contacto,contact_message_at,agent_reply_at,response_time,msg_en_horario,resp_en_horario
+a-01,c-0001,2025-12-03T09:00:00-05:00,2025-12-03T09:20:00-05:00,1200,true,true
+a-01,c-0002,2026-03-15T10:05:00-05:00,2026-03-15T10:06:00-05:00,60,false,false
+a-02,c-0001,2026-01-05T08:00:00-05:00,2026-01-05T09:00:00-05:00,3600,true,true
+a-01,c-0005,2026-11-02T09:00:00-05:00,2026-11-02T09:03:00-05:00,180,true,true

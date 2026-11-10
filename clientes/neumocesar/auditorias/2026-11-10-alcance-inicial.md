@@ -42,3 +42,6 @@ El navegador usa la sesión de Henry, que también tiene acceso a otras cuentas.
 ## 5. Entregables
 - Informe: `informes/2026-11-10-auditoria-tecnica-informe.md` (configuración observada · riesgos e hipótesis · aspectos no accesibles · comprobaciones pendientes).
 - Evaluación independiente: `evaluaciones/2026-11-10-informe-inicial/`.
+
+## 6. Ampliación NEU-A01 (Henry, 2026-11-10): informe gerencial
+Se suman al alcance la lectura de reportes y métricas operativas y la obtención de exportaciones de metadatos (`../autorizaciones/2026-11-10-ampliacion-informe-gerencial.md`). Siguen fuera: abrir conversaciones o cuerpos de mensajes si bastan los metadatos, historias clínicas, diagnósticos, adjuntos, Ajustes, perfil, Whitelabel, rutas no documentadas y cualquier cambio. El protocolo de §3 se aplica igual a Analíticas y a cualquier pantalla de exportación; una exportación se descarga solo si el panel la ofrece sin abrir conversaciones, y se guarda en `DESARROLLOS_IA/neumocesar/fuentes/` (fuera de Git). Metodología: `../informes/2026-11-gerencial/metodologia.md`.
