@@ -71,4 +71,4 @@ Todo corre con un solo usuario y en un solo repositorio: cualquier proceso de es
 - Toda tarea, delegación, consulta, informe y traspaso declara su cliente; si falta, se pregunta antes de acceder a datos.
 - A un subagente se le pasa solo la carpeta de ese cliente y el conocimiento común necesario.
 - No se suponen instancias compartidas entre clientes (n8n, Odoo).
-- Prefijos: fijado `MIFUTURO_`; propuestos `TORTASNEGLE_` y `MEDICINANUCLEAR_` hasta que Henry cree su `politica.json`.
+- Prefijos: fijado `MIFUTURO_`; propuestos `TORTASNEGLE_`, `MEDICINANUCLEAR_` y `NEUMOCESAR_` (alta del 2026-11-10) hasta que Henry cree su `politica.json`. Ninguno contiene a otro.
