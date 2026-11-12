@@ -21,7 +21,10 @@ clientes/*/respaldos/
 **/*.export.json
 *.csv
 *.xlsx
+*.parquet
 !pruebas/datos-sinteticos/*.csv
+# Auditorías trimestrales (docs/auditoria/): datos crudos y procesados nunca en Git
+**/data/
 
 # ── Estudio de videos (ADR 0012): multimedia y material privado solo local ──
 cache/
