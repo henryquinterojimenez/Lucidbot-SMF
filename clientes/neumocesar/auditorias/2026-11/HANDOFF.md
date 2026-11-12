@@ -1,5 +1,5 @@
 # HANDOFF – Auditoría NEU (cuenta 1638151)
-Última actualización: 2026-11-12 06:00 (America/Bogota)
+Última actualización: 2026-11-12 07:30 (America/Bogota)
 
 ## Estado general
 Fase activa: F1 y volúmenes de F2 · Modo: solo lectura · Vía de acceso: D (configuración), C (agregados del panel) y B (solo metadatos de mensajes, NEU-A02; **censo detenido hasta que Henry entregue el resultado de la prueba con un contacto**)
@@ -31,12 +31,24 @@ Especificación: `docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md` �
 - Vía D, estado de hoy · 2026-11-12 · 10 lecturas `GET` guardadas en `DESARROLLOS_IA/neumocesar/fuentes/api-2026-11-12/`. Todo igual que el 2026-11-10: cuenta activa, 40 flujos, 10 funciones de IA **todas activas**, OpenAI y Google Sheets activas, 25 administradores (22 disponibles). La API no dice si un flujo está activo.
 - Vía B · 2026-11-12 · `conectores/lucidbot/via-b/prueba_un_contacto.js`: el contacto de prueba lo escribe Henry en un cuadro de diálogo al ejecutar (no se guarda ni se imprime). Sintaxis comprobada con node y prueba estática en verde; **sin ejecutar contra la plataforma**.
 
+- Documentos al día con el contexto nuevo · 2026-11-12 · `VARIABLES.md` (motivo, periodo en replanteo), `evidencia/F2-volumenes-panel.md` (hipótesis `CIERRE` retirada, serie diaria y fecha estimada), `config/INVENTARIO.md` (§8 nombres de archivo esperados, §9 estado de hoy, §10 fechas inferidas y correspondencia de recordatorio y cancelación).
+- Censo · 2026-11-12 · `conectores/lucidbot/via-b/censo_metadatos.js`: **preparado, no ejecutado**. Solo metadatos, HMAC en el navegador con sal escrita en un cuadro de diálogo, menos de 60 solicitudes por minuto, partes cada 2.000 contactos, reanudable por índice. Unas 6 horas para 20.000 contactos.
+- Simulación · 2026-11-12 · `pruebas/test_via_b_simulado.py` ejecuta los dos scripts con node contra un panel ficticio (`pruebas/datos-sinteticos/via_b_simulador.js`): no sale texto, nombres ni identificadores; la prueba con un contacto detecta un contacto marcado como leído. **No sustituye la prueba real:** los nombres de campos y la forma de las solicitudes son los de la especificación §5.2, sin confirmar en esta cuenta.
+- Cálculo de F2 · 2026-11-12 · `herramientas/botops/sesiones_auditoria.py` (11 pruebas sintéticas): sesiones, espera, mediana y P90, solo bot, sin respuesta, por mes, por tramo y por quién inicia; da además el último día con mensajes del bot en sesiones de pacientes, para confirmar la fecha de detención.
+- F3 (diseño) · 2026-11-12 · `F3-diseno-muestra.md`, estado `propuesto`: 385 sesiones, 60 % en las cuatro semanas previas a la detención, más muestras complementarias. **F3 no está autorizada; no existe script de lectura de texto.**
+- Borrador del informe · 2026-11-12 · `BORRADOR_INFORME_AUDITORIA_NEU.md`: Validaciones, Planeación, Plan de mejora y reactivación, Arquitectura propuesta (tres opciones con trade-offs). Cada afirmación rotulada. **Ninguna causa de la falla confirmada.**
+
 ## A medias
-- `config/INVENTARIO.md`: falta añadir el estado de hoy, las fechas de creación de los flujos, la correspondencia de recordatorio y cancelación, y los nombres de archivo esperados en `config/`.
-- `evidencia/F2-volumenes-panel.md`: todavía contiene la hipótesis de `CIERRE` (retirada, ver PV-1) y le falta la serie diaria alrededor del 2026-10-06.
-- `VARIABLES.md`: falta registrar el motivo y el periodo en replanteo.
-- Script del censo de metadatos: sin escribir.
-- Diseño de la muestra de F3 y borrador del informe: sin escribir. **F3 no está autorizada.**
+- **Volúmenes por mes separando sesiones iniciadas por el bot y por el paciente:** el código está listo, pero no hay datos: dependen del censo. Las exportaciones del panel no distinguen quién inicia.
+- F1: inventario parcial; falta el contenido de la configuración.
+
+## Decisiones que esperan a Henry (no se avanzó ninguna puerta)
+- Periodo en dos tramos (el censo está configurado para leer desde el 2026-07-01; se cambia en la constante `DESDE` si decide otro inicio).
+- Visto bueno para lanzar el censo, después de la prueba con un contacto.
+- Definición de «sesión iniciada por el bot» (primer mensaje saliente con `sentBy = 0`).
+- Reparto de la muestra de F3 (60 % y 40 %) y tamaños de las complementarias.
+- Autorización de F3.
+- Opción de arquitectura para la reactivación (A recomendada de forma provisional).
 
 ## Correspondencia de recordatorio y cancelación (por nombre e identificador; sin ver el contenido)
 - Recordatorio: «Neumocesar — Recordatorio 24h» (1791662983825) y «Neumocesar — Recordatorio 3h» (1791667042107).
@@ -84,7 +96,7 @@ Especificación: `docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md` �
 - Contraste del panel (no resultados), `evidencia/F2-volumenes-panel.md`: contactos nuevos ago 852 · sep 1.004 · oct 1.244; movidas a humano ago 738 (desde el 24) · sep 2.728 · oct 456.
 
 ## Próximos pasos
-1. Terminar lo que está a medias (sección «A medias»); nada de eso requiere el panel ni texto de mensajes.
+1. (Hecho el 2026-11-12: todo lo que no requería el panel ni texto de mensajes.)
 2. Henry ejecuta la prueba con un contacto (`conectores/lucidbot/via-b/README.md`) y entrega el resultado y los contadores de bandeja antes y después.
 3. Henry aprueba o corrige el periodo en dos tramos.
 4. Si la prueba no cambió nada: mostrar el script del censo (60 solicitudes/min, avance reanudable, HMAC en el navegador, solo metadatos) antes de lanzarlo.

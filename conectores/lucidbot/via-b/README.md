@@ -13,6 +13,7 @@ Límite de aplicación: estos scripts corren en el navegador y no pasan por `pol
 | Script | Estado | Qué hace |
 |---|---|---|
 | `prueba_un_contacto.js` | Preparado, **sin probar contra la plataforma** | Pide el contacto de prueba en un cuadro de diálogo (no se guarda ni se imprime). Lecturas: búsqueda del contacto por páginas de 1000 (1 a 25), página de control, mensajes del contacto (máximo 5), página posterior. Informa si cambió algún campo de la fila del contacto. No saca identificadores ni texto |
+| `censo_metadatos.js` | Preparado, **sin probar contra la plataforma**; no ejecutar sin la prueba anterior en limpio y el visto bueno del responsable | Lista todos los contactos (páginas de 1000) y lee los mensajes de cada uno (páginas de 200). Conserva solo canal, dirección, emisor y fecha y hora; seudonimiza con HMAC-SHA256 y una sal que se escribe en un cuadro de diálogo. Menos de 60 solicitudes por minuto; descarga una parte `.jsonl` cada 2.000 contactos y se puede reanudar por índice |
 
 ## Prueba con un contacto: pasos
 
@@ -22,3 +23,20 @@ Límite de aplicación: estos scripts corren en el navegador y no pasan por `pol
 4. Volver a mirar los contadores de la bandeja y anotar si cambiaron.
 
 El campo `veredicto` resume el resultado. `control_sin_consulta` mide los cambios que ocurren solos entre dos listados (por ejemplo, un mensaje nuevo que entra), para no atribuirlos a la consulta.
+
+## Censo de metadatos: pasos
+
+1. Requisitos: la prueba con un contacto dio «sin cambios», los nombres de campos del resultado coinciden con los que usa el script (`dir`, `sentBy`, `timestamp`, `channel`; en el listado `id`, `c`, `dt`, `st`, `assigned_to`) y el responsable dio el visto bueno. Si un nombre difiere, se ajusta el script antes de lanzarlo.
+2. Revisar las constantes del inicio del script: `CUENTA_ESPERADA`, `PREFIJO_ARCHIVO`, `DESDE` y `HASTA`.
+3. Pegar el script en la consola. Pide dos datos en cuadros de diálogo: la sal de seudonimización (copiada del archivo de variables local; no se guarda ni se imprime) y el índice desde el que reanudar (0 la primera vez).
+4. Dejar la pestaña abierta y el equipo sin suspender. Con 20.000 contactos tarda unas 6 horas. El navegador puede pedir permiso para descargar varios archivos: aceptarlo.
+5. Para detenerlo con orden: escribir `window.__censoDetener = true` en la consola. Descarga lo que lleva e indica el índice para reanudar.
+6. Mover las partes `.jsonl` y el resumen `.json` a la carpeta de datos del cliente, fuera de Git. Son seudonimizados y no llevan texto.
+7. Cálculo: `python -m botops.sesiones_auditoria <carpeta-de-partes> --desde … --hasta … --corte …` (desde `herramientas/`).
+
+Se detiene solo ante tres errores seguidos, para no afectar el servicio.
+
+## Pruebas
+
+- `pruebas/test_via_b_scripts.py`: revisión estática (solo lecturas, puerta de cuenta, sin campos de texto).
+- `pruebas/test_via_b_simulado.py`: ejecuta ambos scripts con node contra un panel simulado con datos ficticios (`pruebas/datos-sinteticos/via_b_simulador.js`) y comprueba que no salgan texto, nombres, teléfonos ni identificadores, y que el censo produzca lo que lee el cálculo.

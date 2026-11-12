@@ -105,12 +105,69 @@ Los indicios muestran que existe un tratamiento de fuera de horario; no dicen cu
 
 Los archivos no se copian al repositorio: `accounts_admins.json` tiene nombres y correos, y NEU-A01 deja las fuentes fuera de Git.
 
-## 8. Lo que falta para cerrar F1
+## 8. Lo que falta para cerrar F1 y nombre de archivo esperado
 
-Una persona copia desde el panel, sin modificar nada, a esta carpeta `config/`:
+Una persona copia desde el panel, sin modificar nada, a esta carpeta `config/`. Texto plano o Markdown, tal cual aparece; capturas solo si no se puede copiar el texto. Sin cabeceras de autenticación, claves ni rutas completas de URL (solo dominio y método).
 
-1. Instrucciones del agente de IA (prompt), modelo y a qué flujo lleva cada función.
-2. Los flujos en uso, en especial el de entrada, el menú, «ASESOR» / «006_Espera Asesor» y la rama de fuera de horario (con el horario).
-3. Miembros por equipo (número, sin nombres) y la regla de asignación.
-4. Archivo o cierre automático y sus tiempos.
-5. Solicitudes externas de los flujos: solo dominio y método, sin cabeceras ni claves.
+| Qué | Archivo esperado |
+|---|---|
+| Prompt e instrucciones del agente de IA, con el modelo | `agente-prompt.md` |
+| Función `CIERRE` (descripción, parámetros, a qué flujo lleva) | `funcion-CIERRE.md` |
+| Las demás funciones de IA, una por archivo | `funcion-<NOMBRE>.md` (por ejemplo `funcion-FLUJOASESOR.md`, `funcion-FinalizarConversacion.md`) |
+| Flujo de transferencia a asesor con la rama de fuera de horario | `flujo-transferencia-asesor.md` (nombre e id del flujo en la primera línea) |
+| Horario configurado, si está en un nodo o condición aparte | Dentro del anterior, bajo el título «Horario» |
+| Flujo «Suspension» | `flujo-suspension.md` |
+| Miembros por equipo (número y rol, **sin nombres**) y regla de asignación | `equipos-miembros.md` |
+| Reglas de cierre y archivo automático (flujos «Cerrar Exitoso», «Cerrar Perdido», «Cierre Silencio», tiempos) | `reglas-cierre.md` |
+| Recordatorio y cancelación en producción (solo lectura; no se prueban) | `flujo-recordatorio-24h.md`, `flujo-recordatorio-3h.md`, `flujo-cancelacion.md` |
+
+Al recibirlos se calcula el SHA-256 de cada uno y se completan los apartados en `POR VERIFICAR`.
+
+## 9. Estado de hoy por la vía D (2026-11-12)
+
+Diez lecturas `GET` con `ConectorLucidBot`, guardadas en `DESARROLLOS_IA/neumocesar/fuentes/api-2026-11-12/`. Todas respondieron HTTP 200.
+
+| Elemento | Estado hoy | Frente al 2026-11-10 |
+|---|---|---|
+| Cuenta (`/accounts/me`) | `active = true`; 20.019 usuarios; creada el 2025-03-04 | Sin descarga previa |
+| Flujos | 40. **La API no indica si un flujo está activo o en uso** | Igual |
+| Funciones de IA | 10, **las 10 activas**: CIERRE, connect_user_to_human, FinalizarConversacion, FLUJOAGENDAR, FLUJOASESOR, FLUJOCITAASESOR, FLUJOPARTICULAR, FLUJORESULTADOS, Registrar_Usuario, Registrar_Usuario2 | Igual |
+| Agentes (`/agents/`) | El cuerpo de la respuesta es un error 404: no legible | Igual |
+| Integraciones | OpenAI activa, Google Sheets activa; las demás inactivas | Igual |
+| Equipos | 3 | Igual |
+| Administradores | 25; 22 disponibles, 3 no | Igual |
+| Archivos de agentes, MCP, difusiones | 0 | Igual |
+
+Comparación con lo que informa Henry (bot detenido; solo recordatorio y cancelación en funcionamiento):
+
+- **Ni lo contradice ni lo confirma.** La API no muestra el estado de los flujos, que es donde se vería la detención.
+- **Punto por validar:** con el bot detenido, las 10 funciones de IA y la integración de OpenAI figuran activas. Si la detención se hizo con un flujo (por nombre, «Suspension») y no apagando la IA, la IA podría seguir respondiendo por alguna entrada no cubierta. `POR VERIFICAR` con el contenido de los flujos.
+
+## 10. Fechas de creación inferidas y correspondencia de recordatorio y cancelación
+
+**Inferencia:** los identificadores de los flujos parecen marcas de tiempo en milisegundos. Coinciden con hechos conocidos: los primeros flujos dan 2025-03-02 y la cuenta se creó el 2025-03-04; los flujos «AGENDAR», «ASESOR» y «RESULTADOS» dan 2026-06-03 y 04, las mismas fechas de las funciones `FLUJOAGENDAR`, `FLUJOASESOR` y `FLUJORESULTADOS`. La plataforma no lo documenta.
+
+| Fecha inferida (Bogotá) | Flujos |
+|---|---|
+| 2025-03-02 a 03-04 | Serie numerada «NC» inicial (12 flujos) |
+| 2025-04-11 | Flujo 24HRS |
+| 2025-06-04 | 002_Finalizado - Silencioso · 005a_Agendar Particular |
+| 2025-07-31 | 005d_Cita Activa - NC |
+| 2026-01-27 | Neumocesar confirmacion · Flujo Gestion 24h · Gestion Cita |
+| 2026-02-05 | Main · LoadUser · CreateUserA · CreateUserB |
+| 2026-04-29 | Router |
+| 2026-05-27 | FORMULARIO |
+| 2026-06-03 y 06-04 | Inicial · AGENDAR · REPROGRAMAR-CANCELAR · RESULTADOS · ASESOR · AGENDARPARTICULAR · Cerrar Exitoso · Cerrar Perdido |
+| 2026-08-24 | Cierre Silencio - SOLO USAR EN EMERGENCIA (el mismo día en que empiezan los eventos de asignación y archivo del panel) |
+| **2026-10-06 08:24** | **Suspension** |
+| **2026-10-10** | Neumocesar — Recordatorio 24h · — Cancelación · — Alerta · — Recordatorio 3h |
+
+Correspondencia con los dos procesos que funcionan hoy, **por nombre, sin ver el contenido**:
+
+| Proceso | Flujos candidatos | Observación |
+|---|---|---|
+| Recordatorio de citas | «Neumocesar — Recordatorio 24h» (1791662983825), «Neumocesar — Recordatorio 3h» (1791667042107) | Creados, por inferencia, el 2026-10-10, después de la detención estimada. Anteriores con nombre afín: «Flujo 24HRS», «Flujo Gestion 24h», «Neumocesar confirmacion», «001a_Confirmar Cita Agendada» |
+| Cancelación de citas | «Neumocesar — Cancelación» (1791664030543) | Anteriores con nombre afín: «005b_Cancelar cita - NC», «001b_Confirmar Cita Cancelada», «REPROGRAMAR-CANCELAR» |
+| Relacionado | «Neumocesar — Alerta» (1791664355587) | Los campos `alerta_error` y `alerta_workflow` sugieren un aviso de fallos de una automatización externa: `POR VERIFICAR` |
+
+Ninguna función de IA lleva recordatorio o cancelación en el nombre. Qué disparador lanza esos flujos y **dónde queda registrada cada cancelación** (campos `id_cancelacion`, `cancelacion_cuando`, `cancelacion_paciente`; sistema externo desconocido) es `POR VERIFICAR`.
