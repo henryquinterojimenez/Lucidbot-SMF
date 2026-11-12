@@ -50,6 +50,12 @@ class ScriptsViaB(unittest.TestCase):
                 texto = ruta.read_text(encoding="utf-8")
                 self.assertEqual(self._lista(texto, "CAMPOS_MENSAJE") & CAMPOS_PROHIBIDOS, set())
                 self.assertNotIn("localStorage", texto)
+                # El contacto de prueba lo escribe la persona al ejecutar: ni fijo en el archivo ni en la salida.
+                self.assertNotRegex(texto, r"CONTACTO_ID\s*=")
+                for linea in texto.splitlines():
+                    if "console.log" in linea or linea.strip().startswith("resultado."):
+                        self.assertNotIn("buscado", linea, linea.strip()[:60])
+                        self.assertNotIn("idContacto", linea, linea.strip()[:60])
                 self.assertNotIn("document.cookie", texto)
 
 

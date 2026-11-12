@@ -12,12 +12,12 @@ Límite de aplicación: estos scripts corren en el navegador y no pasan por `pol
 
 | Script | Estado | Qué hace |
 |---|---|---|
-| `prueba_un_contacto.js` | Preparado, **sin probar contra la plataforma** | 4 lecturas: listado, listado de control, mensajes de un contacto (máximo 5), listado posterior. Informa si cambió algún campo de la fila del contacto. No saca identificadores ni texto |
+| `prueba_un_contacto.js` | Preparado, **sin probar contra la plataforma** | Pide el contacto de prueba en un cuadro de diálogo (no se guarda ni se imprime). Lecturas: búsqueda del contacto por páginas de 1000 (1 a 25), página de control, mensajes del contacto (máximo 5), página posterior. Informa si cambió algún campo de la fila del contacto. No saca identificadores ni texto |
 
 ## Prueba con un contacto: pasos
 
 1. Abrir el panel en la cuenta auditada (la URL debe llevar `acc=<cuenta>`). Anotar los contadores de la bandeja que se vean en pantalla (no leídas, sin asignar), sin abrir ninguna conversación.
-2. F12 → Consola. Pegar `prueba_un_contacto.js` completo y pulsar Enter. Tarda unos 15 segundos.
+2. F12 → Consola. Pegar `prueba_un_contacto.js` completo y pulsar Enter. Escribir el identificador del contacto de prueba en el cuadro de diálogo (el `id` del contacto en LucidBot o su número; conviene un contacto propio con una conversación sin leer). Tarda entre 15 y 45 segundos, según en qué página esté el contacto.
 3. El resultado queda impreso y copiado al portapapeles. Pegarlo en el chat o guardarlo en la carpeta de datos del cliente, fuera de Git.
 4. Volver a mirar los contadores de la bandeja y anotar si cambiaron.
 

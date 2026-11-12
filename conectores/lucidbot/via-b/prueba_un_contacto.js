@@ -5,23 +5,33 @@
  * ni cambia nada en su fila del listado de contactos.
  *
  * Cómo se usa: una persona con sesión en el panel abre la consola del navegador
- * (F12) en la pestaña del panel de la cuenta auditada, cambia CUENTA_ESPERADA si
- * hace falta, pega este archivo completo y pulsa Enter. Hace 4 solicitudes de
- * lectura en total y ninguna escritura.
+ * (F12) en la pestaña del panel de la cuenta auditada, pega este archivo completo
+ * y pulsa Enter. El navegador pide el identificador del contacto de prueba en un
+ * cuadro de diálogo: se escribe ahí, no en este archivo.
+ *
+ * El identificador del contacto vive solo en la memoria de la pestaña mientras
+ * corre el script: no se imprime, no se copia y no entra en `resultado`.
+ *
+ * Solicitudes (todas POST /php/user.php, cuerpo `param=[{…}]`, solo lectura):
+ *   A. users/get         de 1 a MAX_PAGINAS veces: páginas de 1000 contactos hasta
+ *                        encontrar el contacto indicado.
+ *   B. users/get         1 vez: la misma página, sin haber consultado mensajes (control).
+ *   C. conversations/get 1 vez: hasta 5 mensajes del contacto indicado.
+ *   D. users/get         1 vez: la misma página, después de la consulta.
  *
  * Qué sale del navegador: solo el objeto `resultado` (nombres de campos, tipos,
- * recuentos y códigos HTTP). No sale ningún identificador, nombre, teléfono ni
- * texto de mensaje: los valores se comparan dentro del navegador por su huella
- * SHA-256 y se descartan.
+ * recuentos y códigos HTTP). Ningún identificador, nombre, teléfono ni texto de
+ * mensaje: los valores se comparan dentro del navegador por su huella SHA-256.
  *
  * Estado: PREPARADO, sin probar contra la plataforma. Los endpoints son internos
- * y pueden cambiar; si la primera solicitud no devuelve JSON, el script se
- * detiene y lo informa.
+ * y pueden cambiar; si una respuesta no es la esperada, el script se detiene y lo dice.
  */
 (async () => {
   const CUENTA_ESPERADA = "1638151";   // parámetro por cliente
-  const CONTACTO_ID = null;            // opcional: id de un contacto concreto; null = el primero del listado
-  const PAUSA_MS = 5000;               // espera entre lecturas para que un cambio alcance a reflejarse
+  const PAUSA_MS = 5000;               // espera entre B, C y D para que un cambio alcance a reflejarse
+  const PAUSA_PAGINA_MS = 1100;        // menos de 60 solicitudes por minuto durante la búsqueda
+  const MAX_PAGINAS = 25;              // tope de la búsqueda: 25 000 contactos
+  const TAMANO_PAGINA = 1000;
   const OPERACIONES_PERMITIDAS = ["users/get", "conversations/get"]; // solo lectura
   const CAMPOS_MENSAJE = ["id", "channel", "dir", "sentBy", "timestamp"]; // lo único que se conserva de un mensaje
 
@@ -29,9 +39,13 @@
   const fin = (motivo) => { resultado.detenido = motivo; console.log(JSON.stringify(resultado, null, 1)); return resultado; };
 
   // Puerta de cuenta: la pestaña debe ser la de la cuenta auditada.
-  const cuentaUrl = new URLSearchParams(location.search).get("acc");
-  resultado.cuenta_coincide = cuentaUrl === CUENTA_ESPERADA;
+  resultado.cuenta_coincide = new URLSearchParams(location.search).get("acc") === CUENTA_ESPERADA;
   if (!resultado.cuenta_coincide) return fin("la pestaña no es de la cuenta esperada (parámetro acc)");
+
+  // El contacto lo indica la persona al ejecutar. No se guarda ni se muestra.
+  const buscado = (prompt("Identificador del contacto de prueba (no se guarda ni se imprime):") || "").trim();
+  if (!buscado) return fin("no se indicó un contacto de prueba");
+  const soloDigitos = (x) => String(x).replace(/\D/g, "");
 
   const huella = async (valor) => {
     const datos = new TextEncoder().encode(JSON.stringify(valor === undefined ? null : valor));
@@ -40,7 +54,7 @@
   };
   const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  const pedir = async (cuerpo) => {
+  const pedir = async (cuerpo, etiqueta) => {
     const nombre = `${cuerpo.op}/${cuerpo.op1}`;
     if (!OPERACIONES_PERMITIDAS.includes(nombre)) throw new Error("operación no permitida: " + nombre);
     const r = await fetch("/php/user.php", {
@@ -51,7 +65,7 @@
     });
     let json = null;
     try { json = await r.json(); } catch (e) { /* no era JSON */ }
-    resultado.solicitudes.push({ op: nombre, http: r.status, json: json !== null });
+    resultado.solicitudes.push({ paso: etiqueta, op: nombre, http: r.status, json: json !== null });
     return json;
   };
 
@@ -64,53 +78,59 @@
     return null;
   };
 
-  const listar = async () => {
-    const json = await pedir({
-      op: "users", op1: "get", cdts: [], oprt: 1, search_text: "",
-      datatable: { start: 0, length: 25, orderByName: [{ column: { name: "dt" }, dir: "desc" }] },
-      pageName: "users",
-    });
-    const filas = primeraLista(json);
-    if (!filas) return null;
-    const mapa = new Map();
-    for (const fila of filas) {
-      const campos = {};
-      for (const [k, v] of Object.entries(fila)) campos[k] = await huella(v);
-      mapa.set(String(fila.id), campos);
+  const pagina = async (inicio, etiqueta) => primeraLista(await pedir({
+    op: "users", op1: "get", cdts: [], oprt: 1, search_text: "",
+    datatable: { start: inicio, length: TAMANO_PAGINA, orderByName: [{ column: { name: "dt" }, dir: "desc" }] },
+    pageName: "users",
+  }, etiqueta));
+
+  // La fila del contacto: coincide el campo `id` o, si no, un campo simple con los mismos dígitos.
+  const filaDe = (filas) => {
+    for (const fila of filas) if (String(fila.id) === buscado) return { fila, campo: "id" };
+    if (soloDigitos(buscado).length >= 7) {
+      for (const fila of filas) {
+        for (const [k, v] of Object.entries(fila)) {
+          if ((typeof v === "string" || typeof v === "number") && soloDigitos(v) === soloDigitos(buscado)) return { fila, campo: k };
+        }
+      }
     }
-    return { mapa, orden: filas.map((f) => String(f.id)) };
+    return null;
+  };
+  const huellas = async (fila) => {
+    const campos = {};
+    for (const [k, v] of Object.entries(fila)) campos[k] = await huella(v);
+    return campos;
+  };
+  const cambios = (a, d) => [...new Set([...Object.keys(a), ...Object.keys(d)])].filter((k) => a[k] !== d[k]).sort();
+
+  // A. Buscar el contacto, página por página.
+  let inicio = 0, hallado = null;
+  for (let n = 0; n < MAX_PAGINAS && !hallado; n += 1) {
+    const filas = await pagina(inicio, "A-buscar");
+    if (!filas) return fin(n === 0 ? "el listado de contactos no devolvió una lista reconocible" : "el contacto no está en el listado");
+    hallado = filaDe(filas);
+    if (!hallado) { if (filas.length < TAMANO_PAGINA) return fin("el contacto no está en el listado"); inicio += TAMANO_PAGINA; await pausa(PAUSA_PAGINA_MS); }
+  }
+  if (!hallado) return fin("no se encontró el contacto dentro del tope de páginas");
+  const idContacto = hallado.fila.id;              // solo en memoria
+  resultado.contacto_hallado_por_campo = hallado.campo;
+  resultado.campos_fila_contacto = Object.keys(hallado.fila).sort();
+  const h0 = await huellas(hallado.fila);
+
+  const releer = async (etiqueta) => {
+    const filas = await pagina(inicio, etiqueta);
+    const fila = filas && filas.find((f) => String(f.id) === String(idContacto));
+    return fila ? huellas(fila) : null;
   };
 
-  const diferencias = (antes, despues, id) => {
-    const a = antes.mapa.get(id), d = despues.mapa.get(id);
-    if (!a || !d) return { contacto_en_ambos_listados: false };
-    const campos = [...new Set([...Object.keys(a), ...Object.keys(d)])].filter((k) => a[k] !== d[k]).sort();
-    let otros = 0;
-    for (const [otro, ca] of antes.mapa) {
-      if (otro === id) continue;
-      const cd = despues.mapa.get(otro);
-      if (!cd || Object.keys(ca).some((k) => ca[k] !== cd[k])) otros += 1;
-    }
-    return { contacto_en_ambos_listados: true, campos_que_cambiaron: campos, otros_contactos_con_cambios: otros,
-             posicion_antes: antes.orden.indexOf(id), posicion_despues: despues.orden.indexOf(id) };
-  };
-
-  // 1. Listado inicial.
-  const l0 = await listar();
-  if (!l0) return fin("el listado de contactos no devolvió una lista reconocible");
-  const id = CONTACTO_ID ? String(CONTACTO_ID) : l0.orden[0];
-  if (!l0.mapa.has(id)) return fin("el contacto elegido no está en la primera página del listado");
-  resultado.campos_fila_contacto = Object.keys(l0.mapa.get(id)).sort();
-  console.log("Contacto de prueba (solo en pantalla, no se guarda):", id);
-
-  // 2. Control: segundo listado SIN consultar mensajes. Mide los cambios que ocurren solos.
+  // B. Control: la misma página SIN consultar mensajes. Mide los cambios que ocurren solos.
   await pausa(PAUSA_MS);
-  const l1 = await listar();
-  if (!l1) return fin("el segundo listado falló");
-  resultado.control_sin_consulta = diferencias(l0, l1, id);
+  const h1 = await releer("B-control");
+  if (!h1) return fin("el contacto salió de su página antes de la consulta (no concluyente)");
+  resultado.control_sin_consulta = { campos_que_cambiaron: cambios(h0, h1) };
 
-  // 3. UNA consulta de mensajes del contacto. Se conservan solo nombres de campos y tipos.
-  const conv = await pedir({ op: "conversations", op1: "get", id: Number.isNaN(Number(id)) ? id : Number(id), offset: 0, limit: 5 });
+  // C. UNA consulta de mensajes. Se conservan solo nombres de campos y tipos; los valores se descartan.
+  const conv = await pedir({ op: "conversations", op1: "get", id: idContacto, offset: 0, limit: 5 }, "C-mensajes");
   const mensajes = primeraLista(conv) || [];
   const tipos = {};
   for (const m of mensajes) for (const [k, v] of Object.entries(m)) (tipos[k] = tipos[k] || new Set()).add(v === null ? "null" : typeof v);
@@ -121,17 +141,16 @@
     campos_metadatos_ausentes: CAMPOS_MENSAJE.filter((k) => !(k in tipos)),
   };
 
-  // 4. Listado posterior: ¿cambió algo en la fila del contacto?
+  // D. La misma página después de la consulta: ¿cambió algo en la fila del contacto?
   await pausa(PAUSA_MS);
-  const l2 = await listar();
-  if (!l2) return fin("el listado posterior falló");
-  resultado.tras_consulta = diferencias(l1, l2, id);
+  const h2 = await releer("D-posterior");
+  if (!h2) return fin("el contacto salió de su página después de la consulta (no concluyente)");
+  resultado.tras_consulta = { campos_que_cambiaron: cambios(h1, h2) };
 
-  const cambios = resultado.tras_consulta.campos_que_cambiaron || [];
-  const ruido = resultado.control_sin_consulta.campos_que_cambiaron || [];
-  resultado.veredicto = !resultado.tras_consulta.contacto_en_ambos_listados ? "no concluyente: el contacto salió de la primera página"
-    : cambios.length === 0 ? "sin cambios en la fila del contacto"
-    : cambios.every((k) => ruido.includes(k)) ? "cambios iguales a los del control (no atribuibles a la consulta)"
+  const tras = resultado.tras_consulta.campos_que_cambiaron, ruido = resultado.control_sin_consulta.campos_que_cambiaron;
+  resultado.veredicto = mensajes.length === 0 ? "no concluyente: la consulta no devolvió mensajes"
+    : tras.length === 0 ? "sin cambios en la fila del contacto"
+    : tras.every((k) => ruido.includes(k)) ? "cambios iguales a los del control (no atribuibles a la consulta)"
     : "CAMBIÓ ALGO: no lanzar el censo";
   console.log(JSON.stringify(resultado, null, 1));
   if (typeof copy === "function") copy(JSON.stringify(resultado, null, 1));

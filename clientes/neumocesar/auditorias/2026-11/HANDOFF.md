@@ -1,50 +1,92 @@
 # HANDOFF – Auditoría NEU (cuenta 1638151)
-Última actualización: 2026-11-12 04:10 (America/Bogota)
+Última actualización: 2026-11-12 06:00 (America/Bogota)
 
 ## Estado general
-Fase activa: F1 y volúmenes de F2 · Modo: solo lectura · Vía de acceso: D (configuración), C (agregados del panel) y B (solo metadatos de mensajes, NEU-A02; **censo detenido hasta que Henry vea la prueba con un contacto**)
-Periodo real auditado: 2026-08-01 a 2026-10-31 (aprobado por Henry el 2026-11-12; agosto parcial para asignación, transferencia y archivo, eventos desde el 2026-08-24)
+Fase activa: F1 y volúmenes de F2 · Modo: solo lectura · Vía de acceso: D (configuración), C (agregados del panel) y B (solo metadatos de mensajes, NEU-A02; **censo detenido hasta que Henry entregue el resultado de la prueba con un contacto**)
+Periodo real auditado: **en replanteo, pendiente de aprobación** (ver «Periodo»). El aprobado el 2026-11-12 (2026-08-01 a 2026-10-31) quedó sin efecto con el contexto nuevo.
 
 Especificación: `docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md` · Variables: `VARIABLES.md`
 
+## Contexto del encargo (Henry, 2026-11-12)
+- El chatbot fue **detenido por orden de la gerencia del cliente por mal comportamiento**. Hoy solo funcionan dos procesos: **recordatorio de citas** y **cancelación de citas**. La fecha de detención no se conoce.
+- **Objetivo:** diagnosticar por qué falló y entregar un plan para corregirlo y reactivarlo.
+- `POR VERIFICAR` (Henry no lo ha dicho): cómo se detuvo, qué fallas concretas reportó la gerencia y quién atiende el canal desde la detención.
+- **No se cambia nada en la cuenta.** Los flujos de recordatorio y cancelación están en producción: no se modifican ni se prueban contra pacientes reales.
+
+## Periodo
+- **Fecha de detención ESTIMADA: 2026-10-06.** Dos indicios independientes:
+  - Quiebre de nivel en los eventos diarios del panel: movidas a humano 116 (1 oct), 95 (2 oct), 107 (lunes 5 oct), 24 (6 oct), 3 (7 oct) y de 0 a 25 por día desde entonces. Asignadas y en seguimiento caen igual. Las archivadas siguen entre 150 y 340 por día hábil.
+  - Existe un flujo llamado «Suspension» (id 1791293096855); leído como marca de tiempo en milisegundos, el identificador da 2026-10-06 08:24 (Bogotá). Que los identificadores sean la fecha de creación es una inferencia: coincide con la creación de la cuenta y de las funciones de IA.
+  - Las exportaciones **no traen mensajes del bot por día**; la estimación usa eventos de transferencia. Se confirma con el censo.
+- **Propuesta (sin aprobar):**
+  - Tramo A, bot activo: **2026-07-01 a 2026-10-05** (julio, agosto y septiembre completos; 1 a 5 de octubre se informa aparte como última semana activa).
+  - Tramo B, tras la detención: **2026-10-06 a 2026-10-31**, medido por separado. Noviembre hasta la extracción, aparte y rotulado incompleto.
+  - Los eventos de asignación, transferencia y archivo solo existen desde el 2026-08-24.
+
 ## Completado
-- F0 · 2026-11-12 · Carpeta creada en `clientes/neumocesar/auditorias/2026-11/` (se usa la carpeta existente `auditorias/`, no una nueva `auditoria/`, según §4 «adaptarse a los existentes»).
-- F0 · 2026-11-12 · `.gitignore`: añadidos `**/data/` y `*.parquet` (ya estaban `.env` y `*.csv`, `*.xlsx`).
-- F0 · 2026-11-12 · Prueba de higiene `pruebas/test_higiene_auditoria.py` (data/ versionada; celulares y documentos rotulados en archivos versionados, con salida enmascarada).
-- F0 · 2026-11-12 · `VARIABLES.md` diligenciado; periodo determinado con las exportaciones agregadas por día.
-- F0 · 2026-11-12 · `permitir neumocesar lectura_datos` → PERMITIDO; `envio_mensaje` → BLOQUEADO.
-- F0 · 2026-11-12 · Vía D probada con una sola lectura: `GET /accounts/me` → HTTP 200, `page_id` 1638151. Variables del cliente listadas por nombre (`VARIABLES.md`).
-- F0 · 2026-11-12 · Henry confirma: razón social NEUMOCESAR, sector salud (IPS), datos sensibles Sí, SLA NO EXISTE.
+- F0 · 2026-11-12 · Aprobada por Henry y cerrada (commit `18baab7`). Carpeta `auditorias/2026-11/`, `.gitignore`, prueba de higiene, `VARIABLES.md`, NEU-A02 (`../../autorizaciones/2026-11-12-excepcion-via-b-metadatos.md`).
+- F0 · 2026-11-12 · Vía D probada: `GET /accounts/me` → HTTP 200, `page_id` 1638151. Sal `NEUMOCESAR_AUDIT_HMAC_SALT` presente (comprobado sin imprimirla).
+- F1 (parcial) · 2026-11-12 · `config/INVENTARIO.md`: inventario por la API del 2026-11-10 (commit `d6cabe6`).
+- F2 (volúmenes) · 2026-11-12 · `evidencia/F2-volumenes-panel.md` con `herramientas/botops/volumenes_panel.py` (commit `d6cabe6`).
+- Vía D, estado de hoy · 2026-11-12 · 10 lecturas `GET` guardadas en `DESARROLLOS_IA/neumocesar/fuentes/api-2026-11-12/`. Todo igual que el 2026-11-10: cuenta activa, 40 flujos, 10 funciones de IA **todas activas**, OpenAI y Google Sheets activas, 25 administradores (22 disponibles). La API no dice si un flujo está activo.
+- Vía B · 2026-11-12 · `conectores/lucidbot/via-b/prueba_un_contacto.js`: el contacto de prueba lo escribe Henry en un cuadro de diálogo al ejecutar (no se guarda ni se imprime). Sintaxis comprobada con node y prueba estática en verde; **sin ejecutar contra la plataforma**.
 
-- **F0 aprobada por Henry el 2026-11-12.** Decisiones: periodo aprobado; vía B solo metadatos (`../../autorizaciones/2026-11-12-excepcion-via-b-metadatos.md`, NEU-A02); vía A descartada; F3 sin autorizar; NIT «SIN NIT»; sal `NEUMOCESAR_AUDIT_HMAC_SALT`; carpeta `auditorias/2026-11/`; puerta de higiene evaluada solo con archivos de neumocesar (prueba `test_puerta_por_cliente_auditado`) y coincidencias de otros clientes registradas como tarea en el `HANDOFF.md` de la raíz.
+## A medias
+- `config/INVENTARIO.md`: falta añadir el estado de hoy, las fechas de creación de los flujos, la correspondencia de recordatorio y cancelación, y los nombres de archivo esperados en `config/`.
+- `evidencia/F2-volumenes-panel.md`: todavía contiene la hipótesis de `CIERRE` (retirada, ver PV-1) y le falta la serie diaria alrededor del 2026-10-06.
+- `VARIABLES.md`: falta registrar el motivo y el periodo en replanteo.
+- Script del censo de metadatos: sin escribir.
+- Diseño de la muestra de F3 y borrador del informe: sin escribir. **F3 no está autorizada.**
 
-- F1 (parcial) · 2026-11-12 · `config/INVENTARIO.md`: 40 flujos, 10 funciones de IA, 121 campos, 23 etiquetas, 3 equipos, 25 administradores, 4 embudos, integraciones; SHA-256 de las 13 fuentes de la API. Contenido de flujos, prompt y horario: `POR VERIFICAR` (la API no los entrega).
-- F2 (volúmenes) · 2026-11-12 · `evidencia/F2-volumenes-panel.md`, calculado con `herramientas/botops/volumenes_panel.py` (4 pruebas).
-- Vía B · 2026-11-12 · Script de la prueba con un contacto: `conectores/lucidbot/via-b/prueba_un_contacto.js` (sintaxis comprobada con node; **sin ejecutar contra la plataforma**), con `pruebas/test_via_b_scripts.py`. Sal `NEUMOCESAR_AUDIT_HMAC_SALT` presente (comprobado sin imprimirla).
+## Correspondencia de recordatorio y cancelación (por nombre e identificador; sin ver el contenido)
+- Recordatorio: «Neumocesar — Recordatorio 24h» (1791662983825) y «Neumocesar — Recordatorio 3h» (1791667042107).
+- Cancelación: «Neumocesar — Cancelación» (1791664030543).
+- Relacionado: «Neumocesar — Alerta» (1791664355587).
+- Los cuatro tienen identificadores que dan 2026-10-10, cuatro días después de la detención estimada. Hay flujos más antiguos con nombres parecidos («Flujo 24HRS», «Neumocesar confirmacion», «005b_Cancelar cita - NC», «REPROGRAMAR-CANCELAR»); cuáles están en producción es `POR VERIFICAR`.
 
-## En curso
-- **Prueba 2a (condición 1 de NEU-A02):** espera a que Henry ejecute `prueba_un_contacto.js` en la consola del panel y entregue el resultado. **El censo no se lanza ni se escribe su script hasta ver ese resultado** (la forma real de las respuestas define el script).
-- F1: espera la copia desde el panel de prompt, flujos en uso, horario, equipos y cierres (`config/INVENTARIO.md` §8).
-- F2: mensajes de bot y humano por mes y por administrador, y corte de bandeja: no están en las exportaciones del 2026-11-10.
+## Requisitos de medición (Henry, 2026-11-12)
+- Mediana y P90 de espera, y **por mes: sesiones solo bot y sesiones sin respuesta**, comparando septiembre con octubre y el tramo A con el tramo B, sin mezclarlos.
+- **Separar siempre las sesiones que inicia el bot (recordatorios) de las que inicia el paciente.** Definición propuesta: inicia el bot si el primer mensaje de la sesión es saliente con `sentBy = 0`; inicia el paciente si es entrante; las que abre un asesor se cuentan aparte.
+- SLA: no existe; se proponen valores en el plan a partir de la mediana y el P90 medidos.
+- El horario no se usa en F2 hasta que Henry lo confirme.
 
-## Bloqueos
-- **Abrir una conversación en el panel la marca como leída** (bloqueo heredado del traspaso `tareas/traspasos/2026-11-10T131158-coorsistemas-T-20261110-01.md`). Cualquier vía para F3 tiene que evitarlo. Resuelve: Henry · desde 2026-11-10.
-- **Trabajo previo:** existe un informe gerencial preliminar v3 (PDF, `DESARROLLOS_IA/neumocesar/entregables/`) sin validación independiente de sus cifras. Esta auditoría no reutiliza sus cifras como resultados; las recalcula.
-- **Horario de atención:** `POR VERIFICAR` por instrucción de Henry (2026-11-12): está configurado en los flujos y se extrae en F1. Reportar: horario exacto (días, horas, zona), flujo y nodo o condición con su identificador, si hay más de un horario (equipo, sede, canal) o reglas de festivos, y qué hace el bot fuera de horario (mensaje, transferencia, equipo). **No usarlo en los cálculos de F2 hasta que Henry lo confirme.**
-- **La vía D no entrega el contenido de los flujos:** `GET /accounts/flows` devuelve solo `id` y `name` (40 flujos en la descarga del 2026-11-10) y la especificación no tiene otra ruta de lectura de flujos. El horario no se puede extraer por la vía D; hace falta que Henry copie el flujo desde el panel o autorice leer el editor de flujos en modo observación. Resuelve: Henry · desde 2026-11-12.
-- **Campos personalizados con posible dato personal en el nombre** (4 de 121; `config/INVENTARIO.md` §4): hallazgo de configuración para F4; no se transcriben.
+## Requisitos del informe (Henry, 2026-11-12)
+- Secciones pedidas para el borrador: Validaciones, Planeación, Plan de mejora y reactivación, Arquitectura propuesta del bot (con al menos una alternativa y sus trade-offs). Cada afirmación rotulada `VERIFICADO`, `HIPÓTESIS` o `POR VERIFICAR`.
+- **Plan de reactivación:** causas confirmadas de la falla, correcciones, pruebas de aceptación con números internos, criterios objetivos para volver a encender el bot y piloto limitado antes del despliegue completo.
+- Recordatorio y cancelación van en «lo que funciona y se conserva», **con la verificación de que cada cancelación queda registrada** (hoy `POR VERIFICAR`: no se sabe en qué sistema se registra).
+
+## Puntos por validar (no son hallazgos)
+- **PV-1 · Caída de octubre.** Movidas a humano: 2.728 en septiembre y 456 en octubre (−83 %). **La hipótesis de que la función `CIERRE` (creada el 2026-10-02) la explica queda retirada** hasta contrastarla con la fecha de detención. Con la fecha estimada, la caída empieza el 2026-10-06 y no el 2026-10-02: del 1 al 5 de octubre los eventos siguen en su nivel habitual.
+- **PV-2 · Campos con datos sensibles** (etnia, discapacidad, historia clínica, foto del documento): validar la necesidad de cada uno y la autorización del titular (Ley 1581 de 2012, art. 6).
+- **PV-3 · Cuatro campos cuyo nombre parece un dato personal** (un número con forma de celular y tres nombres de persona). No se transcriben.
+- **PV-4 · 25 administradores para 3 equipos:** validar quiénes están activos, sus roles y su reparto por equipo.
+- **PV-5 · Las 10 funciones de IA y la integración de OpenAI siguen activas** con el bot detenido. Cómo se detuvo es `POR VERIFICAR`; por nombre, el flujo «Suspension» sería el mecanismo.
+
+## Bloqueos (qué falta · quién lo resuelve)
+- **Prueba con un contacto (condición 1 de NEU-A02)** · Henry la ejecuta en la consola del panel · sin ella no hay censo, ni tiempos por mensaje, ni sesiones por mes.
+- **Aprobación del periodo en dos tramos** · Henry.
+- **Contenido de la configuración** (prompt del agente, instrucciones de las funciones de IA, flujo de transferencia con la rama de fuera de horario, miembros por equipo, reglas de cierre) · Henry lo copia a `config/` · la API solo da nombres e identificadores.
+- **Horario de atención** · sale del flujo de transferencia que copie Henry; no se usa en F2 hasta que lo confirme.
+- **Fallas que reportó la gerencia, cómo se detuvo el bot y quién atiende desde entonces** · Henry.
+- **Permiso para leer texto de mensajes (F3)** · Henry · no autorizada.
+- **Abrir una conversación en el panel la marca como leída** (traspaso `tareas/traspasos/2026-11-10T131158-coorsistemas-T-20261110-01.md`) · la vía A está descartada; la prueba con un contacto comprueba que la vía B no lo haga.
+- **Mensajes de bot y humano por mes y corte de bandeja** · no están en las exportaciones del 2026-11-10; salen del censo.
 
 ## Decisiones
-- 2026-11-12 · Henry pidió guardar los datos fuera del repositorio «en [ruta de la carpeta]», sin diligenciar la ruta: se mantiene la de NEU-A01 hasta que indique otra.
-- 2026-11-12 · Los datos de la auditoría viven en `DESARROLLOS_IA/neumocesar/` (`fuentes/`, `minimizado/`, `entregables/`), fuera del repositorio, y no en `data/` dentro de él · motivo: lo exige NEU-A01 y es más restrictivo · descartada: `auditorias/2026-11/data/` (queda ignorada por `.gitignore` por si se usa).
-- 2026-11-12 · `{{DATOS_SENSIBLES}}` = Sí (Henry): regla 5 completa; no se transcribe información clínica y las citas se recortan al mínimo.
+- 2026-11-12 · Henry aprueba F0. Vía B solo metadatos (NEU-A02); vía A descartada; F3 sin autorizar; NIT «SIN NIT»; SLA no existe; datos sensibles Sí.
+- 2026-11-12 · Datos fuera del repositorio en `C:\Users\h.quintero\Documents\DESARROLLOS_IA\neumocesar\` (`fuentes/`, `minimizado/`, `entregables/`): esa carpeta no es un repositorio Git ni está dentro de uno. Henry no ha indicado otra ruta.
+- 2026-11-12 · Puerta de higiene evaluada solo con archivos de neumocesar; la exclusión de dos archivos de otros clientes en la prueba general es temporal (tarea en el `HANDOFF.md` de la raíz).
+- 2026-11-12 · Contexto nuevo (bot detenido): periodo en replanteo; hipótesis `CIERRE` retirada.
+- 2026-11-12 · El informe gerencial preliminar v3 (`DESARROLLOS_IA/neumocesar/entregables/`) no tiene validación independiente; esta auditoría recalcula sus cifras.
 
 ## Cifras verificadas
 - Ninguna con estado `verificado`: no hay medición por mensaje todavía.
-- Contraste del panel (no resultados), n = recuentos diarios sumados, fuente `evidencia/F2-volumenes-panel.md`: contactos nuevos ago 852 · sep 1.004 · oct 1.244; movidas a humano ago 738 (parcial desde 2026-08-24) · sep 2.728 · oct 456; asignadas 746 (parcial) · 2.607 · 436; archivadas 1.174 (parcial) · 4.210 · 5.021.
+- Contraste del panel (no resultados), `evidencia/F2-volumenes-panel.md`: contactos nuevos ago 852 · sep 1.004 · oct 1.244; movidas a humano ago 738 (desde el 24) · sep 2.728 · oct 456.
 
 ## Próximos pasos
-1. Henry ejecuta la prueba 2a (pasos en `conectores/lucidbot/via-b/README.md`) y entrega el resultado y los contadores de bandeja antes y después.
-2. Si no cambió nada: escribir el script del censo (60 solicitudes/min, avance reanudable, HMAC en el navegador, solo metadatos) y mostrarlo antes de lanzarlo.
-3. Henry copia la configuración pendiente a `config/` y confirma el horario.
-4. Reexportar por mes los mensajes de bot y humano, o medirlos con el censo.
+1. Terminar lo que está a medias (sección «A medias»); nada de eso requiere el panel ni texto de mensajes.
+2. Henry ejecuta la prueba con un contacto (`conectores/lucidbot/via-b/README.md`) y entrega el resultado y los contadores de bandeja antes y después.
+3. Henry aprueba o corrige el periodo en dos tramos.
+4. Si la prueba no cambió nada: mostrar el script del censo (60 solicitudes/min, avance reanudable, HMAC en el navegador, solo metadatos) antes de lanzarlo.
+5. Henry copia la configuración a `config/` e indica las fallas que reportó la gerencia.
+6. Con el censo: F2 completa por tramo y por quién inicia la sesión. Después, Henry decide F3.

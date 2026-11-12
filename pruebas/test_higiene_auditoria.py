@@ -31,6 +31,9 @@ EXCEPCIONES = {
     # Índices de registro de Rekor (transparencia de firmas), no teléfonos. Revisado 2026-11-11.
     "docs/propuestas/n8n-mcp-runtime.md": {"*"},
 }
+# EXCLUSIÓN TEMPORAL. Tarea abierta: HANDOFF.md de la raíz, sección «Pendientes humanos»,
+# entrada «Higiene: coincidencias de teléfono en archivos de otros clientes (2026-11-12)».
+# Esta lista debe quedar vacía al cerrar esa tarea.
 # Coincidencias en archivos de OTROS clientes que el auditor de un cliente no puede abrir
 # (aislamiento). Quedan fuera de esta prueba mientras exista la tarea abierta en el HANDOFF.md
 # de la raíz («Higiene: 6 coincidencias…», 2026-11-12, decisión de Henry). Al resolverla se
