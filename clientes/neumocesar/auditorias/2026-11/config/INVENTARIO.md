@@ -20,7 +20,7 @@ Estados: `existe` (visto en la fuente) · `no existe` (la fuente lo devuelve vac
 | Reglas de asignación y transferencia | `POR VERIFICAR` | Solo indicios: función `connect_user_to_human`, flujos «ASESOR» y «006_Espera Asesor - NC», equipo «EN ESPERA» | Nombres |
 | Horarios | `POR VERIFICAR` | Ver §6 | Nombres |
 | Archivo automático | `POR VERIFICAR` | Indicios: flujos «Cerrar Exitoso», «Cerrar Perdido», «Cierre Silencio - SOLO USAR EN EMERGENCIA», «002_Finalizado - Silencioso»; funciones `CIERRE` y `FinalizarConversacion` | Nombres |
-| Mensajes fijos y plantillas | `POR VERIFICAR` | Indicios: flujos «Neumocesar — Recordatorio 24h», «— Recordatorio 3h», «— Cancelación», «— Alerta», «Neumocesar confirmacion» | Nombres |
+| Mensajes fijos y plantillas | `POR VERIFICAR` | Indicios: flujos «Neumocesar · Recordatorio 24h», «· Recordatorio 3h», «· Cancelación», «· Alerta», «Neumocesar confirmacion» | Nombres |
 | Difusiones | `no existe` | 0 | `broadcasts.json` |
 | Calendarios de la plataforma | `no existe` | 0 (la agenda de citas, si existe, está en otro sistema: `POR VERIFICAR`) | `calendars.json` |
 | Embudos (pipelines) | `existe` | 4: «CRM ATENCION», «CRM PARTICULARES», «Electrodiagnóstico», «Laboratorio Pulmonar» | `pipelines.json` |
@@ -38,7 +38,7 @@ Tres generaciones de nombres conviven; cuáles están en uso es `POR VERIFICAR` 
 | Serie en mayúsculas | AGENDAR (1780478679495) · AGENDARPARTICULAR (1780566249867) · ASESOR (1780566241199) · RESULTADOS (1780566236412) · REPROGRAMAR-CANCELAR (1780564963702) · FORMULARIO (1779875153719) · Inicial (1780477786603) · Router (1777510766844) · Cerrar Exitoso (1780569093099) · Cerrar Perdido (1780569310580) |
 | Usuarios y carga | Main (1770279923989) · LoadUser (1770280639554) · CreateUserA (1770280816312) · CreateUserB (1770282177241) |
 | Ventana de 24 h y gestión | Flujo 24HRS (1744387594256) · Flujo Gestion 24h (1769552961416) · Gestion Cita (1769554407546) · Neumocesar confirmacion (1769552729496) |
-| Notificaciones «Neumocesar —» | Recordatorio 24h (1791662983825) · Recordatorio 3h (1791667042107) · Cancelación (1791664030543) · Alerta (1791664355587) |
+| Notificaciones «Neumocesar ·» | Recordatorio 24h (1791662983825) · Recordatorio 3h (1791667042107) · Cancelación (1791664030543) · Alerta (1791664355587) |
 | Otros | Suspension (1791293096855) · Cierre Silencio - SOLO USAR EN EMERGENCIA (1787612229167) · SYSTEM - List of frequently asked questions (15) |
 
 ## 3. Funciones de IA (10, todas activas)
@@ -160,14 +160,14 @@ Comparación con lo que informa Henry (bot detenido; solo recordatorio y cancela
 | 2026-06-03 y 06-04 | Inicial · AGENDAR · REPROGRAMAR-CANCELAR · RESULTADOS · ASESOR · AGENDARPARTICULAR · Cerrar Exitoso · Cerrar Perdido |
 | 2026-08-24 | Cierre Silencio - SOLO USAR EN EMERGENCIA (el mismo día en que empiezan los eventos de asignación y archivo del panel) |
 | **2026-10-06 08:24** | **Suspension** |
-| **2026-10-10** | Neumocesar — Recordatorio 24h · — Cancelación · — Alerta · — Recordatorio 3h |
+| **2026-10-10** | Neumocesar · Recordatorio 24h · — Cancelación · — Alerta · — Recordatorio 3h |
 
 Correspondencia con los dos procesos que funcionan hoy, **por nombre, sin ver el contenido**:
 
 | Proceso | Flujos candidatos | Observación |
 |---|---|---|
-| Recordatorio de citas | «Neumocesar — Recordatorio 24h» (1791662983825), «Neumocesar — Recordatorio 3h» (1791667042107) | Creados, por inferencia, el 2026-10-10, después de la detención estimada. Anteriores con nombre afín: «Flujo 24HRS», «Flujo Gestion 24h», «Neumocesar confirmacion», «001a_Confirmar Cita Agendada» |
-| Cancelación de citas | «Neumocesar — Cancelación» (1791664030543) | Anteriores con nombre afín: «005b_Cancelar cita - NC», «001b_Confirmar Cita Cancelada», «REPROGRAMAR-CANCELAR» |
-| Relacionado | «Neumocesar — Alerta» (1791664355587) | Los campos `alerta_error` y `alerta_workflow` sugieren un aviso de fallos de una automatización externa: `POR VERIFICAR` |
+| Recordatorio de citas | «Neumocesar · Recordatorio 24h» (1791662983825), «Neumocesar · Recordatorio 3h» (1791667042107) | Creados, por inferencia, el 2026-10-10, después de la detención estimada. Anteriores con nombre afín: «Flujo 24HRS», «Flujo Gestion 24h», «Neumocesar confirmacion», «001a_Confirmar Cita Agendada» |
+| Cancelación de citas | «Neumocesar · Cancelación» (1791664030543) | Anteriores con nombre afín: «005b_Cancelar cita - NC», «001b_Confirmar Cita Cancelada», «REPROGRAMAR-CANCELAR» |
+| Relacionado | «Neumocesar · Alerta» (1791664355587) | Los campos `alerta_error` y `alerta_workflow` sugieren un aviso de fallos de una automatización externa: `POR VERIFICAR` |
 
 Ninguna función de IA lleva recordatorio o cancelación en el nombre. Qué disparador lanza esos flujos y **dónde queda registrada cada cancelación** (campos `id_cancelacion`, `cancelacion_cuando`, `cancelacion_paciente`; sistema externo desconocido) es `POR VERIFICAR`.

@@ -1,5 +1,5 @@
 # HANDOFF – Auditoría NEU (cuenta 1638151)
-Última actualización: 2026-11-12 07:30 (America/Bogota)
+Última actualización: 2026-11-12 (tarde) (America/Bogota)
 
 ## Estado general
 Fase activa: F1 y volúmenes de F2 · Modo: solo lectura · Vía de acceso: D (configuración), C (agregados del panel) y B (solo metadatos de mensajes, NEU-A02; **censo detenido hasta que Henry entregue el resultado de la prueba con un contacto**)
@@ -38,6 +38,9 @@ Especificación: `docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md` �
 - F3 (diseño) · 2026-11-12 · `F3-diseno-muestra.md`, estado `propuesto`: 385 sesiones, 60 % en las cuatro semanas previas a la detención, más muestras complementarias. **F3 no está autorizada; no existe script de lectura de texto.**
 - Borrador del informe · 2026-11-12 · `BORRADOR_INFORME_AUDITORIA_NEU.md`: Validaciones, Planeación, Plan de mejora y reactivación, Arquitectura propuesta (tres opciones con trade-offs). Cada afirmación rotulada. **Ninguna causa de la falla confirmada.**
 
+- Plan de trabajo de reactivación · 2026-11-12 · Henry: «apruebo las mejoras que tú sugieres», «empieza ya», sin dañar recordatorio ni cancelación. Creado `../../propuestas/2026-11-12-reactivacion/` (`propuesta.md` con 11 frentes, `casos-prueba.json` con 27 casos sintéticos, `linea-base-protegidos.json`). Estado `propuesto`; nada aplicado en la cuenta; `politica.json` sigue en nivel 1.
+- Línea de protección · 2026-11-12 · `herramientas/botops/linea_proteccion.py` (4 pruebas). Comprobado por la API: los 4 flujos «Neumocesar · …» existen con su nombre. Corrección: el nombre real lleva punto medio «·», no raya; corregido en inventario, borrador y este archivo.
+
 ## A medias
 - **Volúmenes por mes separando sesiones iniciadas por el bot y por el paciente:** el código está listo, pero no hay datos: dependen del censo. Las exportaciones del panel no distinguen quién inicia.
 - F1: inventario parcial; falta el contenido de la configuración.
@@ -49,11 +52,13 @@ Especificación: `docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md` �
 - Reparto de la muestra de F3 (60 % y 40 %) y tamaños de las complementarias.
 - Autorización de F3.
 - Opción de arquitectura para la reactivación (A recomendada de forma provisional).
+- Confirmar la interpretación de «apruebo las mejoras»: A-01 a A-06 y opción A como dirección de trabajo; no es autorización de publicar.
+- Para aplicar cambios en la cuenta: una persona sube el nivel en `politica.json` y nombra aprobadores; autorización escrita de la gerencia.
 
 ## Correspondencia de recordatorio y cancelación (por nombre e identificador; sin ver el contenido)
-- Recordatorio: «Neumocesar — Recordatorio 24h» (1791662983825) y «Neumocesar — Recordatorio 3h» (1791667042107).
-- Cancelación: «Neumocesar — Cancelación» (1791664030543).
-- Relacionado: «Neumocesar — Alerta» (1791664355587).
+- Recordatorio: «Neumocesar · Recordatorio 24h» (1791662983825) y «Neumocesar · Recordatorio 3h» (1791667042107).
+- Cancelación: «Neumocesar · Cancelación» (1791664030543).
+- Relacionado: «Neumocesar · Alerta» (1791664355587).
 - Los cuatro tienen identificadores que dan 2026-10-10, cuatro días después de la detención estimada. Hay flujos más antiguos con nombres parecidos («Flujo 24HRS», «Neumocesar confirmacion», «005b_Cancelar cita - NC», «REPROGRAMAR-CANCELAR»); cuáles están en producción es `POR VERIFICAR`.
 
 ## Requisitos de medición (Henry, 2026-11-12)

@@ -39,7 +39,7 @@
 | E1 | El bot se detuvo el 2026-10-06 | `HIPÓTESIS` (fecha ESTIMADA con V8 y con el identificador del flujo «Suspension») | Censo: último día con mensajes del bot en sesiones iniciadas por pacientes; fecha de la gerencia |
 | E2 | Los identificadores de los flujos son su fecha de creación | `HIPÓTESIS` (coincide con la creación de la cuenta y de las funciones de IA) | Contenido o historial de los flujos |
 | E3 | La detención se hizo con el flujo «Suspension» y no apagando la IA | `HIPÓTESIS` | Copia del flujo en `config/` |
-| E4 | Los procesos en producción son «Neumocesar — Recordatorio 24h», «— Recordatorio 3h» y «— Cancelación», creados el 2026-10-10 | `HIPÓTESIS` (por nombre y por E2) | Copia de esos flujos |
+| E4 | Los procesos en producción son «Neumocesar · Recordatorio 24h», «· Recordatorio 3h» y «· Cancelación», creados el 2026-10-10 | `HIPÓTESIS` (por nombre y por E2) | Copia de esos flujos |
 | E5 | La función `CIERRE` (2026-10-02) no explica la caída de octubre | `HIPÓTESIS` (del 2 al 5 de octubre los eventos siguen normales) | Instrucciones de la función y censo |
 | E6 | Desde la detención, los pacientes que escriben quedan con menos atención de asesores (caen las transferencias y no los contactos nuevos) | `HIPÓTESIS` | Censo: sesiones sin respuesta del tramo B frente al tramo A |
 
