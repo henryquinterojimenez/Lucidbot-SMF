@@ -4,10 +4,27 @@
   "fuente": "GET /accounts/flows (API oficial, solo lectura)",
   "motivo": "Recordatorio y cancelación de citas están en producción y funcionan (Henry, 2026-11-12). No se modifican, no se renombran, no se prueban contra pacientes.",
   "flujos_protegidos": [
-    {"id": "1791662983825", "nombre": "Neumocesar · Recordatorio 24h"},
-    {"id": "1791667042107", "nombre": "Neumocesar · Recordatorio 3h"},
-    {"id": "1791664030543", "nombre": "Neumocesar · Cancelación"},
-    {"id": "1791664355587", "nombre": "Neumocesar · Alerta"}
+    {
+      "id": "1791662983825",
+      "nombre": "Neumocesar · Recordatorio 24h",
+      "modificado_en_panel": "2026-10-17"
+    },
+    {
+      "id": "1791667042107",
+      "nombre": "Neumocesar · Recordatorio 3h",
+      "modificado_en_panel": "2026-10-17"
+    },
+    {
+      "id": "1791664030543",
+      "nombre": "Neumocesar · Cancelación",
+      "modificado_en_panel": "2026-10-10"
+    },
+    {
+      "id": "1791664355587",
+      "nombre": "Neumocesar · Alerta",
+      "modificado_en_panel": "2026-10-10"
+    }
   ],
-  "por_verificar": "Qué otros flujos, campos, etiquetas o reglas de «Disparadores y Acciones» usan estos cuatro. Hasta saberlo, tampoco se toca nada que pueda ser dependencia (ver propuesta.md §3)."
+  "por_verificar": "Qué otros flujos, campos, etiquetas o reglas de «Disparadores y Acciones» usan estos cuatro. Hasta saberlo, tampoco se toca nada que pueda ser dependencia (ver propuesta.md §3).",
+  "panel": "Carpeta «Kiara · Recordatorios». Fechas «Modificado» vistas el 2026-11-12 en la lista de flujos, sin abrir ninguno. Si una fecha cambia, alguien editó el flujo."
 }

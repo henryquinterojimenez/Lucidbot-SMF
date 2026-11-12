@@ -41,6 +41,9 @@ Especificación: `docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md` �
 - Plan de trabajo de reactivación · 2026-11-12 · Henry: «apruebo las mejoras que tú sugieres», «empieza ya», sin dañar recordatorio ni cancelación. Creado `../../propuestas/2026-11-12-reactivacion/` (`propuesta.md` con 11 frentes, `casos-prueba.json` con 27 casos sintéticos, `linea-base-protegidos.json`). Estado `propuesto`; nada aplicado en la cuenta; `politica.json` sigue en nivel 1.
 - Línea de protección · 2026-11-12 · `herramientas/botops/linea_proteccion.py` (4 pruebas). Comprobado por la API: los 4 flujos «Neumocesar · …» existen con su nombre. Corrección: el nombre real lleva punto medio «·», no raya; corregido en inventario, borrador y este archivo.
 
+- Lectura del panel · 2026-11-12 · Modo observación con el protocolo del alcance §3 (sin Ajustes, bandeja ni contactos; nada guardado). `config/LECTURA-PANEL-2026-11-12.md`: estado y fecha de cada flujo, contenido de 14 flujos y el prompt completo de la acción OpenAI de «Inicial». «Inicial» y «Suspension» se modificaron el 2026-10-06 (apoya la fecha estimada). Los 4 flujos protegidos no se abrieron.
+- Rediseño · 2026-11-12 · Henry: «rediseña todo el chatbot», reutilizando lo actual, con formularios de Meta y alternativas. `../../propuestas/2026-11-12-reactivacion/rediseno.md`, `cambios/prompt-clasificador.md`, `cambios/mensajes-fijos.md`; `casos-prueba.json` con 39 casos. Estado `propuesto`. Diez hipótesis de diseño (D1 a D10), ninguna confirmada.
+
 ## A medias
 - **Volúmenes por mes separando sesiones iniciadas por el bot y por el paciente:** el código está listo, pero no hay datos: dependen del censo. Las exportaciones del panel no distinguen quién inicia.
 - F1: inventario parcial; falta el contenido de la configuración.
@@ -54,6 +57,10 @@ Especificación: `docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md` �
 - Opción de arquitectura para la reactivación (A recomendada de forma provisional).
 - Confirmar la interpretación de «apruebo las mejoras»: A-01 a A-06 y opción A como dirección de trabajo; no es autorización de publicar.
 - Para aplicar cambios en la cuenta: una persona sube el nivel en `politica.json` y nombra aprobadores; autorización escrita de la gerencia.
+- Horas exactas del horario de atención y festivos (están en «Inicial»; no se leían con nitidez).
+- Henry mira en Ajustes: si la respuesta automática global de IA está encendida y cuál es el flujo de respaldo.
+- Cliente: contenido del mensaje informativo (sedes, horario, PQR, historia clínica), texto del límite clínico, y si acepta solicitudes fuera de horario.
+- Tiempos de la escalera de formularios (5 y 10 minutos propuestos).
 
 ## Correspondencia de recordatorio y cancelación (por nombre e identificador; sin ver el contenido)
 - Recordatorio: «Neumocesar · Recordatorio 24h» (1791662983825) y «Neumocesar · Recordatorio 3h» (1791667042107).
