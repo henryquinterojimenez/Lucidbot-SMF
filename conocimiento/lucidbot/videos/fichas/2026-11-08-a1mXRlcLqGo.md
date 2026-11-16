@@ -20,7 +20,7 @@
 El nombre exacto del interruptor de subida automática, el campo donde está el account ID, el formulario de integración en Dropi, la pantalla de administrar variantes y el detalle del pedido subido.
 
 ## Relación con la documentación
-- 10908328 «Integración - Dropi V2» (Leída): carga automática de ventas y seguimiento de estados de pedido. Coincide en el fondo con el audio (subida de pedidos y estados).
+- 10908328 «Integración - Dropi V2» [retirado del centro de ayuda el 2026-11-14; solo lectura de archivo] (Leída): carga automática de ventas y seguimiento de estados de pedido. Coincide en el fondo con el audio (subida de pedidos y estados).
 - 10136038 «Instalar plantillas Dropi» (Leída): instalar desde la tienda las plantillas Asistente de ventas IA y Automatización de subida de pedidos. El audio no habla de plantillas de tienda, sino de una pantalla que parece de Lucid Sales («gestionar Dropy»; interpretación); puede ser otro método de integración. Sin ver la interfaz no se puede afirmar.
 - Hallazgo 10 de la cobertura del 2026-10-25: subida automática con disparador desactivable en plantillas de MasterShop y Dropi; el audio también recomienda desactivar la subida automática.
 

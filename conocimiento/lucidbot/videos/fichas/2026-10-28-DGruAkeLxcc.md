@@ -24,7 +24,7 @@ El audio no describe ninguna pantalla, flujo ni plantilla. No se sabe qué confi
 ## Relación con la documentación
 - R1-07 «Canal de YouTube "Lucid Bot"» (Parcialmente revisada): según `sintesis-plataforma-api-crm.md`, el canal publica casos de éxito; este video es uno de ellos.
 - R1-01 (sitio principal, Leída): presenta la plataforma para ventas y soporte por WhatsApp con API oficial. Coincide en lo general con el uso que describe el entrevistado.
-- Pedidos agendados en automático: `cobertura-2026-10-25.md` (hallazgo 10) recoge plantillas de MasterShop y Dropi con subida automática de pedidos (H-9811152, H-9834337, H-10136038, H-10908328). El audio no nombra ninguna integración, así que la relación no está contrastada.
+- Pedidos agendados en automático: `cobertura-2026-10-25.md` (hallazgo 10) recoge plantillas de MasterShop y Dropi con subida automática de pedidos (H-9811152, H-9834337, H-10136038, H-10908328 [retirado del centro de ayuda el 2026-11-14; solo lectura de archivo]). El audio no nombra ninguna integración, así que la relación no está contrastada.
 - Las cifras (pedidos, costo por conversación, inversión) no se pueden contrastar con la documentación.
 
 ## Aplicación a la auditoría (hipótesis, no comprobadas)

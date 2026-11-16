@@ -54,7 +54,7 @@ Ids de `conocimiento/lucidbot/cobertura-2026-10-25.md`:
 - **H-9834930**, **H-9816613**: plantilla de WhatsApp en un flujo y fuera de 24 h; coincide.
 - **H-9528184**: establecer campo personalizado; el audio añade «incrementar» y el tipo numérico (contador); la ficha del artículo cubre fecha, valor y anexar, no incrementar.
 - **H-8895667**: disparadores y acciones.
-- **H-10908328**, **H-9811152**: flujos de entregado y devuelto con integraciones; el audio solo los menciona.
+- **H-10908328** [retirado del centro de ayuda el 2026-11-14; solo lectura de archivo], **H-9811152**: flujos de entregado y devuelto con integraciones; el audio solo los menciona.
 - Hallazgo 13 de §3 (cobro por contactos) no se relaciona; el comentario sobre el cobro de la suscripción [34:09] es nuevo y no está documentado en lo leído.
 - Nada comprobado en una cuenta real.
 

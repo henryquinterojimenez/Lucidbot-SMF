@@ -139,7 +139,7 @@ Todas con fecha de consulta 2026-10-28 salvo indicación.
 | V-LC-2 | Video `7clMwdZYLpY` (2026-04-22, 1:04) | Video comercial | Leída (transcripción) | `../videos/fichas/2026-10-28-7clMwdZYLpY.md`; demostración de restaurante |
 | V-LC-3 | Video `usgqwuH5cFc` (2026-04-23, 1:06) | Video comercial | Leída (transcripción) | `../videos/fichas/2026-10-28-usgqwuH5cFc.md`; anuncia lanzamiento el 2026-04-28 |
 | V-LC-4 | Video `wzw7vl8pnzI` (2026-03-17) | Video comercial | Leída (transcripción) | Menciona «Lucid Call» como otro producto de agentes telefónicos |
-| V-LC-5 | Directo `toTIz8rp-Is` «GRAN LANZAMIENTO LucidCalls + landing con IA» | Video | Localizada | Solo título; **sin transcripción, no se afirma su contenido** |
+| V-LC-5 | Directo `toTIz8rp-Is` «GRAN LANZAMIENTO LucidCalls + landing con IA» | Video | Leída (transcripción, 2026-11-10; sin subtítulo 0:00-5:24 ni en el cierre) | Sin revisión visual. Ficha `videos/fichas/2026-11-10-toTIz8rp-Is.md`: registro con la clave de API de LucidBot, verificación del número de salida, cobro por segundos, sin créditos de regalo en ese momento [2:12:27] (contradice V-LC anteriores) |
 | C-LC-1 | Skool: material sobre LucidCalls (no hay un curso con ese nombre en el inventario de aula) | Comunidad y aula (restringida) | Leída fuera de Git | Sin detalle en esta ficha |
 
 - No existe artículo del centro de ayuda sobre LucidCalls en `cobertura-2026-10-25.md` ni `cobertura-2026-10-27.md` (búsqueda por «Calls», «llamada», «call center»).

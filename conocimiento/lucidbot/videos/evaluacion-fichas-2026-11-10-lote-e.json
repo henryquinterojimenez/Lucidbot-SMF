@@ -1,0 +1,111 @@
+{
+  "fecha": "2026-11-10",
+  "tarea": "T-20261110-16",
+  "cliente": "comun",
+  "evaluador": "evaluador-independiente",
+  "objeto": "Evaluación completa de 2 fichas nuevas (T-20261110-13): 2026-11-10-X09zm4AF2Qg.md y 2026-11-10-DCVDVzsXXec.md. Se aplican los mismos criterios y formato que en evaluacion-fichas-2026-11-10-lote-d.json y su reevaluación.",
+  "aprobado_global": true,
+  "aprobado": true,
+  "recursos": [],
+  "motivo_global": "No hay hallazgos de gravedad alta ni media. Las 199 citas entre «» son literales del subtítulo propio (192) o de la documentación que se cita (7), y ninguna llega a 15 palabras. Todas las variantes de nombres están en el subtítulo de su propio video. La cobertura, los cruces archivo:línea y la ausencia de datos personales son correctos. Quedan 6 hallazgos de gravedad baja (3 por ficha): interpretaciones sin marcar («webhook»), límites o atribuciones que el audio no dice así y omisiones menores. Conviene corregirlos, pero con el criterio de las evaluaciones anteriores no impiden aprobar.",
+  "recuento": {
+    "fichas": 2,
+    "aprobadas": 2,
+    "hallazgos": {"alta": 0, "media": 0, "baja": 6},
+    "citas": {"total": 199, "literales_subtitulo_propio": 192, "terminos_de_documentacion": 7, "literales_de_otro_video_atribuidas": 0, "no_literales_en_subtitulo_propio": 0, "de_15_o_mas_palabras": 0}
+  },
+  "fichas": [
+    {
+      "id": "X09zm4AF2Qg",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-X09zm4AF2Qg.md",
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "baja",
+          "ubicacion": "L20, Planes",
+          "descripcion": "«Se pueden crear hasta 10 asesores adicionales sin costo» pone un límite que el audio no da. El presentador dice que los administradores son ilimitados y usa 10 asesores como ejemplo. La propia línea dice antes que los administradores son «ilimitados», así que la frase se contradice.",
+          "evidencia": ".es.md [20:15] «Administradores ilimitados, como les digo, pueden tener 10 asesores adicionales eh ayudando a la IA y pues no hay ningún problema, no tiene ningún costo adicional»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L9, Limitaciones",
+          "descripcion": "Según la ficha, «el horario de soporte se dice de dos maneras en el mismo directo (9 a 12 y de 2:30 a 6, y luego «de tres a seis»)». No es una contradicción: son dos servicios distintos. La franja de 9 a 12 y de 2:30 a 6 es la sesión de conexión de canales e IA, y la de 3 a 6 es el soporte en vivo. La propia L40 lo cuenta bien.",
+          "evidencia": ".es.md [41:51] «sesión de conexión de canales y inteligencias artificiales en vivo todos los días eh de 9 a 12»; [42:05] «de 2:30 a 6 de la tarde»; [42:40] «Si ustedes quieren entrar al soporte en vivo, pues también aquí está disponible de tres a seis»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L62, L67 y L69",
+          "descripcion": "Tres detalles que no cuadran con el audio. (1) L62: «en pruebas el webhook de pago se pone a mano». El audio dice «el web» y la ficha no marca «webhook» como interpretación. (2) L67: que el tutorial estará «mañana» en Lobby omite la corrección que sigue en el audio: «No, ya está en en las integraciones». (3) L69: «actualizaciones cada 15 días» está en el tramo de cierre [1:22:49-1:25:08], pero se dice en [0:32:09]. En el cierre solo se habla de reuniones «cada vez que haya actualizaciones». De paso, en L46 se lee «hostales» donde el subtítulo dice «cristales» ([48:31]): es una corrección evidente, pero sin marcar.",
+          "evidencia": ".es.md [1:06:50] «voy a tener que colocar el web manualmente»; [1:18:15] «Igualmente mañana también ya los van a lo van a subir directamente en lobby para que ustedes puedan acceder a No, ya está en en las integraciones el school»; [32:09] «siempre cada 15 días vamos a estar lanzando algo nuevo»; [1:23:35] «van a haber muchas reuniones seguidas cada vez que haya actualizaciones»."
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 2168 segmentos y 109 bloques. 13894 palabras = 14003 del .es.limpio.md menos 109 marcas (13903 en el crudo). El primer subtítulo, ya con voz, está en [01:35] «Hola a todos»; el último, en [1:25:08] «próxima. Ciao. Ciao.». La duración es 1:26:46 en inventario.md:367 y 86:45 (5205 s) en la cabecera de la caché. Los huecos declarados de 95 s y 98 s cuadran. Dentro del video no hay huecos de 30 s o más: los mayores, de 22 a 30 s, caen en la demostración del webchat, entre [59:16] y [1:06:46], y son esperas en pantalla.",
+        "Citas: 82 en total. 77 son literales del subtítulo propio y 5 son de la documentación citada: «LobbyPMS (hoteles)» de catalogo.md:84, «videos sin ver» de skool/inventario-classroom.md:30, «luego sube por tramos» de lucidbot.md:87, y «LucidFlash 2.8» y «LucidPro 2.8» de lucidvoice.md:35. La más larga tiene 14 palabras: «se va a volver a hacer una confirmación para que evitar generar un overbook». eval_20261110_11_marcas.py señaló 8 casos (L21, L30, L44, L67 y L86). Todos son cruces entre citas de la misma línea: cada cita está dentro del rango de su sección, o es de documentación, como «luego sube por tramos».",
+        "Variantes de L9 y L12 comprobadas en el subtítulo propio, con límites de palabra: Lucitbot (22), Lucit Bot, Luitbot, Lucidit Bot, Luisitbot, Lucisbot, lobi, lobms, Loby, OBMS, lobm, lobby PDMS, Lucit Boys, lucit voice, Lucit Call, Grock, XI, XII, Elevlabs y «de tres a seis». Por contexto, XI y XII son xAI ([16:32], [36:33]), y Grock es la IA de la plantilla ([33:59]). Las equivalencias están marcadas como interpretación.",
+        "Procedimientos comprobados contra el subtítulo, todos con sus pasos. Clonar una voz: [22:53]-[24:25] y [25:10], con 5 minutos de audio, pública o privada, «felicidad», Flash 2.5 y Pro 2.5, volumen y velocidad, «entre 4.5 veces más económicos», una clonación gratuita y una hora y media. Plantilla de Lobby: [30:29]-[41:09], con Skool, Classroom, clase de plantillas, enlace en integraciones de Lobby y 7 días gratis; $5 en OpenAI y unos $10 en xAI; los créditos «no se vencen»; método de pago en Facebook; videos de un minuto; 30 a 40 minutos de tutorial; la plantilla de WhatsApp que falta en [40:24]; portafolio en [41:09]; y el orden de [1:19:45]-[1:20:32]. Número de WhatsApp: [37:21]-[38:52], con eliminar la cuenta, la coexistencia y un mes de uso. Contratar un experto: [43:25]-[44:56], $35 la hora, y [1:17:30]. Conectar Lobby: [50:17]-[51:04], con integraciones, ajustes, integraciones, «generar», activar, mensaje de éxito y revisar la plantilla. Configuración mínima: [51:50]-[54:08], con cuatro inputs, el 50 %, 3 horas sin pago y guardar cada pregunta. Datos del motor: [54:55]-[56:27], solo categorías visibles. Prueba en el webchat: [56:27]-[1:08:18], con plantilla de bienvenida, fotos de la triple, 2 adultos y un niño, tarifas en tiempo real, plan estándar, nuevo control antes del overbook, «en transacción», 50 % = 180,000, Bolt de pruebas, «pagos parciales» y canal LucidBot.",
+        "Cifras y afirmaciones comprobadas: «Yo no tengo ni un solo vendedor» ([05:24]); WhatsApp API sin grupos ni historias ([14:33]); IA de 1, 2 o 3 hasta 15 al mes y el costo de 20 personas ([16:50]-[17:36]); $44 hasta 20,000 contactos y $62 ilimitados ([19:06], [1:11:23]); más de 65 procesos y más de 6 meses ([21:23], [22:08]); 630 pesos el minuto, cobro por segundos y solo si contestan ([27:27]-[28:13]); $8 por 3.5 horas y 150 a 160 pesos el minuto ([29:44]); unos 3 $ al mes con 10 a 30 personas al día, y 40 o 50 con 1000 personas ([1:13:40]-[1:14:26]); sin tarifas por rango de edad ([1:16:51]); «más de 4,000 usuarios en e-commerce» ([1:22:49]).",
+        "Sin nombres de personas. El presentador (Juan Camilo Silva, [01:35]) y el representante de Lobby (Rodrigo Marín, [47:13]) aparecen como «[nombre omitido]». Tampoco se reproducen la voz «Jessica Paisa» ([23:40]), «Adriana» ([29:44]), «Luis» ([46:28]) ni la empresa aliada que se oye como «Estudar» ([1:24:22]). Sin teléfonos, correos ni claves. Solo aparecen la URL pública del video y @lucidbotco.",
+        "Cruces comprobados y correctos (24): catalogo.md:84; skool/inventario-classroom.md:30; ecosistema/lucidbot.md:30, :34, :38, :60, :87, :89, :91, :141; matriz-integraciones.md:30; capacidades.md:18 (fila 6); procedimientos/lucidbot.md:99 (CAN-04), :173 (CAN-09), :550 (HUM-02), :770 (WA-01) y :1097 (PRU-01, «Reportes > webchat»); lucidvoice.md:35, :42, :85, :87-88; lucidcalls.md:16, :97 (0,18 USD por 1000 créditos, «aproximadamente 1 minuto», 0,003 USD/s); cobertura-2026-10-27.md:161. «Lobby» no aparece en cobertura-2026-10-27.md, como dice L90."
+      ]
+    },
+    {
+      "id": "DCVDVzsXXec",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-DCVDVzsXXec.md",
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "baja",
+          "ubicacion": "L27 y L84",
+          "descripcion": "Según la ficha, el presentador dice que LucidBot «se conecta a n8n por API y webhooks», y en L84 eso se usa para señalar que el audio «contradice» lucidbot.md:71. Pero el subtítulo no dice «webhooks»: dice «los webs». Es una interpretación razonable, pero no está marcada, y sostiene una diferencia con la documentación. Además, lucidbot.md:71 habla de webhooks salientes, y el audio no aclara la dirección.",
+          "evidencia": ".es.md [26:59] «con N8N también por API, pues puedes crear obviamente los webs y puedes integrar o N8N los que quieras». La búsqueda «webhook|web hook» en el subtítulo da 0 coincidencias. lucidbot.md:71 «La especificación no describe webhooks salientes ni callbacks»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L33, Procedimiento: contratar un experto",
+          "descripcion": "«(una hora costaba 35 según el otro directo `X09zm4AF2Qg` y `Kt_qjYcZ8Ss`; aquí la cifra de una hora sale cortada)» tiene dos errores. (1) Kt_qjYcZ8Ss no dice 35: su subtítulo dice «Una hora vale $5», y su ficha (L30) anota que el $5 está cortado y que el 35 viene de `Zijw0KKc-AI`. (2) En este video, la cifra de una hora no sale cortada: dice «$30 la hora». Lo que sale cortado es la de 3 horas («3 horas por $1»), que más adelante se da completa («$71 3 horas»). Es un caso parecido al cruce impreciso con Kt de x-yglYD1wGM L26, que lote-d calificó de baja.",
+          "evidencia": ".es.md [39:39] «pague a $30 la hora o bueno, 3 horas por $1.»; [40:42] «pagar $71 3 horas»; Kt_qjYcZ8Ss.es.md [12:52] «Una hora vale $5, 2 horas valen $53 y 3 horas valen $71»; ficha Kt L30 «(el «$5» está cortado; el directo `Zijw0KKc-AI` dice 35)». X09zm4AF2Qg sí dice «una hora vale $35» ([44:11])."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L52 y L85",
+          "descripcion": "La lista de integraciones de comercio omite una que el audio nombra. Tras «Dropy, EFI, MasterChot, AV Online», el presentador añade «También tenemos con Hoco, ya viene en Hoco y viene otra más». La ficha solo dice «y una más por llegar» (L52) y «el audio añade «AV Online» y una más por llegar» (L85). Falta «Hoco» (interpretación posible: Hoko), y no queda claro si ya está o si viene.",
+          "evidencia": ".es.md [1:03:48]-[1:03:54] «Tenemos integraciones con Dropy, EFI, MasterChot, AV Online. También tenemos con Hoco, ya viene en Hoco y viene otra más.»"
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 2601 segmentos y 124 bloques. 17094 palabras = 17218 del .es.limpio.md menos 124 marcas (17118 en el crudo). El primer segmento es [00:01] «[música]» y la primera voz está en [03:16] «Muy buenas noches a todos». El último segmento es [1:36:51] «me cargara la página.». La duración es 1:37:28 en inventario.md:368 y 97:28 (5848 s) en la cabecera; el hueco final es de 37 s (la ficha dice «unos 35 s»). El único hueco interno de 30 s o más está en [1:35:46]-[1:36:34] (48 s), dentro de la falla de transmisión que la ficha declara en [1:34:45-1:36:51].",
+        "Citas: 117 en total. 115 son literales del subtítulo propio y 2 son de la documentación: «LucidFlash 2.8» y «LucidPro 2.8», de lucidvoice.md:35. La más larga tiene 10 palabras. eval_20261110_11_marcas.py señaló 11 casos (L8, L9, L16, L17, L22, L28, L42, L52 y L69). Todos son cruces entre citas de la misma línea o citas dentro del rango de su sección. «me cobra un peso por cada envío masivo» empieza en [14:41], 2 s antes del rango [0:14:43-0:15:30], lo que no se cuenta como hallazgo.",
+        "Variantes de L9 y L12 comprobadas en el subtítulo propio, con límites de palabra: Lucitbot (24), Lucit Bot (9), Luitbot, Lucidit Bot, Lucit Sales, los sales, los Exceles, Lucit Boys, Hat Boys, Lucit Call, Lucit Col, Lucit Go, Dropy, EFI, MasterChot, Masterop, Publ, Pablo, Sapier, Cloud, XII, Dipsic, Leven Labs y Level Laps. Por contexto, Cloud, XII y Dipsic forman la lista de IA ([21:12]); Publ y Pablo van junto a Make y Sapier ([23:27], [23:42]); Lucit Go, en [1:23:41], está dentro de la presentación de LucidCalls. Las equivalencias están marcadas como interpretación.",
+        "Procedimientos comprobados contra el subtítulo, todos con sus pasos. Canales: [13:12]-[16:15], con ajustes, comentarios y DM, Business «que se vuelve API», TikTok «solamente para el DM», chatbot web solo para soporte, Telegram, Viber, texto, voz y email, y 1 y 45 pesos por envío. Contratar un experto: [39:03]-[41:20], con «Chatbot Agents» y «$71 3 horas». LucidVoice: [47:25]-[53:34], con 40,000 créditos y una hora gratis, hasta 10 audios y 5 minutos, 20 MB, MP3, «WAP» o «4A», versiones 2.5 Flash y Pro, emociones, «un punto», 31,000 pesos por 100,000 créditos, 180 pesos el minuto, segunda clonación por 40,000 créditos y 26 voces públicas. Afiliados: [54:19]-[59:40], con registro sin cuenta, copiar enlace, panel, Swift Code, pago desde EE. UU. los primeros días del mes, 20 % vitalicio y 250 referidos ≈ $2,500. LucidSales: [1:00:27]-[1:08:04], con producto, mensaje inicial, variables, bundles de 1, 3 y 5, identificador de anuncios, campañas «lo que se viene», landing con IA dorada, amarilla y negra, combos, imágenes a mano, «Appsel», descuentos y carritos. LucidCalls: [1:23:20]-[1:27:06], con número, agentes, historial, métricas, integración, modelo, voz, objetivo, campos enlazados, hablar primero, 20 s y 2 o 3 minutos.",
+        "Cifras y afirmaciones comprobadas: 30 días gratis hasta el 8 de diciembre ([05:33], [27:37]); quizá 7 días después ([55:50]); 80 % e-commerce ([07:51]); más de 55 procesos ([08:37]); $44, $62 y el precio «para siempre» ([16:15]-[17:00]); $9 mensuales ([24:35]); ocho personas en soporte ([26:06]); más de 500 clientes nuevos ([29:07]); 198,000 contactos, 88,557 mensajes del bot y 1067 del humano ([29:52]-[30:42]); 708 guías y 60 millones ([45:08]); 171 ventas, 968,000 pesos de publicidad y 3,848,000 en la billetera ([68:49]-[71:07]); 782 miembros ([1:19:57]); bootcamp de 5 clases y 12 horas ([1:22:35]); 221 llamadas en dos días ([1:24:05]); 550 pesos el minuto y 330 pesos por 36 s ([1:30:58]); 3 horas antes de llamar ([1:34:00]).",
+        "Sin nombres de personas. No se reproducen el presentador («Juan», «Juan Camilo», [38:18], [68:49]), la persona cuya voz se clona («Juanda Defi», [46:40]; en la ficha, [nombre omitido]), las clientas de las llamadas («Eliana», «Yonaira» e «Ingrid») ni la contactada «Lisbeth», la agente «Laura», ni «Jesús» y «Steven», que tienen comunidades propias ([1:20:19]). La marca «Alma Silva» tampoco aparece. Sin teléfonos, correos ni claves. Solo aparecen la URL pública del video y @lucidbotco.",
+        "Cruces comprobados y correctos (22): ecosistema/lucidbot.md:30, :34, :38, :71, :78, :87, :89, :91, :92, :141; lucidsales.md:89-91, :143; procedimientos/lucidbot.md:770 (WA-01) y :824 (WA-05: «plantilla aprobada; método de pago»); capacidades.md:22 (fila 10, «No hay n8n nativo»); catalogo.md:20, :21, :65, :82; lucidvoice.md:32, :35, :85, :87-88; lucidcalls.md:16, :23, :29 (silencio de 10 a 120 y duración de 1 a 60 minutos), :41, :97; cobertura-2026-10-27.md:161. Referencias a otras fichas: Kt_qjYcZ8Ss.md:17, donde las campañas se seleccionan en el producto, y :57, con 450 dólares. Las dos son correctas. Por título, inventario.md solo lista el #5 de «Onboarding y Actualizaciones», como dice L92. La referencia a Kt en L33 es incorrecta (ver el hallazgo baja)."
+      ]
+    }
+  ],
+  "hallazgos": [
+    {"ficha": "X09zm4AF2Qg", "severidad": "baja", "ubicacion": "L20", "descripcion": "«hasta 10 asesores adicionales»: el audio da 10 como ejemplo de administradores ilimitados, no como límite."},
+    {"ficha": "X09zm4AF2Qg", "severidad": "baja", "ubicacion": "L9", "descripcion": "El horario de soporte no se dice «de dos maneras»: 9 a 12 y 2:30 a 6 es la sesión de conexión de canales, y 3 a 6 es el soporte en vivo (L40 lo cuenta bien)."},
+    {"ficha": "X09zm4AF2Qg", "severidad": "baja", "ubicacion": "L62, L67, L69 (y L46)", "descripcion": "«webhook» sin marcar (el audio dice «el web»); falta la corrección «No, ya está» tras «mañana»; «cada 15 días» se dice en [0:32:09], no en el cierre; «hostales» por «cristales» sin marcar."},
+    {"ficha": "DCVDVzsXXec", "severidad": "baja", "ubicacion": "L27, L84", "descripcion": "«webhooks» no está en el subtítulo (dice «los webs»), no se marca como interpretación y se usa para señalar una contradicción con lucidbot.md:71."},
+    {"ficha": "DCVDVzsXXec", "severidad": "baja", "ubicacion": "L33", "descripcion": "Kt_qjYcZ8Ss no dice 35 (dice «$5», cortado). Aquí la hora sale como «$30 la hora»; lo que sale cortado es «3 horas por $1»."},
+    {"ficha": "DCVDVzsXXec", "severidad": "baja", "ubicacion": "L52, L85", "descripcion": "Falta la integración «Hoco» que nombra el audio («También tenemos con Hoco, ya viene en Hoco y viene otra más»)."}
+  ],
+  "notas": [
+    "Las 2 fichas escriben todas las marcas en h:mm:ss, con rangos y listas. El .es.limpio.md usa minutos por encima de 59 y el .es.md usa h:mm:ss. La equivalencia no es ambigua. No hay marcas en mm:ss (el hallazgo N2 de la reevaluación de lote-d no se repite).",
+    "Criterio de gravedad, el mismo que en lote-d y su reevaluación. Alta: una cita que no es literal (cambia palabras o persona gramatical, mezcla frases o no está en el subtítulo) o una variante que no está en el subtítulo propio. Baja: normalizaciones, interpretaciones sin marcar, cruces imprecisos y omisiones menores.",
+    "No se hizo ninguna solicitud de red. No se modificó ninguna ficha ni ningún archivo de conocimiento; solo se escribió este archivo."
+  ],
+  "metodo": {
+    "criterio_citas": "Se leyó antes y se ejecutó con python -I -X utf8 eval_20261110_09_citas.py X09zm4AF2Qg DCVDVzsXXec. Resultado: {'lit': 192, 'raw': 0, 'doc': 7, 'ficha': 0, 'no': 0, 'largas': 0}. Las 7 citas de documentación se comprobaron en el archivo:línea que cita cada ficha. Los «» por ficha y la cita más larga se contaron con grep y awk (82 y 14 palabras; 117 y 10 palabras). La posición de las citas se comprobó con eval_20261110_11_marcas.py (leído antes), y los 19 casos señalados se revisaron a mano.",
+    "criterio_variantes": "Se leyó antes y se ejecutó con python -I -X utf8 eval_20261110_09_variantes.py, en las líneas 9, 12, 16, 25, 27, 50 y 61 de X09zm4AF2Qg y en las 9, 12, 18, 41, 46, 52 y 63 de DCVDVzsXXec. Todas las variantes dan exact ≥ 1. El contexto de las variantes dudosas (XI/XII, Grock, Cloud, Publ/Pablo, Lucit Col/Go, los sales, los Exceles, EFI, MasterChot y otras) se comprobó con eval_20261110_11_buscar.py (leído antes).",
+    "criterio_afirmaciones": "Se leyó entero el .es.limpio.md de los dos videos (110 y 125 bloques) y se contrastó cada línea de las fichas. En X09zm4AF2Qg se revisaron unas 40 afirmaciones y 8 procedimientos; en DCVDVzsXXec, unas 55 afirmaciones y 6 procedimientos, todos con sus pasos. Las marcas exactas de la evidencia salen de eval_20261110_11_buscar.py sobre el .es.md.",
+    "criterio_cobertura": "Recuento de segmentos y bloques, y de palabras del crudo y del limpio (las declaradas en las fichas son las del limpio menos el número de bloques, igual que en lote-d). Se comprobaron el primer subtítulo, la primera voz y el último subtítulo; la duración en la cabecera de la caché y en inventario.md:367-368; los huecos inicial y final; y los huecos internos de 20 s o más (con awk sobre las marcas del .es.md).",
+    "criterio_producto": "Se leyó el contexto de las atribuciones a LucidBot, LucidVoice, LucidCalls, LucidSales, Lobby PMS (producto de otra empresa, como dice la ficha), Chatbot Agents y los proveedores de IA. Lo dicho como futuro (LucidCalls «pronta a habilitarse», selección de campañas, restaurantes) está marcado. Hay interpretaciones sin marcar solo en los hallazgos baja («webhook» en las dos fichas).",
+    "criterio_datos_personales": "Búsqueda con grep -i en las dos fichas de todos los nombres propios que salen en los subtítulos (Juan, Camilo, Silva, Rodrigo, Marín, Jessica, Adriana, Luis, Estudar, Juanda, Lisbeth, Laura, Eliana, Yomaira, Jonaira, Yonaira, Ingrid, Jesús, Steven y Alma): 0 coincidencias. Patrones de 7 o más dígitos, @ y URL: solo aparecen el identificador de tarea, @lucidbotco y la URL pública del video.",
+    "criterio_cruces": "Impresión con sed de cada archivo:línea citado: 24 en X09zm4AF2Qg y 22 en DCVDVzsXXec, incluidos procedimientos/lucidbot.md:99, :173, :550, :770, :824 y :1097, y lucidcalls.md:29. Además, grep de las líneas 17, 30 y 57 de 2026-11-10-Kt_qjYcZ8Ss.md y del subtítulo de Kt_qjYcZ8Ss para el precio por hora.",
+    "pruebas_repositorio": "python -m unittest discover -s pruebas: 830 pruebas, OK (1 omitida).",
+    "red": "Ninguna solicitud de red."
+  }
+}

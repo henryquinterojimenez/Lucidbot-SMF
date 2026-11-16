@@ -67,7 +67,7 @@ Antes de recomendar un producto para un cliente, se responde:
 5. **¿Qué datos personales o sensibles se tratan?** Voz y transcripción (LucidCalls), muestras de voz como datos biométricos (LucidVoice), datos de comprador y financieros (LucidSales), conversaciones y tiempos de asesores (LucidBot). Si no hay política de privacidad leída (LucidCalls y LucidSales no la tienen), la decisión es humana.
 6. **¿Qué está [Documentada] y qué [Sin confirmar]?** Una recomendación que descanse en algo [Sin confirmar] se presenta como hipótesis con su prueba propuesta (`escenarios-y-pruebas.md`).
 7. **¿Cuál es el costo previsible?** Planes por contactos o mensuales (LucidBot, LucidSales), créditos por segundo (LucidCalls), créditos por carácter y clonación (LucidVoice), más el saldo del proveedor de IA y los cargos de Meta. Cifras [Comercial] vigentes al 2026-10-28; los precios de `stage.lucidbot.co` no se usan.
-8. **¿Hay otra vía que ya esté integrada en LucidBot?** (voz de ElevenLabs u OpenAI, Dropi V2, aplicación de Shopify, Make, Zapier).
+8. **¿Hay otra vía que ya esté integrada en LucidBot?** (voz de ElevenLabs u OpenAI, Dropi [su artículo «Dropi V2» se retiró el 2026-11-14; queda «Instalar plantillas Dropi»], aplicación de Shopify, Make, Zapier).
 9. **¿Las credenciales y autorizaciones están separadas por producto y por empresa?** (sección 1).
 10. **¿Qué se revierte y cómo?** Flujos: versiones de LucidBot; el resto: no hay reversión documentada. Una llamada no se deshace.
 

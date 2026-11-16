@@ -13,18 +13,18 @@ Consulta: 2026-10-23; ampliado el 2026-10-24 (tienda, herramientas y variantes d
 
 ## Cobertura real
 
-Cifras vigentes tras T-20261027-03 (2026-10-27). Antes de T-20261027-03 (tras T-30): Leída 192 · Parcialmente revisada 33 · Localizada 22 · Pendiente de acceso 8 · Capacidad comprobada 0 (total 255). Antes de T-30: Leída 172 · Parcialmente revisada 48 · Localizada 27 · Pendiente de acceso 8.
+Cifras vigentes tras la auditoría del centro de ayuda en vivo (2026-11-14, `auditoria-centro-ayuda-2026-11-14.md`); antes, tras T-20261027-03 (2026-10-27): Leída 227 · Parcialmente revisada 13 · Localizada 7 · Pendiente de acceso 8. Antes de T-20261027-03 (tras T-30): Leída 192 · Parcialmente revisada 33 · Localizada 22 · Pendiente de acceso 8 · Capacidad comprobada 0 (total 255). Antes de T-30: Leída 172 · Parcialmente revisada 48 · Localizada 27 · Pendiente de acceso 8.
 
 | Estado | R1 | R2 | S | T | V | H | Total |
 |---|---|---|---|---|---|---|---|
-| Leída | 14 | 61 | 9 | 3 | 0 | 140 | **227** |
-| Parcialmente revisada | 7 | 2 | 0 | 2 | 2 | 0 | **13** |
+| Leída | 14 | 62 | 9 | 3 | 0 | 143 | **230** |
+| Parcialmente revisada | 7 | 2 | 0 | 2 | 2 | 1 | **14** |
 | Localizada | 5 | 0 | 1 | 1 | 0 | 0 | **7** |
-| Pendiente de acceso | 1 | 1 | 0 | 3 | 0 | 3 | **8** |
+| Pendiente de acceso | 1 | 0 | 0 | 3 | 0 | 0 | **4** |
 | Capacidad comprobada | 0 | 0 | 0 | 0 | 0 | 0 | **0** |
 | **Total** | 27 | 64 | 10 | 9 | 2 | 143 | **255** |
 
-Centro de ayuda (196 artículos únicos, sin duplicados entre colecciones): Leída 188 · Parcialmente revisada 4 · Localizada 0 · Pendiente de acceso 4 · Capacidad comprobada 0. Detalle en `cobertura-2026-10-27.md`.
+Centro de ayuda (195 artículos en vivo el 2026-11-14 + 1 retirado, 10908328 = 196 registrados): Leída 191 · Parcialmente revisada 5 · Localizada 0 · Pendiente de acceso 0 · Capacidad comprobada 0 (el retirado cuenta como Leída, archivo). Detalle en `cobertura-2026-10-27.md` y `auditoria-centro-ayuda-2026-11-14.md`.
 
 T-20261027-03 (2026-10-27, copias archivadas de Wayback; el centro de ayuda en vivo falló otra vez por TLS en 1 intento, `SEC_E_ILLEGAL_MESSAGE`): 35 artículos pasan a Leída (texto completo; capturas sin ver): 20 desde Parcialmente revisada (los 17 H restantes, más R1-14 [8901240], R2-22 [9524969] y R2-34 [9528255]) y 15 desde Localizada (R2-10, 18, 23, 24, 25, 32, 33, 35, 37, 39, 40, 42, 44, 45, 46). Siguen Parcialmente revisada 9882328 (R1-04) y 10571147 (R1-21) por ejemplos en imagen, y 10847173 (R1-05/R2-62) y 11828347 (R2-38) por ser casi todo video. Nada pasa a Capacidad comprobada.
 
@@ -78,6 +78,20 @@ Todas leídas en copias de Wayback (capturas 2026-01-22 a 2026-06-13, la fecha d
 | R2-10 (8900901), R2-18 (9524820), R2-23 (9524993), R2-24 (9525000), R2-25 (9525024), R2-32 (9528238), R2-33 (9528253), R2-35 (9528271), R2-37 (9554734), R2-39 (8907785), R2-40 (8907827), R2-42 (8907869), R2-44 (8908167), R2-45 (8908179), R2-46 (8908241) | `https://ayuda.lucidbot.co/es/articles/<id>` | Localizada → Leída (archivo) | 2026-10-27 |
 | R1-04 (9882328), R1-21 (10571147), R1-05/R2-62 (10847173), R2-38 (11828347) | `https://ayuda.lucidbot.co/es/articles/<id>` | Siguen Parcialmente revisada (archivo): texto leído, ejemplos en imagen o contenido en video | 2026-10-27 |
 
+## Fuentes actualizadas el 2026-11-14 (auditoría del centro de ayuda en vivo)
+
+Primera lectura **en vivo** (el dominio volvió a responder; antes todo era Wayback). Inventario por sitemap y por las 24 colecciones; detalle y método en `auditoria-centro-ayuda-2026-11-14.md`. Las capturas e imágenes de los artículos no se pueden leer.
+
+| ID | URL | Estado anterior → nuevo | Fecha consulta |
+|---|---|---|---|
+| H-9524001 (asignar conversación desde la bandeja) | `https://ayuda.lucidbot.co/es/articles/9524001-como-asignar-una-conversacion-a-un-administrador-desde-la-bandeja-de-entrada` | Pendiente de acceso (404 en Wayback) → Leída (en vivo; 3 pasos, capturas sin ver) | 2026-11-14 |
+| H-9922486 (POST ID de anuncios de Facebook) | `https://ayuda.lucidbot.co/es/articles/9922486-que-son-y-como-uso-los-post-id-de-los-anuncios-de-facebook` | Pendiente de acceso (404 en Wayback) → Leída (en vivo; 17 pasos, capturas sin ver) | 2026-11-14 |
+| R2-11 (9508954, espera en un flujo, duplicado) | `https://ayuda.lucidbot.co/es/articles/9508954-definir-una-espera-en-un-flujo-para-continuar` | Pendiente de acceso (404 en Wayback) → Leída (en vivo; 7 pasos, capturas sin ver) | 2026-11-14 |
+| H-9824180 (mensaje inicial con POST ID) | `https://ayuda.lucidbot.co/es/articles/9824180-como-enviar-un-mensaje-inicial-de-tus-productos-usando-post-id` | Pendiente de acceso (cuerpo vacío) → Parcialmente revisada (en vivo: solo un video de YouTube `Qc5MtiwvpN0` sin transcripción y una línea de descripción) | 2026-11-14 |
+| R1-11 (9800935, campos del sistema) | `https://ayuda.lucidbot.co/es/articles/9800935-campos-del-sistema-de-lucid-bot` | Leída (Wayback 2025-06-12) → Leída (en vivo; el artículo cambió el 2026-07-10 y trae campos nuevos; ver auditoría §5) | 2026-11-14 |
+| R1-03 (8908026, API) | `https://ayuda.lucidbot.co/es/articles/8908026-documentacion-de-la-api-de-lucid-bot` | Leída (Wayback 2026-03-05) → Leída (en vivo; actualizado el 2026-05-25; contenido actual: dos enlaces a Swagger) | 2026-11-14 |
+| H-10908328 (Dropi V2) | `https://ayuda.lucidbot.co/es/articles/10908328` | Leída (archivo) → **ya no existe en el sitio** (404; fuera del sitemap y de la colección Dropi). La lectura archivada se conserva | 2026-11-14 |
+
 ## Fuentes nuevas del 2026-10-28 (ecosistema Lucid, R-20261028-10)
 
 El detalle de cada fuente está en las fichas de `ecosistema/` (sección 10). Aquí solo se registra la especificación archivada.
@@ -88,7 +102,7 @@ El detalle de cada fuente está en las fichas de `ecosistema/` (sección 10). Aq
 | E-LC-SPEC | `https://panel.lucidcalls.co/api/swagger/swagger-ui-init.js` → `especificaciones/lucidcalls-openapi-2026-10-28.json` (SHA-256 del JSON `67360241219f18cf78cd549e184696bc943a9aec0f47eb7cdfc0b6407eb1ccf7`) | Leída (especificación; capacidad comprobada: no) | 2026-10-28 |
 
 ## Advertencias de calidad
-1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`). Reintentado el 2026-10-25 (dos intentos; un tercero en T-30 con curl, mismo error `SEC_E_ILLEGAL_MESSAGE`) y el 2026-10-27 (1 intento, mismo error): sigue caído. El selector de idioma de la copia de 2026-05-13 solo ofrece español; `/en/` y `/pt-BR/` dan 404 en Wayback.
+1. **Centro de ayuda caído el 2026-10-23.** `ayuda.lucidbot.co` falla en el saludo TLS (verificado también desde este equipo: `SEC_E_ILLEGAL_MESSAGE`). Todo lo de ayuda se leyó en **copias de Wayback Machine** de 2025-05 a 2026-06. Puede haber cambios posteriores. → Revalidar (`tareas/registro.md`). Reintentado el 2026-10-25 (dos intentos; un tercero en T-30 con curl, mismo error `SEC_E_ILLEGAL_MESSAGE`) y el 2026-10-27 (1 intento, mismo error): sigue caído. **Actualización 2026-11-14: el dominio responde de nuevo (sitemap, portada, colecciones y artículos en vivo); ver `auditoria-centro-ayuda-2026-11-14.md`.** El selector de idioma de la copia de 2026-05-13 solo ofrece español; `/en/` y `/pt-BR/` dan 404 en Wayback.
 2. **Videos: solo análisis de transcripción, sin análisis visual.** Desde el 2026-10-24 hay 3 fichas y una síntesis (`videos/sintesis-2026-10-24.md`), hechas con Watch a partir de subtítulos automáticos; nada comprobado en LucidBot. Antes, YouTube no entregaba transcripciones sin sesión. Los demás videos siguen como *Localizada* (solo título y descripción). El CRM y Lucid Voice se explican casi solo en video.
 3. **Skool es privado**: solo se revisó la parte pública (reconfirmada el 2026-10-25: 8,9 mil miembros, 10 administradores, seis normas). Propuesta de acceso en `cobertura-2026-10-25.md` §4.3; no ejecutada.
 4. **Canal de YouTube indicado** (`@LucidBot-qg3gd`) devuelve 404; el canal vigente es `@lucidbotco` [R1-06, R1-07].

@@ -55,7 +55,7 @@ Ids de `conocimiento/lucidbot/cobertura-2026-10-25.md`:
 - **H-9000099** y **H-9509010**: añadir administradores con permisos limitados; este capítulo da la lista de interruptores por persona (reportes, flujos, contactos, solo conversaciones asignadas, información de leads, retransmisiones, e-commerce) y la advertencia de seguridad sobre filtración de datos. Hallazgo 14 de §3.
 - **H-10847173** (artículo «Dominando el CRM…», Parcialmente revisada) y la ficha `2026-10-25-XwQdBZ_vgNA.md`: el CRM, etapa frente a estado, permisos. Este capítulo añade las acciones de pipeline y los filtros (fechas, valor), no cubiertos allí. Importante para la medición de ventas: el total ganado y el perdido se muestran por separado.
 - **H-8895667** (Disparadores y Acciones): el desencadenador «oportunidad movida de etapa» no figura en lo leído; la lista de disparadores del artículo se vio incompleta.
-- **H-9811152** y **H-10136038**/**H-10908328**: subida de pedidos a MasterShop y Dropi; este capítulo aclara que con B3 (Lucid Sales) la subida no es automática desde el CRM.
+- **H-9811152** y **H-10136038**/**H-10908328** [retirado del centro de ayuda el 2026-11-14; solo lectura de archivo]: subida de pedidos a MasterShop y Dropi; este capítulo aclara que con B3 (Lucid Sales) la subida no es automática desde el CRM.
 - **H-9554741** y **H-9528184**: campos personalizados (banco, monto) usados por disparadores.
 - Nada comprobado en una cuenta real.
 

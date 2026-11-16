@@ -51,7 +51,7 @@ En cada paso: **producto** que interviene · **dato** que se mueve · **dueño**
 |---|---|---|---|---|---|---|
 | 1 | El pedido llega con teléfono completo o incompleto | LucidSales | Teléfono | LucidSales | [Documentada] (pedidos con teléfono incompleto se pierden, petición de validación) | S2 |
 | 2 | Se confirma por mensaje; si no hay respuesta, por llamada (opcional) | LucidBot y LucidCalls | Estado de confirmación | LucidBot / LucidCalls | Llamada sobre pedido: [Comercial] / [Sin confirmar] | S10, S11 |
-| 3 | Se sube a Dropi o a una transportadora | LucidSales (con B3) o LucidBot (vía Dropi V2) | Pedido, guía | Proveedor o transportadora; LucidSales | [Documentada] contradictoria (ver matriz 9.8) | S4 |
+| 3 | Se sube a Dropi o a una transportadora | LucidSales (con B3) o LucidBot (vía Dropi V2; su artículo de ayuda se retiró el 2026-11-14) | Pedido, guía | Proveedor o transportadora; LucidSales | [Documentada] contradictoria (ver matriz 9.8) | S4 |
 | 4 | Se genera la guía y se cobra | LucidSales con pasarela y transportadora | Guía, pago | Pasarela; transportadora | [Comercial] | — (efecto físico y financiero: no se prueba sin autorización) |
 | 5 | Se elimina un producto | LucidSales | Producto | LucidSales | [Sin confirmar] los efectos | A7 |
 | 6 | Pedido de prueba cancelado con la razón correcta | LucidSales | Métrica de conversión | LucidSales | [Documentada] (video 2025) | S2 |

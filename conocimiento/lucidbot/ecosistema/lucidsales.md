@@ -79,7 +79,7 @@ Hay indicios en fuentes restringidas, pendientes de corroborar con una fuente p�
 - **Pedidos y catálogo:** LucidSales es el sitio del catálogo, bundles, variantes y pedidos [Comercial; Documentada fichas 2025]. LucidBot tiene solo un catálogo reducido y endpoints de pedido (ver `lucidbot.md` §6).
 - **Contactos:** «gestión de pedidos y clientes» está en el plan Básico [Comercial]. Cómo se vincula un cliente de LucidSales con un contacto de LucidBot (teléfono, ID): [Sin confirmar].
 - **CRM:** no se documenta un CRM propio de LucidSales. Dónde vive el CRM de pedidos de la plantilla es [Sin confirmar] con fuente pública. Hay indicios en fuentes restringidas, pendientes de corroborar con una fuente pública o una prueba.
-- **Proveedores:** Dropi recibe los pedidos y devuelve estados; con B3 la subida se hace desde LucidSales [Documentada] fichas `2026-10-25-uU8OKmZTniY`, `2026-10-27-ib1k6wTMk58`. El artículo de ayuda de LucidBot sobre Dropi V2 (10908328) trata la integración desde LucidBot y **no** habla de LucidSales.
+- **Proveedores:** Dropi recibe los pedidos y devuelve estados; con B3 la subida se hace desde LucidSales [Documentada] fichas `2026-10-25-uU8OKmZTniY`, `2026-10-27-ib1k6wTMk58`. El artículo de ayuda de LucidBot sobre Dropi V2 (10908328, retirado del centro de ayuda el 2026-11-14; lectura de archivo) trataba la integración desde LucidBot y **no** hablaba de LucidSales.
 - **Pedidos de prueba:** un video dice que el pedido falso o de prueba, si se cancela con esa razón, no entra en la conversión de la herramienta [Documentada] ficha `2026-10-27-N0cxumxNuP4`.
 
 ## 7. Costos o créditos

@@ -8,6 +8,7 @@ Configuración: `.claude/agents/`, `.claude/skills/`, `.claude/settings.json`, h
 |---|---|---|
 | `director` | Tarea con varios pasos o especialistas | `tareas/`, `docs/estado.md` |
 | `investigador-lucidbot` | Dudas de capacidades o actualización de conocimiento | `conocimiento/lucidbot/` |
+| `vigia-skool` | Domingos, o cuando el informe de inicio avise: novedades del aula de Skool (necesita Chrome con la sesión iniciada) | Material de estudio fuera de Git; `tareas/vigia-skool.json` |
 | `auditor-conversacional` | Revisar conversaciones de un bot | `clientes/<id>/auditorias/` |
 | `optimizador-prompts-flujos` | Convertir hallazgos en cambios | `clientes/<id>/propuestas/` |
 | `integrador-n8n` | Conectores, n8n, webhooks, SIESA | `herramientas/`, `pruebas/`, propuestas |
@@ -26,6 +27,7 @@ Varios agentes las tienen precargadas con el campo `skills:` de su definición: 
 | `registrar-cliente` | alta de cliente | |
 | `registrar-bot` | registrar bot | |
 | `actualizar-conocimiento` | conocimiento | |
+| `revisar-skool` | conocimiento | Revisión semanal del aula de Skool; material restringido fuera de Git |
 | `inspeccionar-capacidades` | capacidades (solo lectura) | |
 | `auditar-conversaciones` | auditar | |
 | `proponer-mejora` | proponer | |

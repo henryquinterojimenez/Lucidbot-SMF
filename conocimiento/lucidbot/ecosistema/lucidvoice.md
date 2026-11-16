@@ -125,7 +125,7 @@
 | V-LV-2 | `A04AjMkTUkw` (2025-07-11) | Video oficial, transcripción | Leída | Registro y panel, `../videos/fichas/2026-10-27-A04AjMkTUkw.md` |
 | V-LV-3 | `D6C1d91NX5s` (2025-07-11) | Video oficial, transcripción | Leída | Integración con LucidBot, `../videos/fichas/2026-10-27-D6C1d91NX5s.md` |
 | V-LV-4 | `wzw7vl8pnzI` (2026-03-17) y `i6TvI6M40RU` (2026-04-03) | Videos comerciales, transcripción | Leída | Clonación en minutos, comparación con ElevenLabs y oferta |
-| V-LV-5 | `rryUW1rK8FU` «Lanzamiento de Lucid Voice» (directo), `WaxTeWlzZbQ` (Módulo 8) y otros 4 videos del inventario con tema de voz | Videos | Localizada | Solo título; **sin transcripción, no se afirma su contenido** |
+| V-LV-5 | `rryUW1rK8FU` «Lanzamiento de Lucid Voice» (directo), `WaxTeWlzZbQ` (Módulo 8) y otros 4 videos del inventario con tema de voz | Videos | Parcial: `rryUW1rK8FU` leído (transcripción, 2026-11-10, sin revisión visual; ficha `videos/fichas/2026-11-10-rryUW1rK8FU.md`); los demás, localizados | El directo da 20.000 créditos el primer mes, recarga manual, una voz clonada por cuenta (otra ≈3 USD), audio máx. 5 min y 20 MB, modelos «Flash»/«Pro»; ver contradicciones en la ficha |
 | H-LV-1 | Artículo 11828347 «Integración - Lucid Voice» (R2-38) y 10929000 «Elevenlabs» | Ayuda | Parcialmente revisada / Leída | Solo encabezados y 6 videos (`../cobertura-2026-10-27.md`); artículo de 2025-07-23 |
 | S-LV-1 | `../api-voice-2026-10-27.md` | Especificación (lectura previa) | Leída | Se reutiliza sin repetir |
 | C-LV-1 | Skool: curso «LucidVoice» (7 lecciones en Loom) | Comunidad (restringida) | Texto leído, videos sin ver | Recuento en `../skool/inventario-classroom.md`; detalle fuera de Git |

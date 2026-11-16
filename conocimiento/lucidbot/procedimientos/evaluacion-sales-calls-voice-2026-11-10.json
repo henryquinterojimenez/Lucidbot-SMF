@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-11-10",
+  "tarea": "T-20261110-24",
+  "cliente": "comun",
+  "evaluador": "evaluador-independiente",
+  "objeto": "conocimiento/lucidbot/procedimientos/lucidsales.md (45 procedimientos), lucidcalls.md (15) y lucidvoice.md (19): 79 procedimientos de la tarea de origen T-20261110-23",
+  "aprobado": true,
+  "muestra": {
+    "lucidcalls": {
+      "procedimientos": ["LC-01", "LC-02", "LC-03", "LC-04", "LC-05", "LC-06", "LC-07", "LC-08", "LC-09", "LC-10", "LC-11", "LC-12", "LC-13", "LC-14", "LC-15"],
+      "total": 15,
+      "contradicciones_revisadas": [1, 2, 3, 5, 6, 7, 8, 9, 10, 12, 13],
+      "tabla_integracion": "las 9 filas"
+    },
+    "lucidsales": {
+      "procedimientos": ["LS-01", "LS-02", "LS-03", "LS-04", "LS-05", "LS-08", "LS-15", "LS-16", "LS-18", "LS-19", "LS-24", "LS-25", "LS-28", "LS-29", "LS-33", "LS-34", "LS-37", "LS-40", "LS-41", "LS-42", "LS-43", "LS-44", "LS-45"],
+      "total": 23,
+      "contradicciones_revisadas": [1, 3, 4, 6, 7, 9, 12, 13, 17],
+      "tabla_integracion": "no tiene tabla (ver hallazgo)"
+    },
+    "lucidvoice": {
+      "procedimientos": ["LV-01", "LV-02", "LV-03", "LV-04", "LV-05", "LV-06", "LV-07", "LV-08", "LV-09", "LV-10", "LV-11", "LV-12", "LV-13", "LV-14", "LV-15", "LV-16", "LV-17", "LV-18", "LV-19"],
+      "total": 19,
+      "contradicciones_revisadas": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 14, 16],
+      "tabla_integracion": "las 9 filas"
+    },
+    "total_procedimientos_muestra": 57,
+    "estados_revisados": "los 79 (script): un único campo «Estado» por procedimiento; LucidSales 6 Documentado y 39 Observado en video (solo audio); LucidCalls 12 y 3; LucidVoice 7 y 12. Ninguno «con fotogramas» ni «Probado en una cuenta». Ninguna de las fichas citadas registra una revisión visual (todas dicen «Revisión visual: ninguna» o «sin fotogramas»).",
+    "citas_revisadas": "las 304 citas «» (146 + 54 + 104) con script python -I",
+    "tramos_revisados": "los 375 tramos [a-b] que siguen a F:<id> (213 + 65 + 97), con script python -I"
+  },
+  "resultados": {
+    "pasos_y_limites": "En los 57 procedimientos de la muestra, los pasos, requisitos, límites y errores tienen respaldo en la especificación, en ecosistema/*.md o en el tramo citado de la ficha. No se halló ningún paso inventado. Las interpretaciones, hipótesis de las fichas y reglas de TICDS van marcadas como tales (p. ej. LC-12, LV-01, LS-05, LS-44). Los datos de la especificación coinciden con el JSON archivado: LucidCalls tiene 24 rutas, 30 operaciones, servers vacío y no tiene webhooks; los esquemas de agente, de extracción y de llamada, los rangos 10-120 s y 1-60 min, el límite de 100 y los códigos 400, 401, 402, 404 y 409 son correctos. LucidSales tiene 16 rutas, Authorization sin Bearer, ApiKeyAuth sin definir en cancel, la exención por empresa, correo o dominio y el 409 en past_due. LucidVoice tiene 8 operaciones y 2 servidores; «20MB entre todos» frente a «Máximo 20MB cada uno.», 402 solo en realtime, 403 y 409 en import, y NDJSON con errores en HTTP 200. Todas las referencias de línea S-, E- y E-MI comprobadas apuntan al contenido descrito y ninguna pasa del final del archivo.",
+    "estados": "Coherentes con la leyenda de cada archivo. Todo «Documentado» se apoya en la especificación (S-LC, S-LS, S-LV; LC-14 en la de LucidSales). La única excepción es LV-19, que se apoya en las condiciones de servicio recogidas en ecosistema/lucidvoice.md:105-107; la leyenda de lucidvoice.md lo admite de forma expresa y el procedimiento avisa de que esas condiciones no se volvieron a leer. LC-13 queda como solo audio porque la recarga solo tiene esquemas sin ruta, y es correcto. No se usa el estado Probado y ningún procedimiento afirma que algo funcione en producción.",
+    "citas": "Las 304 citas «» son literales en las fuentes permitidas y todas tienen menos de 15 palabras. 301 aparecen en una fuente citada en el mismo bloque (procedimiento, fila o contradicción). Las otras 3 («LucidCall», «Lucid Voice», «Voice API») son variantes de nombre de la cabecera y son literales en ecosistema/lucidcalls.md y ecosistema/lucidvoice.md.",
+    "tramos_y_fichas": "Las 54 fichas citadas existen y su fecha coincide con la lista de cabecera de cada archivo. Los 375 tramos citados aparecen tal cual en su ficha.",
+    "contradicciones": "Se revisaron 11 de 15 en LucidCalls, 9 de 18 en LucidSales y 12 de 16 en LucidVoice. Las dos (o más) fuentes de cada entrada están bien citadas y dicen lo que se les atribuye. Hay dos reparos de clasificación o atribución, de gravedad baja (ver hallazgos).",
+    "tablas_integracion": "Las de lucidcalls.md y lucidvoice.md separan bien lo especificado (con líneas correctas: lucidbotApiKey 1250/1261, x-api-key 815-818, extractionFields 1452-1476, lucidbotFlowId 1520-1524, MakeCallDto 1573-1581; S-LV:5-10 y lucidsales-openapi:54-63) de lo dicho en audio (con tramos existentes). Hay un rango impreciso en una fila de LucidCalls. lucidsales.md no tiene tabla equivalente.",
+    "datos_sensibles": "No hay correos, teléfonos, JWT, claves ni cadenas largas. La única URL es el servidor público de la especificación de LucidSales. Las claves y tokens solo se mencionan como secretos que hay que inventariar. No aparecen nombres de personas, identificadores de cliente ni rutas de clientes/. Skool, Lucid Academy y Notebook solo se nombran en la fila «Excluido»; los tutoriales de la comunidad solo se mencionan como existentes y no se usa su contenido.",
+    "pruebas_repositorio": "python -m unittest discover -s pruebas: 830 pruebas, OK (1 omitida). No hay casos-prueba.json porque el objeto es documental."
+  },
+  "hallazgos": [
+    {
+      "severidad": "baja",
+      "archivo": "lucidcalls.md",
+      "procedimiento": "Tabla de integración, fila «Cuenta y créditos»",
+      "descripcion": "Apoya «JWT propio y créditos propios» en S-LC:1211-1219, pero ese tramo solo contiene el esquema de seguridad JWT-auth. Los créditos están en otras partes de la especificación (UpdateAutoRechargeConfigDto y PurchaseCreditsDto en 1589-1639, totalCreditsSpent en 1757-1778, 402 en 845). El contenido es correcto; el rango citado está incompleto.",
+      "evidencia": "lucidcalls.md línea 242; especificaciones/lucidcalls-openapi-2026-10-28.json líneas 1211-1219 frente a 1589-1639 y 1757-1778"
+    },
+    {
+      "severidad": "baja",
+      "archivo": "lucidcalls.md",
+      "procedimiento": "Contradicciones, punto 13 («Llamadas por WhatsApp»)",
+      "descripcion": "Las dos fuentes citadas no se contradicen. Zijw0KKc-AI dice que por la API de WhatsApp se reciben llamadas pero no se hacen, y X09zm4AF2Qg dice que la API de WhatsApp puede recibir llamadas: se corroboran. Debería ir como duda abierta (falta documentación escrita) o como corroboración, no como contradicción.",
+      "evidencia": "lucidcalls.md línea 260; videos/fichas/2026-11-10-Zijw0KKc-AI.md línea 59 [74:15-75:45]; videos/fichas/2026-11-10-X09zm4AF2Qg.md línea 18 [0:14:33-0:16:05]"
+    },
+    {
+      "severidad": "baja",
+      "archivo": "lucidvoice.md",
+      "procedimiento": "LV-02",
+      "descripcion": "Atribuye a `A-LV` §4 la advertencia de no suponer que la clave de LucidVoice sea intercambiable con la de LucidBot «ni con el JWT de LucidCalls». api-voice-2026-10-27.md §4 solo habla de no reutilizar LUCIDBOT_TOKEN; la mención del JWT de LucidCalls está en ecosistema/lucidvoice.md:65, que LV-02 no cita.",
+      "evidencia": "lucidvoice.md línea 69; api-voice-2026-10-27.md líneas 38-42; ecosistema/lucidvoice.md línea 65"
+    },
+    {
+      "severidad": "baja",
+      "archivo": "lucidsales.md",
+      "procedimiento": "Contradicciones, punto 6; LS-25; LS-29",
+      "descripcion": "Para sostener que «se pueden conectar varias y despachar por la que se quiera» frente a «un producto no admite doble integración» se cita, además de rdAIW-WUl5o, el tramo [1:16:45-1:17:32] de a4ya3UbN9-A. Pero ese tramo solo dice que pueden conectarse varias integraciones y mandar un producto por una y otro por otra, lo que es compatible con Kt_qjYcZ8Ss. La contradicción se sostiene únicamente con rdAIW-WUl5o [15:49-18:06] («Varias integraciones por producto»).",
+      "evidencia": "lucidsales.md líneas 392, 447 y 653; videos/fichas/2026-11-10-a4ya3UbN9-A.md, procedimiento 11 [1:16:45-1:17:32]; videos/fichas/2026-11-10-rdAIW-WUl5o.md línea 20; videos/fichas/2026-11-10-Kt_qjYcZ8Ss.md línea 70"
+    },
+    {
+      "severidad": "baja",
+      "archivo": "lucidsales.md",
+      "procedimiento": "estructura",
+      "descripcion": "A diferencia de lucidcalls.md y lucidvoice.md, no tiene la tabla «Integración con LucidBot: lo especificado frente a lo dicho en audio». Lo que corresponde (clave «de LucidBot o LucidSales» en S-LS:20 frente a generar la clave en Ajustes > Integraciones, ausencia de webhooks, vínculo de cliente y contacto sin documentar) está repartido entre LS-02, LS-03, LS-40, LS-45 y las contradicciones 8, 17 y 18. No hay error de contenido; falta la vista comparada, así que no se pudo evaluar como tabla.",
+      "evidencia": "lucidsales.md líneas 31-41 (índice sin tabla), 74-85, 584-592, 655, 664-665"
+    }
+  ],
+  "metodo": "Lectura completa de los tres archivos. Se revisaron los 15 procedimientos de LucidCalls, los 19 de LucidVoice y 23 de LucidSales (todos sus Documentado y 17 de solo audio de las 7 áreas). Cada paso y límite se contrastó con el tramo o la línea citados en especificaciones/lucidcalls-openapi-2026-10-28.json, lucidsales-openapi-2026-10-28.json y voice-openapi-2026-10-27.json (incluidos recuentos de rutas, operaciones, servers y webhooks con json, python -I), api-voice-2026-10-27.md, ecosistema/{lucidcalls,lucidsales,lucidvoice,matriz-integraciones}.md y las fichas de videos/fichas/. Se revisaron 32 entradas de contradicciones y las dos tablas de integración. Tres scripts propios de solo lectura, guardados en el scratchpad y ejecutados con python -I: eval_20261110_t24_citas.py (literalidad y longitud de las 304 citas, estado único, estados prohibidos y búsqueda de correos, teléfonos, JWT, claves, clientes/, Skool, Academy y Notebook), eval_20261110_t24_atrib.py (cada cita aparece en una fuente citada en su mismo bloque) y eval_20261110_t24_tramos.py (los 375 tramos existen en su ficha). Además se comprobó que las referencias S-/E- no pasan del final de su archivo, que las fichas existen con la fecha declarada y que ninguna tiene revisión visual. Se ejecutó python -m unittest discover -s pruebas (830 OK, 1 omitida). Sin solicitudes de red y sin modificar el objeto evaluado. Límites: es una revisión documental. No se vieron videos ni se llamó a ninguna API, así que no se evaluó la exactitud de las fichas ni de las especificaciones archivadas frente al original. Los 22 procedimientos de LucidSales fuera de la muestra y las contradicciones no muestreadas solo pasaron las comprobaciones automáticas (citas, tramos, estado y datos sensibles)."
+}

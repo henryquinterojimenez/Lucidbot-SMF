@@ -141,6 +141,17 @@ El artículo las sugiere expresamente para auditoría o análisis de rendimiento
 - Cuestionarios: `last_points`.
 - Voz: `last_call_recorded`.
 
+**Campos añadidos al artículo (lectura en vivo 2026-11-14; el artículo se actualizó el 2026-07-10, después de la copia archivada de 2025-06-12 que se había leído)** [R1-11]:
+
+- Ubicación e idioma: `locale2` (idioma corto), `timezone_name` (zona, p. ej. America/New_York) y `current_user_time` (hora actual del usuario), además de `last_latitude` y `last_longitude`.
+- Historial y actividad: `ai.queued.messages` (mensajes en cola de la IA), `last_ctwa` (último anuncio Click-to-WhatsApp), `last_order`, `last_ref`, `last_ad`.
+- Sistema y canal: `inbox_link`, `fb_chat_link`, `webchat`, `me` (enlace para ver o eliminar los datos del usuario, GDPR) y `viber_bot_username`.
+- Comentarios automáticos: `total_new_tagged`, `total_tagged`, `last_fb_comment`, `last_post_id`, `last_comment_id`.
+- Reservas: `booking_date`, `booking_link`, `booking_id`, `booking_calendar`.
+- Comercio: `cart_*` (11 campos, p. ej. `cart_checkout_link`, `cart_total`, `cart_products`), `order_*` (incluye `order_status`, `order_payment_method`, `order_coupon_*`, `order_date_utc`) y `order_shipping_*` (dirección, ciudad, estado, código postal, país), y `product_name`, `product_quantity`, `product_id`.
+- Cuestionarios: `last_points`. Otros: `admin_name`.
+- Sin cambio: `api_key` sigue listado como campo de cuenta. No se reproduce ningún valor. Las columnas «¿Cuándo te sirve?» del artículo son sugerencias de uso, no comportamiento comprobado.
+
 Si un campo del sistema no aparece en una integración como Google Sheets, se puede copiar a un campo personalizado con la acción "Establecer campo personalizado" [R1-11].
 
 **Campos personalizados**

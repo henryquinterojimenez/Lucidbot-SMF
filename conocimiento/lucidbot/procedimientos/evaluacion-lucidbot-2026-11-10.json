@@ -1,0 +1,89 @@
+{
+  "fecha": "2026-11-10",
+  "tarea": "T-20261110-10",
+  "cliente": "comun",
+  "evaluador": "evaluador-independiente",
+  "objeto": "conocimiento/lucidbot/procedimientos/lucidbot.md (91 procedimientos, tarea de origen T-20261110-04)",
+  "aprobado": true,
+  "muestra": {
+    "procedimientos": [
+      "HUM-01", "HUM-02", "HUM-03", "HUM-04", "HUM-05", "HUM-06", "HUM-07", "HUM-08", "HUM-09", "HUM-10",
+      "HOR-01", "HOR-02", "HOR-03", "HOR-04", "HOR-05",
+      "WA-01", "WA-02", "WA-03", "WA-04", "WA-05", "WA-06", "WA-07", "WA-08", "WA-09",
+      "PRU-01", "PRU-02", "PRU-03", "PRU-04", "PRU-05", "PRU-06", "PRU-07",
+      "CAN-01", "CAN-03", "CAN-05", "CAN-11",
+      "FLU-01", "FLU-02", "FLU-05",
+      "IA-02", "IA-06",
+      "DES-01", "DES-02",
+      "CAM-01", "CAM-03", "CAM-05",
+      "INT-01", "INT-04",
+      "API-02", "API-04",
+      "REP-04", "REP-05"
+    ],
+    "total_procedimientos_muestra": 51,
+    "areas_cubiertas": 12,
+    "contradicciones_revisadas": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 18],
+    "estados_revisados": "los 91 (script de coherencia estado/fuentes/fotogramas) y comprobación manual de todos los fotogramas citados en la muestra contra la sección «Revisión visual (2026-11-08)» de su ficha",
+    "citas_revisadas": "las 269 citas «» del catálogo (script python -I)"
+  },
+  "resultados": {
+    "pasos_y_limites": "En los 51 procedimientos de la muestra los pasos y límites tienen respaldo en la fuente y el tramo citados. No se halló ningún paso inventado. Hay errores menores de atribución, fuentes que faltan en «Fuentes» y algunas interpretaciones sin marcar (ver hallazgos).",
+    "estados": "60 Documentado, 29 Observado en video y 1 Probado en una cuenta (API-02, respaldado por comprobaciones/2026-10-25-identificar-cuenta.md). Todo «Documentado» cita un artículo H-/R1-/R2- o la especificación. Los fotogramas citados en la muestra pertenecen a las 15 fichas que registran «Revisión visual (2026-11-08)» y coinciden con los instantes listados en ellas, salvo la atribución de FLU-05 y el caso de CAM-05. Ningún procedimiento afirma que algo funcione en producción.",
+    "citas": "269 citas «»; ninguna llega a 15 palabras; 9 no son literales en las fuentes permitidas: 2 son etiquetas de la leyenda («solo audio», «con fotogramas»), 1 es el propio estado de FLU-09 y 6 son paráfrasis o rutas entre comillas.",
+    "contradicciones": "Se revisaron 13 de las 23 entradas (1-11, 14 y 18). Las dos fuentes de cada una están bien citadas y concuerdan con cobertura, síntesis y fichas.",
+    "ids": "Todos los H-, R1- y R2- citados existen en cobertura-2026-10-25.md, cobertura-2026-10-27.md o en las síntesis. Todas las fichas F: citadas existen y son anteriores al 2026-11-10.",
+    "datos_sensibles": "No hay correos, teléfonos, claves ni tokens; el token trivial del webhook y la clave del artículo de Gemini se mencionan sin reproducirse. No hay identificadores de cliente (ni el id de cuenta ni el nombre del cliente) ni rutas de clientes/. Skool, Lucid Academy y Notebook solo aparecen como exclusión o en una mención de un audio (contradicción 23); no se usa su material.",
+    "pruebas_repositorio": "python -m unittest discover -s pruebas: 830 pruebas, OK (1 omitida). No hay casos-prueba.json: el objeto es documental."
+  },
+  "hallazgos": [
+    {
+      "severidad": "media",
+      "procedimiento": "CAM-05",
+      "descripcion": "El estado es «Observado en video (con fotogramas)», pero el procedimiento no cita ningún instante de fotograma y los fotogramas registrados de LGwaZCXByN0 y druHoS6jJaY no muestran qué marca una oportunidad como «ganado». Además, los «Pasos» (identificar qué etiqueta marca «ganado», revisar quién la pone) y el límite «“ganado” por etiqueta no es una compra verificada» copian la sección «Aplicación a la auditoría de bots (hipótesis, no comprobadas)» de la ficha sin marcarlos como interpretación. El estado debería ser «solo audio» y los pasos deberían ir marcados como hipótesis de auditoría.",
+      "evidencia": "lucidbot.md líneas 756-764; videos/fichas/2026-10-25-LGwaZCXByN0.md, secciones «Aplicación a la auditoría de bots (hipótesis, no comprobadas)» y «Revisión visual (2026-11-08)» (instantes 0:20-8:20, ninguno sobre «ganado»); videos/fichas/2026-10-25-druHoS6jJaY.md, instantes 01:18, 06:28 y 07:08"
+    },
+    {
+      "severidad": "baja",
+      "procedimiento": "FLU-05",
+      "descripcion": "Atribuye «Etiquetas» y «Tipo del último mensaje» a los fotogramas 25:03 de stHD9yO6cgA y 10:03 de TNzomMSxARY, pero esos instantes no los muestran. El contenido es correcto: ambos aparecen en otros fotogramas registrados (I5yEgCuYJiU 49:20, bWDa9oYqL3Y 11:03, 2GXEkvGrmfY 05:00, TNzomMSxARY 11:44 y Eyov0r-NJdY 06:22).",
+      "evidencia": "lucidbot.md línea 272; fichas 2026-10-25-stHD9yO6cgA.md (25:03) y 2026-10-25-TNzomMSxARY.md (10:03), sección «Revisión visual (2026-11-08)»"
+    },
+    {
+      "severidad": "baja",
+      "procedimiento": "HUM-02, HUM-06, HUM-09, INT-01",
+      "descripcion": "Hay datos correctos cuya fuente no figura en «Fuentes». HUM-02: «según un capítulo, archivar deja el bot apagado» sale de EMP9L_6Ygs4 [54:00-60:04]. HUM-06: que la notificación llega al correo o a Messenger sale de 9MhYFoERYWc [34:04-36:04] y uU8OKmZTniY [24:31-30:32]. HUM-09: las notas de 2000 caracteres salen de H-9518760, eliminar con confirmación de H-9523952, programar mensaje de H-9592523 y cambiar de canal de H-9540925; solo se cita H-8900499. INT-01: el nombre de hoja sin espacio final y la espera de 2 s salen de EMP9L_6Ygs4 [09:17-11:18] y [17:22-23:24].",
+      "evidencia": "lucidbot.md líneas 554-556, 599-604, 631-634 y 885-893; cobertura-2026-10-25.md filas 115, 121, 173 y 175; videos/fichas/2026-10-25-EMP9L_6Ygs4.md líneas 20, 28 y 45"
+    },
+    {
+      "severidad": "baja",
+      "procedimiento": "WA-01, WA-09, IA-04",
+      "descripcion": "Algunos «Errores frecuentes» son inferencias de la ficha o del autor y no van marcados como tales. WA-01: «inactividad a las 23 h muy cerca del límite» es una inferencia de la ficha bWDa9oYqL3Y. WA-09: «usar utilidad con fines promocionales» no lo dice ninguna fuente citada. IA-04: «incluir cuentas bancarias» sale de la hipótesis de auditoría de la ficha xcUd6HAyz28, no del audio.",
+      "evidencia": "lucidbot.md líneas 778, 874 y 389; fichas 2026-10-25-bWDa9oYqL3Y.md («Relación con la documentación») y 2026-10-25-xcUd6HAyz28.md («Aplicación a la auditoría»)"
+    },
+    {
+      "severidad": "baja",
+      "procedimiento": "CAN-01, CAN-07, IA-03, HUM-10, CAM-02, INT-04",
+      "descripcion": "6 de las 269 citas «» no son literales. «Leído, pasos visuales pendientes» aparece en la fuente como «Leída (pasos visuales pendientes)». «campo tiene algún valor» aparece como «tiene algún valor». «Pipelines > Agregar contacto» y «Disparador > Solicitud de API Externa» son rutas o inferencias propias puestas entre comillas. «Etiquetas Es…» aparece como «Etiquetas Es …». Ninguna cita llega a 15 palabras.",
+      "evidencia": "salida del script eval_20261110_t10_citas.py (python -I) sobre lucidbot.md frente a las fuentes permitidas: líneas 70, 158, 373, 641, 725 y 924"
+    },
+    {
+      "severidad": "baja",
+      "procedimiento": "FLU-09, CAN-05, INT-01",
+      "descripcion": "Estos procedimientos llevan dos estados en el campo «Estado», aunque la leyenda dice «Cada procedimiento lleva un único estado». La información es correcta; falla la convención.",
+      "evidencia": "lucidbot.md líneas 18, 125, 320 y 894"
+    },
+    {
+      "severidad": "baja",
+      "procedimiento": "cabecera",
+      "descripcion": "La lista de fichas usadas, ordenada por fecha, omite TNzomMSxARY y xzBXKSGKGK4, aunque se citan en FLU-05, IA-03, IA-04, IA-07 e IA-06. Las dos son del 2026-10-25 y tienen revisión visual.",
+      "evidencia": "lucidbot.md líneas 24-30, frente a las citas F:TNzomMSxARY y F:xzBXKSGKGK4"
+    },
+    {
+      "severidad": "baja",
+      "procedimiento": "IA-03, IA-10",
+      "descripcion": "La cabecera dice «Los datos de cuentas de clientes no se usan», pero IA-03 («otra cuenta observada el 2026-11-08») e IA-10 («observado en el panel de una cuenta de cliente el 2026-10-30») usan observaciones hechas en cuentas de clientes. Llegan anonimizadas a través de fuentes comunes (la ficha 9MhYFoERYWc y ecosistema/lucidbot.md) y no se exponen datos ni identificadores, pero la cabecera debería aclararlo.",
+      "evidencia": "lucidbot.md líneas 8, 374 y 464; ecosistema/lucidbot.md línea 40"
+    }
+  ],
+  "metodo": "Lectura completa de lucidbot.md y muestreo de 51 procedimientos de las 12 áreas, con todos los de paso a humano (HUM), horario (HOR), ventana de 24 h y plantillas (WA) y pruebas (PRU). Cada paso y límite se contrastó con el tramo o el artículo citados en cobertura-2026-10-25.md, cobertura-2026-10-27.md, sintesis-*.md, capacidades.md, api-panel-2026-10-27.md, comprobaciones/, ecosistema/lucidbot.md, videos/sintesis-videos-2026-10-26.md y las fichas de videos/fichas/ anteriores al 2026-11-10. Los fotogramas se cotejaron con la sección «Revisión visual (2026-11-08)» de las 15 fichas que la tienen. Se usaron dos scripts propios ejecutados con python -I, solo de lectura y guardados en el scratchpad: eval_20261110_t10_citas.py comprueba que las 269 citas «» sean literales y tengan menos de 15 palabras, y busca correos, teléfonos, tokens, clientes y material de Skool, Lucid Academy o Notebook; eval_20261110_t10_estados.py comprueba que cada estado sea coherente con sus fuentes y fotogramas. También se verificó que todos los IDs H-, R1-, R2- y F: citados existen y que las fichas son anteriores al 2026-11-10, y se revisaron 13 de las 23 contradicciones. Se ejecutó python -m unittest discover -s pruebas (830 OK). Sin solicitudes de red y sin modificar el objeto evaluado. Límites: es una revisión documental; no se vieron videos ni capturas, así que la exactitud de las fichas frente al video original no se evaluó. Los 40 procedimientos fuera de la muestra solo pasaron las comprobaciones automáticas (estado, citas e IDs)."
+}

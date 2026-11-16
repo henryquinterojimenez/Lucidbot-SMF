@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from botops import supervisor, traspaso  # noqa: E402
+from botops import supervisor, traspaso, vigia_skool  # noqa: E402
 
 _CLAVE = ("tareas/registro.md", "docs/estado.md", "docs/decisiones/")
 _GUARDAR = {"SessionEnd": "session_end", "PreCompact": "pre_compact", "TaskCompleted": "task_completed"}
@@ -39,11 +39,22 @@ def _supervisor_inicio(raiz: Path, origen: str | None) -> str:
         return f"Supervisor: no se pudo leer la cola ({type(e).__name__})"
 
 
+def _vigia_inicio(raiz: Path, ahora: datetime | None) -> str:
+    """Aviso de la revisión semanal de Skool. Solo informa; nunca interrumpe el inicio."""
+    try:
+        return vigia_skool.aviso_inicio(raiz, ahora.date() if ahora else None)
+    except Exception as e:
+        return f"Vigia de Skool: no se pudo leer el estado ({type(e).__name__})"
+
+
 def procesar(evento: dict, raiz: Path, ahora: datetime | None = None, equipo: str | None = None) -> int:
     nombre = evento.get("hook_event_name", "")
     try:
         if nombre == "SessionStart":
             texto = traspaso.informe_inicio(raiz, equipo) + "\n" + _supervisor_inicio(raiz, evento.get("source"))
+            aviso = _vigia_inicio(raiz, ahora)
+            if aviso:
+                texto += "\n" + aviso
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                                      "additionalContext": texto}}))  # ASCII: la consola de Windows no es UTF-8
         elif nombre in _GUARDAR:

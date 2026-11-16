@@ -29,7 +29,7 @@ Los ajustes del bot (dónde van la API Key de LucidBot y el flujo de confirmaci�
 
 ## Relación con la documentación
 - No hay artículo de ayuda sobre Lucid Sales en `cobertura-2026-10-25.md`, `cobertura-2026-10-27.md` ni en las síntesis. La síntesis `sintesis-plataforma-api-crm.md` solo cita "LucidSales" entre los títulos del canal de YouTube [R1-07] (Parcialmente revisada: solo descripción y títulos).
-- 10908328 "Integración - Dropi V2" (Leída): carga automática de ventas y seguimiento de estado de pedidos desde LucidBot. 10136038 "Instalar plantillas Dropi" (Leída): plantilla de automatización de subida de pedidos con disparador desactivable (hallazgo 10 de la cobertura del 2026-10-25). Tratan la integración LucidBot-Dropi; el video habla de que LucidBot envíe estados, tema parecido, pero el producto es Lucid Sales. **No contrastado** en lo propio de Lucid Sales.
+- 10908328 "Integración - Dropi V2" [retirado del centro de ayuda el 2026-11-14; solo lectura de archivo] (Leída): carga automática de ventas y seguimiento de estado de pedidos desde LucidBot. 10136038 "Instalar plantillas Dropi" (Leída): plantilla de automatización de subida de pedidos con disparador desactivable (hallazgo 10 de la cobertura del 2026-10-25). Tratan la integración LucidBot-Dropi; el video habla de que LucidBot envíe estados, tema parecido, pero el producto es Lucid Sales. **No contrastado** en lo propio de Lucid Sales.
 - El «flujo que nosotros tenemos de e-commerce versión 2» no aparece con ese nombre en la cobertura ni en las síntesis: **No contrastado**.
 
 ## Aplicación a la auditoría (hipótesis, no comprobadas)

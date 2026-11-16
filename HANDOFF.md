@@ -1,6 +1,13 @@
 # HANDOFF — punto de entrada para retomar
 
+> **Prioridad única desde 2026-11-10: completar el conocimiento de Lucid** (encargo de Henry). Neumocesar, Mi Futuro, integraciones e infraestructura están en pausa (traspaso `tareas/traspasos/2026-11-10T131158-coorsistemas-T-20261110-01.md` para Neumocesar; `tareas/traspasos/auto/coorsistemas.md` para Mi Futuro).
+> **Registro operativo único** (fuera de Git): `DESARROLLOS_IA/material-estudio-lucidbot/cola-audiovisual/punto-continuacion.md`, que señala la cola (`cola-2026-11-08.tsv`), el avance por elemento (`avance.tsv`), el último elemento terminado, el siguiente ejecutable, los procesos activos y los bloqueos. Al iniciar otra sesión se retoma desde ahí, sin conciliación general.
+
 > **Vigente: 2026-11-08.** La fuente del estado es **`docs/estado-maestro.md` §0**: correcciones, estado por frente, agentes y skills, Mi Futuro y pendientes humanos. Este archivo solo orienta. Al iniciar: `python herramientas/botops/cli.py traspaso inicio`, luego `git status`, y después el §0.
+
+> **Auditoría trimestral Neumocesar (2026-11):** [`clientes/neumocesar/auditorias/2026-11/HANDOFF.md`](clientes/neumocesar/auditorias/2026-11/HANDOFF.md).
+
+> **Auditoría trimestral Mi Futuro (2026-11):** [`clientes/mi-futuro/auditorias/2026-11/HANDOFF.md`](clientes/mi-futuro/auditorias/2026-11/HANDOFF.md). F0 en la puerta de aprobación.
 
 ## Al retomar, en este orden
 1. **Estado:** `docs/estado-maestro.md` §0.7 (corte del 2026-11-08, tabla por fase) y, para el detalle, §0.0-§0.6.
@@ -55,6 +62,7 @@
 - **Servidor**: sin contratar. El verificador está sin desplegar. P14 sigue abierto.
 
 ## Pendientes humanos (siguen abiertos)
+- **Higiene: coincidencias de teléfono en archivos de otros clientes (2026-11-12, tarea aparte de la auditoría de Neumocesar).** `pruebas/test_higiene_auditoria.py` detecta el patrón «celular colombiano» (con y sin prefijo +57) en `clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md` (3 coincidencias) y `clientes/tortas-negle/propuestas/2026-10-28-ecosistema-lucid.md` (4 coincidencias en el recuento inicial, antes de descartar valores ficticios; el recuento exacto lo da la prueba al quitar la ruta de `PENDIENTES_OTROS_CLIENTES`). Ningún patrón de documento. No se abrieron ni se modificaron, ni se copió ningún valor. Quien trabaje con cada cliente decide si es un dato real (se retira) o público (se añade su huella a `EXCEPCIONES`), y borra la ruta de `PENDIENTES_OTROS_CLIENTES`.
 - Borrar `C:\b.txt` (4 bytes). Lo creó un evaluador por error; no se vuelve a intentar.
 - **H16** (Skool) y **U20** (Mi Futuro). No se contacta a nadie.
 - §15 de la ruta A y comprobaciones del inventario de conectores.

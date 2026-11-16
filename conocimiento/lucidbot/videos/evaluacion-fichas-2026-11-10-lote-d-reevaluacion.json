@@ -1,0 +1,100 @@
+{
+  "fecha": "2026-11-10",
+  "tarea": "T-20261110-12",
+  "cliente": "comun",
+  "evaluador": "evaluador-independiente",
+  "objeto": "Reevaluación acotada de los 11 hallazgos (4 altas y 7 bajas) de evaluacion-fichas-2026-11-10-lote-d.json en 2026-11-10-nOaoUeunLTE.md, 2026-11-10-x-yglYD1wGM.md y 2026-11-10-sRAWZP8fjqw.md, y de las líneas tocadas por la corrección.",
+  "aprobado_global": true,
+  "aprobado": true,
+  "recursos": [],
+  "motivo_global": "Las 4 altas están corregidas y la corrección no introduce ningún error de gravedad alta. Quedan 2 hallazgos baja sin corregir: 5 citas normalizadas (nOaoUeunLTE L35, L44 y L53; x-yglYD1wGM L9 y L38). Hay 2 hallazgos baja nuevos en líneas tocadas: «aquí hay proms» en x-yglYD1wGM L58 no es literal, y tres marcas nuevas están en mm:ss. Se aprueba porque, con el criterio de las evaluaciones anteriores, solo una alta impide aprobar. Aun así, las bajas pendientes deberían corregirse.",
+  "recuento": {
+    "hallazgos_previos": 11,
+    "corregidos": 9,
+    "no_corregidos": 2,
+    "altas_corregidas": "4/4",
+    "bajas_corregidas": "5/7",
+    "hallazgos_nuevos": {"alta": 0, "media": 0, "baja": 2}
+  },
+  "hallazgos_previos": [
+    {
+      "ficha": "nOaoUeunLTE", "severidad": "alta", "ubicacion": "L28, L46",
+      "corregido": true,
+      "nota": "L28: la cita pasó a paráfrasis sin «»: «para mecánicos y para personas que viven en la playa, paráfrasis [14:46-15:03]». Coincide con [14:48] «para mecánicos y personas que viven eh en la playa». L46: dice «offs» [36:06] (interpretación: upsell), que es literal ([36:06] «lanzamos lo que es el offs») y está marcado como interpretación. Las demás citas de L28 y L46 son literales: «ángulo de venta», «más de 100, 150», «generar landing page completa», «Lucit Search», «se está haciendo un análisis de más de 100 páginas» y «Más de 50 uses lo están utilizando»."
+    },
+    {
+      "ficha": "nOaoUeunLTE", "severidad": "alta", "ubicacion": "L9",
+      "corregido": true,
+      "nota": "«Cloud» ya no está en L9. En toda la ficha, «Cloud» solo aparece dentro de «OpenCloud» (L65), que es literal. Las 26 variantes que quedan en L9 están en el subtítulo propio (eval_20261110_09_variantes.py, todas con exact ≥ 1). «los 6» está 5 veces en este video."
+    },
+    {
+      "ficha": "x-yglYD1wGM", "severidad": "alta", "ubicacion": "L9",
+      "corregido": true,
+      "nota": "«los 6» ya no está en la lista de LucidSales de L9. Quedan «Lucit Sales», «lucit sales», «Luit Sales», «los sales», «los itales», «los exceles» y «luit 6», y todas están en el subtítulo propio. Las demás variantes de L9 también están: Cloud, Hotmar, Al Click, IPCO, Bolt, Pico, «$3 o $1», etc."
+    },
+    {
+      "ficha": "x-yglYD1wGM", "severidad": "alta", "ubicacion": "L45",
+      "corregido": true,
+      "nota": "La cita «no lo vendemos» se quitó. Ahora es paráfrasis sin «»: «no reciba una respuesta de que el producto no se vende (paráfrasis de la pregunta [31:01])». Es fiel a [31:01] «el bot se pone a analizar las fotos y dice que ese producto no lo vende» y aclara que viene de la pregunta del participante."
+    },
+    {
+      "ficha": "nOaoUeunLTE", "severidad": "baja", "ubicacion": "L35, L44, L53",
+      "corregido": false,
+      "nota": "Las tres citas siguen igual. L35 «hace más de tres meses» (el audio dice [1:23:05] «hace más de tr meses»). L44 «aquí te envío un video detallado…» (el audio dice [30:49] «aquí te envío eh un video detallado»). L53 «¿tienen catálogo?» (el audio dice [45:39] «tienen catálogo disponible» y [45:43] «¿tienes catálogo disponible?»). eval_20261110_09_citas.py: NO-HALLADA en las tres."
+    },
+    {
+      "ficha": "nOaoUeunLTE", "severidad": "baja", "ubicacion": "L30",
+      "corregido": true,
+      "nota": "Ahora dice «entre 150 y 250 pesos por imagen (promedio 200), pagados al proveedor con su clave», y el consumo es directo de la API del usuario. Coincide con [21:13] «de 150 pesos a 250 pes… un promedio 200 pes por imagen». Lo de 8 imágenes y la versión móvil por unos 3.200 pesos coincide con [21:21]-[21:31] «ocho imágenes… 1600 de móvil… aproximadamente 3,200es», y la ficha avisa de que las cifras salen mezcladas. La línea no tiene citas nuevas."
+    },
+    {
+      "ficha": "sRAWZP8fjqw", "severidad": "baja", "ubicacion": "L17",
+      "corregido": true,
+      "nota": "Ahora dice «segundo lugar de «comunidades en drop» (interpretación: Dropi)». La cita es literal ([04:31] «al top dos en comunidades en drop») y Dropi está marcado como interpretación. «dos o tres interacciones» es literal (3 coincidencias)."
+    },
+    {
+      "ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L9, L38",
+      "corregido": false,
+      "nota": "Las dos citas siguen igual. L9 «los pagos del mes de marzo los vamos a pagar ahoritica en abril» (el audio dice [39:43] «los pagos de el mes de marzo…»). L38 «generar landing page completa» (el audio dice [21:56] «generar el landing page completa»; la forma sin artículo solo está en el subtítulo de nOaoUeunLTE). eval_20261110_09_citas.py: NO-HALLADA y OTRA-FICHA."
+    },
+    {
+      "ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L48, L117",
+      "corregido": true,
+      "nota": "Las dos líneas apuntan ahora a `procedimientos/lucidbot.md:418`, y la línea 418 es «### IA-07 · Analizar imágenes y responder con voz»."
+    },
+    {
+      "ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L26",
+      "corregido": true,
+      "nota": "Ahora dice que Kt_qjYcZ8Ss [0:38:07-0:38:55] «habla de la capacitación de instalación (el precio por hora está en Kt_qjYcZ8Ss [0:10:28-0:12:48])». Comprobado: Kt L48 [38:07-38:55] es la capacitación de instalación, y Kt L30 [10:28-12:48] tiene «Una hora vale $5, 2 horas valen $53 y 3 horas valen $71»."
+    },
+    {
+      "ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L58",
+      "corregido": true,
+      "nota": "«Centro de IA» está ahora marcado como interpretación: «interpretación: en el Centro de IA hay varios prompts». Pero la corrección añadió una cita que no es literal (ver hallazgo nuevo N1)."
+    }
+  ],
+  "hallazgos_nuevos": [
+    {
+      "id": "N1", "ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L58",
+      "descripcion": "La cita nueva «aquí hay proms», presentada como lo que «el audio dice», no es literal porque quita «digamos que». Es una muletilla y no cambia el sentido, así que es baja con el criterio de las evaluaciones anteriores.",
+      "evidencia": ".es.md [47:48] «aquí digamos que hay proms y tú puedes ver acá asesor de ventas lucit sales». eval_20261110_09_citas.py: «aquí hay proms» -> NO-HALLADA; eval_20261110_09_variantes.py: ci=0."
+    },
+    {
+      "id": "N2", "ficha": "nOaoUeunLTE y x-yglYD1wGM", "severidad": "baja", "ubicacion": "nOaoUeunLTE L28 y L46; x-yglYD1wGM L45",
+      "descripcion": "Las marcas añadidas en la corrección usan mm:ss: [14:46-15:03], [36:06] y [31:01]. El resto de estas fichas usa h:mm:ss ([0:14:46]). Ninguna es ambigua, porque las tres son de menos de una hora, y apuntan al segmento correcto del .es.md. El problema es solo de coherencia de formato.",
+      "evidencia": "nOaoUeunLTE.es.md [14:48]-[15:03] y [36:06]; x-yglYD1wGM.es.md [31:01]. La nota de lote-d.json dice que «estas 3 fichas escriben todas las marcas en h:mm:ss»."
+    }
+  ],
+  "notas": [
+    "En las líneas tocadas no hay variantes que no estén en el subtítulo propio ni interpretaciones sin marcar. Tampoco hay nombres de personas, teléfonos, correos ni claves.",
+    "El control automático de marcas (eval_20261110_11_marcas.py) sigue señalando en nOaoUeunLTE L9, L35, L57, L72 y L83, en x-yglYD1wGM L24, L32 y L38, y en sRAWZP8fjqw L37 y L40 citas que no están en el bloque de la marca siguiente. La evaluación anterior ya revisó estos casos como cruces entre citas de la misma línea o rangos de sección, y quedan fuera de esta reevaluación acotada. La excepción es «hace más de tres meses», que no está en ningún bloque (hallazgo previo no corregido).",
+    "No se hizo ninguna solicitud de red. No se modificó ninguna ficha; solo se escribió este archivo."
+  ],
+  "metodo": {
+    "scripts": "Se leyeron antes y se ejecutaron con python -I -X utf8 los scripts del scratchpad eval_20261110_09_citas.py (los 3 ID), eval_20261110_11_marcas.py (los 3 ID), eval_20261110_09_variantes.py (nOaoUeunLTE 9,28,35,44,46,53; x-yglYD1wGM 9,26,38,45,48,58; sRAWZP8fjqw 9,17) y eval_20261110_11_buscar.py (para cada pasaje: hay proms, centro, no lo vende, vendemos, mes de marzo, landing page completa, los 6, cloud|claude, mecánicos, offs|off sell|upsell, más de tr, video detallado, catálogo disponible, por imagen|ocho imágenes|3,200, comunidades en drop).",
+    "fuente": "estudio-videos/cache/<ID>.es.limpio.md y <ID>.es.md (los scripts usan los dos).",
+    "cruces": "Se imprimió procedimientos/lucidbot.md:416-419. En 2026-11-10-Kt_qjYcZ8Ss.md se hizo grep de las marcas 10:28 y 38:07 (L30 y L48). Se hizo grep de «Cloud» y «los 6» en las dos fichas.",
+    "pruebas_repositorio": "python -m unittest discover -s pruebas: 830 pruebas, OK (1 omitida).",
+    "red": "Ninguna solicitud de red."
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "tarea": "T-20261110-06",
+  "cliente": "comun",
+  "fecha": "2026-11-10",
+  "evaluador": "evaluador-independiente",
+  "objeto": "8 fichas conocimiento/lucidbot/videos/fichas/2026-11-10-{-FvIqGLXd8M,7H6eVHcNO1I,I1AEP64L69o,qvmm3JVWFbs,RoFpP1FtWBk,wmwdrmZcr1s,rdAIW-WUl5o,k7GN87Z2drQ}.md",
+  "fichas_evaluadas": [
+    "conocimiento/lucidbot/videos/fichas/2026-11-10--FvIqGLXd8M.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-7H6eVHcNO1I.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-I1AEP64L69o.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-qvmm3JVWFbs.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-RoFpP1FtWBk.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-wmwdrmZcr1s.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-rdAIW-WUl5o.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-k7GN87Z2drQ.md"
+  ],
+  "veredicto_global": "no aprobado",
+  "aprobado_global": false,
+  "aprobado": false,
+  "recursos": [],
+  "motivo_global": "6 hallazgos de gravedad alta en 5 fichas: 5 citas entre «» que no son literales del subtítulo del propio video (-FvIqGLXd8M, qvmm3JVWFbs, RoFpP1FtWBk, k7GN87Z2drQ x2) y el nombre y apellido del ponente en wmwdrmZcr1s. Hay además 3 hallazgos de gravedad media: una cita de 18 palabras, un requisito mal atribuido en RoFpP1FtWBk y el nombre del mentor repetido en el cuerpo de k7GN87Z2drQ. También hay 6 hallazgos de gravedad baja. Aprueban 3 fichas (I1AEP64L69o sin hallazgos; 7H6eVHcNO1I y rdAIW-WUl5o con observaciones).",
+  "recuento": {
+    "fichas": 8,
+    "aprobado": 1,
+    "aprobado_con_observaciones": 2,
+    "no_aprobado": 5,
+    "hallazgos": {"alta": 6, "media": 3, "baja": 6},
+    "citas": {
+      "total": 376,
+      "literales_transcripcion_propia_o_titulo": 354,
+      "terminos_o_titulos_de_documentacion_o_de_otra_ficha": 13,
+      "variantes_combinadas_con_barra_literales_por_partes": 3,
+      "no_literales": 6,
+      "de_15_o_mas_palabras": 1
+    }
+  },
+  "metodo": {
+    "criterio_1_citas": "Script propio (eval_20261110_citas.py, en el scratchpad de la sesión, no en el repositorio; ejecutado con python -I) que extrae todas las citas «…» con su número de línea y las busca de forma literal, sin distinguir mayúsculas, con NFC, sin marcas [mm:ss] y con los espacios normalizados, en el .es.limpio.md y en la unión de los segmentos del .es.md del propio video; después en la cabecera del .es.md (título) y, si no aparecen, en los .md de conocimiento/lucidbot (sin fichas). Cuenta también las palabras de cada cita. Las que no aparecen se revisan a mano contra el subtítulo. Las citas con barra («Releasit/Relasit», «EFI/Nepi», «véndelo/Bendelop/Vendelo») se comprobaron por partes: cada variante está en el subtítulo. «asistente de promociones» (wmwdrmZcr1s L76) es literal de la ficha 2026-10-27-dNUkNTZ0UVw, a la que se atribuye. Las variantes de transcripción que solo aparecen en documentación o en el subtítulo de otro video se cuentan como no literales.",
+    "criterio_2_afirmaciones": "Script auxiliar (eval_20261110_rango.py) que imprime los segmentos crudos de un intervalo o busca un patrón con contexto. Por ficha se contrastaron 8-20 afirmaciones con su marca de tiempo, y todos los procedimientos con pasos: conexión Tienda Nube (40:29), despacho y billetera de la integración logística (04:02-07:07), integración de Aveonline (06:05, 20:31-25:09), conexión de Dropanas (12:44-13:29) y formulario de guía, tiempo de espera del upsell (15:51-16:36), subida manual (24:10-24:38), filtro de contactos (45:10-46:30), incluir en Superbodega en privado (24:11-25:26) y enlace de soporte (52:00-53:20). Se revisaron cifras (comisiones, planes, tarifas, porcentajes, precios de certificación) y atribuciones de quién lo dice.",
+    "criterio_3_cobertura": "Segmentos (líneas «[dígito» del .es.md y cabecera «Transcript: N segments»), bloques del .es.limpio.md, primer y último subtítulo y duración de la cabecera: coinciden con las 8 fichas. Las palabras declaradas coinciden con wc -w del .es.limpio.md con marcas (146, 7922, 7157, 4741, 13037) o se redondean («unas 8000», «unas 9700», «unas 9500»). Las 8 llevan «Transcripción completa leída», «Revisión visual: ninguna» y «Nada de esto está comprobado en una cuenta real.». Las duraciones del inventario (42:24, 1:20:36, 52:22) se cotejaron con inventario.md.",
+    "criterio_4_producto": "Búsqueda en cada subtítulo de las variantes de LucidBot, LucidSales, LucidCalls y LucidVoice, y lectura del contexto en cada atribución de producto de la ficha.",
+    "criterio_5_datos_personales": "grep en las 8 fichas de los nombres de persona presentes en los subtítulos: Melisa, Juan, Juan Camilo, Sebas, Jonathan, Carlos, Álvaro, Luis, Luis Molina, Luis Calanche, Sara, Faber, Paula, Jefferson, Julián, Ismael, Mercy, Juanqui, Jesús Laborde/Laorde/La Borde. También se buscaron patrones de teléfono, correo y clave. Resultados: wmwdrmZcr1s L9 (nombre y apellido del ponente) y k7GN87Z2drQ L1, L9 y L14 (mentor, cuyo nombre figura en el título público del video). Sin teléfonos, correos ni claves. Se aplica el criterio de las evaluaciones anteriores: no se reproduce el nombre del ponente (s2BSz38-MVI, «El locutor nombra al ponente; no se reproduce»), y las demás fichas de este lote usan «[nombre omitido]».",
+    "criterio_6_cruces": "Se comprobaron los archivos, las líneas y las secciones citadas: cobertura-2026-10-27.md L139-140 (§3.8 Shopify), L189-190 y §3.6 (L130-133); ecosistema/catalogo.md:80; sintesis-plataforma-api-crm.md:92; ecosistema/lucidsales.md L28, L30, L34, L37, L38, L39, L40, L47, L48, L82, §7 (26 y 53 USD), §8 y §11 punto 8 (L149); lucidcalls.md:33; lucidvoice.md:39; videos/inventario.md:353-354 y 359; capacidades.md filas 6 y 15; skool/cobertura-y-condiciones-2026-10-28.md L122, L133 y L136; skool/inventario-classroom.md L25 (28 lecciones); ecosistema/escenarios-y-pruebas.md (escenario 4 del carrito abandonado, L66); ecosistema/lucidbot.md L34 (DeepSeek); sintesis-flujos-integraciones-ia.md (habla a texto, R2-59); fichas 2026-11-08-zbtlc9Z_Zq8, 2026-10-24-82yhOAu6eNQ y 2026-10-27-dNUkNTZ0UVw. Todas existen y dicen lo que afirma la ficha, con un matiz de gravedad baja (wmwdrmZcr1s L77).",
+    "red": "No se hizo ninguna solicitud de red. No se modificó ninguna ficha."
+  },
+  "pruebas_repositorio": "python -m unittest discover -s pruebas: 830 pruebas, OK (1 omitida).",
+  "fichas": [
+    {
+      "id": "-FvIqGLXd8M",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10--FvIqGLXd8M.md",
+      "segmentos_crudos": 25,
+      "bloques": 2,
+      "aprobada": false,
+      "hallazgos": [
+        {
+          "severidad": "alta",
+          "ubicacion": "L24, Relación con la documentación",
+          "criterio": 1,
+          "descripcion": "La cita «dejarse llevar de la mano» no es literal: el audio dice «dejándose llevar de la mano». Es una paráfrasis entre comillas angulares.",
+          "evidencia": "-FvIqGLXd8M.es.md [00:45] «llev dejándose llevar de la mano de»; el script no la encuentra en el .es.limpio.md ni en el .es.md."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L13, Qué explica",
+          "criterio": 2,
+          "descripcion": "El rango [00:03-00:30] incluye «entre 15 y 20 personas», que está fuera de él.",
+          "evidencia": ".es.md [00:33] «no estuviera lucría que tener por ahí», [00:36] «entre 15 y 20 personas.»"
+        }
+      ]
+    },
+    {
+      "id": "7H6eVHcNO1I",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-7H6eVHcNO1I.md",
+      "segmentos_crudos": 1227,
+      "bloques": 62,
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "media",
+          "ubicacion": "L25, Beneficio y masterclass",
+          "criterio": 1,
+          "descripcion": "La cita «25% de descuento en el primer mes, 40% en el primer trimestre o 50% en el primer año» es literal, pero tiene 18 palabras (límite: menos de 15), aunque la ficha la marque «(cita parcial)».",
+          "evidencia": ".es.md [39:59]-[40:05] «pueden tener 25% de descuento en el primer mes, 40% en el primer trimestre o 50% en el primer año»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L19, Pasarelas de pago",
+          "criterio": 2,
+          "descripcion": "El rango de los tres consejos, [12:17-23:48], está mal: los tres consejos van de [12:35] a [17:19]. A partir de [18:22] el audio trata del tráfico.",
+          "evidencia": "[12:35] «tips para que elijan una pasarela», [14:02] «el segundo tip», [17:19] «documentación. ¿Qué es la documentación?»."
+        }
+      ],
+      "notas": [
+        "La conexión desde Tienda Nube ([40:37]-[40:53]), los planes (33,900, 74,900 y 249,900), la app COD «hecha por tienda nube» ([33:20]-[33:25]), Releasit «todavía no está» ([34:24]-[34:31]) y los «3 meses gratis» ([44:09]) coinciden con el audio.",
+        "Las citas de lucidsales.md:39 y de la ficha zbtlc9Z_Zq8 («no lo tenemos todavía») son correctas."
+      ]
+    },
+    {
+      "id": "I1AEP64L69o",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-I1AEP64L69o.md",
+      "segmentos_crudos": 1178,
+      "bloques": 56,
+      "aprobada": true,
+      "hallazgos": [],
+      "notas": [
+        "Se comprobaron la ruta de integraciones ([01:46]-[02:15]), cotizar flete y subir el pedido ([05:02]-[05:12]), el Valle de Aburrá ([04:25]-[04:35]), «solamente están en Master Shop» ([11:47]), las notificaciones de guía ([12:57]-[13:10]), las 46 de 101 ciudades y el 90% ([16:43]-[16:50]), los 4,300 ([28:28]), los tutoriales en Skool ([37:55]-[38:08]) y el anuncio de IA ([40:16]-[41:18]).",
+        "«Swayp» se cita como término de documentación (catalogo.md:80, lucidsales.md:30); la ficha distingue bien que el subtítulo dice «Swipe» y «Sway».",
+        "Nombres de invitados omitidos. El subtítulo nombra a «Sebas» [08:21], que la ficha no reproduce."
+      ]
+    },
+    {
+      "id": "qvmm3JVWFbs",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-qvmm3JVWFbs.md",
+      "segmentos_crudos": 861,
+      "bloques": 44,
+      "aprobada": false,
+      "hallazgos": [
+        {
+          "severidad": "alta",
+          "ubicacion": "L12, Qué explica (Producto)",
+          "criterio": 1,
+          "descripcion": "La cita «aquí rápidamente en Lucid Sales» no es literal: el audio dice «acá eh rápidamente en Lucid Sales». La cita se usa como prueba para atribuir el producto.",
+          "evidencia": ".es.md [02:19] «mostrarles acá eh rápidamente», [02:22] «en Lucid Sales»."
+        }
+      ],
+      "notas": [
+        "Los dos procedimientos coinciden con el audio: usuario, contraseña y canal de ventas, más dos automatizaciones ([20:50]-[21:04]); token pegado en Aveonline con nombre de tienda «prueba» y opción Lucibot ([24:32]-[24:53]). La incoherencia entre ambas versiones está bien señalada como interpretación.",
+        "Cifras comprobadas: más de 1200 destinos ([05:02]), más de 9 años ([05:12]), «de domingo a domingo» ([20:17]; la ficha lo sitúa en [19:46], dentro de la tolerancia del bloque), cinco envíos gratis y septiembre ([30:23], [31:02])."
+      ]
+    },
+    {
+      "id": "RoFpP1FtWBk",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-RoFpP1FtWBk.md",
+      "segmentos_crudos": 2045,
+      "bloques": 105,
+      "aprobada": false,
+      "hallazgos": [
+        {
+          "severidad": "alta",
+          "ubicacion": "L9, Limitaciones",
+          "criterio": 1,
+          "descripcion": "«Luit» se presenta entre comillas como una forma en que el subtítulo transcribe LucidBot, pero no aparece en el subtítulo de este video. Las formas reales son «Lucit», «Lucitbot», «Lucot», «Lucibot» y «Lucid» («Luit Console» aparece en el subtítulo de rdAIW-WUl5o).",
+          "evidencia": "grep -i 'luit' RoFpP1FtWBk.es.md: 0 coincidencias; el script lo encuentra solo en criterios-seleccion.md y lucidsales.md."
+        },
+        {
+          "severidad": "media",
+          "ubicacion": "L12 (Productos) y L17 (Requisitos dichos)",
+          "criterio": "2 y 4",
+          "descripcion": "La ficha dice como requisito dicho «crear un usuario en Dropanas (Venezuela)» y afirma que «el audio no nombra LucidSales». En la marca citada, el audio dice que se crea un usuario «en los itales [...] de Venezuela» antes de ir a «ajustes, mi tienda, integraciones». «los itales» es muy probablemente LucidSales mal transcrito: en rdAIW-WUl5o sale como «los ITS»/«IT Sales», y en [35:48] de este video, «Litels Ecuador». El requisito se atribuye a otra plataforma, y la falta de mención de LucidSales se da como hecho cuando es una lectura del subtítulo.",
+          "evidencia": ".es.md [12:49] «simplemente acá ustedes van a crear un», [12:50] «usuario en los itales y eh de Venezuela», [12:57] «ajustes,», [12:59] «mi tienda, integraciones»; [35:48] «tienda en Litels Ecuador»."
+        }
+      ],
+      "notas": [
+        "Cifras comprobadas: 1000 guías ([09:42]), $55 y $4 ([17:16]-[17:17]), 10% ([20:32]), 0,50 ([33:02]), 84%/16% ([34:02]-[34:05]), 7 días ([35:08]), 100 motorizados ([38:23]), 86% con más de 15 órdenes ([56:04]-[56:07]), 62% ([59:01]), 3% en Colombia ([1:06:59]), y LucidCalls y LucidVoice en [1:16:34]-[1:17:04].",
+        "Cruces correctos: lucidcalls.md:33, lucidvoice.md:39, inventario.md:354. Dropanas no aparece en ecosistema/*.md."
+      ]
+    },
+    {
+      "id": "wmwdrmZcr1s",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-wmwdrmZcr1s.md",
+      "segmentos_crudos": 1246,
+      "bloques": 68,
+      "aprobada": false,
+      "hallazgos": [
+        {
+          "severidad": "alta",
+          "ubicacion": "L9, Limitaciones",
+          "criterio": 5,
+          "descripcion": "La ficha reproduce el nombre y apellido del ponente: «El ponente se presenta como Luis Molina, líder de LucidBot». El nombre no está en el título del video. El criterio de las evaluaciones anteriores (s2BSz38-MVI) y las demás fichas del lote omiten el nombre del ponente («[nombre omitido]»). La propia ficha dice que omite los nombres de los participantes.",
+          "evidencia": ".es.md [01:01] «que no me conocen, yo soy Luis Molina,», [01:03] «líder de Lucit Bot»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L36 y L78, LucidCalls y países",
+          "criterio": "2 y 4",
+          "descripcion": "Se identifica «Lucit C» con LucidCalls sin marcarlo como interpretación. Además, la «contradicción» Guatemala frente a solo Colombia es una lectura de la ficha: la cita literal «por ahora no está solamente para Colombia» dice lo contrario de «sería solo Colombia».",
+          "evidencia": "[31:45] «Eh, Lucit C ya está en Guatemala.»; [32:13]-[32:16] «no está eh para todos los países por ahora es Lucit Cols.»; [32:22] «Por ahora no está solamente para»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L39 y L80",
+          "criterio": 2,
+          "descripcion": "Hay interpretaciones sin marcar. «el consumo de OpenAI» corresponde a «Open E» en el subtítulo. En L80 se afirma como hecho que «con el tiempo de espera de minutos no se llega a salir de ella» (de la ventana de 24 h), y el audio no lo dice.",
+          "evidencia": "[37:56] «digamos que Open E está comiendo»; el audio no habla de la ventana de 24 h."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L77, Relación con la documentación",
+          "criterio": 6,
+          "descripcion": "La ficha dice que §3.6 (8901240) de cobertura-2026-10-27.md «no menciona upsell». Es cierto de forma literal, pero esa sección cita «venta cruzada» entre los ejemplos de Disparadores y Acciones, que es el cruce más próximo y se omite.",
+          "evidencia": "cobertura-2026-10-27.md L132: «Ejemplos: añadir a una audiencia de Facebook, avisar por correo o SMS de un pedido nuevo, venta cruzada, …»."
+        }
+      ],
+      "notas": [
+        "Procedimientos comprobados: tiempo de espera «salir del opsel» con 20 minutos ([16:02]-[16:38]), «subir manual» ([24:13]-[24:38]), filtro de contactos por entregas y devoluciones y transferencia a humano ([45:40]-[46:30]), «incluir en superbodega» solo con Dropi ([25:50]-[26:02]), descuento de 30,000 sobre 89,000 ([33:59]-[34:02]) y archivar o apagar ([44:51]-[45:01]).",
+        "Las citas con barra («Releasit/Relasit») son literales por partes. «asistente de promociones» es literal de la ficha dNUkNTZ0UVw (L19, L21, L30)."
+      ]
+    },
+    {
+      "id": "rdAIW-WUl5o",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-rdAIW-WUl5o.md",
+      "segmentos_crudos": 1498,
+      "bloques": 74,
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "baja",
+          "ubicacion": "L12, Qué explica (productos)",
+          "criterio": 4,
+          "descripcion": "Se atribuye a LucidCalls la frase «las llamadas más baratas del mercado» sin marcarlo como interpretación. El audio no nombra LucidCalls en ese punto.",
+          "evidencia": "[48:53]-[48:57] «tenemos las llamadas más baratas del mercado, la voz más barata del mercado, la plataforma más barata»."
+        }
+      ],
+      "notas": [
+        "Comprobado: cinco bodegas ([03:21]), solo la integración de Dropi ([08:54]-[09:25], [11:16]), más de 150 plantillas ([11:31]), la confiabilidad de Coordinadora vía Venndelo ([17:28]-[18:16]), incluir en Superbodega en privado con correo de LucidSales ([24:31]-[25:26]), 50% vitalicio y entre 20 y 30 USD ([38:07]-[39:27]), 200 pesos por imagen ([40:17]-[40:35]), un agente de ventas y uno de postventa ([51:26]-[51:50]), Gemini ([52:26]) y «Lucit Console» antes de la «feria de Fix» ([55:17]-[55:40]).",
+        "Cruces correctos: lucidsales.md L37 «sin descripción», L149 (§11 punto 8), L38, L34 (Google AI Studio), §7 (26/53 USD, L89-90); skool/cobertura-y-condiciones L122 y L136 (lanzamiento del 5 de noviembre con consola, app Android y Superbodega).",
+        "Los nombres de los mentores del subtítulo ([19:34]) se omiten."
+      ]
+    },
+    {
+      "id": "k7GN87Z2drQ",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-k7GN87Z2drQ.md",
+      "segmentos_crudos": 1545,
+      "bloques": 73,
+      "aprobada": false,
+      "hallazgos": [
+        {
+          "severidad": "alta",
+          "ubicacion": "L23, «Datos claves»",
+          "criterio": 1,
+          "descripcion": "La cita «es la mejor plataforma en recuperación de carritos abandonados» no es literal. Omite «para mí, pues,», con lo que convierte una opinión personal en una afirmación absoluta.",
+          "evidencia": ".es.md [31:53] «LucyBot es», [31:54] «para mí, pues, la mejor plataforma en», [31:57] «recuperación de carritos abandonados.»"
+        },
+        {
+          "severidad": "alta",
+          "ubicacion": "L9, Limitaciones",
+          "criterio": 1,
+          "descripcion": "Se presentan como formas del subtítulo de este video dos variantes que no aparecen en él: «Lucit» (LucidBot) y «La Borde», dentro de «Jesús Laorde / La Borde». Las dos están en el subtítulo de rdAIW-WUl5o, no en este. El subtítulo dice «Lucybot», «LucyBot», «Lucy Bot», «LuciBot», «Lucidbot», «Lucid Bot» y «Laorde»/«Laborde».",
+          "evidencia": "grep -i 'lucit' k7GN87Z2drQ.es.md y .es.limpio.md: 0 coincidencias; «La Borde» solo en rdAIW-WUl5o.es.md [19:37]; en este video, [00:54] «Jesús Laorde» y [03:44] «Laborde»."
+        },
+        {
+          "severidad": "media",
+          "ubicacion": "L1 (título), L9 y L14",
+          "criterio": 5,
+          "descripcion": "Se reproduce el nombre y apellido del mentor ponente. Figura en el título público del video (y en inventario.md:359), así que el título de la ficha puede conservarse. Pero repetirlo en el cuerpo (L9, L14) va contra el criterio aplicado a los ponentes en las demás fichas («el mentor», «[nombre omitido]»).",
+          "evidencia": "L14: «del mentor Jesús Laborde»; L9: «el mentor sale como «Jesús Laorde / La Borde»»."
+        }
+      ],
+      "notas": [
+        "Comprobado: «Ditsi» y Grok ([13:05]-[13:16]), «Lucidchat» ([15:15]), 7 días gratis ([27:50]-[27:52]), «hasta cinco veces» ([32:49]), 25%-35% ([34:37]), «más de 6300» ([39:42]), 500 dólares ([38:13]), 450 dólares ([51:16]), «www.school.com/lucidbot» ([24:49]) y el procedimiento de Flujos > soporte ([52:54]-[53:02]).",
+        "Cruces correctos: inventario-classroom.md L25 (28 lecciones), lucidbot.md L34 (DeepSeek), escenarios-y-pruebas.md L66, sintesis-flujos-integraciones-ia.md (R2-59, habla a texto)."
+      ]
+    }
+  ],
+  "hallazgos": [
+    {"ficha": "-FvIqGLXd8M", "severidad": "alta", "ubicacion": "L24", "descripcion": "Cita no literal «dejarse llevar de la mano» (audio: «dejándose llevar de la mano»)."},
+    {"ficha": "qvmm3JVWFbs", "severidad": "alta", "ubicacion": "L12", "descripcion": "Cita no literal «aquí rápidamente en Lucid Sales» (audio: «acá eh rápidamente en Lucid Sales»)."},
+    {"ficha": "RoFpP1FtWBk", "severidad": "alta", "ubicacion": "L9", "descripcion": "Variante «Luit» que no está en el subtítulo de este video."},
+    {"ficha": "wmwdrmZcr1s", "severidad": "alta", "ubicacion": "L9", "descripcion": "Nombre y apellido del ponente reproducido."},
+    {"ficha": "k7GN87Z2drQ", "severidad": "alta", "ubicacion": "L23", "descripcion": "Cita no literal que omite «para mí, pues,» y convierte una opinión en una afirmación absoluta."},
+    {"ficha": "k7GN87Z2drQ", "severidad": "alta", "ubicacion": "L9", "descripcion": "Variantes «Lucit» y «La Borde» que no están en el subtítulo de este video (sí en rdAIW-WUl5o)."},
+    {"ficha": "7H6eVHcNO1I", "severidad": "media", "ubicacion": "L25", "descripcion": "Cita literal de 18 palabras (límite: menos de 15)."},
+    {"ficha": "RoFpP1FtWBk", "severidad": "media", "ubicacion": "L12, L17", "descripcion": "Requisito «crear un usuario en Dropanas» no dicho en [12:49] (el audio dice «en los itales», probablemente LucidSales); «el audio no nombra LucidSales» se da como hecho."},
+    {"ficha": "k7GN87Z2drQ", "severidad": "media", "ubicacion": "L9, L14", "descripcion": "Nombre del mentor repetido en el cuerpo (está en el título público)."},
+    {"ficha": "-FvIqGLXd8M", "severidad": "baja", "ubicacion": "L13", "descripcion": "Rango [00:03-00:30] que deja fuera la cifra de [00:36]."},
+    {"ficha": "7H6eVHcNO1I", "severidad": "baja", "ubicacion": "L19", "descripcion": "Rango [12:17-23:48] erróneo para los tres consejos (12:35-17:19)."},
+    {"ficha": "wmwdrmZcr1s", "severidad": "baja", "ubicacion": "L36, L78", "descripcion": "«Lucit C» = LucidCalls sin marcar; la contradicción Colombia/Guatemala es una lectura de la ficha."},
+    {"ficha": "wmwdrmZcr1s", "severidad": "baja", "ubicacion": "L39, L80", "descripcion": "Interpretaciones sin marcar (OpenAI por «Open E»; afirmación sobre la ventana de 24 h)."},
+    {"ficha": "wmwdrmZcr1s", "severidad": "baja", "ubicacion": "L77", "descripcion": "§3.6 de cobertura-2026-10-27 cita «venta cruzada»; la ficha solo dice que no menciona upsell."},
+    {"ficha": "rdAIW-WUl5o", "severidad": "baja", "ubicacion": "L12", "descripcion": "«las llamadas más baratas del mercado» atribuido a LucidCalls sin marcar como interpretación."}
+  ],
+  "notas": [
+    "Las variantes que no están en el propio subtítulo («Luit» en RoFpP1FtWBk; «Lucit» y «La Borde» en k7GN87Z2drQ) sí aparecen en el subtítulo de rdAIW-WUl5o. Parece contaminación entre videos leídos en la misma tarea (interpretación del evaluador).",
+    "En el directorio hay otras fichas del 2026-11-10 (7_E1h-vyOD8, Kt_qjYcZ8Ss, Zijw0KKc-AI) que no forman parte de esta evaluación.",
+    "No se usó la web ni YouTube. No se modificó ninguna ficha."
+  ]
+}

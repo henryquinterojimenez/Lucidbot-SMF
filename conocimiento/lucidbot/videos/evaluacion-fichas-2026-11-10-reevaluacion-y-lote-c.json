@@ -1,0 +1,164 @@
+{
+  "fecha": "2026-11-10",
+  "tarea": "T-20261110-09",
+  "cliente": "comun",
+  "evaluador": "evaluador-independiente",
+  "objeto": {
+    "parte1": "Reevaluación acotada de las correcciones a los 15 hallazgos de conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10.json (T-20261110-06) en 7 fichas: -FvIqGLXd8M, qvmm3JVWFbs, RoFpP1FtWBk, wmwdrmZcr1s, k7GN87Z2drQ, 7H6eVHcNO1I, rdAIW-WUl5o.",
+    "parte2": "Evaluación completa de 4 fichas nuevas: 2026-11-10-Kt_qjYcZ8Ss.md, 2026-11-10-7_E1h-vyOD8.md, 2026-11-10-Zijw0KKc-AI.md, 2026-11-10-toTIz8rp-Is.md."
+  },
+  "aprobado_global": true,
+  "aprobado": true,
+  "recursos": [],
+  "motivo_global": "Sin hallazgos de gravedad alta. Parte 1: 14 de 15 hallazgos corregidos; queda sin corregir del todo uno de gravedad baja (wmwdrmZcr1s, la «contradicción» Guatemala/Colombia de L36, L78 y L82). Las líneas tocadas no introducen errores nuevos. Parte 2: las 4 fichas se aprueban; hay 1 hallazgo de gravedad media (toTIz8rp-Is L104: cruce desactualizado con lucidcalls.md:142) y 6 de gravedad baja.",
+  "recuento": {
+    "parte1": {"hallazgos_revisados": 15, "corregidos": 14, "no_corregidos": 1, "errores_nuevos": 0},
+    "parte2": {
+      "fichas": 4,
+      "aprobadas": 4,
+      "hallazgos": {"alta": 0, "media": 1, "baja": 6},
+      "citas": {"total": 261, "literales_subtitulo_propio": 255, "terminos_de_documentacion": 5, "literales_de_otro_video_atribuidas": 1, "no_literales": 0, "de_15_o_mas_palabras": 0}
+    }
+  },
+  "parte1": [
+    {"ficha": "-FvIqGLXd8M", "severidad_original": "alta", "ubicacion": "L24", "corregido": true, "nota": "Ahora cita «dejándose llevar de la mano» [00:45], que es literal (.es.md [00:45] «llev dejándose llevar de la mano de»). En L14 la idea queda como paráfrasis, sin comillas."},
+    {"ficha": "-FvIqGLXd8M", "severidad_original": "baja", "ubicacion": "L13", "corregido": true, "nota": "El rango pasa a ser [00:03-00:36] e incluye [00:36] «entre 15 y 20 personas.»"},
+    {"ficha": "qvmm3JVWFbs", "severidad_original": "alta", "ubicacion": "L12", "corregido": true, "nota": "Ahora cita por separado «rápidamente» y «en Lucid Sales» [02:19-02:22]. Las dos son literales: [02:19] «mostrarles acá eh rápidamente», [02:22] «en Lucid Sales»."},
+    {"ficha": "RoFpP1FtWBk", "severidad_original": "alta", "ubicacion": "L9", "corregido": true, "nota": "Se quitó «Luit». Las variantes que quedan están todas en el subtítulo propio, buscadas con límites de palabra: «Lucit» (8), «Lucitbot» (4), «Lucot» (2), «Lucibot» (1) y «Lucid»."},
+    {"ficha": "RoFpP1FtWBk", "severidad_original": "media", "ubicacion": "L12, L17", "corregido": true, "nota": "L17 dice ahora que se crea un usuario «en los itales» de Venezuela [12:44] (interpretación: LucidSales; el audio no dice que sea en Dropanas). L12 cita «en los itales» y «Litels Ecuador» [35:48], literales, y marca LucidSales como interpretación. El cruce con la ficha 2026-10-24-82yhOAu6eNQ existe y dice «Ajustes, Integraciones» en Lucid Sales (L30). [12:44] es el inicio del bloque del .es.limpio.md que contiene [12:50]."},
+    {"ficha": "wmwdrmZcr1s", "severidad_original": "alta", "ubicacion": "L9", "corregido": true, "nota": "El ponente figura como «líder de LucidBot ([nombre omitido])». Un grep de «Molina» y «Luis» en la ficha da 0 coincidencias."},
+    {"ficha": "wmwdrmZcr1s", "severidad_original": "baja", "ubicacion": "L36, L78", "corregido": false, "nota": "Corregido a medias. L36 marca ya «Lucit C» como interpretación de LucidCalls. Pero sigue presentando como «contradicción interna» dos frases literales que no se contradicen: [31:45] «Lucit C ya está en Guatemala» y [32:22]-[32:24] «Por ahora no está solamente para Colombia». Si no está solo en Colombia, es compatible con que esté en Guatemala. L78 («este audio dice Colombia y, contradictoriamente, Guatemala») y L82 («LucidCalls en Guatemala frente a que sería solo Colombia») no se tocaron. La lectura «solo Colombia» sigue siendo de la ficha, no del audio. Gravedad: baja."},
+    {"ficha": "wmwdrmZcr1s", "severidad_original": "baja", "ubicacion": "L39, L80", "corregido": true, "nota": "L39: «el subtítulo dice «Open E»; interpretación» ([37:56] «Open E está comiendo»). L80: las dos frases sobre la ventana de 24 h llevan «(interpretación)»."},
+    {"ficha": "wmwdrmZcr1s", "severidad_original": "baja", "ubicacion": "L77", "corregido": true, "nota": "Añade «(§3.6 sí cita la «venta cruzada»)». Coincide con cobertura-2026-10-27.md L132."},
+    {"ficha": "k7GN87Z2drQ", "severidad_original": "alta", "ubicacion": "L23", "corregido": true, "nota": "Ahora dice: el mentor opina que LucidBot es, «para mí», la mejor plataforma [31:54] (paráfrasis de una opinión). «para mí» es literal ([31:54] «para mí, pues, la mejor plataforma en») y la opinión queda atribuida."},
+    {"ficha": "k7GN87Z2drQ", "severidad_original": "alta", "ubicacion": "L9", "corregido": true, "nota": "Se quitaron «Lucit» y «La Borde». «Lucybot» (16) y «Lucidbot» (27) están en el subtítulo propio; «lucit» da 0 coincidencias. El apellido del mentor se describe como «con dos grafías», sin reproducirlo."},
+    {"ficha": "k7GN87Z2drQ", "severidad_original": "media", "ubicacion": "L9, L14", "corregido": true, "nota": "El nombre del mentor solo queda en el título de L1 (título público del video, conservable según la evaluación anterior). L9 y L14 dicen «el mentor» o «el mentor invitado»; un grep de Jesús, Laborde, Laorde y La Borde solo coincide en L1."},
+    {"ficha": "7H6eVHcNO1I", "severidad_original": "media", "ubicacion": "L25", "corregido": true, "nota": "Ahora va como paráfrasis sin comillas («descuentos del 25 % el primer mes, el 40 % el primer trimestre o el 50 % el primer año [39:44] (paráfrasis…)»). [39:44] es el inicio del bloque del .es.limpio.md. El script no encuentra en la ficha ninguna cita de 15 palabras o más."},
+    {"ficha": "7H6eVHcNO1I", "severidad_original": "baja", "ubicacion": "L19", "corregido": true, "nota": "El rango de los tres consejos pasa a ser [12:35-17:19]."},
+    {"ficha": "rdAIW-WUl5o", "severidad_original": "baja", "ubicacion": "L12", "corregido": true, "nota": "«las llamadas más baratas del mercado» [48:32-49:18] lleva «interpretación: LucidCalls». [48:32] es el inicio del bloque que contiene [48:53]."}
+  ],
+  "parte2": [
+    {
+      "id": "Kt_qjYcZ8Ss",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-Kt_qjYcZ8Ss.md",
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "baja",
+          "ubicacion": "L64, Procedimiento: mensaje de inactividad con voz",
+          "descripcion": "La ruta «Flujos → B3 → automatizaciones → mensajes de inactividad» añade «Flujos», que el audio no dice, y no lo marca como interpretación. El audio dice «en los Excel B3» (probablemente LucidSales B3).",
+          "evidencia": ".es.md [1:03:35]-[1:03:38] «buscar acá en los Excel B3», «automatizaciones mensajes de»."
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 2261 segmentos, 111 bloques, 14679 palabras (14790 del .es.limpio.md menos 111 marcas), primer subtítulo [00:31], último [1:25:01] «Ciao. Ciao.», 85:10 en la cabecera y 1:25:11 en inventario.md:360.",
+        "Citas: todas son literales del subtítulo propio y ninguna llega a 15 palabras. «viene pronto» (L98) se atribuye a toTIz8rp-Is y es literal allí ([1:05:55] «viene pronto Costa Rica»).",
+        "Variantes de L9 comprobadas con límites de palabra en el subtítulo propio: Lucit, Lucitbot, Luitbot, Lucit Sales, los Sales, Lucit 6, los Xeles, Dropy, Drop, EFI, Dipsic, Dipsy, Grock, GRP, XI ([34:07] «con XI»), Véndelo y Vendel.",
+        "Procedimientos comprobados contra el subtítulo: campañas y palabra clave ([04:28]-[06:08], [13:35]-[14:22], «marcar como si fuera una venta orgánica»); Dropi ([08:20]-[10:21], «Lucitbot», «Lucit 6, perdón»); estados de pedido y account ID en «Lucitbot, ajustes» ([18:49]-[20:29]); imágenes por variable ([28:54]-[29:13]); objeciones en preguntas frecuentes o reglas ([38:59]-[39:58]); obsequio en la plantilla «entregado» con la condición de 24 h y de productos ordenados ([40:49]-[42:05]); plantillas bloqueadas en Ajustes → canales → WhatsApp → gestionar ([48:16]-[48:38]); voz en la inactividad ([1:03:15]-[1:04:58]); Vendelo y la doble integración ([1:08:13]-[1:09:51]); apagar un producto ([1:15:11] «lucbot»); MP4 y 16 MB ([1:18:48]-[1:18:59]).",
+        "Cifras comprobadas: $5, $53 y $71 ([12:52]-[12:56]); el «35» que la ficha atribuye a Zijw0KKc-AI está en [14:15] «vale $35»; 80 % y diciembre ([30:04], [30:20]); $2 al día ([31:40]); 0.14, 0.28, 1.25 y 2.50, y «ocho veces» ([1:01:06]-[1:01:48]); 40 cupos, 450, 6 a 8 semanas, 3 días, 3 horas, de 7 a 10 ([50:39]-[52:37]); 44 ([56:10]); soporte de 9 a 1 y de 2 a 6 ([56:49]-[56:58]); 15 minutos ([1:06:41]).",
+        "Sin nombres de personas. El presentador («Juan» [16:47], [20:09]), los asesores («David», «Ricardo») y «Fiber Peña» [1:19:46] no se reproducen. Sin teléfonos, correos ni claves.",
+        "Cruces comprobados: lucidsales.md:22, :40, :89-90, :143; sintesis-plataforma-api-crm.md:118; lucidbot.md:34, :38, :60, :87, :91, :98; matriz-integraciones.md:26; sintesis-flujos-integraciones-ia.md:153; lucidcalls.md:41; catalogo.md:21. Todos dicen lo que afirma la ficha."
+      ]
+    },
+    {
+      "id": "7_E1h-vyOD8",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-7_E1h-vyOD8.md",
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "baja",
+          "ubicacion": "L24-L25, Cambio de IA tras la salida de un modelo de xAI",
+          "descripcion": "El rango [11:20-16:45; 29:45-30:32; 60:12-61:00] deja fuera el pasaje que sostiene la sección: la eliminación del modelo de xAI y «cuatro veces más cara». Ese pasaje está en [09:01]-[10:42]. La tabla comparativa sí se sitúa bien en L59 ([09:47-10:33]).",
+          "evidencia": ".es.md [09:20] «XIAI acabó de eliminar eh la», [09:29]-[09:31] «Pasó a ser cuatro veces más cara», [10:42] «cuatro veces más cara»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L54, Origen del nombre",
+          "descripcion": "««Lucy» como «lúcido» y el nombre de la hija de un socio» deja ver el nombre de pila de la hija de un socio, un tercero privado. El riesgo es bajo, pero va contra el criterio de omitir los nombres de terceros.",
+          "evidencia": ".es.md [1:02:12]-[1:02:14] «la hija de de de mi de de mi socio se llama Lucy, Ana»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L33, Dato declarado",
+          "descripcion": "La bajada de conversión de 7 a 3 con DeepSeek la cuenta un participante en su pregunta, no el presentador. La ficha la da como «Dato declarado» sin atribución, y L9 dice que las cifras de conversión son declaraciones del presentador.",
+          "evidencia": ".es.md [22:30]-[22:37] «yo vendo bisutería con X AI y tenía una conversión del 7 y con Dipsy ha bajado al 3» (pregunta leída del chat)."
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 1874 segmentos, 85 bloques, 11007 palabras (11092 menos 85), primer subtítulo [00:33], último [1:05:29], 1:05:36 en inventario.md:361.",
+        "Citas: todas son literales del subtítulo propio y ninguna llega a 15 palabras. Variantes de L9 y L12 presentes en el propio subtítulo: Lucidbot, Lucid Bot, Dipsy, Deep Seek, Deep Sync, XAI, XIAI, Dropify ([18:46]), Droopy, «Como» (CRM, [18:23] y [18:58]), «{slash} soporte Lucid Bot» ([31:23]), Lucy Calls ([56:38]) y Lucid Boys ([32:37]).",
+        "Procedimientos comprobados: varios productos en LucidSales ([05:16]-[07:07]: video «Cómo configurar Lucidbot para e-commerce en 2026», 5 minutos, «más de seis o siete»); la regla de envíos solo por Interrapidísimo ([24:30]-[25:15]); reactivar el soporte ([31:01]-[31:45]); plantillas en Flujos → Lucid Sales B3 ([33:39]-[35:20]); consumo en la sección de uso de OpenAI ([37:39]-[39:48]: del 1 al 19, 36 dólares, transcripciones de audio).",
+        "Cifras comprobadas: 44 y 62 USD con 20,000 contactos ([40:31]-[40:34]); 80 personas, 390-450 y una o dos cuotas ([42:43]-[43:48]); 6 meses ([03:52], [54:29]); un peso y 45 pesos ([53:54]-[53:56]); 55 % y 92 % ([57:01]-[57:03]); 7 días sin tarjeta ([55:00]-[55:35]); Meta Conversation ([17:28]).",
+        "Sin nombres de participantes: «Jorge» [02:16] y «Juan» [31:50] no se reproducen. Sin teléfonos, correos ni claves.",
+        "Cruces comprobados: lucidbot.md:19, :34, :37, :38, :48, :50, :87, :91, :92; afirmaciones-a-verificar.md:109 (K5W8n9ZfA58, 2026-04-08, y «No hay documento público de Meta en el repositorio»); lucidsales.md:33, :36; lucidcalls.md:24."
+      ]
+    },
+    {
+      "id": "Zijw0KKc-AI",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-Zijw0KKc-AI.md",
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "baja",
+          "ubicacion": "L71, Procedimiento: sacar el historial de una conversación",
+          "descripcion": "Atribuye al campo del sistema `chat` la cita «historial de máximo 200 mensajes». En el audio, `chat` es el «historial de los últimos 200 mensajes», y «máximo 200 mensajes» describe un tercer campo, «el más potente», que indica quién mandó cada mensaje. La descripción de los campos queda algo mezclada.",
+          "evidencia": ".es.md [1:34:22]-[1:34:27] «se llama chat. Entonces, aquí dice historial de los últimos 200 mensajes»; [1:34:38]-[1:34:54] «el más potente que es este… historial de máximo 200 mensajes… describiendo quién mandó cada mensaje»."
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 3184 segmentos, 153 bloques, 20634 palabras (20787 menos 153), primer subtítulo [00:29], último [1:57:47] «[música]», 1:57:52 en inventario.md:362.",
+        "Citas: todas son literales del subtítulo propio y ninguna llega a 15 palabras. «Versiones del Flujo» y «no lo tenemos todavía» se atribuyen a capacidades.md y lucidsales.md, y allí son literales. Las variantes de L9 están en el propio subtítulo (Lucisbot, luitbot, losbot, Lucit 6, los itales, Lucit Boys, Lucit Voice, Lucit Calls, los sits, los calls, Dropy, EFI, 3300, 300).",
+        "Procedimientos comprobados: mensaje inicial con «producto interesado» y el flujo «mensajes iniciales» de Grock o ChatGPT ([04:06]-[04:49]); pausar el bot y condicional de horario ([12:50]-[14:02]), «vale $35» ([14:15]); restaurar una versión del flujo ([54:32]-[55:36]); Facebook Ads en LucidSales → LucidBot → ajustes → tienda integraciones ([1:26:47]-[1:27:26]); copiar un bot como plantilla en Herramientas → plantillas, sin la de e-commerce ([1:27:37]-[1:28:40]); campo «chat completo» de texto largo, paso inicial y Google Sheets ([1:35:16]-[1:39:26]); «no hay un botón que diga descargar todas las conversaciones» ([1:45:28]).",
+        "Cifras comprobadas: 3,500 y 1000 ([21:54]-[21:56]); 5,383, 76,665, 679, 568 ventas, 10.5 y ROAS 8 ([25:35]-[27:29]); 15 a 20 cupos, 60 horas y 390 dólares ([38:24], [39:54], [1:16:03], [1:45:43]); 390 pesos por imagen ([47:43]); 62 al mes ([1:01:30]); 7 % y 84 % ([1:09:13]-[1:09:17]); entre 3 y 6 meses, y 6 meses ([1:13:40], [1:50:14]); 600 pesos y 3300/300 ([1:14:37]-[1:14:53]); 150 pesos por minuto de voz ([1:25:34]); 3000 usuarios y 650,000 órdenes ([1:49:10]-[1:49:14]); soporte en fin de semana ([07:09]-[07:18]).",
+        "Sin nombres: la clienta del testimonio ([1:01:20]-[1:01:27]) y los expertos «David» y «Ricardo» ([1:07:25]) no se reproducen. Sin teléfonos, correos ni claves.",
+        "Cruces comprobados: lucidcalls.md:85, :97; lucidsales.md:31, :39, :89-90, :143; lucidbot.md:38, :48, :52, :72, :87, :92; lucidvoice.md:32, :79, :85; capacidades.md:17 (fila 5), :19 (fila 7)."
+      ]
+    },
+    {
+      "id": "toTIz8rp-Is",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-toTIz8rp-Is.md",
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "media",
+          "ubicacion": "L104, Relación con la documentación (Estado en el inventario)",
+          "descripcion": "Cruce desactualizado y falso en su estado actual. La ficha dice que `lucidcalls.md:142` (V-LC-5) lista este directo como «Localizada» sin transcripción y que «No se editó el archivo de ecosistema». La línea 142 ya dice «Leída (transcripción, 2026-11-10…)» y remite a esta ficha: el archivo se editó (cambio sin confirmar en Git, 13:42, posterior a la ficha, 13:41).",
+          "evidencia": "lucidcalls.md:142 actual: «| V-LC-5 | Directo `toTIz8rp-Is` … | Video | Leída (transcripción, 2026-11-10; sin subtítulo 0:00-5:24 ni en el cierre) | Sin revisión visual. Ficha `videos/fichas/2026-11-10-toTIz8rp-Is.md`…». `git diff` muestra que el cambio va de «Localizada | Solo título; sin transcripción» a «Leída…»."
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 3570 segmentos, 174 bloques, 23210 palabras (23384 menos 174), primer subtítulo [05:24], último [2:18:22] «Ciao. Ciao.», 139:44 en la cabecera y 2:19:45 en inventario.md:363. Declara bien los tramos sin subtítulo.",
+        "Citas: todas son literales del subtítulo propio y ninguna llega a 15 palabras («En estos momentos solamente Lucit Calls está funcionando para usuarios de Lucit Bot» tiene 13). «Localizada», «Todas las voces incluidas» y «no lo tenemos todavía» son términos de documentación atribuidos a ella. Las variantes de L9, L12 y L21 están en el propio subtítulo (Luisitbot, luit Voice, los codes, los ecods, «panel.lusluit calls.co», 600es, 380es, etc.).",
+        "Procedimientos comprobados: número propio con «agregar mi número» y código de verificación ([24:45]-[25:25]); edición del agente con Gemini 2.0 flash y 20 o 30 segundos de silencio ([26:11], [31:08]-[31:11]); landing con secciones, ángulo, imagen, móvil o escritorio, y 4000 u 8000 pesos ([1:25:31]-[1:26:46]); disparo tras dos plantillas, 30 minutos y reintento a la hora o a las 2 horas ([39:51], [57:47]-[59:07]).",
+        "Cifras comprobadas: 3,500 y 302,000 ([09:41]-[09:46]); «complemento» y «muere» ([12:26], [12:48]); 5 minutos, más de 150 voces y una hora y media ([14:52]-[15:32]); «una pi de lucit» ([21:18]); 9,314, 516,000 y 516 ([22:10]-[22:18]); 55 llamadas y 88 minutos ([23:25]-[23:27]); 600-630, 300 y 800-900 ([22:38]-[22:56]); 85→95 y 45→60 ([52:38]-[53:34]); 14 personas, 30 simultáneas, 100 y menos del 10 % ([59:30]-[1:01:39]); el agente que dice que no hace falta número de guía y la corrección del presentador ([45:24]-[45:36]); Boxful ([1:05:20]); la lista de países y «viene pronto» ([1:05:50]-[1:06:01]); mayo ([1:13:43]-[1:13:45]); «Es independiente… sí es dependiente» ([1:13:50]-[1:13:55]); $5, 53 y $1 ([1:16:37]-[1:16:40]); 380 y 180 ([1:24:07]-[1:24:19]); «ilimitada» ([1:59:56]); «no estamos dando créditos» ([2:12:58]); «Lucit sales no tiene valor» ([2:13:05]).",
+        "Sin nombres: «Juan» ([45:23], [59:30]), «David» y «Ricardo» ([1:16:30]) no se reproducen. Los datos leídos en las llamadas de demostración se omiten de forma explícita. Sin teléfonos, correos ni claves.",
+        "Otros cruces comprobados y correctos: lucidcalls.md:22, :28, :29, :33, :37, :39, :41, :97, :99, :100, :117, :119, :155, :161; lucidvoice.md:32, :88; lucidsales.md:34, :39, :49, :89-90, :94, :95; lucidbot.md:38, :87."
+      ]
+    }
+  ],
+  "hallazgos": [
+    {"parte": 1, "ficha": "wmwdrmZcr1s", "severidad": "baja", "ubicacion": "L36, L78, L82", "descripcion": "Sin corregir del todo: la «contradicción» Guatemala frente a «solo Colombia» sigue siendo una lectura de la ficha; las dos citas literales de L36 no se contradicen, y L78 y L82 no se tocaron."},
+    {"parte": 2, "ficha": "toTIz8rp-Is", "severidad": "media", "ubicacion": "L104", "descripcion": "Cruce desactualizado: lucidcalls.md:142 ya dice «Leída» y remite a la ficha; la afirmación «No se editó el archivo de ecosistema» es falsa en el estado actual."},
+    {"parte": 2, "ficha": "Kt_qjYcZ8Ss", "severidad": "baja", "ubicacion": "L64", "descripcion": "«Flujos →» añadido a la ruta sin decirlo el audio («en los Excel B3»)."},
+    {"parte": 2, "ficha": "7_E1h-vyOD8", "severidad": "baja", "ubicacion": "L24", "descripcion": "Rango que deja fuera [09:01]-[10:42], donde se dice lo de xAI y «cuatro veces más cara»."},
+    {"parte": 2, "ficha": "7_E1h-vyOD8", "severidad": "baja", "ubicacion": "L54", "descripcion": "Deja ver el nombre de pila de la hija de un socio («Lucy»)."},
+    {"parte": 2, "ficha": "7_E1h-vyOD8", "severidad": "baja", "ubicacion": "L33", "descripcion": "La bajada de conversión de 7 a 3 es de un participante y se da como dato declarado sin atribuir."},
+    {"parte": 2, "ficha": "Zijw0KKc-AI", "severidad": "baja", "ubicacion": "L71", "descripcion": "Mezcla la descripción del campo `chat` («últimos 200») con la del campo más completo («máximo 200», con quién envió cada mensaje)."}
+  ],
+  "notas": [
+    "Las 4 fichas nuevas escriben las marcas posteriores a 59:59 en minutos ([62:40], [83:18], [132:27]), mientras que el subtítulo usa h:mm:ss ([1:02:40]). La equivalencia no es ambigua y la cabecera de cobertura usa h:mm:ss, así que no se cuenta como hallazgo; pero impide buscar la marca de forma literal en el .es.md. Las fichas del lote anterior (RoFpP1FtWBk) usan h:mm:ss.",
+    "La parte 1 se limitó a las líneas de los 15 hallazgos y a su contexto inmediato; no se reevaluó el resto de esas fichas.",
+    "No se hizo ninguna solicitud de red. No se modificó ninguna ficha ni ningún archivo de conocimiento."
+  ],
+  "metodo": {
+    "parte1": "Lectura de las líneas señaladas en cada hallazgo de evaluacion-fichas-2026-11-10.json, en las 7 fichas actuales. Se reejecutó el control de citas con eval_20261110_09_citas.py, una variante de eval_20261110_citas.py que recibe los ID como argumentos y añade la búsqueda en otras fichas y el recuento de citas de 15 palabras o más; se ejecutó con python -I -X utf8. Resultado: 319 literales; 4 de la cabecera o el título; 9 términos de documentación; 1 de otra ficha (asistente de promociones, dNUkNTZ0UVw); 3 variantes con barra ya verificadas por partes; ninguna de 15 palabras o más. Para cada corrección se imprimió el intervalo del subtítulo con eval_20261110_rango.py (leído antes de usarlo; ejecutado con python -I -X utf8) y se buscaron las variantes con límites de palabra.",
+    "parte2_criterio_citas": "El mismo script para las 4 fichas: 261 citas; 255 literales del subtítulo propio (.es.limpio.md o unión de segmentos del .es.md, normalizados con NFC, sin marcas, espacios normalizados, sin distinguir mayúsculas); 5 términos de documentación atribuidos a ella; 1 literal de otro video atribuida a ese video («viene pronto», toTIz8rp-Is [1:05:55]); 0 no literales; 0 de 15 palabras o más. Las variantes de nombres se comprobaron con otro script (eval_20261110_09_variantes.py, que busca cada cita de la línea indicada con límites de palabra en el subtítulo de ese video) y, en los casos dudosos, se leyó el contexto (XI, Como, Dropify, Lucy Calls, Lucid Boys).",
+    "parte2_criterio_afirmaciones": "Por ficha se contrastaron con el subtítulo entre 15 y 25 afirmaciones (cifras, precios, porcentajes, plazos y atribuciones) y todos los procedimientos con pasos (detalle en las notas de cada ficha).",
+    "parte2_criterio_cobertura": "Recuento de segmentos y bloques, palabras (wc -w del .es.limpio.md menos el número de marcas de bloque = cifra declarada en las 4 fichas), primer y último subtítulo, duración de la cabecera y de inventario.md:360-363.",
+    "parte2_criterio_producto": "Lectura del contexto de cada atribución a LucidBot, LucidSales, LucidCalls y LucidVoice, y de las variantes que la ficha usa como prueba.",
+    "parte2_criterio_datos_personales": "Búsqueda en las 4 fichas de los nombres presentes en los subtítulos (Juan, David, Ricardo, Jorge, Paula, Fiber Peña, la clienta del testimonio de Zijw0KKc-AI, Lucy y Ana) y de patrones de teléfono (7 o más dígitos), correo y URL. Además, lista de palabras con mayúscula inicial de cada ficha revisada a mano.",
+    "parte2_criterio_cruces": "Impresión de cada archivo:línea citado (lucidcalls.md, lucidsales.md, lucidbot.md, lucidvoice.md, catalogo.md, matriz-integraciones.md, afirmaciones-a-verificar.md, capacidades.md, sintesis-plataforma-api-crm.md, sintesis-flujos-integraciones-ia.md, inventario.md) y comprobación de que dice lo que afirma la ficha; git diff de lucidcalls.md para el caso de L104.",
+    "pruebas_repositorio": "python -m unittest discover -s pruebas: 830 pruebas, OK (1 omitida).",
+    "red": "Ninguna solicitud de red."
+  }
+}

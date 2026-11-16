@@ -1,0 +1,164 @@
+{
+  "fecha": "2026-11-10",
+  "tarea": "T-20261110-11",
+  "cliente": "comun",
+  "evaluador": "evaluador-independiente",
+  "objeto": "Evaluación completa de 3 fichas nuevas (T-20261110-08): 2026-11-10-nOaoUeunLTE.md, 2026-11-10-sRAWZP8fjqw.md y 2026-11-10-x-yglYD1wGM.md. Se aplican los mismos criterios y formato que en la parte 2 de evaluacion-fichas-2026-11-10-reevaluacion-y-lote-c.json.",
+  "aprobado_global": false,
+  "aprobado": false,
+  "recursos": [],
+  "motivo_global": "Hay 4 hallazgos de gravedad alta, 2 en nOaoUeunLTE y 2 en x-yglYD1wGM. En las dos fichas hay citas entre «» que no son literales y una variante de nombre que no está en el subtítulo de ese video, sino en el de la otra ficha del lote («Cloud» en nOaoUeunLTE, «los 6» en x-yglYD1wGM). La evaluación anterior calificó de alta estos mismos dos tipos de fallo. sRAWZP8fjqw se aprueba con 1 hallazgo de gravedad baja.",
+  "recuento": {
+    "fichas": 3,
+    "aprobadas": 1,
+    "hallazgos": {"alta": 4, "media": 0, "baja": 7},
+    "citas": {"total": 211, "literales_subtitulo_propio": 194, "terminos_de_documentacion_o_titulo": 6, "literales_de_otro_video_atribuidas": 1, "no_literales_en_subtitulo_propio": 8, "variante_con_barra_comprobada_por_partes": 1, "de_15_o_mas_palabras": 0}
+  },
+  "fichas": [
+    {
+      "id": "nOaoUeunLTE",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-nOaoUeunLTE.md",
+      "aprobada": false,
+      "hallazgos": [
+        {
+          "severidad": "alta",
+          "ubicacion": "L28 y L46",
+          "descripcion": "Dos citas entre «» no son literales: cambian palabras del subtítulo. (1) En L28, «para mecánicos o personas que viven en la playa» mezcla dos frases distintas del audio («y» por «o», y «viven» con «vienen a la playa»). (2) En L46, «off sell» no está en el subtítulo: en [0:36:06] dice «lo que es el offs», y solo en [0:40:27], en otro contexto, aparece «offsel». La evaluación anterior calificó de alta las citas no literales (-FvIqGLXd8M L24, qvmm3JVWFbs L12, k7GN87Z2drQ L23).",
+          "evidencia": ".es.md [14:46]-[14:58] «para mecánicos [14:51] y personas que viven eh en la [14:58] playa»; [15:03] «para mecánicos o [15:04] personas que vienen a la playa o zonas [15:06] costeras»; [36:01]-[36:06] «la próxima semana lanzamos lo que es el offs»; [40:27] «de que tengan offsel». Una búsqueda de «off sell», «upsell» y «up sell» en el subtítulo da 0 coincidencias."
+        },
+        {
+          "severidad": "alta",
+          "ubicacion": "L9, Limitaciones (variantes de nombres)",
+          "descripcion": "«Cloud» = Claude figura entre las variantes «comprobadas con grep en este video», pero «Cloud» no está como palabra en el subtítulo de nOaoUeunLTE. Solo aparece dentro de «OpenCloud» ([1:01:58]), y la propia ficha (L65) lo interpreta como un agente externo, no como Claude. La forma «Cloud» = Claude es del subtítulo de x-yglYD1wGM ([1:45:11]-[1:45:23]) y de procedimientos/lucidbot.md:32. Es el mismo tipo de fallo que la evaluación anterior calificó de alta (RoFpP1FtWBk «Luit», k7GN87Z2drQ «Lucit»/«La Borde»).",
+          "evidencia": "eval_20261110_09_variantes.py nOaoUeunLTE 9 → «Cloud: ci=0 exact=0». En el subtítulo, «cloud|claude|clod» solo coincide en [1:01:58] «integrar una gente de OpenCloud para que confirme pedidos»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L35, L44 y L53",
+          "descripcion": "Tres citas normalizan el subtítulo sin decirlo. Las palabras no cambian de sentido, pero las citas no son literales. L35: «hace más de tres meses» completa «tr» (el audio dice «hace más de tr meses»). L44: «aquí te envío un video detallado…» quita un «eh» del medio. L53: «¿tienen catálogo?» recorta la frase y añade signos de interrogación (el audio dice «tienen catálogo disponible» y «¿tienes catálogo disponible?»).",
+          "evidencia": ".es.md [1:23:04]-[1:23:05] «nosotros lo tenemos integrándolo [1:23:05] hace más de tr meses»; [30:48]-[30:49] «aquí te [30:49] envío eh un video detallado»; [45:39] «tienen catálogo disponible. Aquí en las preguntas frecuentes te preguntan, ¿tienes catálogo disponible?»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L30, Costos dichos (landing con IA)",
+          "descripcion": "«la imagen cuesta entre 150 y 250 pesos por token del proveedor (promedio 200)» confunde la unidad. El audio da el costo por imagen y dice aparte que el consumo de tokens va a la API del usuario. No habla de un precio por token.",
+          "evidencia": ".es.md [20:59]-[21:15] «el consumo del token es directamente del API de ustedes… cada imagen puede estar alrededor de… 150 pesos a 250 pes… un promedio 200 pes por imagen»."
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 2264 segmentos, 112 bloques, 14741 palabras del crudo y 14729 del limpio (14841 menos 112 marcas). Primer subtítulo en [03:41]; último en [1:28:39] «próxima. Ciao chau.». 1:31:11 en inventario.md:364 (91:10 en la cabecera de la caché); los huecos declarados de 3:41 y 2:32 cuadran con 1:31:11.",
+        "Citas: 86 en total. 78 son literales del subtítulo propio, 2 son de la documentación («Plan Pro» de lucidsales.md:34 y «no existe» de procedimientos/lucidbot.md:859), 6 no son literales (las 5 de los hallazgos y «quién paga el uso de Google: Sin confirmar», que cita lucidsales.md:95 quitando los corchetes de «[Sin confirmar]», un cambio de formato que no se cuenta como hallazgo). Ninguna llega a 15 palabras. Las marcas de las citas caen en el bloque del .es.limpio.md que les corresponde o en el rango de su sección.",
+        "Las demás variantes de L9 están en el subtítulo propio (búsqueda con límites de palabra): Lucit Sales, Luit Sales, Lucit 6, luit 6, los sales, los 6, los XES, los exceles, Lucit Bot, Lucitbot, los inbot, Lucit Call, los ICOL, los call, Aliclick, alclick, alclip, Dropy, prom, véndelo y bonduls; también «en 2026», «el 28» y «mayo». En L12 y L46 está «Lucit Search»; en L65, «OpenCloud».",
+        "Procedimientos comprobados contra el subtítulo: cómo arrancar ([10:14]-[11:59]: video «cómo configurar los inbot para e-commerce en 2026», «7 días gratis», 5 minutos, «2 horas y media», [1:22:49]); landing con IA ([13:51]-[17:30], [20:59]-[22:06], [24:29]-[24:36] «nano banana Gemini», [33:05]-[34:36], [37:29]-[38:06]: clave de Google, 30 asistentes, «el 28», «agregar una nueva landing», ángulo de venta, secciones, «más de 100, 150» plantillas, «generar landing page completa», un minuto, $10, Shopify, 150-250 y 200 pesos, 8 imágenes y 3,200, «sale todo en rojo», token sin validar, error 503, departamentos y municipios, checkout automático); registro de errores en la conversación ([28:21]-[29:36], tres causas); contexto del video en la pregunta de seguimiento ([30:26]-[31:25]); catálogo como pregunta frecuente ([45:39]); variables y nombres de productos parecidos ([50:59]-[52:30]); desencadenador por la etiqueta «compra realizada» y la no recomendación ([1:23:20]-[1:24:33], «como 40 procesos»).",
+        "Cifras comprobadas: «un mes y medio» y «dos meses» de 99 Envíos ([32:34]); dos meses para empezar a cobrar ([42:59]); $10 anuales del dominio y sin hosting ([43:16]-[43:30]); 5,000 solicitudes de Google Maps ([38:26], [50:37]-[50:45]); 100 o 150 productos con «Grock» ([46:45]-[46:48]); un solo Facebook, Instagram, WhatsApp y TikTok por cuenta ([50:08]); 8 horas ([1:01:37]-[1:01:51]); más de 600,000 pedidos ([1:08:47]); cada 15 días ([1:25:30]-[1:25:33]); AliClick a mitad del mes siguiente ([12:36]-[12:46]).",
+        "Sin nombres de personas. El presentador («Juan» [12:05], [24:39]), la mentora («Mercy» [24:42]) y los participantes («David» [09:57], «Andrés Palma» [12:02], «Pedro Navares» [13:09], «Camila» [34:23], [43:11]) no se reproducen. Sin teléfonos, correos ni claves.",
+        "Cruces comprobados y correctos: lucidsales.md:22, :29-30, :33, :34, :89-90, :95, :120, :137, :143; lucidbot.md:78, :87, :98; procedimientos/lucidbot.md:32, :199 (CAN-11), :550 (HUM-02), :859 (WA-08, «no existe»), :1053 (REP-04); capacidades.md:24; afirmaciones-a-verificar.md:65; lucidcalls.md:41; catalogo.md:67.",
+        "Referencias a otras fichas comprobadas: Kt_qjYcZ8Ss [19:43-20:29] (L36 de esa ficha: Inbox → contacto → registro de errores), Kt_qjYcZ8Ss [75:41-77:58] (L74: el bot se confunde por encima de unos 60 productos), Zijw0KKc-AI [02:01-06:39] (L17-L19: campaña no asociada al producto), sRAWZP8fjqw (lanzamiento del curso) y x-yglYD1wGM [0:20:14-0:30:25] (cinco plantillas [29:24], sin dominio propio [29:40]). Todas apuntan a contenido que existe."
+      ]
+    },
+    {
+      "id": "sRAWZP8fjqw",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-sRAWZP8fjqw.md",
+      "aprobada": true,
+      "hallazgos": [
+        {
+          "severidad": "baja",
+          "ubicacion": "L17, Presentación de la invitada",
+          "descripcion": "«una comunidad que figura en el segundo lugar de comunidades de Dropi» da Dropi como hecho y no lo marca como interpretación. El audio dice «top dos en comunidades en drop», que también podría referirse al dropshipping en general.",
+          "evidencia": ".es.md [04:28] «llevamos la comunidad al pues al top dos en comunidades en drop»; [35:28]-[35:37] «voy por el dos… estuvimos en el top número dos? en 5 meses»."
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 1879 segmentos, 93 bloques, 12766 palabras del crudo y 12750 del limpio (12843 menos 93). Primer subtítulo en [00:31]; último en [1:10:53] «Dios les bendiga. Que estén muy bien.». 1:10:59 en inventario.md:365 y en la cabecera (70:59). «Llega al final» es correcto: quedan 6 segundos.",
+        "Citas: 35 en total. 33 son literales del subtítulo propio y 2 son el título y «[nombre omitido]» (inventario.md). Ninguna llega a 15 palabras. Las 4 marcas que el control automático señaló ([0:42:24] para «school.com/luitbot», [1:09:08] para «el usit bot…» y «7 días gratis») son cruces entre citas de la misma línea; cada cita está dentro del rango de su sección ([0:39:22-0:45:27]; [0:44:41-0:45:27; 1:09:08-1:09:54]).",
+        "Variantes de L9 en el subtítulo propio: Lucit Bot, Lucitbot, luitbot, Lucyfot, Lucyfob, Lucit Sales, prom y PROM, «va a quedar activo el día de mañana» y «el próximo miércoles». En L37 están «school.com», «luitbot» y «Plantilla ecomer B3, Lucit Sales.».",
+        "Procedimiento con pasos (L34-L39, comunidad, cursos y soporte) comprobado: secciones de e-commerce, hotelería y restaurantes ([41:15]-[41:17]); «más de 3700 personas» ([42:38]); «Este curso en estos momentos no está publicado» ([43:10]); soporte desde la 1 de la tarde hasta las 6 ([43:30]-[43:36]); horario de lunes, miércoles y viernes con un subtítulo confuso («de 7 a 8:309», [44:00]).",
+        "Cifras y afirmaciones comprobadas: inicio a finales de 2024 ([03:55], [53:17]); «dos o tres interacciones» ([05:04], [13:04], [14:51]); 3 o 4 horas de curso ([20:17]); 12 o 15 clases y 40 minutos de preguntas ([24:03], [25:21]); «tres clases a la semana» ([37:22]); revisión cada dos meses ([38:51]); CPA de 12,000 a 6,000 pesos ([1:04:16]-[1:04:25]); $44 y 20,000 contactos, $62 e ilimitado ([1:09:08]).",
+        "Sin nombres de personas. El nombre de la mentora («Mercy Pardo»), que sale en el título público ([02:40] y la cabecera de la caché), se omite en el título de la ficha y en el cuerpo. El presentador («Juan» [03:55], [43:36]) tampoco se reproduce. Sin teléfonos, correos ni claves.",
+        "Cruces comprobados: catalogo.md:67, lucidbot.md:87 (44 USD y «sube por tramos»), afirmaciones-a-verificar.md:65, capacidades.md:24 y lucidsales.md:22. Referencias a otras fichas: Kt_qjYcZ8Ss [56:33-57:18] (L60 de esa ficha: 9 a 1 y 2 a 6) y nOaoUeunLTE [0:53:20-0:54:07] (L50: $44 y 62) y [0:25:51-0:26:36] (L34: adaptar el prompt). Todas correctas."
+      ]
+    },
+    {
+      "id": "x-yglYD1wGM",
+      "ficha": "conocimiento/lucidbot/videos/fichas/2026-11-10-x-yglYD1wGM.md",
+      "aprobada": false,
+      "hallazgos": [
+        {
+          "severidad": "alta",
+          "ubicacion": "L9, Limitaciones (variantes de nombres)",
+          "descripcion": "«los 6» figura como forma en que el subtítulo de este video escribe LucidSales («comprobadas con grep en este video»), pero no está. La única coincidencia es «los 60 productos», que no se refiere a LucidSales. La forma «los 6» sí está en el subtítulo de nOaoUeunLTE. Es el mismo tipo de fallo que la evaluación anterior calificó de alta.",
+          "evidencia": "eval_20261110_09_variantes.py x-yglYD1wGM 9 → «los 6: ci=0 exact=0». Una búsqueda de «los 6|los seis» solo coincide en [1:01:13] «pero en los 60 productos»."
+        },
+        {
+          "severidad": "alta",
+          "ubicacion": "L45, Procedimiento: el bot analiza la imagen y dice que no vende ese producto",
+          "descripcion": "La cita «no lo vendemos» no es literal y se presenta como la respuesta que recibe el cliente. El subtítulo solo dice, en la pregunta del participante, que el bot «dice que ese producto no lo vende» (tercera persona, estilo indirecto). La primera persona del plural es de la ficha.",
+          "evidencia": ".es.md [31:01] «el bot se pone a analizar las fotos y dice que ese producto no lo vende». Una búsqueda de «vendemos» en el subtítulo da 0 coincidencias."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L9 y L38",
+          "descripcion": "Dos citas normalizan el subtítulo sin decirlo. L9: «los pagos del mes de marzo los vamos a pagar ahoritica en abril» (el audio dice «de el mes»). L38: «generar landing page completa» quita un artículo (el audio dice «generar el landing page completa»). La forma exacta de L38 es del subtítulo de nOaoUeunLTE ([15:52]-[15:54]).",
+          "evidencia": ".es.md [39:43] «los pagos de el mes de marzo los vamos a pagar ahoritica en abril»; [21:56] «Y aquí le vamos a decir generar el landing page completa»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L48 y L117",
+          "descripcion": "El cruce `procedimientos/lucidbot.md:416` (IA-07) apunta a una línea equivocada. La línea 416 es la última de IA-06 («Pasos visuales pendientes» de `connect_user_to_human`). IA-07 empieza en la línea 418. El identificador IA-07 sí permite encontrar la sección.",
+          "evidencia": "procedimientos/lucidbot.md:416 «- **Pasos visuales pendientes**: dónde se quita exactamente en el agente (solo se vio la lista).»; :418 «### IA-07 · Analizar imágenes y responder con voz»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L26, Procedimiento: contratar una implementación personalizada",
+          "descripcion": "Según la ficha, `Kt_qjYcZ8Ss` [0:38:07-0:38:55] «habla de la capacitación de instalación y del precio por hora». En ese tramo, ni la ficha de Kt (L48) ni su subtítulo hablan de precio: solo de crear la cuenta y de «contratar un experto». Los precios por hora están en Kt_qjYcZ8Ss L30 ([10:28-12:48]).",
+          "evidencia": "Kt_qjYcZ8Ss.es.md [38:07]-[38:42] «no es un link… le das aquí en contratar un experto… botón flotante», sin cifras; Kt ficha L30: «Precios de expertos: «Una hora vale $5, 2 horas valen $53 y 3 horas valen $71»»."
+        },
+        {
+          "severidad": "baja",
+          "ubicacion": "L58, Procedimiento: modificar el prompt",
+          "descripcion": "«en el Centro de IA hay varios prompts» añade un nombre de menú que el audio no dice y no lo marca como interpretación. El audio dice «aquí digamos que hay proms» y nombra el «asesor de ventas lucit sales». Es un caso parecido al de Kt_qjYcZ8Ss L64 («Flujos →» añadido), que la evaluación anterior calificó de baja.",
+          "evidencia": ".es.md [47:48]-[47:56] «aquí digamos que hay proms y tú puedes ver acá asesor de ventas lucit sales, eh, no sé, el 5 nano… el prom de mi agente de ventas está acá». Una búsqueda de «centro» cerca de ese tramo no da coincidencias."
+        }
+      ],
+      "notas": [
+        "Cobertura correcta: 3303 segmentos, 153 bloques, 21809 palabras del crudo y 21776 del limpio (21929 menos 153). Primer subtítulo en [02:00]; último en [1:58:58] «bien. Chao. No.». 2:03:21 en inventario.md:366 (123:20 en la cabecera de la caché); el hueco final de 4:23 y el inicial de 2:00 cuadran.",
+        "Citas: 90 en total. 83 son literales del subtítulo propio y 2 son de la documentación («Plan Pro» de lucidsales.md:34 y «anunciado» de catalogo.md:20). «por cada cuenta es un país» se atribuye a Kt_qjYcZ8Ss y es literal allí ([56:30]). «IPCO/Pico/Bolt», comprobada por partes, está en [1:03:02] y [1:03:19]. 3 no son literales (L9, L45, L38). Ninguna llega a 15 palabras. Las marcas que el control automático señaló en L24 y L32 son cruces entre citas de la misma línea; las citas están dentro del rango de su sección.",
+        "Las demás variantes de L9 están en el subtítulo propio: Lucitbot, Luitbot, Lucit Bot, Usitbot, Lucit Sales, lucit sales, Luit Sales, los sales, los itales, los exceles, luit 6, Lucit Call, lucit call, ITC call, los call, Dropy, Hotmar, Cloud ([1:45:11]-[1:45:23]), Al Click, prom, PROM, IPCO, Bolt, Pico y «$3 o $1». También «lucid launch» (L12, L83) y «Drog Pay» (L27).",
+        "Procedimientos comprobados contra el subtítulo: implementación personalizada ([09:34]-[13:40]: conexión de canales gratis, 2 horas y máximo 3, 15 o 20 horas, producto mínimo viable); país nuevo ([14:53]-[17:09], [33:26]: plantilla del país «encima», provincia o ciudad, «todo se puede arreglar con reglas», 5 o 10 %); landing y editor ([20:14]-[22:00], [25:03], [29:24]-[29:40], [1:00:52], [1:03:02]-[1:03:19]: un minuto y medio, cinco plantillas y «100 120», subdominio de Lucit Sales, IPCO y Bolt, no sale este mes); imágenes ([31:01]-[32:41]); afiliados ([38:44]-[41:46]: 20 % vitalicio, más de tres cuentas, el 15 del mes siguiente, más de 200 referidos, 30 % para comunidades); prompt ([46:22]-[48:50]: reglas, preguntas frecuentes, reglas del producto, reinstalar la plantilla y reponer las de WhatsApp, «Empiezo a modificar algo y pruebo»); cambio de cuenta de Dropi ([57:48]); eventos a Meta ([1:05:47]-[1:06:15]: ajustes → mi tienda → integraciones → Facebook Ads → WhatsApp Meta Conversation, solo compras); actualización ([1:24:29]-[1:26:54], «versiones anteriores del flujo y restauran la anterior»); flujo inicial obligatorio ([1:29:49]); testimonios ([52:30]: métricas, una semana).",
+        "Cifras y afirmaciones comprobadas: 45 minutos o una hora ([03:50]); más de 20 usuarios de LucidCalls y lanzamiento «la otra semana, el día jueves» ([56:43]); el curso y las mentorías el jueves ([22:21]-[22:48], [1:52:01]-[1:52:03]); final de mes para República Dominicana, España y Paraguay ([23:44]); «falta que Dropy nos entregue la API» ([22:58]); 7,000 pesos por anuncio ([1:21:50]); «todos los martes» ([1:56:04]); «Estamos esperando la API Al Click» ([1:57:29]).",
+        "Sin nombres de personas. El presentador, los participantes y los contactos externos que salen en el subtítulo («Benjan» y «Lucho» de Dropi, [22:58]) no se reproducen. Sin teléfonos, correos ni claves.",
+        "Cruces comprobados y correctos: lucidsales.md:29 (Bold, ePayco y ConfiaPago), :31, :34, :89-90, :137; lucidbot.md:87; lucidcalls.md:41; catalogo.md:18, :20, :32, :65; matriz-integraciones.md:31; procedimientos/lucidbot.md:199 (CAN-11), :233 (FLU-02); capacidades.md:19, :24; afirmaciones-a-verificar.md:65; cobertura-2026-10-27.md:99-104 (comentarios de Facebook).",
+        "Referencias «igual que» y «complementa» comprobadas: Kt_qjYcZ8Ss [43:33-45:03] (L54: Dropi no entrega la API), [53:30-54:16] (L58: Meta conversation), [55:02-56:33] (L59), [71:54-74:55] (L72: «flujo inicial obligatorio»), [79:28-81:47] (L76: una cuenta de Dropi); Zijw0KKc-AI [14:18-20:24] (L29: reglas generales y de producto), [54:23-55:53] (L49: restaurar la versión anterior del flujo), [79:35-84:10] (L53: 20 % vitalicio), [86:27-87:13] (L65: Facebook Ads); nOaoUeunLTE [0:12:48-0:21:58]; sRAWZP8fjqw. Todas apuntan a contenido que existe, salvo el matiz del precio de Kt en L26 (hallazgo baja)."
+      ]
+    }
+  ],
+  "hallazgos": [
+    {"ficha": "nOaoUeunLTE", "severidad": "alta", "ubicacion": "L28, L46", "descripcion": "Citas no literales: «para mecánicos o personas que viven en la playa» (el audio dice «y personas que viven eh en la playa» o «o personas que vienen a la playa») y «off sell» (el audio dice «offs» y «offsel»)."},
+    {"ficha": "nOaoUeunLTE", "severidad": "alta", "ubicacion": "L9", "descripcion": "Variante «Cloud» = Claude que no está en el subtítulo de este video (solo «OpenCloud»; «Cloud» sí está en x-yglYD1wGM)."},
+    {"ficha": "x-yglYD1wGM", "severidad": "alta", "ubicacion": "L9", "descripcion": "Variante «los 6» (LucidSales) que no está en el subtítulo de este video (solo «los 60 productos»; «los 6» sí está en nOaoUeunLTE)."},
+    {"ficha": "x-yglYD1wGM", "severidad": "alta", "ubicacion": "L45", "descripcion": "Cita no literal «no lo vendemos» (el audio dice «dice que ese producto no lo vende», en la pregunta)."},
+    {"ficha": "nOaoUeunLTE", "severidad": "baja", "ubicacion": "L35, L44, L53", "descripcion": "Citas normalizadas: «tres» por «tr», un «eh» quitado y «¿tienen catálogo?» recortada."},
+    {"ficha": "nOaoUeunLTE", "severidad": "baja", "ubicacion": "L30", "descripcion": "«por token del proveedor»: el audio da el costo por imagen."},
+    {"ficha": "sRAWZP8fjqw", "severidad": "baja", "ubicacion": "L17", "descripcion": "«comunidades de Dropi» sin marcar como interpretación (el audio dice «comunidades en drop»)."},
+    {"ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L9, L38", "descripcion": "Citas normalizadas: «del» por «de el» y «generar landing page completa» sin el «el»."},
+    {"ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L48, L117", "descripcion": "procedimientos/lucidbot.md:416 es la última línea de IA-06; IA-07 está en la línea 418."},
+    {"ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L26", "descripcion": "Kt_qjYcZ8Ss [38:07-38:55] no habla del precio por hora (está en Kt L30, [10:28-12:48])."},
+    {"ficha": "x-yglYD1wGM", "severidad": "baja", "ubicacion": "L58", "descripcion": "«Centro de IA» añadido sin que el audio lo diga y sin marcarlo como interpretación."}
+  ],
+  "notas": [
+    "Estas 3 fichas escriben todas las marcas en h:mm:ss ([0:15:49], [1:22:30]); el .es.limpio.md usa minutos por encima de 59 ([62:26]) y el .es.md, h:mm:ss. La equivalencia no es ambigua.",
+    "Criterio de gravedad para las citas, el mismo que en las evaluaciones anteriores. Alta: la cita cambia palabras o persona gramatical, mezcla frases o cita algo que no está en el subtítulo. Baja: solo normaliza (completa una palabra cortada, quita una muletilla o un artículo, contrae «de el», añade signos) sin cambiar el sentido.",
+    "No se hizo ninguna solicitud de red. No se modificó ninguna ficha ni ningún archivo de conocimiento; solo se escribió este archivo."
+  ],
+  "metodo": {
+    "criterio_citas": "eval_20261110_09_citas.py (leído antes; ejecutado con python -I -X utf8) con los 3 ID. Por ficha: nOaoUeunLTE 78 literales, 2 de documentación y 6 no halladas; sRAWZP8fjqw 33 literales y 2 de título o inventario; x-yglYD1wGM 83 literales, 2 de documentación, 2 en otra ficha y 3 no halladas. Ninguna de 15 palabras o más. Cada cita no hallada se buscó con un script nuevo, eval_20261110_11_buscar.py, que busca por expresión regular en el .es.md unido e imprime la marca del segmento. La posición de las citas se comprobó con eval_20261110_11_marcas.py: si la cita está en el bloque del .es.limpio.md que empieza en su marca o en el siguiente; los casos señalados se revisaron a mano.",
+    "criterio_variantes": "eval_20261110_09_variantes.py (leído antes; con python -I -X utf8) en las líneas 9, 12, 46 y 65 de nOaoUeunLTE; 9, 12 y 37 de sRAWZP8fjqw; y 9, 12, 27, 83 y 93 de x-yglYD1wGM, con límites de palabra. Los casos con 0 coincidencias («Cloud» en nOaoUeunLTE y «los 6» en x-yglYD1wGM) se revisaron leyendo el contexto.",
+    "criterio_afirmaciones": "Por ficha se contrastaron con el subtítulo entre 12 y 25 afirmaciones (cifras, precios, plazos y atribuciones) y todos los procedimientos con pasos, con eval_20261110_rango.py (rangos del .es.md) y eval_20261110_11_buscar.py. El detalle está en las notas de cada ficha.",
+    "criterio_cobertura": "Recuento de segmentos y bloques; palabras del crudo (segmentos sin marca) y del limpio (wc del .es.limpio.md menos el número de bloques), que coinciden con lo declarado en las 3 fichas; primer y último subtítulo; duración de la cabecera de la caché y de inventario.md:364-366; cálculo de los huecos al inicio y al final.",
+    "criterio_producto": "Lectura del contexto de las atribuciones a LucidSales, LucidBot, LucidCalls, LucidLunch («lucid launch») y de las pasarelas (IPCO, Bolt y Pico). Las interpretaciones están marcadas, salvo los casos de los hallazgos baja (Dropi en sRAWZP8fjqw L17 y «Centro de IA» en x-yglYD1wGM L58).",
+    "criterio_datos_personales": "Lista de palabras con mayúscula inicial de cada ficha revisada a mano; búsqueda de Mercy, Pardo, Juan, David, Ricardo, Jorge y Paula, y de patrones de teléfono (7 o más dígitos), correo y URL (solo aparecen la URL pública del video y @lucidbotco). Se comprobó también que no se reproducen los nombres que salen en los subtítulos (Juan, Mercy Pardo, David, Andrés Palma, Pedro Navares, Camila, Benjan y Lucho).",
+    "criterio_cruces": "Impresión de cada archivo:línea citado (lucidsales.md, lucidbot.md, lucidcalls.md, catalogo.md, matriz-integraciones.md, afirmaciones-a-verificar.md, capacidades.md, procedimientos/lucidbot.md, cobertura-2026-10-27.md e inventario.md) y comprobación con grep de las marcas que se citan de Kt_qjYcZ8Ss y Zijw0KKc-AI en esas fichas.",
+    "pruebas_repositorio": "python -m unittest discover -s pruebas: 830 pruebas, OK (1 omitida).",
+    "red": "Ninguna solicitud de red."
+  }
+}
