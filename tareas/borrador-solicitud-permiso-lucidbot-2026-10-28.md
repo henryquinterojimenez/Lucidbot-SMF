@@ -1,28 +1,49 @@
-# Borrador: solicitud de permiso a LucidBot / Lucid Academy (NO ENVIADO)
+# Borrador: solicitud de permiso a Lucid Academy y LucidBot (NO ENVIADO)
 
-**Para que Henry lo revise y lo envíe él.** Destinatario sugerido: el equipo de LucidBot responsable de la comunidad de Skool y de Lucid Academy, por su canal de soporte o de la academia. No se ha enviado nada.
+**Para que Henry lo revise y lo envíe él.**
+- **Destinatarios sugeridos**: Lucid Academy (alianza LucidBot – Humain), titular del material del curso, y el equipo de LucidBot que administra la comunidad «Lucid Bot» en Skool.
+- **Aviso**: los términos de la plataforma Skool son de Skool, no de LucidBot. LucidBot puede autorizar el uso de su contenido, pero no dejar sin efecto la prohibición de Skool sobre el acceso automatizado.
+- No se ha enviado nada.
 
 ---
 
-Asunto: Permiso para estudio interno asistido por IA del material de la comunidad y de Lucid Academy C2
+Asunto: Solicitud de autorización para estudio interno asistido por IA del material de Lucid Academy C2 y de la comunidad Lucid Bot
 
-Hola, equipo de LucidBot:
+Hola, equipo de Lucid Academy y de LucidBot:
 
-Soy Henry Quintero, de TIC Digital Services. Soy alumno de la Cohorte 2 de Lucid Academy y miembro de la comunidad «Lucid Bot» en Skool. Les escribo para pedir autorización para un uso concreto del material, antes de seguir con él.
+Soy Henry Quintero, de TIC Digital Services (TICDS). Soy alumno de la Cohorte 2 de Lucid Academy y miembro de la comunidad «Lucid Bot» en Skool. Les escribo para explicarles con transparencia lo que ya hemos hecho con el material y para pedir su autorización para un uso concreto. Hasta tener su respuesta, ese trabajo está detenido.
 
-**Uso que solicito:**
-- Estudio interno de mi equipo, asistido por una herramienta de IA (Claude, de Anthropic), sobre las lecciones del Classroom y las grabaciones y guías de la cohorte.
-- Solo notas propias, en paráfrasis, para configurar y auditar correctamente bots hechos en LucidBot.
-- Sin redistribución: las notas no se publican ni se comparten fuera de mi equipo, y no se suben a repositorios.
-- Sin entrenar modelos de IA con el material.
-- Sin copias íntegras de grabaciones ni de documentos.
+**Lo que ya hicimos (2026-10-27 y 2026-10-28), con mi cuenta y con ayuda de un asistente de IA (Claude, de Anthropic):**
+1. **Grabaciones de la cohorte (20 sesiones, en Google Drive):**
+   - Extrajimos con un script en el navegador la transcripción automática que muestra el visor de Drive y guardamos copias de texto en mi equipo.
+   - No descargamos los videos.
+2. **Notebook del curso:**
+   - Leímos 36 de sus 134 fuentes (guías de clase, documentos del curso, textos de sesión y la página web pública).
+   - Guardamos en mi equipo un listado de títulos y tipos de las fuentes.
+   - No leímos los chats de participantes.
+3. **Classroom de la comunidad en Skool:**
+   - Un script en la página pidió los datos de las 338 lecciones y obtuvimos el texto escrito de 281.
+   - No vimos ningún video ni abrimos los adjuntos.
+4. **Análisis:**
+   - Con ese texto, el asistente de IA redactó notas propias, en paráfrasis, sobre procedimientos de la plataforma, para configurar y auditar bots.
+   - Las notas y las copias están solo en mi equipo, fuera de cualquier repositorio.
+   - Parte de las notas llegó a estar en commits locales de nuestro repositorio que nunca se publicaron. Ya las sacamos de ese historial.
+   - No hemos compartido, publicado ni vendido nada.
+   - No hemos usado el material para entrenar ningún modelo.
 
-**Les pido que me confirmen:**
-1. Si este uso está permitido según el reglamento de la academia y las normas de la comunidad.
-2. Si puedo obtener el contenido de forma manual, o por una vía que ustedes faciliten (por ejemplo, transcripciones o material descargable), en lugar de herramientas automáticas. Los términos de Skool prohíben la extracción automatizada.
-3. Si alguna parte queda excluida.
+**Somos conscientes de que:**
+- El reglamento de la academia limita el material a uso personal para la capacitación y prohíbe su reproducción, distribución y comercialización, entrenar modelos de IA de terceros con él y la extracción masiva de datos.
+- Los términos de Skool prohíben el acceso automatizado para copiar contenido.
 
-Quiero ser transparente: el 2026-10-28 ya se leyó parte del Classroom y de las grabaciones con ayuda de scripts en el navegador, solo para notas internas. Hemos pausado ese trabajo hasta tener su respuesta, y si lo indican, eliminaremos las copias y notas.
+Por eso detuvimos el trabajo y les consultamos.
+
+**Lo que solicitamos:**
+1. **Uso futuro:** autorización para un estudio interno de TICDS asistido por IA. Consistiría solo en notas propias para configurar y auditar bots de LucidBot, sin redistribución ni publicación, sin entrenar modelos y sin copias íntegras.
+2. **Material ya obtenido:** que nos indiquen si podemos conservar las notas y copias existentes o si debemos eliminarlas.
+3. **Vía de acceso:** si hay una forma permitida de acceder al contenido sin herramientas automáticas sobre Skool. Por ejemplo, lectura manual o material que ustedes faciliten, como transcripciones o PDF.
+4. **Exclusiones:** si alguna parte queda excluida.
+
+Acataremos lo que nos indiquen, incluida la eliminación de lo ya obtenido.
 
 Gracias,
 Henry Quintero

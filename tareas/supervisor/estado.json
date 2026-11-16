@@ -22372,6 +22372,193 @@
      "hallazgo": "Aprobado; 3 medias (remision a paso inexistente y prueba de la Key expuesta contraria a la regla de 2026-10-25; orden de la prueba negativa; falta revision de uso indebido) y 6 bajas, a corregir como cambios no evaluados"
     }
    ]
+  },
+  "T-20261115-01": {
+   "id": "T-20261115-01",
+   "cliente": "mi-futuro",
+   "objetivo": "Corregir los 10 hallazgos de la evaluacion no aprobada del 2026-11-08 sobre el documento de construccion de P-2/P-3 y la entrada P97 del registro",
+   "criterio": "cada uno de los 10 hallazgos de evaluaciones/2026-11-08-correcciones-24h/resultado.json tiene su correccion localizable en el documento o en un informe de incidencia; reevaluacion independiente registrada en resultado-2.json; pruebas y validador ejecutados; nada escrito en la cuenta",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md",
+    "clientes/mi-futuro/informes/2026-11-15-incidencia-conversacion-ajena.md",
+    "clientes/mi-futuro/evaluaciones/2026-11-08-correcciones-24h/resultado-2.json"
+   ],
+   "evidencias": [],
+   "estimacion_min": 40,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Correcciones hechas y tercera evaluacion independiente aprobada (resultado-3.json, 8 bajos); el supervisor rechaza la entrega por cambios de codigo sin tarea declarada de otro trabajo (vigia de Skool, hook de traspaso)",
+   "verificar_efectos": false,
+   "siguiente_accion": "editar el documento y pedir la reevaluacion independiente",
+   "historial": [
+    {
+     "fecha": "2026-11-15T00:15:08-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-15T00:15:09-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-15T00:31:25-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Correcciones hechas y tercera evaluacion independiente aprobada (resultado-3.json, 8 bajos); el supervisor rechaza la entrega por cambios de codigo sin tarea declarada de otro trabajo (vigia de Skool, hook de traspaso)"
+    }
+   ],
+   "ronda": "R-20261115-01"
+  },
+  "T-20261115-02": {
+   "id": "T-20261115-02",
+   "cliente": "mi-futuro",
+   "objetivo": "Auditoria trimestral de mi-futuro (docs/auditoria, comando auditar): F0 preparacion hasta la puerta de aprobacion",
+   "criterio": "carpeta clientes/mi-futuro/auditorias/2026-11 con HANDOFF.md y VARIABLES.md; via de acceso y periodo propuestos con lo no comprobado como POR VERIFICAR; prueba de higiene en verde; nada leido del panel ni extraido; detenida en la puerta de aprobacion de F0",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "clientes/mi-futuro/auditorias/2026-11/HANDOFF.md",
+    "clientes/mi-futuro/auditorias/2026-11/VARIABLES.md"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/autorizaciones/2026-11-15-auditoria-trimestral-f0.md",
+    "Henry pide reintentar la lectura de Reportes",
+    "Henry autoriza la descarga de los CSV de Reportes (opcion 1)"
+   ],
+   "estimacion_min": 20,
+   "estado": "bloqueada_tecnica",
+   "intentos": 4,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "F0 con periodo determinado (ago-oct 2026) y evidencia; detenida en la puerta: aprobacion del periodo y del censo por Henry; scripts de la via B con la cuenta de otra auditoria fija en el codigo; entrega impedida por cambios de codigo sin tarea",
+   "verificar_efectos": false,
+   "siguiente_accion": "presentar F0 a Henry y esperar la aprobacion",
+   "historial": [
+    {
+     "fecha": "2026-11-15T00:29:46-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-15T00:29:46-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-15T00:31:25-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "F0 preparada y detenida en la puerta de aprobacion de Henry (periodo, via B, tratamiento de datos, lectura de Reportes); la entrega ademas esta impedida por cambios de codigo sin tarea declarada"
+    },
+    {
+     "fecha": "2026-11-15T00:41:43-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-11-15T00:41:43-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-11-15T00:46:53-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Reportes leido solo en parte: las capturas del navegador agotan el tiempo (6 de 7); periodo real sin determinar. Autorizacion de Reportes y via B registrada"
+    },
+    {
+     "fecha": "2026-11-15T00:58:39-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-11-15T00:58:39-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 3"
+    },
+    {
+     "fecha": "2026-11-15T01:02:30-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Reintento de Reportes: la captura agota el tiempo tras cualquier cambio de rango; periodo real sin determinar. Vias: Henry exporta los CSV, o autoriza al agente a pulsar Exportar (descarga)"
+    },
+    {
+     "fecha": "2026-11-15T01:37:25-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-11-15T01:37:25-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 4"
+    },
+    {
+     "fecha": "2026-11-15T01:44:41-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "F0 con periodo determinado (ago-oct 2026) y evidencia; detenida en la puerta: aprobacion del periodo y del censo por Henry; scripts de la via B con la cuenta de otra auditoria fija en el codigo; entrega impedida por cambios de codigo sin tarea"
+    }
+   ],
+   "ronda": "R-20261115-04"
+  },
+  "T-20261116-01": {
+   "id": "T-20261116-01",
+   "cliente": "mi-futuro",
+   "objetivo": "Plan de mejora del chatbot de Mi Futuro orientado a atencion, ventas y conocimiento del cliente (perfil, segmentacion, ofertas), con LucidBot, n8n y herramientas del proyecto",
+   "criterio": "propuesta fechada en clientes/mi-futuro/propuestas con acciones priorizadas, cada una con problema y evidencia de la auditoria, cambio propuesto, donde se aplica, dependencias, metrica, prueba y reversion; capacidades de LucidBot citadas con su estado; nada aplicado en la cuenta; evaluacion independiente registrada",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "clientes/mi-futuro",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 50,
+   "estado": "en_ejecucion",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "",
+   "verificar_efectos": false,
+   "siguiente_accion": "redactar con los insumos de los agentes y evaluar",
+   "historial": [
+    {
+     "fecha": "2026-11-16T11:07:50-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-16T11:07:52-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    }
+   ],
+   "ronda": "R-20261116-01"
   }
  },
  "decisiones": {
@@ -24132,6 +24319,76 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261115-01",
+   "inicio": "2026-11-15T00:15:08-05:00",
+   "fin": "2026-11-15T00:31:26-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-15: continuemos con la auditoria del chatbot de Supermercado Mi Futuro",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261115-02",
+   "inicio": "2026-11-15T00:41:42-05:00",
+   "fin": "2026-11-15T00:46:54-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-15: autorizo leer Reportes y la via B, continua",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261115-03",
+   "inicio": "2026-11-15T00:58:38-05:00",
+   "fin": "2026-11-15T01:02:31-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-15: reintenta (lectura de Reportes)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261115-04",
+   "inicio": "2026-11-15T01:37:24-05:00",
+   "fin": "2026-11-15T01:44:41-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-15: opcion 1, autoriza al agente a exportar (descargar) los CSV por dia de Reportes, sin los de asesores",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261116-01",
+   "inicio": "2026-11-16T11:06:58-05:00",
+   "fin": null,
+   "estado": "abierta",
+   "resultado": null,
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-16: disenar un plan de mejora del chatbot de Mi Futuro (atencion, ventas, conocimiento del cliente, ofertas) con el conocimiento de LucidBot, n8n y herramientas del proyecto",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
   }
  ],
  "avisos": {
@@ -25473,6 +25730,98 @@
     },
     {
      "fecha": "2026-11-04T13:37:18-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261115-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179472068623.29560.4681196665846628127@ticds.com>",
+   "huella_cuerpo": "67310090acbf311824855c5b85760cd35a32d2fd7625572b7aaa7c7fe37c5718",
+   "historial": [
+    {
+     "fecha": "2026-11-15T00:31:26-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-15T00:31:29-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261115-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179472161430.32064.783912355616481928@ticds.com>",
+   "huella_cuerpo": "f52bec2796ab409ed1bfd62396fcf437402f90f0f37bdc82675ec5cd5721ae3e",
+   "historial": [
+    {
+     "fecha": "2026-11-15T00:46:54-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-15T00:46:56-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261115-03": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179472255130.11852.10366417758756070516@ticds.com>",
+   "huella_cuerpo": "5e0fdc2cdd4a8c2d8ae00ceddc706723ba021aa5069ca0268ccd9207f12b9d56",
+   "historial": [
+    {
+     "fecha": "2026-11-15T01:02:31-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-15T01:02:33-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261115-04": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179472508151.12680.12161816694589528513@ticds.com>",
+   "huella_cuerpo": "514ee21862e9a696516cac068f78d08c25c1c6aa075dddf626399a0131ebadf9",
+   "historial": [
+    {
+     "fecha": "2026-11-15T01:44:41-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-15T01:44:43-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,
