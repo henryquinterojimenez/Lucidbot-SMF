@@ -53,7 +53,13 @@
       "WebFetch(domain:code.claude.com)"
     ]
   },
-  "hooks": {
+  "hooks": 
+  {
+    "UserPromptSubmit": [
+  { "hooks": [ { "type": "command",
+      "command": "python \"$CLAUDE_PROJECT_DIR/herramientas/hooks/orquestar_hook.py\"",
+      "timeout": 15 } ] }
+],
     "PreToolUse": [
       {
         "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__claude_ai_Gmail__.*|mcp__claude_ai_Google_Drive__.*|mcp__claude_ai_Google_Sheets__.*",
@@ -123,3 +129,4 @@
     ]
   }
 }
+
