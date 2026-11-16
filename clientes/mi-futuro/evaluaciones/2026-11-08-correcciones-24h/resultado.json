@@ -1,0 +1,14 @@
+{"fecha": "2026-11-08", "evaluador": "evaluador-independiente (revisión documental acotada)", "aprobado": false,
+ "objeto": "correcciones sin commit de clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md y tareas/registro.md (P97)",
+ "estado": "pendiente de corregir; aplazado por la prioridad única del estudio audiovisual (Henry, 2026-11-08)",
+ "hallazgos": [
+  {"gravedad":"media","linea":254,"texto":"B-2 se permite tras B-1′, pero B-1′ no demuestra que los envíos no cuenten"},
+  {"gravedad":"media","linea":250,"texto":"Un NO en B-1 con envíos manuales se generaliza a los envíos automáticos del bot; los automáticos quedan sin demostrar"},
+  {"gravedad":"media","linea":163,"texto":"Apagar el bot antes del bloque puede ser actividad posterior a E y contaminar B-1"},
+  {"gravedad":"media","linea":220,"texto":"'Se cumple con el campo propio' contradice L1 (aproximación) y C-2/C-3 no están probados; igual en la línea 265"},
+  {"gravedad":"media","linea":"registro P97","texto":"Incidencia en una conversación ajena sin registro con evidencia ni aviso a Henry; posibles confirmaciones de lectura irreversibles"},
+  {"gravedad":"baja","linea":150,"texto":"'Última actividad' ambigua; alinear con §13.2 a"},
+  {"gravedad":"baja","linea":260,"texto":"B-3 no distingue mensaje, cierre o devolución del asesor"},
+  {"gravedad":"baja","linea":123,"texto":"La alternativa de palabra clave no está marcada como NO autorizada"},
+  {"gravedad":"baja","linea":75,"texto":"§6 vacío aunque hay flujos creados (incluida la copia publicada)"},
+  {"gravedad":"baja","linea":203,"texto":"El indicio del selector de asignación puede añadir actividad o asignar por error"}]}

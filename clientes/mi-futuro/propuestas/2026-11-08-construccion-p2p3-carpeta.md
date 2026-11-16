@@ -1,6 +1,6 @@
 # P-2/P-3 en la carpeta 20150: recursos, presupuesto de IA y plan de bloques (2026-11-08)
 
-> Estado: **preparado**. Nada de esto está construido ni ejecutado salvo lo que se indica en §1. Ficha de la prueba y antecedentes: `2026-11-04-pruebas-carpeta-cuenta-real.md` (§8.1-§8.3). Diseño: `2026-11-04-alternativa-sencilla-p2-p3.md`.
+> Estado: **preparado**. Nada de esto está construido ni ejecutado salvo lo que se indica en §1, §10 y §13.2 d (flujos creados: §6). Corregido el 2026-11-15 según `evaluaciones/2026-11-08-correcciones-24h/resultado.json`. Ficha de la prueba y antecedentes: `2026-11-04-pruebas-carpeta-cuenta-real.md` (§8.1-§8.3). Diseño: `2026-11-04-alternativa-sencilla-p2-p3.md`.
 
 ## 1. Hecho el 2026-11-08 (después de la sonda)
 
@@ -18,7 +18,9 @@
   - **Etiquetas** (`/en/tags`): no existe `PRUEBA-pendiente-apertura`. Existen las de producción `Prueba001` (512 contactos) y `PruebaLucidSales` (la que consulta «Inicial»); **no se usan ni se modifican**.
   - **Grupos (equipos)**: la bandeja solo lista los 9 equipos de producción («1. PENDIENTE GENERAL» … «4. FUERA DE HORARIO»), sin opción de crear. La creación de equipos no aparece fuera de Ajustes, que está prohibido para agentes (incidente §7.3). **Lo crea Henry.**
 
-## 2. Recursos nuevos (autorizados por Henry el 2026-11-08)
+## 2. Recursos nuevos (previstos; **todavía no declarados** en la política ni en la 0017)
+
+Según el registro del 2026-11-08, Henry aceptó estos recursos para las pruebas. Esa aceptación **no tiene efecto** hasta que aplique §12: hoy `recursos_sandbox` solo declara la carpeta 20150 y la 0017 no tiene la ampliación, así que `permitir` los bloquea y no se crea ninguno.
 
 Son **recursos de la cuenta**, compartidos con producción aunque lleven prefijo: cualquier flujo puede leerlos o cambiarlos y aparecen en los selectores de los asesores. Se crean dentro de la carpeta 20150 de cada sección solo para ordenarlos.
 
@@ -58,7 +60,7 @@ Los flujos de prueba **no se conectan** a la entrada de mensajes. Cada caso se e
 
 ## 5. Bloques
 
-Antes de cada bloque: estado del contacto (bot, archivo, asignación, etiquetas, secuencias, seguimiento) y bot apagado solo para él, comprobado tras recargar. Al terminar: restaurar solo lo cambiado, comprobarlo, retirar de «Enviar flujo» los flujos que ya no se usen y registrar. Ante cualquier efecto inesperado, se para y se registra.
+Antes de cada bloque: estado del contacto (bot, archivo, asignación, etiquetas, secuencias, seguimiento) y bot apagado solo para él, comprobado tras recargar (salvo en el bloque B de §11, donde antes de la observación previa no se cambia nada: excepción en §11). Al terminar: restaurar solo lo cambiado, comprobarlo, retirar de «Enviar flujo» los flujos que ya no se usen y registrar. Ante cualquier efecto inesperado, se para y se registra.
 
 | Bloque | Contenido | Requiere | Ejecutable sin asesor |
 |---|---|---|---|
@@ -72,7 +74,18 @@ Antes de cada bloque: estado del contacto (bot, archivo, asignación, etiquetas,
 
 ## 6. Identificadores creados
 
-(vacío hasta que se creen)
+Estado según el último registro (2026-11-08; **no se ha vuelto a leer el panel desde entonces**). Todos están en la carpeta de flujos 20150 (`PRUEBAS-P2P3-2026-11`) de la cuenta 1207246.
+
+| Flujo | Id | Publicado | «Estado» / «Bandeja de Entrada» | Uso | Fuente |
+|---|---|---|---|---|---|
+| `PRUEBA-SONDA-01` | 1794150558452 | sí (no hay «Despublicar») | apagados | sonda de aislamiento; retirado sin borrar | §1 |
+| `PRUEBA-LECTURA-OPCIONES-IA` | 1794153050976 | **no** (borrador; nunca enviado) | apagados | lectura de las opciones de la acción OpenAI; sin acción guardada | §1 |
+| `PRUEBA-CONDICIONES-01` | 1794156069924 | sí | apagados | condiciones nativas (dos envíos el 2026-11-08) | §10 |
+| `PRUEBA-CONDICIONES-01 - copy` | 1794197885407 | **sí** | apagados | medio de observación del bloque B (B-1, B-1′, B-2 a); **nunca enviado** | §13.2 d |
+
+- Un flujo publicado con «Bandeja de Entrada» apagada no aparece en «Enviar flujo», pero sigue existiendo en la cuenta. Ninguno está conectado a entradas, palabras clave, disparadores ni secuencias.
+- **No creados:** los campos, la etiqueta y el equipo de §2 (la política solo declara la carpeta; §12 sin aplicar), `PRUEBA-CONDICIONES-02` (variante para B-2 b), `PRUEBA-C2`, `PRUEBA-C3`, `PRUEBA-C13B`, `PRUEBA-P2P3-INICIAL` y `PRUEBA-ENTRADA-MAESTRO`.
+- Antes de la próxima sesión se comprueba esta tabla en la lista de la carpeta, solo leyendo.
 
 ## 7. Evaluación
 
@@ -119,7 +132,7 @@ Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recurs
   - la respuesta por defecto («Inicial») es de toda la cuenta y es producción;
   - las palabras clave y los disparadores son de toda la cuenta; con el bot encendido, el mensaje de Henry también recorrería la entrada de producción;
   - el filtro por etiqueta que ya existe (`PruebaLucidSales` en «Inicial») está dentro de un flujo de producción, que no se puede modificar.
-- **Alternativa sin afectar a clientes** (necesita una autorización nueva y concreta; no se conecta nada sin ella):
+- **Alternativa sin afectar a clientes. Estado: NO autorizada** (la 0017 excluye cualquier conexión a palabras clave; necesita una autorización nueva y concreta de Henry; no se crea ni se conecta nada sin ella):
   - una **palabra clave con un texto que ningún cliente escribiría** (por ejemplo `PRUEBAP2P3-7Q4Z`) conectada a un flujo de la carpeta 20150 cuyo primer paso compruebe que el contacto es el de prueba y, si no, termine sin hacer nada;
   - antes habría que comprobar, solo leyendo, si una palabra clave tiene prioridad sobre la respuesta por defecto. Si no la tiene, el mensaje recorrería también producción y la alternativa se descarta;
   - incluso así prueba la entrada por palabra clave, **no** la de «Inicial». C-13 seguiría sin demostrarse para «Inicial».
@@ -131,7 +144,7 @@ Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recurs
 - [Visto en video] Los disparadores no tienen un evento de «mensaje recibido» (`fichas/2026-10-25-LGwaZCXByN0.md`, revisión visual 2:15-2:20): no sirven para la entrada automática.
 - **Consecuencia:** es plausible que una palabra clave de prueba tenga prioridad sobre «Inicial», pero **no está comprobado en esta cuenta**. No sustituye la prueba de «Inicial», que es la entrada real de los clientes. Esta alternativa queda como propuesta: no se crea ni se conecta nada.
 - Otra vía vista en un video, también sin comprobar: un **Webchat** propio con su interruptor «Activo» (Ajustes > Canales; `fichas/2026-10-25-druHoS6jJaY.md`, 06:28). Ajustes es zona de Henry, y no se sabe si el respaldo de la cuenta se aplicaría también a ese canal.
-- Las condiciones «Conversación transferida a humano» e «Interactuado en las últimas 24h», vistas en `fichas/2026-10-25-stHD9yO6cgA.md` (25:03), podrían simplificar C-1 y el campo `actividad_24h`. Se comprobarán en la carpeta 20150 sin consumir IA.
+- Las condiciones «Conversación transferida a humano» e «Interactuado en las últimas 24h», vistas en `fichas/2026-10-25-stHD9yO6cgA.md` (25:03), se comprobaron en la carpeta 20150 el 2026-11-08, sin consumir IA (§10). Lo que cubren y lo que no (media C-1; no sustituyen al campo `actividad_24h`), en §10 y §13.
 
 ### 9.3 Criterio de cierre
 El envío manual prueba partes del flujo (lógica, IA, campos, etiqueta, equipo), **no** la entrada automática ni el comportamiento completo del chatbot. P-2/P-3 no se declara terminado mientras C-13, los tiempos y los casos con asesor estén pendientes.
@@ -147,13 +160,13 @@ El envío manual prueba partes del flujo (lógica, IA, campos, etiqueta, equipo)
 **Qué demuestra y qué no:**
 - «Conversación transferida a humano» **existe y refleja el modo humano** de la conversación. **Cubre la primera mitad de C-1.** No distingue si la conversación está asignada a un asesor o a un grupo: esa mitad, y el caso de un asesor que toma la conversación sin cambiar el modo, siguen pendientes (§9.1).
 - «Interactuado en las últimas 24h» **existe** y dio SÍ con un mensaje del cliente de hace 1 h 30 min. **No equivale** todavía a nuestra regla de bienvenida:
-  - nuestra regla (`actividad_24h`, [T] en §2.1 del diseño) mide 24 h desde la última actividad, incluido el cierre de un asesor (S9, L1), y se evalúa **antes** de registrar el mensaje que acaba de entrar;
+  - nuestra regla (`actividad_24h`, [T] en §2.1 del diseño) mide 24 h desde la última actividad **del cliente o del asesor** (mensaje del cliente; mensaje o cierre del asesor, que en el diseño solo se registraría al cerrar: S9, L1 y L2; nada de esto está construido), **sin contar** los envíos automáticos del bot, de flujos o de secuencias (§13.2 a), y se evalúa **antes** de registrar el mensaje que acaba de entrar;
   - no sabemos si la condición nativa cuenta solo los mensajes del cliente, también los salientes o los del asesor, ni si cuenta el mensaje que acaba de llegar. Si lo cuenta, al entrar un mensaje siempre daría SÍ y no serviría para decidir la bienvenida.
-  - **Prueba que lo decide** (guion §11, bloque B): con más de 24 h sin mensajes del cliente, Henry escribe y, con el bot apagado, se envía `PRUEBA-CONDICIONES-01` enseguida. Si da SÍ, la condición cuenta el mensaje actual y no sustituye a `actividad_24h`. Si da NO, mide la actividad anterior y podría sustituirlo, salvo en la actividad del asesor (P3-20), que habría que comprobar aparte.
+  - **Prueba que lo decide:** corregida el 2026-11-08 (§13.2). El diseño anterior, en el que Henry escribía antes de consultar la condición, **se elimina**, porque ese mensaje altera el estado que se quiere medir. Aunque la condición nativa resulte coincidir, solo podría sustituir al campo propio con las tres pruebas de §13.2 b), una de ellas en la entrada automática (C-13), que no está autorizada.
 
 **Simplificación del diseño (conserva los requisitos):**
-- **Se elimina** la etiqueta `atencion-humana` de L3: para saber si la conversación está en modo humano basta la condición nativa, comprobada. Sigue sin detectarse que un asesor escriba sin cambiar el modo (L3, sin cambios).
-- **Se mantiene por ahora** `PRUEBA-actividad_24h` / `fecha_ultima_actividad`, hasta la prueba del bloque B. Si la condición nativa mide la actividad anterior, se elimina `actividad_24h` y queda `fecha_ultima_actividad` solo para la actividad del asesor (S9).
+- **Etiqueta `atencion-humana` de L3: decisión aplazada** (corregido el 2026-11-08, §13.1). La condición nativa detecta el **modo humano** (bot apagado), pero [H] pregunta por la **atención humana en curso**, que no es lo mismo. La etiqueta solo se elimina si se demuestra que basta el modo humano para [H], o si [H] se redefine con aprobación de Henry. Sigue sin detectarse que un asesor escriba sin cambiar el modo (L3, sin cambios).
+- **Se mantienen** `PRUEBA-actividad_24h` y `fecha_ultima_actividad`, que son los previstos para implementar la regla aprobada (aproximación para el asesor y sin probar; §13.2 a). Solo se sustituirían por la condición nativa con las tres pruebas de §13.2 b).
 - Se mantienen `fecha_ultimo_aviso` (supresión de 6 h, que la condición nativa no cubre), `tipo_mensaje` (necesita IA) y `pendiente-apertura`.
 
 **C-2, C-3 y C-13b:** necesitan un campo de fecha y la etiqueta de prueba, que la política todavía no permite (solo está declarada la carpeta). Los flujos están diseñados (§11, bloque C); se construyen y ejecutan cuando Henry aplique la intervención única (§12).
@@ -162,6 +175,8 @@ El envío manual prueba partes del flujo (lógica, IA, campos, etiqueta, equipo)
 
 Reglas para todos los bloques: antes de cada bloque, estado del contacto y bot apagado solo para él, comprobado tras recargar. Henry escribe **solo texto** por WhatsApp; ninguna llamada. Al terminar cada bloque se restaura solo lo cambiado y se registra. Si aparece cualquier efecto inesperado, se para.
 
+**Excepción para el bloque B:** antes de la observación del estado previo (B-1 o B-1′) **no se cambia nada** en el contacto: ni se apaga el bot, ni se archiva, asigna o etiqueta. El estado solo se lee. No se sabe si un cambio hecho desde el panel cuenta como interacción; hecho después de E, contaminaría la observación. El envío de B-1 se hace con el bot como esté (el 2026-11-08, con el bot activo, «Enviar flujo» no produjo ejecuciones de producción, §10). El bot se apaga después, en el paso B-2 a (§13.2 d).
+
 **Bloque A: asesor de prueba** (sin recursos nuevos; Henry desde su sesión del panel en otro navegador o en la app, y su WhatsApp como cliente):
 1. Henry (cliente) escribe «PRUEBA A1 hola». Claude envía `PRUEBA-CONDICIONES-01` (bot apagado): se espera «humano = SÍ».
 2. Henry (asesor) usa «Asignar a mí» en la conversación. Claude envía otra vez el flujo: se observa si «humano» cambia; con eso se ve si la asignación altera el modo (parte de C-1).
@@ -169,9 +184,7 @@ Reglas para todos los bloques: antes de cada bloque, estado del contacto y bot a
 4. Henry (asesor) devuelve la conversación al bot (C-14, parte visible).
 5. Restauración: desasignar si no lo estaba, bot como estaba, archivar.
 
-**Bloque B: qué actividad cuenta en «Interactuado en las últimas 24h»** (después de las 10:16 del 2026-11-09, con más de 24 h sin mensajes de Henry):
-1. Bot apagado. Henry escribe «PRUEBA B1». Claude envía `PRUEBA-CONDICIONES-01` enseguida y registra «24h».
-2. Interpretación según §10. Restauración como en A.
+**Bloque B: qué actividad cuenta en «Interactuado en las últimas 24h»** (corregido el 2026-11-08 por Henry: **no** se escribe «PRUEBA B1» antes de consultar la condición). Diseño completo, horas y limitaciones en §13.2; resumen: B-1 o B-1′, el estado previo, sin mensaje nuevo y con una sola observación de un estado limpio por ciclo (única excepción: B-1′ seguido de B-1, que hoy es el único camino); B-2, el estado posterior, solo tras un B-1 con «NO», con un control del apagado del bot (B-2 a) antes del mensaje de Henry y con una variante del flujo que evalúa la condición antes de enviar nada (B-2 b); B-3, el mensaje del asesor (no el cierre ni la devolución). Antes de la observación previa no se cambia nada en el contacto. Los momentos válidos se calculan en hora de Bogotá desde la actividad observada; no hay fecha fija. La regla de bienvenida **no se aprueba** con el bloque B.
 
 **Bloque C: C-2, C-3 y C-13b** (cuando la política declare los recursos; no necesita mensajes de Henry si la ventana de 24 h está abierta; si está cerrada, Henry escribe una vez):
 - C-3: flujo `PRUEBA-C3`: «Establecer campo» `PRUEBA-fecha_ultima_actividad` = fecha y hora actuales → mensaje con el valor.
@@ -197,7 +210,12 @@ Reglas para todos los bloques: antes de cada bloque, estado del contacto y bot a
 Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recursos nuevos de la cuenta, con prefijo `PRUEBA-` y declarados uno a uno en `recursos_sandbox`: los campos `PRUEBA-actividad_24h` (Número), `PRUEBA-fecha_ultima_actividad` y `PRUEBA-fecha_ultimo_aviso` (Fecha y Hora) y `PRUEBA-tipo_mensaje` (Texto); la etiqueta `PRUEBA-pendiente-apertura`; y el equipo `PRUEBA-FUERA-DE-HORARIO`, sin miembros ni notificaciones a personas, que crea Henry. Son recursos compartidos de la cuenta aunque lleven prefijo. Esta ampliación no autoriza acciones de IA: el consumo de IA queda pendiente de una decisión aparte de Henry sobre el presupuesto. Siguen excluidos los recursos de producción, el equipo «4. FUERA DE HORARIO», el agente de producción y sus funciones, y cualquier conexión a entradas, palabras clave, disparadores, secuencias o canales. Los casos que necesitan un asesor se ejecutan con Henry como asesor de prueba desde su sesión del panel. Reversión: se quitan estas entradas; los recursos se dejan de usar y no se borran sin una decisión de Henry.
 ```
 
-**c) Equipo vacío (Ajustes, solo Henry):** crear el equipo `PRUEBA-FUERA-DE-HORARIO` sin miembros y sin activar asignación automática ni notificaciones. Si exige un miembro o avisos que no se pueden desactivar, no crearlo y avisar. Comprobación: aparece en la bandeja, en «Equipos», con 0 conversaciones.
+**c) Equipo vacío (Ajustes, solo Henry):** Ajustes > Administradores > «Equipos de bandeja de entrada» > «Gestionar» > «Crear Nuevo». Esta ruta está en el texto de la lección del Toolbox de Skool «Cómo crear un Equipo de bandeja de entrada». Según los fotogramas del video revisados el 2026-11-08 (de 0:09 a 0:33), la ventana solo pide «Nombre» y «Miembros del equipo». Nombre `PRUEBA-FUERA-DE-HORARIO`; **ningún miembro**; sin asignación automática ni notificaciones. Si exige un miembro, o si aparecen avisos que no se pueden desactivar, no se crea y Henry avisa. **Comprobación (corregida el 2026-11-08): tener 0 conversaciones no demuestra que no haya miembros ni notificaciones.** La verificación se hace en la configuración del equipo y la **confirma Henry**, porque Ajustes está fuera del alcance de Claude:
+  1. con la flecha desplegable del equipo, la lista de miembros aparece vacía;
+  2. ni el equipo ni la cuenta tienen notificaciones configuradas para él;
+  3. el equipo no se usa en ninguna asignación automática (Round Robin) de producción.
+  - Henry registra su confirmación en el chat. Hasta entonces, el equipo no se usa.
+  - Claude **no abre** el selector «Asignar conversación» del contacto de prueba para buscar el equipo (corregido el 2026-11-15): no es prueba de nada de lo anterior, un clic equivocado asignaría la conversación y cualquier cambio añadiría actividad al contacto en medio de un ciclo del bloque B. Basta la confirmación de Henry.
 
 ## 13. Precisiones del 2026-11-08 (tarde): modo humano, 24 h, entrada automática y Webchat
 
@@ -208,22 +226,72 @@ Se autorizan, solo para las pruebas de P-2/P-3 en la carpeta 20150, estos recurs
   - asesor atendiendo: solo se acepta con evidencia de asignación a una persona o de un mensaje saliente del asesor. Todavía no hay una condición comprobada para eso (bloque A, §11).
 - Mientras no se compruebe, ninguna regla del diseño puede suponer que «humano = SÍ» implica atención real. Si el bot está apagado y nadie atiende, el caso es «pendiente sin atender» y sigue las reglas de pendientes (P3), no las de atención humana.
 
-### 13.2 Qué actividad mide la regla de 24 h y en qué zona horaria
-- **Zona horaria:** `America/Bogota` (UTC-5), la del perfil del cliente; todas las horas de este documento y del registro de pruebas están en esa zona.
-- **Actividad que mide nuestra regla** (`actividad_24h` / `fecha_ultima_actividad`): la última actividad relevante de la conversación **antes** del mensaje que acaba de entrar:
-  - mensaje entrante del cliente;
-  - mensaje saliente del bot o de un flujo;
-  - mensaje o cierre de un asesor (S9).
-  Los envíos de prueba `[PRUEBA]` cuentan como salientes.
-- **Qué no se sabe de la condición nativa:** si cuenta solo entrantes, también salientes o del asesor, y si incluye el mensaje actual. Por eso el bloque B exige más de 24 h sin **ninguna** de esas actividades, para que el resultado no dependa del tipo.
-- **Espera del bloque B:** se calcula desde la última actividad comprobada, no desde una hora fija.
-  - Última actividad registrada del contacto: los envíos salientes de `PRUEBA-CONDICIONES-01`, **2026-11-08 11:47**. El último entrante de Henry fue a las 10:16, así que esa hora ya no sirve.
-  - Inicio más temprano: **2026-11-09 11:48 (Bogotá)**. Si después de las 11:47 hay cualquier mensaje (de Henry, del bot, de una secuencia o de un asesor), la hora se recalcula desde ese mensaje.
-  - Justo antes del bloque, Claude lee en la bandeja la hora del último mensaje del contacto (solo esa conversación) y confirma que han pasado más de 24 h. Si no han pasado, el bloque se aplaza.
-- **Orden de la sesión:** el bloque B va **antes** que el A, porque en el A Henry escribe y vuelve a abrir la ventana.
+### 13.2 Regla de bienvenida frente a la condición nativa de 24 h (corregido el 2026-11-08)
+**Zona horaria:** `America/Bogota` (UTC-5), la del perfil del cliente. Todas las horas de este documento y del registro de pruebas están en esa zona.
+
+**a) Requisito aprobado (no cambia):** la bienvenida depende de la **actividad del cliente o del asesor**, medida antes del mensaje que acaba de entrar (diseño de 2026-11-04, §2.1, [T] antes de [R]; S9; L1 y L2).
+- Reinician el plazo: un mensaje del cliente y la actividad del asesor (su mensaje o el cierre, registrado en S9; L1 y L2 recogen la aproximación).
+- **No** lo reinician los envíos automáticos del bot, de flujos, de secuencias ni los envíos de prueba `[PRUEBA]`.
+- El requisito **se implementa** con el campo propio `fecha_ultima_actividad`: lo escribe [R] solo en esas actividades, y [T] lo lee antes. **No se adapta el requisito a lo que mida la condición nativa.** Dos reservas (corregido el 2026-11-15):
+  - es una **aproximación** para la actividad del asesor: sus mensajes no pasan por ningún flujo y solo se registra el cierre (L1, L2), así que un cierre tardío retrasa la bienvenida y una conversación sin cerrar no registra nada;
+  - **no está probado**: escribir y comparar el campo son las capacidades C-3 y C-2, sin ejecutar. Hasta entonces el requisito está diseñado, no cumplido.
+
+**b) Condición nativa «Interactuado en las últimas 24h»:** es una herramienta que se estudia, no el requisito. Solo podría sustituir al campo propio si se demuestran las tres cosas siguientes:
+1. que cuenta los mensajes del cliente;
+2. que cuenta la actividad del asesor y no los envíos automáticos del bot (respuestas de flujos que entran solos y secuencias; el bloque B solo puede observar envíos **manuales** de flujo, así que esto necesita además una observación en la entrada automática);
+3. que, **en la entrada automática**, se evalúa sin contar el mensaje que acaba de llegar.
+
+Si falta cualquiera de las tres, se sigue con el campo propio. **La bienvenida no se aprueba con el resultado de esta prueba**: se aprueba con los casos C-2/C-3 (bloque C) y con la entrada automática (C-13).
+
+**c) Actividad observada en el contacto de prueba** (panel, 2026-11-08 23:20; la intención era solo leer, pero en esa sesión se abrió por error la conversación de otro contacto: `informes/2026-11-15-incidencia-conversacion-ajena.md`):
+- Último mensaje del cliente: **2026-11-08 10:16** («PRUEBA sonda 1»).
+- Envíos de flujos de prueba: 10:18:09, 11:45:13 y 11:46:17. Constan en «Flujos/Pasos Ejecutados», tres entradas por envío, con nombre «-».
+- Actividad de asesor: ninguna.
+- Para el requisito (a), la última actividad relevante es la de las 10:16. Para la condición nativa, cuyo alcance se desconoce, la última actividad de cualquier tipo es la de las 11:46:17.
+
+**d) Comprobación corregida** (Henry no escribe antes de la consulta del estado previo):
+- **Medio de observación sin mensajes entregados:** con la ventana de 24 h cerrada, WhatsApp no entrega mensajes libres, así que la lectura no puede depender de recibir el texto. Se usa `PRUEBA-CONDICIONES-01 - copy` (id 1794197885407, carpeta 20150, publicado, Estado y Bandeja apagados), creado el 2026-11-08: igual que `-01`, pero la rama «NO» de la condición de 24 h ejecuta **dos** pasos (#4 y #5) y la rama «SÍ» uno (#3).
+  - Lectura: en «Flujos/Pasos Ejecutados» del contacto, un envío **debería dejar** 3 entradas si «SÍ» y 4 si «NO». Es lo previsto por el número de pasos (los envíos de `-01` dejaron 3); **la copia nunca se ha enviado**, así que el recuento se confirma en su primer uso, y si no es 3 ni 4 la observación se anota como no interpretable. Además se mira el «Registro de errores».
+  - **Entregado o no entregado:** con la ventana de 24 h de WhatsApp cerrada, los mensajes del flujo no llegan al cliente; con la ventana abierta, sí. Son dos clases de envío distintas y cada observación anota a cuál pertenece.
+  - Antes de cada envío se enciende «Bandeja de Entrada» del flujo, para que aparezca en «Enviar flujo», y se apaga al terminar.
+  - **No está comprobado** que el panel registre los pasos de un envío hecho con la ventana cerrada.
+- **El propio envío de observación es actividad del bot.** Si la condición nativa cuenta los envíos del bot, cada observación reinicia su contador. Por eso:
+  - un **ciclo** empieza con una actividad del cliente o del asesor (A) y termina con la siguiente. En cada ciclo se hace **una sola** observación de un estado previo **limpio** (B-1′, o B-1 directo). **Única excepción:** la secuencia B-1′ → B-1 descrita abajo, porque ese B-1 no observa un estado limpio: mide a propósito el efecto del envío de B-1′;
+  - después de cualquier envío de observación, la siguiente observación del estado previo **sin envíos recientes** (B-1′) espera 24 h desde ese envío, salvo que B-1 haya demostrado que los envíos manuales de flujo no cuentan (las observaciones son envíos de ese tipo);
+  - lo mismo vale para la alternativa con campo, porque no se sabe si un flujo sin mensajes cuenta como interacción.
+- **Momento válido (siempre en hora de Bogotá):** justo antes de cada paso, Claude lee en el panel, solo de esta conversación, la hora del último mensaje del cliente, la de la última actividad de asesor y la del último envío del bot o de un flujo (en «Flujos/Pasos Ejecutados»). Llamamos:
+  - **A** = la más reciente entre la última actividad del cliente y la del asesor;
+  - **E** = el último envío del bot o de un flujo.
+  - Las horas se calculan con lo que se lee; no hay ninguna fecha fija. Cualquier actividad nueva obliga a recalcularlas.
+- **B-1, estado previo y envíos del bot:** solo es válido si A + 24 h < ahora < E + 24 h, y no hay nada después de E.
+  - Claude envía la copia sin que nadie escriba.
+  - «NO» → la condición no cuenta los envíos **manuales** de flujo («Enviar flujo»), que es lo único que hay en E. Es el estado previo esperado para un cliente que vuelve. **No se generaliza** a los envíos automáticos del bot (flujos que entran solos, secuencias): esos quedan **sin demostrar**, porque con este método no se pueden provocar.
+  - «SÍ» → cuenta los envíos manuales de flujo (u otra actividad no identificada) y **no mide la regla aprobada**.
+  - Si no hay ningún momento válido porque E es anterior a A, B-1 no puede hacerse en ese ciclo. Se espera a que haya una actividad del cliente seguida de un envío del bot; esos envíos los hacen otros pasos autorizados, nunca uno añadido solo para provocarla.
+- **B-1′, estado previo sin envíos recientes**, alternativa a B-1 cuando ahora > máx(A, E) + 24 h: una observación. Se espera «NO». «SÍ» indicaría que cuenta algo más antiguo o desconocido: **se para ahí** (ni B-1 ni B-2 en ese ciclo), la condición nativa queda descartada para la bienvenida mientras no se explique y se sigue con el campo propio.
+  - B-1′ **no dice nada sobre los envíos**: no hay ninguno dentro de las 24 h. Su propio envío pasa a ser el nuevo E, y **B-2 no se hace a continuación**. Lo que sí permite, solo tras un «NO», es un B-1 en el mismo ciclo (la excepción de arriba): como A + 24 h ya pasó, una segunda observación antes de (nuevo E) + 24 h cumple la condición de B-1. Hoy es el único camino, porque el momento de un B-1 directo sobre los envíos del 2026-11-08 ya pasó.
+  - **Alcance de ese B-1:** su E es el envío de B-1′, hecho con la ventana cerrada, es decir, **no entregado**. Un «NO» demuestra solo que no cuentan los envíos manuales **no entregados**. Los envíos manuales **entregados** quedan sin demostrar; para ellos haría falta un B-1 directo: actividad del cliente, envío con la ventana abierta y una observación entre A + 24 h y E + 24 h.
+- **B-2, estado posterior** (corregido el 2026-11-15): **solo después de un B-1 con «NO»**, que es lo único que demuestra que las observaciones hechas con la ventana cerrada no cuentan. Nunca directamente después de B-1′.
+  - **B-2 a, control del cambio de modo:** Claude apaga el bot solo para el contacto (hace falta antes de que Henry escriba, para que no corra producción) y envía la copia. «NO» → apagar el bot no cuenta. «SÍ» → cuenta; B-2 b no es interpretable y se para ahí.
+  - **B-2 b:** Henry escribe una vez «PRUEBA B2» y Claude envía la copia.
+  - **Confusión que hay que aislar en B-2 b:** al escribir Henry se abre la ventana, y la copia actual entrega dos mensajes **antes** de llegar a la condición de 24 h. Un «SÍ» podría deberse a esos mensajes entregados y no al del cliente. Por eso B-2 b **no se hace con la copia actual**, sino con una variante en la que la condición de 24 h es el **primer paso** y los mensajes van después (`PRUEBA-CONDICIONES-02`, en la carpeta 20150; **no creada**; se crea y se revisa antes de la sesión). El envío de B-2 a, anterior al mensaje de Henry, se hace con la ventana cerrada: es de la clase que B-1 ya descartó.
+  - Con esa variante, «SÍ» en B-2 b, con «NO» en B-1 y en B-2 a, solo demuestra que el mensaje del cliente cuenta **una vez registrado**. Con la copia actual, el «SÍ» **no sería concluyente**.
+  - «NO» en B-2 b → la condición no cuenta un mensaje del cliente recién registrado (o tarda en reflejarlo): no sirve para la regla. Se anota la hora y **no se repite** la observación en ese ciclo.
+  - **Limitación:** con «Enviar flujo», la consulta siempre ocurre después del mensaje. No se puede observar qué ve la entrada automática en el instante de entrar; eso solo lo mostraría C-13 (§13.3), que **no está autorizado**.
+- **B-3, mensaje del asesor**, en otro ciclo y solo si B-1 demostró que los envíos manuales de flujo no cuentan:
+  1. Mensaje de Henry como cliente a la hora T.
+  2. **Solo un mensaje** de Henry como asesor a la hora T + 2 h como mínimo. En ese paso no asigna, no cierra y no devuelve la conversación al bot; si el panel hace alguna de esas cosas por su cuenta al escribir, se anota y el resultado deja de atribuirse al mensaje.
+  3. Una observación con T + 24 h < ahora < (mensaje del asesor) + 24 h, sin nada nuevo.
+  - «SÍ» → cuenta el **mensaje** del asesor. «NO» → no lo cuenta.
+  - **No cubre el cierre ni la devolución al bot**, que son actividades distintas (el cierre es justo la que registra S9). Cada una necesitaría su propio ciclo con esa única acción en el paso 2; mientras no se hagan, quedan **sin demostrar** para la condición nativa.
+  - El bloque A **no** sirve como pasos 1 y 2 de B-3: incluye envíos de flujo, «Asignar a mí» y un cierre a mano, que B-3 excluye. Se hace **después** de la observación de B-3, o en otro ciclo. Las horas se recalculan desde lo que se observe.
+- **Si LucidBot no permite observar el estado previo** (sin entradas en «Flujos/Pasos Ejecutados» o solo con un error):
+  - el comportamiento de la condición nativa queda **sin demostrar** y la regla sigue implementándose con el campo propio, con las reservas de (a): aproximación y sin probar hasta C-2/C-3;
+  - la alternativa es un flujo de la carpeta 20150 que, según la condición, solo **establece** `PRUEBA-actividad_24h` = 1 o 0, sin enviar nada, cuando Henry aplique la intervención (§12). El valor se lee en la ficha del contacto, con las mismas reglas de momento válido.
+- **Estado del requisito:** la regla de bienvenida (a) **no está aprobada**. Se demuestra con los casos C-2/C-3 sobre el campo propio (bloque C) y, para la entrada real, con C-13. Ningún resultado de B la aprueba.
 
 ### 13.3 Entrada automática (C-13): forma acotada de comprobarla
-No se cierra C-13 aceptando el riesgo sin más. Hay una forma acotada, vista en el Toolbox de Skool (L7 «Flujo de pruebas», revisión parcial con subtítulos, nota fuera de Git): un **flujo maestro de desvío** puesto como «Flujo de respaldo».
+**Estado: propuesta separada, NO autorizada** (Henry, 2026-11-08: no se sustituye todavía el flujo de respaldo de producción). Se continúa con los casos manuales autorizados. No se cierra C-13 aceptando el riesgo sin más. Hay una forma acotada, vista en el Toolbox de Skool (L7 «Flujo de pruebas», revisión parcial con subtítulos, nota fuera de Git): un **flujo maestro de desvío** puesto como «Flujo de respaldo».
 - **Diseño** (en la carpeta 20150, **sin IA** en la rama de prueba):
   - `PRUEBA-ENTRADA-MAESTRO`: primer ítem, una Condición «número de teléfono = contacto de prueba» (o la etiqueta de prueba, si está autorizada);
   - si se cumple, un flujo `[PRUEBA]` que solo envía un mensaje y registra la hora;
