@@ -22103,7 +22103,7 @@
     "revisión entregada: huella 0b7308128ff143fd"
    ],
    "estimacion_min": 40,
-   "estado": "bloqueada_humano",
+   "estado": "lista",
    "intentos": 4,
    "evaluaciones_fallidas": 3,
    "fallos": [
@@ -22274,6 +22274,18 @@
      "de": "bloqueada_humano",
      "a": "bloqueada_humano",
      "nota": "espera H30"
+    },
+    {
+     "fecha": "2026-11-24T10:11:31-05:00",
+     "de": "bloqueada_humano",
+     "a": "pendiente",
+     "nota": "decisión humana respondida"
+    },
+    {
+     "fecha": "2026-11-24T10:11:31-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
     }
    ],
    "ronda": "R-20261104-01",
@@ -22536,12 +22548,12 @@
    ],
    "evidencias": [],
    "estimacion_min": 50,
-   "estado": "en_ejecucion",
+   "estado": "bloqueada_tecnica",
    "intentos": 1,
    "evaluaciones_fallidas": 0,
    "fallos": [],
    "resultado": "",
-   "motivo_bloqueo": "",
+   "motivo_bloqueo": "Plan entregado en propuestas/2026-11-16-plan-mejora-atencion-ventas; tercera evaluacion independiente: aprobacion documental (resultado-3.json), 19 bajos abiertos, 37 casos sin ejecutar. El supervisor rechaza la entrega por cambios de codigo sin tarea declarada de otro trabajo",
    "verificar_efectos": false,
    "siguiente_accion": "redactar con los insumos de los agentes y evaluar",
    "historial": [
@@ -22556,9 +22568,257 @@
      "de": "lista",
      "a": "en_ejecucion",
      "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-16T11:45:35-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Plan entregado en propuestas/2026-11-16-plan-mejora-atencion-ventas; tercera evaluacion independiente: aprobacion documental (resultado-3.json), 19 bajos abiertos, 37 casos sin ejecutar. El supervisor rechaza la entrega por cambios de codigo sin tarea declarada de otro trabajo"
     }
    ],
    "ronda": "R-20261116-01"
+  },
+  "T-20261116-02": {
+   "id": "T-20261116-02",
+   "cliente": "comun",
+   "objetivo": "Parametrizar los scripts de la via B (cuenta, prefijo y fechas por cuadro de dialogo) y actualizar sus pruebas",
+   "criterio": "ningun script de conectores/lucidbot/via-b tiene fija la cuenta de un cliente; la cuenta, el prefijo y las fechas se piden al ejecutar y se validan; puerta de cuenta intacta; pruebas de via B en verde; README actualizado; evaluacion independiente",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "conectores/lucidbot/via-b",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "conectores/lucidbot/via-b/prueba_un_contacto.js",
+    "conectores/lucidbot/via-b/censo_metadatos.js",
+    "conectores/lucidbot/via-b/README.md",
+    "pruebas/test_via_b_scripts.py",
+    "pruebas/test_via_b_simulado.py",
+    "pruebas/datos-sinteticos/via_b_simulador.js"
+   ],
+   "evidencias": [],
+   "estimacion_min": 40,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Parametrizacion de la via B hecha y aprobada en la segunda evaluacion independiente (tareas/evaluaciones/2026-11-16-via-b-parametros-2.json, 3 bajos; N1 corregido despues con limite de ano 2100, sin evaluacion propia). Entrega rechazada por cambios de codigo sin tarea de otro trabajo",
+   "verificar_efectos": false,
+   "siguiente_accion": "editar los scripts y las pruebas",
+   "historial": [
+    {
+     "fecha": "2026-11-16T12:15:21-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-16T12:15:22-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-16T12:26:21-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Parametrizacion de la via B hecha y aprobada en la segunda evaluacion independiente (tareas/evaluaciones/2026-11-16-via-b-parametros-2.json, 3 bajos; N1 corregido despues con limite de ano 2100, sin evaluacion propia). Entrega rechazada por cambios de codigo sin tarea de otro trabajo"
+    }
+   ],
+   "ronda": "R-20261116-02"
+  },
+  "T-20261117-01": {
+   "id": "T-20261117-01",
+   "cliente": "mi-futuro",
+   "objetivo": "Mi Futuro: disenar en paralelo el bot nuevo de ventas y atencion (construir-bot, fases 0 a 7) aprendiendo de las auditorias, con pruebas e2e simuladas de clientes sinteticos",
+   "criterio": "Paquete en clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion con propuesta.md, diseno/, conocimiento-aplicado.json y casos-prueba.json; simulacion e2e sintetica ejecutada con resultados registrados; evaluacion independiente con resultado.json; bloqueos para la prueba real documentados",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "arquitecto-bot",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion",
+    "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion"
+   ],
+   "evidencias": [
+    "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado.json (evaluacion con defectos D-01 a D-21 a corregir)"
+   ],
+   "estimacion_min": 50,
+   "estado": "bloqueada_tecnica",
+   "intentos": 2,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Limite de correcciones: dos correcciones y tres evaluaciones independientes, la tercera NO aprobada (resultado-3.json: 24 aprobados, 0 fallidos, 4 no concluyentes; 0 defectos altos, 4 medios P-01, N-03, N-10, D-11; casos criticos locales sin ejecutar). Entrega impedida ademas por cambios de codigo sin tarea de otro trabajo",
+   "verificar_efectos": false,
+   "siguiente_accion": "Delegar fases 0 a 6 en arquitecto-bot",
+   "historial": [
+    {
+     "fecha": "2026-11-17T13:16:21-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-17T13:16:21-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-17T16:15:02-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Diseno entregado y simulacion e2e local hecha (28 escenarios: 16 aprobados, 7 fallidos, 5 no concluyentes). Evaluacion independiente NO aprobada (resultado.json: 3 defectos altos D-01 a D-03, 8 medios, 9 bajos). Falta corregir el diseno y reevaluar. Entrega impedida por cambios de codigo sin tarea de otro trabajo; ronda agotada (60 min)"
+    },
+    {
+     "fecha": "2026-11-18T10:50:54-05:00",
+     "de": "bloqueada_tecnica",
+     "a": "lista",
+     "nota": "evidencia nueva"
+    },
+    {
+     "fecha": "2026-11-18T10:50:55-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 2"
+    },
+    {
+     "fecha": "2026-11-18T11:48:56-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Limite de correcciones: dos correcciones y tres evaluaciones independientes, la tercera NO aprobada (resultado-3.json: 24 aprobados, 0 fallidos, 4 no concluyentes; 0 defectos altos, 4 medios P-01, N-03, N-10, D-11; casos criticos locales sin ejecutar). Entrega impedida ademas por cambios de codigo sin tarea de otro trabajo"
+    }
+   ],
+   "ronda": "R-20261118-01"
+  },
+  "T-20261119-01": {
+   "id": "T-20261119-01",
+   "cliente": "mi-futuro",
+   "objetivo": "Mi Futuro: BVA v1.3 (sucesora de T-20261117-01): cobertura del plan de mejora 2026-11-16 y de la auditoria, cierre de P-01, N-10, N-03, P-02 y bajos, casos criticos locales, simulacion e2e v4 y evaluacion independiente",
+   "criterio": "cobertura-plan-y-auditoria.md y correcciones-2026-11-19.md en la propuesta, propuesta.md en version 1.3; casos-v4.json, e2e-ejecuciones-v4-a/b/c.json y resultado-4.json en evaluaciones; docs/estado.md, tareas/registro.md y traspaso actualizados",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "arquitecto-bot",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion",
+    "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion"
+   ],
+   "evidencias": [],
+   "estimacion_min": 55,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Trabajo terminado: BVA v1.3 aprobado como diseno listo para construir en la carpeta de pruebas (resultado-6.json). Entrega impedida solo por cambios de codigo sin tarea de otro trabajo (.claude/, skills de n8n)",
+   "verificar_efectos": false,
+   "siguiente_accion": "Reanudar arquitecto-bot con los apartados A, B, C y G",
+   "historial": [
+    {
+     "fecha": "2026-11-19T13:01:22-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-19T13:01:23-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-19T16:27:40-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Trabajo terminado: BVA v1.3 aprobado como diseno listo para construir en la carpeta de pruebas (resultado-6.json). Entrega impedida solo por cambios de codigo sin tarea de otro trabajo (.claude/, skills de n8n)"
+    }
+   ],
+   "ronda": "R-20261119-01"
+  },
+  "T-20261120-01": {
+   "id": "T-20261120-01",
+   "cliente": "mi-futuro",
+   "objetivo": "Mi Futuro: BVA v1.3.1: cerrar V6-01 a V6-04 e incorporar la decision 11 de Henry (apertura del asesor con flujo de toma que saluda con sus datos de usuario); preparar la intervencion de recursos del sandbox",
+   "criterio": "correcciones registradas en la propuesta, casos y escenarios afectados ejecutados en local y evaluacion independiente; intervencion-henry-2026-11-20.md entregada",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "arquitecto-bot",
+   "archivos": [
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion",
+    "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion"
+   ],
+   "evidencias": [],
+   "estimacion_min": 40,
+   "estado": "bloqueada_tecnica",
+   "intentos": 1,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Trabajo terminado y evaluado (BVA v2.0 aprobado como diseno, resultado-2.json; lectura de Mi Futuro v3 y Centro de IA hecha). Entrega impedida por cambios de codigo sin tarea de otro trabajo; T-20261120-02 no llego a iniciarse en el supervisor por el limite de la ronda",
+   "verificar_efectos": false,
+   "siguiente_accion": "Reanudar arquitecto-bot",
+   "historial": [
+    {
+     "fecha": "2026-11-20T10:13:33-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-20T10:13:34-05:00",
+     "de": "lista",
+     "a": "en_ejecucion",
+     "nota": "intento 1"
+    },
+    {
+     "fecha": "2026-11-21T11:25:49-05:00",
+     "de": "en_ejecucion",
+     "a": "bloqueada_tecnica",
+     "nota": "Trabajo terminado y evaluado (BVA v2.0 aprobado como diseno, resultado-2.json; lectura de Mi Futuro v3 y Centro de IA hecha). Entrega impedida por cambios de codigo sin tarea de otro trabajo; T-20261120-02 no llego a iniciarse en el supervisor por el limite de la ronda"
+    }
+   ],
+   "ronda": "R-20261120-01"
+  },
+  "T-20261120-02": {
+   "id": "T-20261120-02",
+   "cliente": "mi-futuro",
+   "objetivo": "Mi Futuro: lectura completa, en solo lectura, de la carpeta de flujos Mi Futuro v3 (arquitectura, mensajes, condiciones, acciones y prompts de IA) para rescatar el conocimiento del negocio",
+   "criterio": "Inventario de todos los flujos de la carpeta con su ficha, prompts completos redactados y sintesis del conocimiento del negocio en clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3 y clientes/mi-futuro/auditorias/2026-11-20-lectura-mi-futuro-v3.md; ningun cambio en la cuenta",
+   "dependencias": [],
+   "decisiones": [],
+   "alcance": "",
+   "responsable": "sesion-principal",
+   "archivos": [
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3",
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-mi-futuro-v3.md"
+   ],
+   "evidencias": [],
+   "estimacion_min": 45,
+   "estado": "bloqueada_tecnica",
+   "intentos": 0,
+   "evaluaciones_fallidas": 0,
+   "fallos": [],
+   "resultado": "",
+   "motivo_bloqueo": "Trabajo terminado y evaluado (BVA v2.0 aprobado como diseno, resultado-2.json; lectura de Mi Futuro v3 y Centro de IA hecha). Entrega impedida por cambios de codigo sin tarea de otro trabajo; T-20261120-02 no llego a iniciarse en el supervisor por el limite de la ronda",
+   "verificar_efectos": false,
+   "siguiente_accion": "Lanzar el agente lector con el navegador",
+   "historial": [
+    {
+     "fecha": "2026-11-20T10:50:32-05:00",
+     "de": "pendiente",
+     "a": "lista",
+     "nota": "dependencias completadas"
+    },
+    {
+     "fecha": "2026-11-21T11:25:50-05:00",
+     "de": "lista",
+     "a": "bloqueada_tecnica",
+     "nota": "Trabajo terminado y evaluado (BVA v2.0 aprobado como diseno, resultado-2.json; lectura de Mi Futuro v3 y Centro de IA hecha). Entrega impedida por cambios de codigo sin tarea de otro trabajo; T-20261120-02 no llego a iniciarse en el supervisor por el limite de la ronda"
+    }
+   ]
   }
  },
  "decisiones": {
@@ -22811,9 +23071,9 @@
     "B: pendiente"
    ],
    "tareas": [],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null
+   "estado": "respondida",
+   "respuesta": "opción A, ya ejecutada (n8n-docs 2.102.0 con Node 24.22.3 instalado fuera del repositorio, en .mcp.json y conectado en la sesión del 2026-11-24)",
+   "fecha_respuesta": "2026-11-24T10:11:31-05:00"
   },
   "H14": {
    "id": "H14",
@@ -23112,9 +23372,9 @@
    "tareas": [
     "T-20261101-05"
    ],
-   "estado": "pendiente",
-   "respuesta": null,
-   "fecha_respuesta": null
+   "estado": "respondida",
+   "respuesta": "opción B (recursos_sandbox y decisión 0017 aplicados",
+   "fecha_respuesta": "2026-11-24T10:11:31-05:00"
   }
  },
  "rondas": [
@@ -24379,9 +24639,9 @@
   {
    "id": "R-20261116-01",
    "inicio": "2026-11-16T11:06:58-05:00",
-   "fin": null,
-   "estado": "abierta",
-   "resultado": null,
+   "fin": "2026-11-16T11:45:36-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
    "completadas": [],
    "autorizacion": "Henry 2026-11-16: disenar un plan de mejora del chatbot de Mi Futuro (atencion, ventas, conocimiento del cliente, ofertas) con el conocimiento de LucidBot, n8n y herramientas del proyecto",
    "limites": {
@@ -24389,6 +24649,79 @@
     "minutos_ronda": 60
    },
    "exceso_min": 0
+  },
+  {
+   "id": "R-20261116-02",
+   "inicio": "2026-11-16T12:15:21-05:00",
+   "fin": "2026-11-16T12:26:22-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-16: si, parametrizar los scripts de la via B con cuadros de dialogo",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261117-01",
+   "inicio": "2026-11-17T13:16:06-05:00",
+   "fin": "2026-11-17T16:15:03-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-17: disenar el bot nuevo de ventas y atencion de mi-futuro en carpeta nueva, en paralelo, sin tocar el bot actual; ejecuta todo sin pedir permisos y toma las decisiones",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 119.0,
+   "limite_excedido": true
+  },
+  {
+   "id": "R-20261118-01",
+   "inicio": "2026-11-18T10:50:53-05:00",
+   "fin": "2026-11-18T11:48:57-05:00",
+   "estado": "cerrada",
+   "resultado": "bloqueo_humano",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-18: continua (corregir el diseno del bot nuevo de mi-futuro y reevaluar)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 0
+  },
+  {
+   "id": "R-20261119-01",
+   "inicio": "2026-11-19T13:01:21-05:00",
+   "fin": "2026-11-19T16:27:41-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-19: llevar el BVA de mi-futuro a v1.3 con el plan de mejora y la auditoria, casos locales, simulacion e2e y evaluacion independiente (maximo 2 rondas de correccion mas)",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 146.3,
+   "limite_excedido": true
+  },
+  {
+   "id": "R-20261120-01",
+   "inicio": "2026-11-20T10:13:32-05:00",
+   "fin": "2026-11-21T11:25:51-05:00",
+   "estado": "cerrada",
+   "resultado": "parada_por_limite",
+   "completadas": [],
+   "autorizacion": "Henry 2026-11-20: ve haciendo: corregir los cuatro defectos bajos, construir los flujos PRUEBA-BVA en la carpeta, ejecutar los bloques de prueba y evaluar; decision 11: el asesor abre con un flujo que trae sus datos de usuario y saludo",
+   "limites": {
+    "tareas_ronda": 10,
+    "minutos_ronda": 60
+   },
+   "exceso_min": 1452.3,
+   "limite_excedido": true
   }
  ],
  "avisos": {
@@ -25822,6 +26155,144 @@
     },
     {
      "fecha": "2026-11-15T01:44:43-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261116-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179484753630.27728.12050429558790214743@ticds.com>",
+   "huella_cuerpo": "b999d030005e8ae3a875d53d902dc74644be92a0f16c99bfd39cbc8d024a1e6f",
+   "historial": [
+    {
+     "fecha": "2026-11-16T11:45:36-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-16T11:45:39-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261116-02": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179484998255.16324.13896841508463653065@ticds.com>",
+   "huella_cuerpo": "cccc81dc17c2699def75dd2caf6f623dd212138f88800a39763f071f60defb0a",
+   "historial": [
+    {
+     "fecha": "2026-11-16T12:26:22-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-16T12:26:24-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261117-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179495010329.32932.1636263905600120963@ticds.com>",
+   "huella_cuerpo": "2a3d7df759f8d84c7fe34fe15f5b53a4ef99d81819ebd7699faad65fd2d9f2a6",
+   "historial": [
+    {
+     "fecha": "2026-11-17T16:15:03-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-17T16:15:06-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261118-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179502053754.28700.4041828527501316972@ticds.com>",
+   "huella_cuerpo": "af28bae49b8ca077264d068aa37fccbf4942567656c722498eb39482be3fa046",
+   "historial": [
+    {
+     "fecha": "2026-11-18T11:48:57-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-18T11:49:00-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261119-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179512366152.32676.12008728789835315218@ticds.com>",
+   "huella_cuerpo": "1b727c20c15a5aa2cad830b9d78d6e06cd5e93d62086948a354b5bbeecd10eab",
+   "historial": [
+    {
+     "fecha": "2026-11-19T16:27:41-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-19T16:27:44-05:00",
+     "de": "enviando",
+     "a": "enviado",
+     "intento": 1,
+     "nota": "aceptado por el servidor (aceptado no es entregado)"
+    }
+   ]
+  },
+  "R-20261120-01": {
+   "estado": "enviado",
+   "intentos": 1,
+   "errores": [],
+   "id_mensaje": "<179527835143.25980.13075407102942449103@ticds.com>",
+   "huella_cuerpo": "9fff1734bd15dfcd1d0ef35b1316f5647000161546450f47cf011c9db16fed2d",
+   "historial": [
+    {
+     "fecha": "2026-11-21T11:25:51-05:00",
+     "de": "pendiente",
+     "a": "enviando",
+     "intento": 1,
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-21T11:25:54-05:00",
      "de": "enviando",
      "a": "enviado",
      "intento": 1,

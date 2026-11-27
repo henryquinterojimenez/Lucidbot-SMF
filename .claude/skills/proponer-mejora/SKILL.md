@@ -16,6 +16,8 @@ Procedimiento: PROC-PROPUESTA-v2
 
 Especialista: `optimizador-prompts-flujos` (o `integrador-n8n` para integraciones).
 
+Si la mejora toca prompt, flujos, paso a humano, horario, plantillas o integraciones, recorre las filas del mapa `.claude/skills/construir-bot/mapa-conocimiento.md` que correspondan y cita en `propuesta.md` el código de procedimiento de cada cambio. Si lo pedido es un bot nuevo o un rediseño completo, la skill es `construir-bot`.
+
 ## Ficha
 - **Alcance**: convertir hallazgos con evidencia en una propuesta versionada. No toca la plataforma.
 - **Entradas**: la auditoría, la versión vigente si existe, las capacidades (skill `consultar-conocimiento`) y las reglas comerciales del cliente.

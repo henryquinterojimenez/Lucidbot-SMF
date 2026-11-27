@@ -15,6 +15,12 @@
  * Ritmo: una solicitud cada 1,1 s como mínimo (menos de 60 por minuto). Con 20 000
  * contactos son unas 6 horas con la pestaña abierta.
  *
+ * Parámetros: se escriben en cuadros de diálogo al ejecutar, no en este archivo, que no lleva
+ * datos de ningún cliente. En orden: Account ID de la cuenta auditada (el de VARIABLES.md),
+ * identificador del cliente (para el nombre de los archivos), fecha de inicio y fecha de fin
+ * (AAAA-MM-DD, en la zona ZONA; fin vacío = hasta el momento de la extracción), sal e índice
+ * de reanudación. Si un dato no es válido, el script se detiene sin hacer ninguna solicitud.
+ *
  * Seudonimización en el punto de extracción: el identificador del contacto y el del asesor
  * se reemplazan por HMAC-SHA256 con una sal que la persona escribe en un cuadro de diálogo.
  * La sal y los identificadores reales viven solo en la memoria de la pestaña.
@@ -31,10 +37,7 @@
  * especificación §5.2 y hay que confirmarlos con el resultado de la prueba con un contacto.
  */
 (async () => {
-  const CUENTA_ESPERADA = "1638151";            // parámetro por cliente
-  const PREFIJO_ARCHIVO = "neu-censo";          // parámetro por cliente
-  const DESDE = "2026-07-01T00:00:00-05:00";    // inicio del periodo (pendiente de aprobación)
-  const HASTA = null;                           // null = hasta el momento de la extracción
+  const ZONA = "-05:00";                        // zona de las fechas que se escriben (America/Bogota, sin horario de verano)
   const PAUSA_MS = 1100;                        // menos de 60 solicitudes por minuto
   const CONTACTOS_POR_PARTE = 2000;
   const TAMANO_PAGINA_CONTACTOS = 1000;
@@ -45,7 +48,38 @@
   const OPERACIONES_PERMITIDAS = ["users/get", "conversations/get"]; // solo lectura
   const CAMPOS_MENSAJE = ["channel", "dir", "sentBy", "timestamp"];  // lo único que se lee de un mensaje
 
-  const resumen = { censo: PREFIJO_ARCHIVO, inicio: new Date().toISOString(), solicitudes: 0, errores: 0,
+  const decirPrevio = (x) => console.log("[censo]", x);
+  const preguntar = (texto, porDefecto) => (prompt(texto, porDefecto) || "").trim();
+  const fecha = /^\d{4}-\d{2}-\d{2}$/;
+
+  // Parámetros por cliente: los escribe la persona. Ninguno queda en el archivo.
+  const CUENTA_ESPERADA = preguntar("Account ID de la cuenta auditada (el de VARIABLES.md):");
+  if (!/^\d{4,12}$/.test(CUENTA_ESPERADA)) { decirPrevio("Detenido: no se indicó un Account ID válido (solo dígitos)."); return { detenido: "cuenta" }; }
+  if (new URLSearchParams(location.search).get("acc") !== CUENTA_ESPERADA) { decirPrevio("Detenido: la pestaña no es de la cuenta escrita."); return { detenido: "cuenta", cuenta_coincide: false }; }
+  const CLIENTE = preguntar("Identificador del cliente, para el nombre de los archivos (por ejemplo mi-futuro):").toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{1,30}$/.test(CLIENTE)) { decirPrevio("Detenido: identificador de cliente no válido (minúsculas, dígitos y guiones)."); return { detenido: "cliente" }; }
+  const PREFIJO_ARCHIVO = CLIENTE + "-censo";
+  const textoDesde = preguntar("Fecha de inicio de la lectura (AAAA-MM-DD):");
+  const textoHasta = preguntar("Fecha de fin, incluida (AAAA-MM-DD; vacío = hasta ahora):");
+  // Una fecha es válida si existe en el calendario (no 2026-02-30) y es de entre 2015 y 2100.
+  const diaValido = (t) => {
+    if (!fecha.test(t)) return null;
+    const [a, m, d] = t.split("-").map(Number);
+    const u = new Date(Date.UTC(a, m - 1, d));
+    return u.getUTCFullYear() === a && u.getUTCMonth() === m - 1 && u.getUTCDate() === d && a >= 2015 && a <= 2100 ? u : null;
+  };
+  const diaDesde = diaValido(textoDesde);
+  const diaHasta = textoHasta === "" ? null : diaValido(textoHasta);
+  const DESDE = diaDesde ? `${textoDesde}T00:00:00${ZONA}` : null;
+  // Fin exclusivo: el inicio del día siguiente al indicado, para incluir el día completo.
+  const HASTA = diaHasta ? `${new Date(diaHasta.getTime() + 86400000).toISOString().slice(0, 10)}T00:00:00${ZONA}` : null;
+  if (!DESDE || (textoHasta !== "" && !HASTA) || Date.parse(DESDE) > Date.now()
+      || (HASTA && Date.parse(HASTA) <= Date.parse(DESDE))) {
+    decirPrevio("Detenido: fechas no válidas (AAAA-MM-DD reales, desde 2015, inicio no futuro y fin igual o posterior al inicio).");
+    return { detenido: "fechas" };
+  }
+
+  const resumen = { censo: PREFIJO_ARCHIVO, desde: DESDE, hasta_exclusivo: HASTA, inicio: new Date().toISOString(), solicitudes: 0, errores: 0,
                     contactos_listados: 0, contactos_procesados: 0, contactos_saltados: 0, contactos_truncados: 0,
                     mensajes_en_periodo: 0, mensajes_sin_fecha: 0, partes: [] };
   const decir = (x) => console.log("[censo]", x);
@@ -57,7 +91,7 @@
   // Sal del HMAC e índice de reanudación: los escribe la persona; no se guardan ni se imprimen.
   const sal = (prompt("Sal de seudonimización (no se guarda ni se imprime):") || "").trim();
   if (sal.length < 16) { decir("Detenido: falta la sal o es demasiado corta."); return resumen; }
-  const reanudar = parseInt(prompt("Índice de contacto desde el que reanudar (0 = desde el inicio):", "0") || "0", 10) || 0;
+  const reanudar = Math.max(0, parseInt(prompt("Índice de contacto desde el que reanudar (0 = desde el inicio):", "0") || "0", 10) || 0);
   resumen.reanudado_desde = reanudar;
 
   const clave = await crypto.subtle.importKey("raw", new TextEncoder().encode(sal), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -180,7 +214,7 @@
           const t = aSegundos(leido.timestamp);
           if (t === null) { resumen.mensajes_sin_fecha += 1; continue; }
           tiempos.push(t);
-          if (t < desde || t > hasta) continue;
+          if (t < desde || t >= hasta) continue;
           const entrante = Number(leido.dir) === 1;
           const emisor = entrante ? undefined : (String(leido.sentBy) === "0" ? "0" : await seudonimoAsesor(leido.sentBy));
           registros.push(JSON.stringify({ c, ch: leido.channel === undefined ? null : leido.channel, d: entrante ? 1 : 0, s: emisor, t: Math.round(t) }));

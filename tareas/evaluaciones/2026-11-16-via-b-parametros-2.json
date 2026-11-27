@@ -1,0 +1,89 @@
+{
+  "fecha": "2026-11-16",
+  "tarea": "T-20261116-02",
+  "ronda_evaluacion": 2,
+  "evaluacion_anterior": "tareas/evaluaciones/2026-11-16-via-b-parametros.json",
+  "cliente": "comun",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "PROC-EVALUACION-v2",
+  "aprobado": true,
+  "objeto": {
+    "descripcion": "Correcciones a los hallazgos H1-H8 de la primera evaluación: parámetros por cliente por cuadro de diálogo en los scripts de la vía B",
+    "archivos": [
+      "conectores/lucidbot/via-b/prueba_un_contacto.js",
+      "conectores/lucidbot/via-b/censo_metadatos.js",
+      "conectores/lucidbot/via-b/README.md",
+      "pruebas/datos-sinteticos/via_b_simulador.js",
+      "pruebas/test_via_b_scripts.py",
+      "pruebas/test_via_b_simulado.py"
+    ],
+    "referencia_anterior": "HEAD 21a5a0b"
+  },
+  "recursos": [],
+  "evidencia": {
+    "pruebas_via_b": "python -m unittest discover -s pruebas -p \"test_via_b*.py\" -v (node v24.15.0): 16 pruebas, OK",
+    "suite_completa": "python -m unittest discover -s pruebas: 896 pruebas, 1 fallo, 1 omitida. Falla test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (cliente='mi-futuro'), el mismo fallo de la primera evaluación, por un archivo de cliente ajeno a este cambio. NO viene de este cambio.",
+    "regresion_censo": "Simulador con copias de HEAD:censo_metadatos.js en el scratchpad, con la cuenta cambiada a la sintética 1000001 y sin tocar lo evaluado. (a) Fin abierto: HEAD [sal, 0] frente a la nueva [1000001, neu, 2026-07-01, '', sal, 0]. (b) Fin fijo: HEAD con HASTA='2026-10-05T23:59:59-05:00' frente a la nueva con fin 2026-10-05 (exclusivo, 2026-10-06T00:00:00-05:00). En los dos casos coinciden las solicitudes, el nombre de la parte y el .jsonl (idéntico byte a byte), y los mensajes en el periodo son los mismos (4 y 3). El resumen solo añade desde y hasta_exclusivo; no se pierde ninguna clave ni cambia ningún valor.",
+    "marcas_empaquetado": "marcas_en() vacío para los seis archivos del objeto. No queda 1638151 ni 1207246 en pruebas/ ni en conectores/lucidbot/via-b/; la única aparición, 'acc=1638151' en pruebas/test_higiene_auditoria.py:71, es anterior y ajena al objeto.",
+    "sondeos_simulador": {
+      "2026-02-28 / 2026-02-30": "detenido 'fechas', 0 solicitudes",
+      "2024-02-29 / 2024-02-29 (bisiesto)": "aceptado; hasta_exclusivo 2024-03-01T00:00:00-05:00",
+      "2014-12-31 / vacío": "detenido 'fechas', 0 solicitudes",
+      "2015-01-01 / vacío": "aceptado",
+      "2026-12-31 / vacío (inicio futuro)": "detenido 'fechas', 0 solicitudes",
+      "2026-10-05 / 2026-10-05": "aceptado; entran los 3 mensajes de ese día (el fin incluye el día completo)",
+      "2026-10-04 / 2026-10-04": "aceptado; 0 mensajes: los del día siguiente quedan fuera (límite exclusivo correcto)",
+      "2026-07-01 / 2999-01-01": "aceptado; hasta_exclusivo 2999-01-02T00:00:00-05:00",
+      "2026-07-01 / 9999-12-31": "ACEPTADO con hasta_exclusivo mal formado '+010000-01T00:00:00-05:00' (ver N1)",
+      "índice de reanudación -7": "reanudado_desde 0, sin error (H8 resuelto)",
+      "otra cuenta (1000002)": "1 cuadro de diálogo y detenido 'cuenta' antes de pedir cliente, fechas y sal"
+    }
+  },
+  "estado_hallazgos_anteriores": [
+    {"id": "H1", "gravedad_original": "media", "estado": "resuelto", "evidencia": "diaValido (censo_metadatos.js:65-70) comprueba la fecha contra el calendario con Date.UTC; 2026-02-30 y 2026-02-31 se rechazan sin solicitudes; el 2024-02-29 bisiesto se acepta. Las pruebas cubren 'fecha imposible' y 'fin imposible'."},
+    {"id": "H2", "gravedad_original": "media", "estado": "resuelto", "evidencia": "Cuentas sintéticas 1000001 y 1000002 en el simulador (línea 31) y en test_via_b_simulado.py (líneas 25-26). marcas_en() sale vacío en todo el objeto."},
+    {"id": "H3", "gravedad_original": "baja", "estado": "resuelto", "evidencia": "Se rechazan los años anteriores a 2015 (diaValido) y un DESDE futuro aunque el fin esté vacío (línea 76). Queda un caso borde del fin, en N1."},
+    {"id": "H4", "gravedad_original": "baja", "estado": "resuelto", "evidencia": "Fin exclusivo al inicio del día siguiente (línea 75) y filtro t >= hasta (línea 217). Mismo día: válido, con los mensajes del día incluidos y los del día siguiente excluidos."},
+    {"id": "H5", "gravedad_original": "baja", "estado": "resuelto", "evidencia": "La puerta se comprueba justo después de la cuenta (línea 58). La prueba test_censo_otra_cuenta_se_detiene_antes_de_pedir_la_sal confirma prompts == 1. Queda una segunda comprobación redundante en las líneas 88-89, que no causa daño y mantiene la prueba estática."},
+    {"id": "H6", "gravedad_original": "baja", "estado": "parcial", "evidencia": "Hay casos nuevos para fecha imposible, fin imposible, inicio anterior a 2015, inicio futuro, mismo día y otra cuenta antes de la sal, y la prueba estática ya cubre la comilla grave. Falta lo que se detalla en H6-b."},
+    {"id": "H7", "gravedad_original": "baja", "estado": "no resuelto (aceptado y documentado)", "evidencia": "ZONA sigue fija en -05:00 (línea 40) y el README (línea 39) lo documenta. La decisión de no cambiarlo está registrada por el coordinador."},
+    {"id": "H8", "gravedad_original": "baja", "estado": "resuelto", "evidencia": "Math.max(0, …) en la línea 94; con -7, reanudado_desde = 0 y sin error."}
+  ],
+  "hallazgos": [
+    {
+      "id": "N1",
+      "gravedad": "baja",
+      "archivo": "conectores/lucidbot/via-b/censo_metadatos.js",
+      "linea": "75-77",
+      "descripcion": "Con un fin de 9999-12-31, el día siguiente es el año 10000. toISOString() devuelve '+010000-01-01…' y slice(0, 10) produce un HASTA mal formado ('+010000-01T00:00:00-05:00'). Date.parse(HASTA) da NaN, así que la comprobación 'fin <= inicio' no salta y la ejecución sigue. Como t >= NaN siempre es falso, el censo actúa como si el fin estuviera vacío. No hay lectura indebida, pero el resumen guarda un valor mal formado y se contradice el README («si un dato no es válido, el script se detiene»).",
+      "correccion": "Exigir un año máximo razonable en diaValido (por ejemplo, el año actual + 1) o añadir || Number.isNaN(Date.parse(HASTA)) a la condición de la línea 76. Añadir el caso a la prueba."
+    },
+    {
+      "id": "H6-b",
+      "gravedad": "baja",
+      "archivo": "pruebas/test_via_b_simulado.py",
+      "linea": "108-125, 132-135",
+      "descripcion": "Lo que queda de H6. (1) Los casos no válidos comprueban detenido ∈ {cuenta, cliente, fechas}, no el motivo concreto de cada caso: si 'fecha imposible' se detuviera por 'cuenta', la prueba pasaría igual. (2) La prueba del mismo día usa 2026-07-01, un día sin mensajes en el simulador, así que ninguna prueba demuestra que entren los mensajes del último día ni que salgan los del día siguiente. El sondeo manual sí lo confirma (2026-10-05 → 3 mensajes; 2026-10-04 → 0).",
+      "correccion": "Asociar a cada caso su motivo esperado ('cuenta', 'cliente' o 'fechas') y comprobarlo con assertEqual. Añadir un caso con fin 2026-10-05 que espere 3 mensajes y otro con fin 2026-10-04 que espere 0."
+    },
+    {
+      "id": "H7",
+      "gravedad": "baja",
+      "archivo": "conectores/lucidbot/via-b/censo_metadatos.js; conectores/lucidbot/via-b/README.md",
+      "linea": "censo 40; README 39",
+      "descripcion": "Sigue abierto por decisión del coordinador. La zona -05:00 está fija en un script común; está documentada, pero con un cliente de otra zona el periodo se correría sin aviso.",
+      "correccion": "Sin cambio exigido. Si llega un cliente fuera de -05:00, pedir la zona o contrastarla con el perfil antes de ejecutar."
+    }
+  ],
+  "verificado_sin_hallazgo": [
+    "Puerta de cuenta: en los dos scripts, la cuenta escrita se valida y se compara con acc antes de cualquier solicitud. En el censo se compara antes de pedir los demás datos.",
+    "Ningún camino con datos no válidos hace solicitudes; la única excepción es N1, que no llega a ser una lectura indebida.",
+    "La sal, el contacto y la cuenta escrita no se imprimen ni entran en resumen/resultado.",
+    "No cambian OPERACIONES_PERMITIDAS, CAMPOS_MENSAJE, la seudonimización HMAC ni PAUSA_MS/PAUSA_PAGINA_MS.",
+    "El README y los textos de los cuadros de diálogo son coherentes con el orden real y con las reglas nuevas: fechas reales, desde 2015, inicio no futuro y fin con el día completo.",
+    "Las pruebas anteriores conservan sus aserciones; solo cambian las respuestas a los cuadros de diálogo y las cuentas, ahora sintéticas."
+  ],
+  "no_evaluado": [
+    "Comportamiento en Chrome real contra el panel: no se abrió el navegador por indicación de la tarea. Se comprobó en Node, que usa V8, el mismo motor de Chrome."
+  ]
+}

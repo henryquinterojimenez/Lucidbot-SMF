@@ -28,7 +28,7 @@ const mensajes = {
 const salida = { solicitudes: [], consola: [], descargas: [], prompts: 0 };
 const pendientes = [];
 
-globalThis.location = { search: "?acc=1638151" };
+globalThis.location = { search: "?acc=1000001" };  // cuenta sintética
 globalThis.window = globalThis;
 globalThis.prompt = () => { salida.prompts += 1; return respuestas.shift() ?? null; };
 globalThis.console = { log: (...a) => salida.consola.push(a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ")) };

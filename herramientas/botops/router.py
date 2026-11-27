@@ -27,6 +27,13 @@ from .politica import REQUIEREN_AUTORIZACION, permitir
 
 RAIZ = Path(__file__).resolve().parents[2]
 
+# Crear, diseñar o rediseñar un bot: solo artículos o adjetivos entre el verbo y «bot»,
+# para que «haz una auditoría del bot» no cuente como construir.
+_CONSTRUIR_BOT = (r"\b(crea|crear|creemos|construi\w*|construy\w*|disen\w*|redisen\w*|arm(a|ar|emos)|"
+                  r"mont(a|ar|emos)|hac(er|emos)|haz|desarroll\w*|implement\w*) "
+                  r"((un|una|el|la|los|su|mi|del|nuevo|nueva|otro|otra|primer) )*"
+                  r"(bot|chatbot|agente de ia|asistente virtual)s?\b")
+
 # Orden = orden del ciclo de trabajo (AGENTS.md §3); define el orden del plan.
 # modelo: propuesta de docs/propuestas/modelos-por-tarea.md (P9, aún no aplicada).
 TIPOS: dict[str, dict] = {
@@ -56,6 +63,11 @@ TIPOS: dict[str, dict] = {
     "integracion": dict(claves=[r"\bn8n\b", r"webhook", r"siesa", r"conector", r"integraci"],
                         skill=None, agentes=["integrador-n8n"], operacion="escritura_local",
                         cliente=False, modelo="sonnet", compleja=True),
+    "construir_bot": dict(claves=[_CONSTRUIR_BOT, r"\b(bot|chatbot) (nuevo|desde cero)\b",
+                                  r"\bredisen\w* (del |de los |el |los |un |una )?(bot|chatbot|agente)",
+                                  r"\borquest\w* (el |los |cada |un |una )?(bot|chatbot)"],
+                          skill="construir-bot", agentes=["arquitecto-bot"], operacion="escritura_local",
+                          cliente=True, modelo="opus", compleja=True),
     "proponer": dict(claves=[r"propon", r"propuesta", r"mejora", r"optimiz", r"\bprompt", r"flujo"],
                      skill="proponer-mejora", agentes=["optimizador-prompts-flujos"],
                      operacion="escritura_local", cliente=True, modelo="sonnet", compleja=True),

@@ -1,188 +1,431 @@
-# Traspaso automático · T-20261110-02 · comun
+# Traspaso automático · T-20261120-01 · mi-futuro
 
-**Fecha**: 2026-11-14T17:36:28-05:00 · **Equipo**: coorsistemas · **Origen**: auto:pre_compact · **Estado**: en_revision
+**Fecha**: 2026-11-24T18:41:24-05:00 · **Equipo**: coorsistemas · **Origen**: auto:pre_compact · **Estado**: en_revision
 
-**Objetivo**: Completar el conocimiento de Lucid: Skool, centro de ayuda y videos del canal
+**Objetivo**: Mi Futuro: prueba con mensajes del BVA v2.0 y sesión 1.13 del bloque 1 en la carpeta de pruebas; corregir lo que falle
 
-> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-11-14T164225-coorsistemas-T-20261110-02.md) y actualiza el estado de Git.
+> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-11-24T174722-coorsistemas-T-20261120-01.md) y actualiza el estado de Git.
 
 ## Terminado
-- Vigía semanal de Skool: agente vigia-skool, skill revisar-skool, lógica con 12 pruebas, aviso en el informe de inicio, índice base de 336 lecciones fuera de Git
-- Dos videos nuevos del canal leídos enteros y con ficha (Wgl_0ZCR-jE y GD-xPeLwPso)
-- Auditoría de las lecciones de Skool contra el registro: ninguna falta
-- Auditoría del centro de ayuda: 195 artículos, ninguno sin registrar; 3 leídos por primera vez, 2 actualizados
+- Prueba con mensajes 2026-[TEL…16]:37-17:37 fuera de horario: 43 ejecuciones registradas (ejecuciones.json EJE-2026-[TEL…01] a -43)
+- Corregido y vuelto a probar: ejemplos de PRUEBA-BVA-AG-PEDIDOS y AG-RECEPCION (sin datos concretos, prefijo [EJEMPLO…]); MULTIMEDIA Acciones #5 (adjunto sin texto -> PASAR-ASESOR con nota)
+- Capacidad comprobada: editar campos del contacto desde la bandeja (V3-PP-02)
+- Al cerrar: 37 flujos con Estado y Bandeja apagados, contacto con bot activo, sin asignar, etiquetas restauradas y sin seguimiento (comprobado tras recargar)
+- Lecciones L-151 a L-154; docs/estado.md y tareas/registro.md (P123) actualizados
+- Evaluación independiente: resultado-3.json (v2.0) y resultado-4.json (bloque 1) escritos
 
 ## Propuesto
-- Anexo de Skool corregido, pendiente de pasar a los catálogos comunes
+- Batería de clasificación de AG-RECEPCION antes y después del prefijo; dar la etapa del pedido como contexto (CP-333)
+- Rama «Otro» de MULTIMEDIA a mensaje o asesor
+- NOTA limitada a lo posterior al último CERRAR; revisar qué vacía CERRAR
+- Anotar bva_pago y probar las tres formas de pago
 
 ## Pendiente
-- Henry: quién escucha los 8 videos de Skool sin subtítulo
-- Henry: aprobar la integración del anexo en los catálogos
-- Henry: decidir si se avisa a LucidBot de la clave visible en un artículo público del centro de ayuda
-- Henry: decidir si se relee con pista completa el resto de cursos de Skool
-- Centro de ayuda: imágenes de 180 artículos sin leer; comparación de texto completo de 185 artículos vigentes; un video sin transcripción
-- Retirar las citas al artículo de Dropi V2, que ya no existe
-- Commit: no hecho
+- Claude: corregir V4-01..05 y V4-PP-01..04 y hacer una sesión corta de repetición fuera de horario (R-09, ubicación, audio, foto con texto, CP-305, CP-306, CP-312, CP-301)
+- Henry: confirmar que ninguna asesora recibió avisos en la sesión (CP-338); mandar audio y ubicación desde el teléfono en la próxima sesión
+- Henry: línea 5 de politica.json (opción 1, 141 entradas) para construir los avisos al equipo v1.3; crear las 2 plantillas de Meta
+- Henry: decisiones D-H1..D-H8, bloque 2, H30 y los 2 fallos de la suite
 
 ## Decisiones
-- El vigía no se ejecuta desatendido: Skool exige la sesión de Henry en Chrome; se avisa al iniciar sesión cuando hay un domingo sin revisar
+- Adjuntos sin texto ya no van a un agente de IA (no se ejecuta sin texto en cola): pasan a asesor con nota
 
 ## Evidencias
-- `herramientas/botops/vigia_skool.py`
-- `pruebas/test_vigia_skool.py`
-- `herramientas/skool/indice.js`
-- `tareas/vigia-skool.json`
-- `conocimiento/lucidbot/auditoria-centro-ayuda-2026-11-14.md`
-- `conocimiento/lucidbot/videos/fichas/2026-11-14-Wgl_0ZCR-jE.md`
+- `clientes/mi-futuro/evaluaciones/[SECRETO]/construccion-2026-11-23.md`
+- `clientes/mi-futuro/evaluaciones/[SECRETO]/ejecuciones.json`
+- `clientes/mi-futuro/evaluaciones/[SECRETO]/resultado-3.json`
+- `clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/resultado-4.json`
+- `clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/[SECRETO].md`
+- `clientes/mi-futuro/propuestas/[SECRETO]/lecciones-aprendidas.md`
 
 ## Pruebas
-- python herramientas/validar_config.py -> Configuración válida
-- python -m unittest discover -s pruebas -> Ran 876 tests, OK (skipped=1)
+- python herramientas/botops/cli.py permitir mi-futuro prueba_sandbox --recurso lucidbot:[TEL…46]:carpeta:855269:PRUEBAS-BVA-[TEL…11] -> PERMITIDO
+- python -m unittest discover -s pruebas (evaluador) -> 903 pruebas, 2 fallos conocidos (test_comprobar_h8_h5a, test_higiene_auditoria), 1 omitida
 
 ## Bloqueos
-- El agente no puede oír audio ni leer el texto de las capturas del centro de ayuda de forma masiva
+- Avisos al equipo v1.3: politica.json sigue con 110 entradas (falta la línea de 141)
 
 ## Siguiente acción
-Primera revisión semanal de Skool cuando el informe de inicio lo avise; esperar las decisiones de Henry
+Corregir CP-333, rama «Otro», bva_pago y NOTA tras CERRAR; luego sesión corta de repetición después de las 16:30 o antes de las 06:00
 
 ## Estado de Git (local)
-- Rama: main · HEAD: b6f7066
-- Sincronización: 81 commit(s) sin subir, 0 sin bajar (según el último fetch); 76 archivo(s) con cambios sin commit
-- Cambios sin commit: `.claude/agents/vigia-skool.md`, `.claude/skills/revisar-skool/SKILL.md`, `ANDOFF.md`, `clientes/mi-futuro/evaluaciones/2026-11-08-correcciones-24h/resultado.json`, `clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md`, `clientes/neumocesar/politica.json`, `commands/auditar.md`, `conocimiento/lucidbot/auditoria-centro-ayuda-2026-11-14.md`, `conocimiento/lucidbot/ecosistema/lucidcalls.md`, `conocimiento/lucidbot/ecosistema/lucidvoice.md`, `conocimiento/lucidbot/fuentes.md`, `conocimiento/lucidbot/procedimientos/evaluacion-lucidbot-2026-11-10.json`, `conocimiento/lucidbot/procedimientos/evaluacion-sales-calls-voice-2026-11-10.json`, `conocimiento/lucidbot/procedimientos/lucidbot.md`, `conocimiento/lucidbot/procedimientos/lucidcalls.md`, `conocimiento/lucidbot/procedimientos/lucidsales.md`, `conocimiento/lucidbot/procedimientos/lucidvoice.md`, `conocimiento/lucidbot/sintesis-plataforma-api-crm.md`, `conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-bootcamp-1-shopify.json`, `conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-bootcamp-3-2.json`
+- Rama: main · HEAD: 21a5a0b
+- Sincronización: 87 commit(s) sin subir, 0 sin bajar (según el último fetch); 315 archivo(s) con cambios sin commit
+- Cambios sin commit: `.claude/agents/arquitecto-bot.md`, `.claude/settings.json`, `.claude/skills/construir-bot/SKILL.md`, `.claude/skills/construir-bot/mapa-conocimiento.md`, `.claude/skills/n8n-agents/CHAT_AGENT_PATTERNS.md`, `.claude/skills/n8n-agents/EXAMPLES.md`, `.claude/skills/n8n-agents/HUMAN_REVIEW.md`, `.claude/skills/n8n-agents/LICENSE`, `.claude/skills/n8n-agents/MEMORY.md`, `.claude/skills/n8n-agents/NOTICES`, `.claude/skills/n8n-agents/NOTICES-APACHE-2.0.txt`, `.claude/skills/n8n-agents/RAG.md`, `.claude/skills/n8n-agents/README.md`, `.claude/skills/n8n-agents/SKILL.md`, `.claude/skills/n8n-agents/STRUCTURED_OUTPUT.md`, `.claude/skills/n8n-agents/SUBWORKFLOW_AS_TOOL.md`, `.claude/skills/n8n-agents/SYSTEM_PROMPT.md`, `.claude/skills/n8n-agents/TOOLS.md`, `.claude/skills/n8n-binary-and-data/AGENT_TOOL_BINARY.md`, `.claude/skills/n8n-binary-and-data/BINARY_BASICS.md`
 - Guardar este archivo **no** significa que esté en GitHub.
 
 <!-- traspaso-json
 {
- "tarea_id": "T-20261110-02",
- "objetivo": "Completar el conocimiento de Lucid: Skool, centro de ayuda y videos del canal",
- "cliente": "comun",
+ "tarea_id": "T-20261120-01",
+ "objetivo": "Mi Futuro: prueba con mensajes del BVA v2.0 y sesión 1.13 del bloque 1 en la carpeta de pruebas; corregir lo que falle",
+ "cliente": "mi-futuro",
  "estado": "en_revision",
- "siguiente_accion": "Primera revisión semanal de Skool cuando el informe de inicio lo avise; esperar las decisiones de Henry",
+ "siguiente_accion": "Corregir CP-333, rama «Otro», bva_pago y NOTA tras CERRAR; luego sesión corta de repetición después de las 16:30 o antes de las 06:00",
  "terminado": [
-  "Vigía semanal de Skool: agente vigia-skool, skill revisar-skool, lógica con 12 pruebas, aviso en el informe de inicio, índice base de 336 lecciones fuera de Git",
-  "Dos videos nuevos del canal leídos enteros y con ficha (Wgl_0ZCR-jE y GD-xPeLwPso)",
-  "Auditoría de las lecciones de Skool contra el registro: ninguna falta",
-  "Auditoría del centro de ayuda: 195 artículos, ninguno sin registrar; 3 leídos por primera vez, 2 actualizados"
+  "Prueba con mensajes 2026-[TEL…16]:37-17:37 fuera de horario: 43 ejecuciones registradas (ejecuciones.json EJE-2026-[TEL…01] a -43)",
+  "Corregido y vuelto a probar: ejemplos de PRUEBA-BVA-AG-PEDIDOS y AG-RECEPCION (sin datos concretos, prefijo [EJEMPLO…]); MULTIMEDIA Acciones #5 (adjunto sin texto -> PASAR-ASESOR con nota)",
+  "Capacidad comprobada: editar campos del contacto desde la bandeja (V3-PP-02)",
+  "Al cerrar: 37 flujos con Estado y Bandeja apagados, contacto con bot activo, sin asignar, etiquetas restauradas y sin seguimiento (comprobado tras recargar)",
+  "Lecciones L-151 a L-154; docs/estado.md y tareas/registro.md (P123) actualizados",
+  "Evaluación independiente: resultado-3.json (v2.0) y resultado-4.json (bloque 1) escritos"
  ],
  "propuesto": [
-  "Anexo de Skool corregido, pendiente de pasar a los catálogos comunes"
+  "Batería de clasificación de AG-RECEPCION antes y después del prefijo; dar la etapa del pedido como contexto (CP-333)",
+  "Rama «Otro» de MULTIMEDIA a mensaje o asesor",
+  "NOTA limitada a lo posterior al último CERRAR; revisar qué vacía CERRAR",
+  "Anotar bva_pago y probar las tres formas de pago"
  ],
  "pendiente": [
-  "Henry: quién escucha los 8 videos de Skool sin subtítulo",
-  "Henry: aprobar la integración del anexo en los catálogos",
-  "Henry: decidir si se avisa a LucidBot de la clave visible en un artículo público del centro de ayuda",
-  "Henry: decidir si se relee con pista completa el resto de cursos de Skool",
-  "Centro de ayuda: imágenes de 180 artículos sin leer; comparación de texto completo de 185 artículos vigentes; un video sin transcripción",
-  "Retirar las citas al artículo de Dropi V2, que ya no existe",
-  "Commit: no hecho"
+  "Claude: corregir V4-01..05 y V4-PP-01..04 y hacer una sesión corta de repetición fuera de horario (R-09, ubicación, audio, foto con texto, CP-305, CP-306, CP-312, CP-301)",
+  "Henry: confirmar que ninguna asesora recibió avisos en la sesión (CP-338); mandar audio y ubicación desde el teléfono en la próxima sesión",
+  "Henry: línea 5 de politica.json (opción 1, 141 entradas) para construir los avisos al equipo v1.3; crear las 2 plantillas de Meta",
+  "Henry: decisiones D-H1..D-H8, bloque 2, H30 y los 2 fallos de la suite"
  ],
  "decisiones": [
-  "El vigía no se ejecuta desatendido: Skool exige la sesión de Henry en Chrome; se avisa al iniciar sesión cuando hay un domingo sin revisar"
+  "Adjuntos sin texto ya no van a un agente de IA (no se ejecuta sin texto en cola): pasan a asesor con nota"
  ],
  "evidencias": [
-  "`herramientas/botops/vigia_skool.py`",
-  "`pruebas/test_vigia_skool.py`",
-  "`herramientas/skool/indice.js`",
-  "`tareas/vigia-skool.json`",
-  "`conocimiento/lucidbot/auditoria-centro-ayuda-2026-11-14.md`",
-  "`conocimiento/lucidbot/videos/fichas/2026-11-14-Wgl_0ZCR-jE.md`"
+  "`clientes/mi-futuro/evaluaciones/[SECRETO]/construccion-2026-11-23.md`",
+  "`clientes/mi-futuro/evaluaciones/[SECRETO]/ejecuciones.json`",
+  "`clientes/mi-futuro/evaluaciones/[SECRETO]/resultado-3.json`",
+  "`clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/resultado-4.json`",
+  "`clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/[SECRETO].md`",
+  "`clientes/mi-futuro/propuestas/[SECRETO]/lecciones-aprendidas.md`"
  ],
  "pruebas": [
-  "python herramientas/validar_config.py -> Configuración válida",
-  "python -m unittest discover -s pruebas -> Ran 876 tests, OK (skipped=1)"
+  "python herramientas/botops/cli.py permitir mi-futuro prueba_sandbox --recurso lucidbot:[TEL…46]:carpeta:855269:PRUEBAS-BVA-[TEL…11] -> PERMITIDO",
+  "python -m unittest discover -s pruebas (evaluador) -> 903 pruebas, 2 fallos conocidos (test_comprobar_h8_h5a, test_higiene_auditoria), 1 omitida"
  ],
  "bloqueos": [
-  "El agente no puede oír audio ni leer el texto de las capturas del centro de ayuda de forma masiva"
+  "Avisos al equipo v1.3: politica.json sigue con 110 entradas (falta la línea de 141)"
  ],
- "fecha": "2026-11-14T17:36:28-05:00",
+ "fecha": "2026-11-24T18:41:24-05:00",
  "equipo": "coorsistemas",
  "origen": "auto:pre_compact",
  "git": {
   "rama": "main",
-  "head": "b6f7066",
+  "head": "21a5a0b",
   "upstream": "origin/main",
   "cambios": [
-   ".claude/agents/vigia-skool.md",
-   ".claude/skills/revisar-skool/SKILL.md",
-   "ANDOFF.md",
-   "clientes/mi-futuro/evaluaciones/2026-11-08-correcciones-24h/resultado.json",
-   "clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md",
-   "clientes/neumocesar/politica.json",
-   "commands/auditar.md",
-   "conocimiento/lucidbot/auditoria-centro-ayuda-2026-11-14.md",
-   "conocimiento/lucidbot/ecosistema/lucidcalls.md",
-   "conocimiento/lucidbot/ecosistema/lucidvoice.md",
-   "conocimiento/lucidbot/fuentes.md",
-   "conocimiento/lucidbot/procedimientos/evaluacion-lucidbot-2026-11-10.json",
-   "conocimiento/lucidbot/procedimientos/evaluacion-sales-calls-voice-2026-11-10.json",
-   "conocimiento/lucidbot/procedimientos/lucidbot.md",
-   "conocimiento/lucidbot/procedimientos/lucidcalls.md",
-   "conocimiento/lucidbot/procedimientos/lucidsales.md",
-   "conocimiento/lucidbot/procedimientos/lucidvoice.md",
-   "conocimiento/lucidbot/sintesis-plataforma-api-crm.md",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-bootcamp-1-shopify.json",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-bootcamp-3-2.json",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-bootcamp-5-4.json",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-lote-d-reevaluacion.json",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-lote-d.json",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-lote-e.json",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-lote-f.json",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10-reevaluacion-y-lote-c.json",
-   "conocimiento/lucidbot/videos/evaluacion-fichas-2026-11-10.json",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10--FvIqGLXd8M.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10--i3l2Fac5E4.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-7H6eVHcNO1I.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-7_E1h-vyOD8.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-BkkoGfNWIHY.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-DCVDVzsXXec.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-EJWjxo93f3w.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-I1AEP64L69o.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-Kt_qjYcZ8Ss.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-NE_Z6v_3beE.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-RoFpP1FtWBk.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-X09zm4AF2Qg.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-Zijw0KKc-AI.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-a4ya3UbN9-A.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-k7GN87Z2drQ.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-nOaoUeunLTE.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-q627QELzPSQ.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-qvmm3JVWFbs.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-rdAIW-WUl5o.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-rryUW1rK8FU.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-sRAWZP8fjqw.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-toTIz8rp-Is.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-wacql88rWz4.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-wmwdrmZcr1s.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-10-x-yglYD1wGM.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-14-GD-xPeLwPso.md",
-   "conocimiento/lucidbot/videos/fichas/2026-11-14-Wgl_0ZCR-jE.md",
-   "conocimiento/lucidbot/videos/inventario.md",
-   "docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md",
+   ".claude/agents/arquitecto-bot.md",
+   ".claude/settings.json",
+   ".claude/skills/construir-bot/SKILL.md",
+   ".claude/skills/construir-bot/mapa-conocimiento.md",
+   ".claude/skills/n8n-agents/CHAT_AGENT_PATTERNS.md",
+   ".claude/skills/n8n-agents/EXAMPLES.md",
+   ".claude/skills/n8n-agents/HUMAN_REVIEW.md",
+   ".claude/skills/n8n-agents/LICENSE",
+   ".claude/skills/n8n-agents/MEMORY.md",
+   ".claude/skills/n8n-agents/NOTICES",
+   ".claude/skills/n8n-agents/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/n8n-agents/RAG.md",
+   ".claude/skills/n8n-agents/README.md",
+   ".claude/skills/n8n-agents/SKILL.md",
+   ".claude/skills/n8n-agents/STRUCTURED_OUTPUT.md",
+   ".claude/skills/n8n-agents/SUBWORKFLOW_AS_TOOL.md",
+   ".claude/skills/n8n-agents/SYSTEM_PROMPT.md",
+   ".claude/skills/n8n-agents/TOOLS.md",
+   ".claude/skills/n8n-binary-and-data/AGENT_TOOL_BINARY.md",
+   ".claude/skills/n8n-binary-and-data/BINARY_BASICS.md",
+   ".claude/skills/n8n-binary-and-data/CDN_REQUIREMENT.md",
+   ".claude/skills/n8n-binary-and-data/LICENSE",
+   ".claude/skills/n8n-binary-and-data/MERGE_FOR_CONTEXT.md",
+   ".claude/skills/n8n-binary-and-data/NOTICES",
+   ".claude/skills/n8n-binary-and-data/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/n8n-binary-and-data/README.md",
+   ".claude/skills/n8n-binary-and-data/SKILL.md",
+   ".claude/skills/n8n-code-python/COMMON_PATTERNS.md",
+   ".claude/skills/n8n-code-python/LICENSE",
+   ".claude/skills/n8n-code-python/NOTICES",
+   ".claude/skills/n8n-code-python/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/n8n-code-python/README.md",
+   ".claude/skills/n8n-code-python/SKILL.md",
+   ".claude/skills/n8n-code-tool/ERROR_PATTERNS.md",
+   ".claude/skills/n8n-code-tool/INPUT_SCHEMA.md",
+   ".claude/skills/n8n-code-tool/LICENSE",
+   ".claude/skills/n8n-code-tool/NOTICES",
+   ".claude/skills/n8n-code-tool/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/n8n-code-tool/README.md",
+   ".claude/skills/n8n-code-tool/SKILL.md",
+   ".claude/skills/n8n-mcp-tools-expert/LICENSE",
+   ".claude/skills/n8n-mcp-tools-expert/NOTICES",
+   ".claude/skills/n8n-mcp-tools-expert/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/n8n-mcp-tools-expert/OPERATIONS_GUIDE.md",
+   ".claude/skills/n8n-mcp-tools-expert/README.md",
+   ".claude/skills/n8n-mcp-tools-expert/SEARCH_GUIDE.md",
+   ".claude/skills/n8n-mcp-tools-expert/SKILL.md",
+   ".claude/skills/n8n-mcp-tools-expert/VALIDATION_GUIDE.md",
+   ".claude/skills/n8n-mcp-tools-expert/WORKFLOW_GUIDE.md",
+   ".claude/skills/n8n-multi-instance/LICENSE",
+   ".claude/skills/n8n-multi-instance/NOTICES",
+   ".claude/skills/n8n-multi-instance/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/n8n-multi-instance/README.md",
+   ".claude/skills/n8n-multi-instance/SKILL.md",
+   ".claude/skills/n8n-self-hosting/CREDENTIAL_OVERWRITES.md",
+   ".claude/skills/n8n-self-hosting/DAY2.md",
+   ".claude/skills/n8n-self-hosting/LICENSE",
+   ".claude/skills/n8n-self-hosting/NOTICES",
+   ".claude/skills/n8n-self-hosting/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/n8n-self-hosting/QUEUE_MODE.md",
+   ".claude/skills/n8n-self-hosting/README.md",
+   ".claude/skills/n8n-self-hosting/SECURITY.md",
+   ".claude/skills/n8n-self-hosting/SINGLE_MODE.md",
+   ".claude/skills/n8n-self-hosting/SKILL.md",
+   ".claude/skills/n8n-self-hosting/TASK_RUNNERS.md",
+   ".claude/skills/n8n-self-hosting/assets/Caddyfile",
+   ".claude/skills/n8n-self-hosting/assets/docker-compose.queue.yml",
+   ".claude/skills/n8n-self-hosting/assets/docker-compose.single.yml",
+   ".claude/skills/n8n-subworkflows/LICENSE",
+   ".claude/skills/n8n-subworkflows/NAMING_AND_DISCOVERY.md",
+   ".claude/skills/n8n-subworkflows/NOTICES",
+   ".claude/skills/n8n-subworkflows/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/n8n-subworkflows/README.md",
+   ".claude/skills/n8n-subworkflows/SKILL.md",
+   ".claude/skills/n8n-subworkflows/SUBWORKFLOW_PATTERNS.md",
+   ".claude/skills/proponer-mejora/SKILL.md",
+   ".claude/skills/using-n8n-mcp-skills/LICENSE",
+   ".claude/skills/using-n8n-mcp-skills/NOTICES",
+   ".claude/skills/using-n8n-mcp-skills/NOTICES-APACHE-2.0.txt",
+   ".claude/skills/using-n8n-mcp-skills/README.md",
+   ".claude/skills/using-n8n-mcp-skills/SKILL.md",
+   ".mcp.json",
+   "CLAUDE.md",
+   "claude/agents/integrador-n8n.md",
+   "clientes/mi-futuro/auditorias/2026-11-20-lectura-horarios-inicial.md",
+   "clientes/mi-futuro/auditorias/2026-11-20-lectura-mi-futuro-v3.md",
+   "clientes/mi-futuro/auditorias/2026-11/HANDOFF.md",
+   "clientes/mi-futuro/auditorias/2026-11/VARIABLES.md",
+   "clientes/mi-futuro/autorizaciones/2026-11-15-auditoria-trimestral-f0.md",
+   "clientes/mi-futuro/evaluaciones/2026-11-16-plan-mejora/resultado-2.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-16-plan-mejora/resultado-3.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-16-plan-mejora/resultado.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/casos-v4.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/casos-v5.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/casos-v6.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/casos-v7.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-a.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-b.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-c.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v2-a.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v2-b.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v2-c.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v3-a.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v3-b.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v3-c.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v4-a.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v4-b.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v4-c.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v5-a.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v5-b.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v5-c.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v6.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v7.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-2.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-3.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-4.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-5.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-6.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-7.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v1.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v2.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v3.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v4.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v5.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v6.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v1-a.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v1-b.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v1-c.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-a.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-b.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-c.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v3.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v4.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v5.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v6.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/ejecuciones.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/recursos-creados.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/resultado-2.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/resultado-3.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/resultado.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-avisos-equipo-whatsapp/resultado-2.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-avisos-equipo-whatsapp/resultado-3.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-avisos-equipo-whatsapp/resultado-4.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-avisos-equipo-whatsapp/resultado.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-avisos-equipo-whatsapp/sondas-2026-11-24.md",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/casos-promociones.md",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/construccion-bloque1.md",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/copia-ejemplos-ag-pedidos-antes-sesion4.md",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/copia-prompt-ag-postventa-antes-1.10.md",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/resultado-2.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/resultado-3.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/resultado-4.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/resultado.json",
+   "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/revision-flujos-2026-11-24.md",
+   "clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md",
+   "clientes/mi-futuro/informes/2026-11-15-incidencia-conversacion-ajena.md",
+   "clientes/mi-futuro/politica.json",
+   "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/perfil-cliente.md",
+   "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/textos-propuestos.md",
+   "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/casos-prueba.json",
+   "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/mensaje-supermercado.md",
+   "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/casos-prueba.json",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/cobertura-plan-y-auditoria.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/conocimiento-aplicado.json",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/correcciones-2026-11-18.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/correcciones-2026-11-19.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/correcciones-2026-11-20.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/arquitectura.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/campos-etiquetas-embudo.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/flujos.json",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/integraciones.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/medicion.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/mensajes.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/personalizacion.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/plantillas-whatsapp.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/prompts.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/e2e/escenarios.json",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/intervencion-henry-2026-11-20.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/lecciones-aprendidas.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/plan-pruebas-sandbox.md",
+   "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/propuesta.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/casos-prueba.json",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/conocimiento-aplicado.json",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-21.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-22.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/agentes.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/arquitectura.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/base-conocimiento.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/campos-etiquetas-embudo.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/flujos.json",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/funciones.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/integraciones.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/medicion.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/mensajes.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/personalizacion.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/plantillas-whatsapp.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/prompts-extractores.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/e2e/escenarios.json",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/intervencion-henry-2026-11-21-guiones.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/intervencion-henry-2026-11-21.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/intervencion-henry-2026-11-22-campos-texto.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/lecciones-aprendidas.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/plan-pruebas-sandbox.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/propuesta.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/pruebas/base-conocimiento-sintetica.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/respuestas-preguntas-negocio-2026-11-21.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/casos-prueba.json",
+   "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/conocimiento-aplicado.json",
+   "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/diseno/flujos.json",
+   "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/diseno/notas-crm.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/diseno/plantillas-whatsapp.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/intervencion-henry.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/propuesta.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/casos-prueba.json",
+   "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/conocimiento-aplicado.json",
+   "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/diseno/cambios-agente-postventa.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/diseno/flujos.json",
+   "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/diseno/mensajes.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/diseno/procedimiento-roles.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/intervencion-henry-2026-11-24.md",
+   "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/propuesta.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/address-createusera.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/address-createuserb.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/address-loaduser.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/address-main.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/division.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/espera.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/flujo-asesor.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/flujo-cotizar.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/flujo-fuera-de-horario.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/flujo-informacion.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/flujo-vacantes.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/flujo-ventas.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/inicial.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-1-confirmar-pedido.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-2-pedido-alistando.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-3-domi-o-recoger.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-4-metodo-de-pago.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-5-transferencia-confirmada-solo-domi.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-6-pedido-listo-para-entrega.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-7-pedido-finalizado.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-cerrar.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-cierre-exitoso.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-cierre-otro.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-cierre-perdido.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-pago-datafono.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-pago-efectivo.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-pago-transferencia.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-pedido-dia-siguiente.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/manuales-recoger-pedido.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/flujos/sedes.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/inventario.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/prompts/division-openai-asistente.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/prompts/flujo-informacion-openai-don-campo.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/prompts/inicial-openai-a-cedi-mercado.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/prompts/inicial-openai-b-otras-sedes.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/prompts/inicial-openai-c-fuera-de-horario-sin-conexion.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/prompts/sedes-openai-ambas-cerradas.md",
+   "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/recursos.md",
+   "conectores/lucidbot/via-b/README.md",
+   "conectores/lucidbot/via-b/censo_metadatos.js",
+   "conectores/lucidbot/via-b/prueba_un_contacto.js",
+   "conocimiento/herramientas-externas/README.md",
+   "conocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md",
+   "conocimiento/herramientas-externas/n8n-mcp/instalacion-2026-11-16.md",
+   "conocimiento/herramientas-externas/skills-terceros.json",
+   "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md",
+   "docs/decisiones/0018-hoja-trabajo-drive.md",
    "docs/estado.md",
-   "docs/guia-auditoria-gerencial-chatbot.md",
-   "docs/guia-replicar-n8n-en-otro-proyecto.md",
-   "herramientas/botops/vigia_skool.py",
-   "herramientas/hooks/traspaso_hook.py",
-   "herramientas/skool/indice.js",
-   "herramientas/skool/subtitulos.js",
+   "docs/playbooks.md",
+   "herramientas/botops/lanzar_mcp_n8n.py",
+   "herramientas/botops/politica.py",
+   "herramientas/botops/router.py",
+   "herramientas/hooks/orquestar_bot.py",
    "motores/claude/README.md",
-   "pruebas/test_vigia_skool.py",
-   "skills/auditar/auditar.md",
-   "tareas/borrador-solicitud-permiso-lucidbot-2026-10-28.md",
+   "pruebas/datos-sinteticos/bva-multimedia/comprobante-sintetico.png",
+   "pruebas/datos-sinteticos/bva-multimedia/documento-sintetico.txt",
+   "pruebas/datos-sinteticos/bva-multimedia/lista-mercado-sintetica.png",
+   "pruebas/datos-sinteticos/pedidos-router.json",
+   "pruebas/datos-sinteticos/via_b_simulador.js",
+   "pruebas/test_hooks_registrados.py",
+   "pruebas/test_lanzar_mcp_n8n.py",
+   "pruebas/test_orquestar_hook.py",
+   "pruebas/test_politica_hoja_trabajo.py",
+   "pruebas/test_validar_config.py",
+   "pruebas/test_via_b_scripts.py",
+   "pruebas/test_via_b_simulado.py",
+   "tareas/evaluaciones/2026-11-16-via-b-parametros-2.json",
+   "tareas/evaluaciones/2026-11-16-via-b-parametros.json",
    "tareas/registro.md",
-   "tareas/traspasos/2026-11-10T131158-coorsistemas-T-20261110-01.md",
-   "tareas/traspasos/2026-11-11T093752-coorsistemas-T-20261110-02.md",
-   "tareas/traspasos/2026-11-12T113406-coorsistemas-T-20261110-02.md",
-   "tareas/traspasos/2026-11-14T061758-coorsistemas-T-20261110-02.md",
-   "tareas/traspasos/2026-11-14T130512-coorsistemas-T-20261110-02.md",
-   "tareas/traspasos/2026-11-14T164225-coorsistemas-T-20261110-02.md",
-   "tareas/traspasos/auto/coorsistemas.md",
-   "tareas/vigia-skool.json"
+   "tareas/supervisor/estado.json",
+   "tareas/supervisor/rondas/R-20261116-01.md",
+   "tareas/supervisor/rondas/R-20261116-02.md",
+   "tareas/supervisor/rondas/R-20261117-01.md",
+   "tareas/supervisor/rondas/R-20261118-01.md",
+   "tareas/supervisor/rondas/R-20261119-01.md",
+   "tareas/supervisor/rondas/R-20261120-01.md",
+   "tareas/traspasos/2026-11-16T114539-coorsistemas-T-20261116-01.md",
+   "tareas/traspasos/2026-11-17T161538-coorsistemas-T-20261117-01.md",
+   "tareas/traspasos/2026-11-18T114900-coorsistemas-T-20261117-01.md",
+   "tareas/traspasos/2026-11-19T125819-coorsistemas-T-20261116-02.md",
+   "tareas/traspasos/2026-11-19T162744-coorsistemas-T-20261119-01.md",
+   "tareas/traspasos/2026-11-21T112627-coorsistemas-T-20261120-01.md",
+   "tareas/traspasos/2026-11-23T020244-coorsistemas-T-20261120-01.md",
+   "tareas/traspasos/2026-11-23T111034-coorsistemas-T-20261120-01.md",
+   "tareas/traspasos/2026-11-24T100932-coorsistemas-T-20261120-01.md",
+   "tareas/traspasos/2026-11-24T113608-coorsistemas-T-20261120-01.md",
+   "tareas/traspasos/2026-11-24T115654-coorsistemas-T-20261120-01.md",
+   "tareas/traspasos/2026-11-24T123909-coorsistemas-T-20261120-01.md",
+   "tareas/traspasos/2026-11-24T174722-coorsistemas-T-20261120-01.md",
+   "tareas/traspasos/auto/coorsistemas.md"
   ],
-  "sincronizacion": "81 commit(s) sin subir, 0 sin bajar (según el último fetch); 76 archivo(s) con cambios sin commit",
+  "sincronizacion": "87 commit(s) sin subir, 0 sin bajar (según el último fetch); 315 archivo(s) con cambios sin commit",
   "sincronizado": false
  },
- "heredado_de": "tareas/traspasos/2026-11-14T164225-coorsistemas-T-20261110-02.md",
- "huella": "d4035bf54f80a041"
+ "heredado_de": "tareas/traspasos/2026-11-24T174722-coorsistemas-T-20261120-01.md",
+ "huella": "f5a2413ceb7aa8d5"
 }
 -->

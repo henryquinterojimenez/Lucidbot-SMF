@@ -6,8 +6,10 @@
  *
  * Cómo se usa: una persona con sesión en el panel abre la consola del navegador
  * (F12) en la pestaña del panel de la cuenta auditada, pega este archivo completo
- * y pulsa Enter. El navegador pide el identificador del contacto de prueba en un
- * cuadro de diálogo: se escribe ahí, no en este archivo.
+ * y pulsa Enter. El navegador pide dos datos en cuadros de diálogo, que se escriben
+ * ahí y no en este archivo: el Account ID de la cuenta auditada (tal como figura en
+ * VARIABLES.md de la auditoría, no copiado de la pestaña) y el identificador del
+ * contacto de prueba. El archivo no lleva datos de ningún cliente.
  *
  * El identificador del contacto vive solo en la memoria de la pestaña mientras
  * corre el script: no se imprime, no se copia y no entra en `resultado`.
@@ -27,7 +29,6 @@
  * y pueden cambiar; si una respuesta no es la esperada, el script se detiene y lo dice.
  */
 (async () => {
-  const CUENTA_ESPERADA = "1638151";   // parámetro por cliente
   const PAUSA_MS = 5000;               // espera entre B, C y D para que un cambio alcance a reflejarse
   const PAUSA_PAGINA_MS = 1100;        // menos de 60 solicitudes por minuto durante la búsqueda
   const MAX_PAGINAS = 25;              // tope de la búsqueda: 25 000 contactos
@@ -38,7 +39,9 @@
   const resultado = { prueba: "via-b-un-contacto", cuando: new Date().toISOString(), solicitudes: [] };
   const fin = (motivo) => { resultado.detenido = motivo; console.log(JSON.stringify(resultado, null, 1)); return resultado; };
 
-  // Puerta de cuenta: la pestaña debe ser la de la cuenta auditada.
+  // Puerta de cuenta: la pestaña debe ser la de la cuenta auditada. La cuenta la escribe la persona.
+  const CUENTA_ESPERADA = (prompt("Account ID de la cuenta auditada (el de VARIABLES.md):") || "").trim();
+  if (!/^\d{4,12}$/.test(CUENTA_ESPERADA)) return fin("no se indicó un Account ID válido (solo dígitos)");
   resultado.cuenta_coincide = new URLSearchParams(location.search).get("acc") === CUENTA_ESPERADA;
   if (!resultado.cuenta_coincide) return fin("la pestaña no es de la cuenta esperada (parámetro acc)");
 

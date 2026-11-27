@@ -69,8 +69,12 @@ class RepositorioReal(unittest.TestCase):
     def test_skills_n8n_registradas_y_sin_cambios(self):
         vc.errores.clear()
         terceros = vc.skills_terceros()
+        # Las 15 de n8n-skills 1.37.1: 6 desde 2026-10-24 y 9 desde 2026-11-16 (P112, pedido de Henry).
         n8n = {"n8n-workflow-patterns", "n8n-node-configuration", "n8n-expression-syntax",
-               "n8n-error-handling", "n8n-validation-expert", "n8n-code-javascript"}
+               "n8n-error-handling", "n8n-validation-expert", "n8n-code-javascript",
+               "using-n8n-mcp-skills", "n8n-mcp-tools-expert", "n8n-multi-instance", "n8n-agents",
+               "n8n-subworkflows", "n8n-binary-and-data", "n8n-code-python", "n8n-code-tool",
+               "n8n-self-hosting"}
         self.assertEqual(set(terceros), n8n)
         for nombre in n8n:
             self.assertIn("LICENSE", terceros[nombre])
@@ -79,7 +83,7 @@ class RepositorioReal(unittest.TestCase):
         self.assertEqual(vc.errores, [])
 
     def test_sin_hooks_ni_ejecutables(self):
-        for archivo in (RAIZ / ".claude" / "skills").glob("n8n-*/**/*"):
+        for archivo in (RAIZ / ".claude" / "skills").glob("*n8n-*/**/*"):
             self.assertNotIn(archivo.suffix, {".sh", ".js", ".py", ".json"}, archivo)
 
 

@@ -22,6 +22,9 @@ from botops import sesiones_auditoria as sa
 VIA_B = RAIZ / "conectores" / "lucidbot" / "via-b"
 SIMULADOR = DATOS / "via_b_simulador.js"
 SAL = "sal-sintetica-de-prueba-0123456789"
+CUENTA = "1000001"  # cuenta sintética del simulador (location.search)
+OTRA = "1000002"
+CENSO = [CUENTA, "cliente-x", "2026-07-01", ""]  # cuenta, cliente, desde, hasta
 PROHIBIDO = ("TEXTO-SECRETO", "NOMBRE-SECRETO", "57300123456")
 
 
@@ -45,7 +48,7 @@ class ViaBSimulada(unittest.TestCase):
         return datos
 
     def test_prueba_un_contacto_sin_cambios(self):
-        d = self._correr("prueba_un_contacto.js", ["101"])
+        d = self._correr("prueba_un_contacto.js", [CUENTA, "101"])
         self.assertEqual([s["op"] for s in d["solicitudes"]], ["users", "users", "conversations", "users"])
         self.assertEqual(d["resultado"]["veredicto"], "sin cambios en la fila del contacto")
         self.assertIn("text", d["resultado"]["mensajes"]["campos_y_tipos"])  # solo el nombre del campo
@@ -55,19 +58,30 @@ class ViaBSimulada(unittest.TestCase):
         self.assertFalse(any("Contacto" in c for c in d["consola"]))
 
     def test_prueba_un_contacto_detecta_que_se_marco_como_leido(self):
-        d = self._correr("prueba_un_contacto.js", ["101"], SIMULAR_MARCA_LEIDO="1")
+        d = self._correr("prueba_un_contacto.js", [CUENTA, "101"], SIMULAR_MARCA_LEIDO="1")
         self.assertEqual(d["resultado"]["tras_consulta"]["campos_que_cambiaron"], ["unread"])
         self.assertEqual(d["resultado"]["veredicto"], "CAMBIÓ ALGO: no lanzar el censo")
 
     def test_prueba_un_contacto_sin_identificador_no_hace_solicitudes(self):
-        d = self._correr("prueba_un_contacto.js", [""])
+        d = self._correr("prueba_un_contacto.js", [CUENTA, ""])
         self.assertEqual(d["solicitudes"], [])
 
+    def test_prueba_un_contacto_en_otra_cuenta_no_hace_solicitudes(self):
+        d = self._correr("prueba_un_contacto.js", [OTRA, "101"])
+        self.assertEqual(d["solicitudes"], [])
+        self.assertFalse(d["resultado"]["cuenta_coincide"])
+
+    def test_prueba_un_contacto_sin_cuenta_valida_no_hace_solicitudes(self):
+        for cuenta in ("", "acc=1000001", "10000x1"):
+            with self.subTest(cuenta=cuenta):
+                self.assertEqual(self._correr("prueba_un_contacto.js", [cuenta, "101"])["solicitudes"], [])
+
     def test_censo_seudonimiza_filtra_el_periodo_y_lo_lee_el_calculo(self):
-        d = self._correr("censo_metadatos.js", [SAL, "0"])
+        d = self._correr("censo_metadatos.js", CENSO + [SAL, "0"])
         self.assertEqual([s["op"] for s in d["solicitudes"]], ["users", "conversations", "conversations", "conversations"])
         partes = [x for x in d["descargas"] if x["nombre"].endswith(".jsonl")]
         self.assertEqual(len(partes), 1)
+        self.assertTrue(partes[0]["nombre"].startswith("cliente-x-censo-"))
         registros = [json.loads(l) for l in partes[0]["texto"].splitlines() if l]
         mensajes = [r for r in registros if "t" in r]
         self.assertEqual(len(mensajes), 4)  # el mensaje de hace 400 días queda fuera del periodo
@@ -83,13 +97,49 @@ class ViaBSimulada(unittest.TestCase):
         self.assertEqual(r["por_tramo_e_inicia"]["B | bot"]["sesiones"], 1)
 
     def test_censo_sin_sal_no_hace_solicitudes(self):
-        d = self._correr("censo_metadatos.js", ["corta", "0"])
+        d = self._correr("censo_metadatos.js", CENSO + ["corta", "0"])
         self.assertEqual(d["solicitudes"], [])
 
     def test_censo_reanuda_desde_un_indice(self):
-        d = self._correr("censo_metadatos.js", [SAL, "2"])
+        d = self._correr("censo_metadatos.js", CENSO + [SAL, "2"])
         self.assertEqual([s["op"] for s in d["solicitudes"]], ["users", "conversations"])
         self.assertEqual(d["resultado"]["contactos_procesados"], 1)
+
+    def test_censo_con_parametros_no_validos_no_hace_solicitudes(self):
+        casos = {
+            "otra cuenta": [OTRA, "cliente-x", "2026-07-01", "", SAL, "0"],
+            "fecha imposible": [CUENTA, "cliente-x", "2026-02-30", "", SAL, "0"],
+            "fin imposible": [CUENTA, "cliente-x", "2026-07-01", "2026-02-31", SAL, "0"],
+            "inicio anterior a 2015": [CUENTA, "cliente-x", "0001-01-01", "", SAL, "0"],
+            "inicio futuro": [CUENTA, "cliente-x", "2999-01-01", "", SAL, "0"],
+            "fin fuera de rango": [CUENTA, "cliente-x", "2026-07-01", "9999-12-31", SAL, "0"],
+            "cuenta vacía": ["", "cliente-x", "2026-07-01", "", SAL, "0"],
+            "cliente no válido": [CUENTA, "Cliente X/..", "2026-07-01", "", SAL, "0"],
+            "inicio no válido": [CUENTA, "cliente-x", "01/07/2026", "", SAL, "0"],
+            "fin no válido": [CUENTA, "cliente-x", "2026-07-01", "2026-13-40", SAL, "0"],
+            "fin antes del inicio": [CUENTA, "cliente-x", "2026-07-01", "2026-06-30", SAL, "0"],
+        }
+        for nombre, respuestas in casos.items():
+            with self.subTest(caso=nombre):
+                d = self._correr("censo_metadatos.js", respuestas)
+                self.assertEqual(d["solicitudes"], [])
+                self.assertIn(d["resultado"]["detenido"], {"cuenta", "cliente", "fechas"})
+
+    def test_censo_otra_cuenta_se_detiene_antes_de_pedir_la_sal(self):
+        d = self._correr("censo_metadatos.js", [OTRA, "cliente-x", "2026-07-01", "", SAL, "0"])
+        self.assertEqual(d["prompts"], 1)
+        self.assertEqual(d["resultado"]["detenido"], "cuenta")
+
+    def test_censo_inicio_y_fin_el_mismo_dia_es_valido(self):
+        d = self._correr("censo_metadatos.js", [CUENTA, "cliente-x", "2026-07-01", "2026-07-01", SAL, "0"])
+        self.assertTrue(d["resultado"]["completo"])
+        self.assertEqual(d["resultado"]["hasta_exclusivo"], "2026-07-02T00:00:00-05:00")
+
+    def test_censo_respeta_la_fecha_de_fin(self):
+        # Con un fin en el pasado lejano no queda ningún mensaje dentro del periodo.
+        d = self._correr("censo_metadatos.js", [CUENTA, "cliente-x", "2020-01-01", "2020-01-31", SAL, "0"])
+        self.assertEqual(d["resultado"]["mensajes_en_periodo"], 0)
+        self.assertEqual(d["resultado"]["hasta_exclusivo"], "2020-02-01T00:00:00-05:00")
 
 
 if __name__ == "__main__":

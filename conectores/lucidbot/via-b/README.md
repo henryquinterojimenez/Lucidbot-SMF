@@ -8,6 +8,8 @@ Requisitos antes de usarlos con un cliente:
 - Una autorización propia del cliente que cubra los endpoints internos del panel (no son API oficial).
 - No tener otra cuenta de LucidBot abierta en el navegador durante la ejecución.
 
+**Parámetros por cliente (desde el 2026-11-16):** ningún script lleva datos de un cliente. La cuenta, el cliente y las fechas se escriben en cuadros de diálogo al ejecutar; si un dato no es válido, el script se detiene sin hacer ninguna solicitud. El Account ID se copia de `VARIABLES.md` de la auditoría, **no de la pestaña**: así la puerta de cuenta sigue detectando una pestaña equivocada.
+
 Límite de aplicación: estos scripts corren en el navegador y no pasan por `politica.py`. El control en código es la lista `OPERACIONES_PERMITIDAS` de cada script (solo lecturas) y la puerta de cuenta; `pruebas/test_via_b_scripts.py` comprueba ambas de forma estática.
 
 | Script | Estado | Qué hace |
@@ -18,7 +20,7 @@ Límite de aplicación: estos scripts corren en el navegador y no pasan por `pol
 ## Prueba con un contacto: pasos
 
 1. Abrir el panel en la cuenta auditada (la URL debe llevar `acc=<cuenta>`). Anotar los contadores de la bandeja que se vean en pantalla (no leídas, sin asignar), sin abrir ninguna conversación.
-2. F12 → Consola. Pegar `prueba_un_contacto.js` completo y pulsar Enter. Escribir el identificador del contacto de prueba en el cuadro de diálogo (el `id` del contacto en LucidBot o su número; conviene un contacto propio con una conversación sin leer). Tarda entre 15 y 45 segundos, según en qué página esté el contacto.
+2. F12 → Consola. Pegar `prueba_un_contacto.js` completo y pulsar Enter. Pide dos datos: el Account ID de la cuenta auditada (el de `VARIABLES.md`) y el identificador del contacto de prueba (el `id` del contacto en LucidBot o su número; conviene un contacto propio con una conversación sin leer). Tarda entre 15 y 45 segundos, según en qué página esté el contacto.
 3. El resultado queda impreso y copiado al portapapeles. Pegarlo en el chat o guardarlo en la carpeta de datos del cliente, fuera de Git.
 4. Volver a mirar los contadores de la bandeja y anotar si cambiaron.
 
@@ -27,8 +29,15 @@ El campo `veredicto` resume el resultado. `control_sin_consulta` mide los cambio
 ## Censo de metadatos: pasos
 
 1. Requisitos: la prueba con un contacto dio «sin cambios», los nombres de campos del resultado coinciden con los que usa el script (`dir`, `sentBy`, `timestamp`, `channel`; en el listado `id`, `c`, `dt`, `st`, `assigned_to`) y el responsable dio el visto bueno. Si un nombre difiere, se ajusta el script antes de lanzarlo.
-2. Revisar las constantes del inicio del script: `CUENTA_ESPERADA`, `PREFIJO_ARCHIVO`, `DESDE` y `HASTA`.
-3. Pegar el script en la consola. Pide dos datos en cuadros de diálogo: la sal de seudonimización (copiada del archivo de variables local; no se guarda ni se imprime) y el índice desde el que reanudar (0 la primera vez).
+2. Tener a mano los parámetros, que se escriben en cuadros de diálogo y en este orden:
+   1. Account ID de la cuenta auditada (el de `VARIABLES.md`).
+   2. Identificador del cliente (por ejemplo `mi-futuro`): da nombre a los archivos (`<cliente>-censo-…`).
+   3. Fecha de inicio de la lectura, `AAAA-MM-DD`. Conviene un día antes del periodo aprobado, para que la regla de sesión de 24 h vea el mensaje anterior.
+   4. Fecha de fin, incluida (el día completo), `AAAA-MM-DD`; vacío = hasta el momento de la extracción. Las fechas deben existir, ser de 2015 en adelante y el inicio no puede ser futuro. Conviene el día siguiente al fin del periodo, por el mismo motivo.
+   5. La sal de seudonimización (copiada del archivo de variables local; no se guarda ni se imprime).
+   6. El índice desde el que reanudar (0 la primera vez).
+   Las fechas se leen en hora de Colombia (`-05:00`, constante `ZONA` del script).
+3. Pegar el script en la consola y escribir los seis datos.
 4. Dejar la pestaña abierta y el equipo sin suspender. Con 20.000 contactos tarda unas 6 horas. El navegador puede pedir permiso para descargar varios archivos: aceptarlo.
 5. Para detenerlo con orden: escribir `window.__censoDetener = true` en la consola. Descarga lo que lleva e indica el índice para reanudar.
 6. Mover las partes `.jsonl` y el resumen `.json` a la carpeta de datos del cliente, fuera de Git. Son seudonimizados y no llevan texto.

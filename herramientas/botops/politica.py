@@ -20,6 +20,9 @@ NIVEL_MINIMO = {
     "escritura_local": 1,
     "prueba_sintetica": 2,
     "prueba_sandbox": 2,
+    # ADR 0018 (Henry, 2026-11-24): crear, editar y compartir una hoja de cálculo de trabajo de TICDS
+    # en Google Drive, solo si el recurso está declarado en «recursos_hojas» del cliente.
+    "hoja_trabajo": 2,
     "escritura_externa": 3,
     "envio_mensaje": 3,
     "publicacion": 3,
@@ -116,6 +119,9 @@ def permitir(
 
     if operacion == "prueba_sandbox" and recurso not in politica.get("recursos_sandbox", []):
         return Decision(False, f"'{recurso}' no está declarado como sandbox del cliente")
+
+    if operacion == "hoja_trabajo" and recurso not in politica.get("recursos_hojas", []):
+        return Decision(False, f"'{recurso}' no está declarado en recursos_hojas del cliente")
 
     if operacion in REQUIEREN_AUTORIZACION:
         error = _validar_autorizacion(politica, operacion, recurso, autorizacion)

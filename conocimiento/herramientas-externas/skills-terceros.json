@@ -9,7 +9,7 @@
       "licencia": "MIT (LICENSE); NOTICES y NOTICES-APACHE-2.0.txt copiados tal cual",
       "ficha": "conocimiento/herramientas-externas/n8n-skills/ficha-2026-10-24.md",
       "aprobado": "2026-10-24 (ronda R-20261024-07, Henry)",
-      "excluido": "plugin global, hooks, router using-n8n-mcp-skills y demás skills",
+      "excluido": "plugin global, hooks/ (9 hooks de bash) y mcp.json del paquete (el MCP va por el lanzador propio); en n8n-self-hosting, los dos assets/.env.*.example (plantillas que .gitignore excluiría) y assets/init-data.sh (script de Postgres para la VM; el proyecto no admite ejecutables en skills)",
       "skills": {
         "n8n-code-javascript": {
           "BUILTIN_FUNCTIONS.md": "6cca556ec8b9efe902b4ec637d86ac5411919825590dab53041bbae87025a5ab",
@@ -74,8 +74,103 @@
           "scheduled_tasks.md": "3be7784b7ec93fa508bd4cdeea613831795400597c25b70ac8d032138ccee246",
           "SKILL.md": "0bf1f5992ef91c0cdfb92c912d4a5460affc259d572fac329929842f6be8161e",
           "webhook_processing.md": "83da6dc3de2c340b37eb4bbf97d14d893cd5e664bcc03d9b9f1d35532ff9b040"
+        },
+        "n8n-agents": {
+          "CHAT_AGENT_PATTERNS.md": "accb48f6865f0f0048930d6e0a5a436abbace6c4af10e29cf99a4229012bdaed",
+          "EXAMPLES.md": "53b442807ecb19dd8da9c8598ad5e97049b1d45dc5ad27c8715c233d5e957dcc",
+          "HUMAN_REVIEW.md": "321a76cb71b08a64bf60398a04b4f29b7166c069c9de49525e1829aa1802199e",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "MEMORY.md": "90bd55edc1b9804be83ce7e5c1ca4dfeeb835f29975b5fb131b37a4414f3f829",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "RAG.md": "6581f56b6f37eacd906a7a127adbadfc8a40357d2b81afa43bdbebf7f8f250bb",
+          "README.md": "3c2a99cbc1ffa9ce90823f6827878151d8fbe8797c615ad03f440cb19331c8f5",
+          "SKILL.md": "58f1425f041a2edb51e858168bb668d727746390f9c4ebca5164d996eb6d2e62",
+          "STRUCTURED_OUTPUT.md": "735b4be7c68e992c07683158d68949b8f8cbd36728242a37972e004a1bf6fba3",
+          "SUBWORKFLOW_AS_TOOL.md": "4d2e8322872ad1da8772a94dc95f77e29700b020fb8bb7779304c6c6fb77ef43",
+          "SYSTEM_PROMPT.md": "5e5da03604af812125be22db0eaafad36b5bbe420a502346113e30cd61a233b5",
+          "TOOLS.md": "f5c73299fb26e478851ced4dde3a76c8c4157dd34d5856add0f25bec9aadd518"
+        },
+        "n8n-binary-and-data": {
+          "AGENT_TOOL_BINARY.md": "3629a3fd9ee673e3369f60987a0d4f7450461b0c13260e12689d21fc75d0f076",
+          "BINARY_BASICS.md": "cf6647f34cb563423bb6aa7e162fe383863234e98386147df3c18baf12f1ca8d",
+          "CDN_REQUIREMENT.md": "096e6f327dd44be081c9ebd3038b7e7d99c7081f4885abfc644ae7e9f4812cf0",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "MERGE_FOR_CONTEXT.md": "2a204e8ca4259b1b1ed6f652952d7fac00d9d91171880cc3464fd9525026af2c",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "1ef369d172fd32eeb0b23fdc69c157d92f0da8daa99daf9efa1c86072fc46c84",
+          "SKILL.md": "18636773de002f6825890fa1fa4013b893e012ca9994abae6e5369a536fb6409"
+        },
+        "n8n-code-python": {
+          "COMMON_PATTERNS.md": "dc9b1722da1b58c3c08e77248b93040773ab89f952ec381120174b037c1e6618",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "320a06af8981b1286bf988eee66fd39394f6f655ddc7fb7fdb8352f79ce5c4c1",
+          "SKILL.md": "887c1cd022d6d74d8e8dde80ca48fb78aad2a38a4000939438ceddc179cbda68"
+        },
+        "n8n-code-tool": {
+          "ERROR_PATTERNS.md": "888e0eebd1aa2e4f3fa8589b45bc6aa7a0284c4381785963c64fb351f2ef004d",
+          "INPUT_SCHEMA.md": "7bb1fce01373062ac8a6509b8f56088e7f7d5dc0b0f66e9398f1ea22cdc632ed",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "b4b211c0ddef80745b2cd420203bef41c08f3f77d1d01cf6d9bf1e8ddff11bdd",
+          "SKILL.md": "57b3b0d3a222bf376498893b0806632642d11d4def0c066497a5f6d3ff9c7c53"
+        },
+        "n8n-mcp-tools-expert": {
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "OPERATIONS_GUIDE.md": "ef40c512f07adf6b17d4bd4b6afbede58f1c002b9cb5165cf9fd76457f269a73",
+          "README.md": "dbe2f377ee6e07bb61de82fb6c736e93793ea899829e6a1dfa166170e15b8d4c",
+          "SEARCH_GUIDE.md": "a989d981a83a29e45d6d5ac887bc36a8a89fa412d7c19cfa5a9bc577a1f2e178",
+          "SKILL.md": "4dded521ae083f03678c45d9ab479c64c959efdcb4b69b85ba7da43f973db0e1",
+          "VALIDATION_GUIDE.md": "713a5bb0d532e9c5659875a1d7b3996432c922472e914a894b1682e9895c0e6b",
+          "WORKFLOW_GUIDE.md": "b7886f42323380791496d9a3fde6961695550b659788d546dfef01f3994ef1a4"
+        },
+        "n8n-multi-instance": {
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "b2ba17c4fa4eef9eaf9ed00041683a1062fc7a6158e603ff6ff850a7abb2f077",
+          "SKILL.md": "8858824ade2d57eb219edb524d1a2fd6121a4c996e9082d5cf206f6969e83bfa"
+        },
+        "n8n-self-hosting": {
+          "assets/Caddyfile": "33347a170064b94237b30309ba59b91d1c80fa933bf65f7bda1d654b55ca8fd4",
+          "assets/docker-compose.queue.yml": "776a5cb793e19765ed528bd5ecf6f56e72274046702b62f777ee5c5d58f08eaf",
+          "assets/docker-compose.single.yml": "b8905c3d02998e6d59bafc25fae697bc916b8bc799de37c66c9ccdbc436da822",
+          "CREDENTIAL_OVERWRITES.md": "2d925f2efcdd4acc2a74bcb039c28d3f38f5b63e8c139acd266c91af91590a6c",
+          "DAY2.md": "2a1de03f5753effa371ddc979a4085c0d7bfeddfff10415aeda10cfa9f4757a3",
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "QUEUE_MODE.md": "be9321e3522618b80e47a35eca61a4186f60e7caad12024080d77540e474e53d",
+          "README.md": "9bd5fc67c1479604614a2471db9a856c18e79f287ebf5dbe7c165d1b3d2736e2",
+          "SECURITY.md": "f3d6a8f78d2c9c93c14e7a5fa3d8c5b36dfb19b6bff292eb31edab4741a33860",
+          "SINGLE_MODE.md": "9cfae91215c521e17d6df4db4ad126815dc55cc4218cfe9b485852c99a6a1055",
+          "SKILL.md": "4929582a0b3ef222a94c9ad4786c77fc230faf39f9102383d48d9769e68257fe",
+          "TASK_RUNNERS.md": "122e24427c4c38a7ea3467c1382cee6a58985ea988ad5f7a4542f2c12239bb35"
+        },
+        "n8n-subworkflows": {
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NAMING_AND_DISCOVERY.md": "5c85d7d1e644aba5a6b6918062e00e4a163f09ee9865dd81131906b9803f5bf8",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "2ccafbe5d9b3a9be07bf5dc99c5c1783f5e633f069ad88d367ec87c8957b7a83",
+          "SKILL.md": "d91058fac646f83764b3497158a869f5bb10dcc45bea0bc5584fe22f989a3dca",
+          "SUBWORKFLOW_PATTERNS.md": "c8a7a5edb4d9a04d6c5022c5750ef2de602f321be9c931325aecc8859a357d93"
+        },
+        "using-n8n-mcp-skills": {
+          "LICENSE": "b03a339fb8660cceec76a78a566fc12eadf2db5a1fb7d1a48e3b5b77989afa07",
+          "NOTICES": "26a668e1b43e7a8b9acea34e9cc17de71b3f239ebe74ddce3a0522f2d3a9d429",
+          "NOTICES-APACHE-2.0.txt": "1905795d577e7fb0b394690ae7531ce36f599d905d486ef464fee67b45ae8198",
+          "README.md": "986fa818cc49ec121d9da70f72d46a3757249030376cd7a072abbf12be405fd3",
+          "SKILL.md": "96ac692b385eb1665d30bd0cc0fff4c2423274a2396d11cfbdbb752d292797a0"
         }
-      }
+      },
+      "instalado_completo": "2026-11-16: las 15 skills (P112, pedido de Henry)"
     }
   ]
 }

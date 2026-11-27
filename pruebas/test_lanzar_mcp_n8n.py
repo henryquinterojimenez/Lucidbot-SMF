@@ -22,6 +22,7 @@ LANZADOR = RAIZ / "herramientas" / "botops" / "lanzar_mcp_n8n.py"
 SECRETO = "valor-ficticio-no-real-0000"
 VERSION_PAQUETE = "9.9.9-sintetico"
 VERSION_PY = f"Python {platform.python_version()}"
+KEY_PRUEBAS = "key-sintetica-n8n-local-0000"
 
 HIJO = r'''
 import json, os, sys
@@ -31,7 +32,7 @@ cargadas = []
 if dotenv.is_file():
     cargadas = [l.split("=", 1)[0] for l in dotenv.read_text().splitlines() if "=" in l]
 fijas = ("N8N_MCP_TELEMETRY_DISABLED", "N8N_MCP_VERSION_CHECK_DISABLED", "DISABLED_TOOLS",
-         "N8N_API_URL", "N8N_API_KEY", "N8N_MCP_ACCESS_TOKEN")
+         "N8N_API_URL", "N8N_API_KEY", "N8N_MCP_ACCESS_TOKEN", "WEBHOOK_SECURITY_MODE")
 print(json.dumps({
     "cwd": str(Path.cwd().resolve()),
     "nombres": sorted(os.environ),
@@ -65,13 +66,15 @@ class Escenario:
         datos.update(cambios)
         return datos
 
-    def lanzar(self, entrada="", **cambios):
+    def lanzar(self, entrada="", extra_env=None, **cambios):
         argv = [sys.executable, str(LANZADOR)]
         for clave, valor in self.args(**cambios).items():
             if valor is not None:
                 argv += [f"--{clave.replace('_', '-')}", valor]
         env = dict(os.environ, BOTOPS_MAIL_TO=SECRETO, N8N_API_KEY=SECRETO, N8N_KIARA_API_KEY=SECRETO,
                    NODE_OPTIONS="--require=x", N8N_MCP_TELEMETRY_URL=SECRETO, NODE_DB_PATH=SECRETO)
+        env.pop(lz.VARIABLE_KEY_PRUEBAS, None)
+        env.update(extra_env or {})
         return subprocess.run(argv, cwd=self.repo, env=env, input=entrada, capture_output=True,
                               encoding="utf-8", timeout=60)
 
@@ -110,8 +113,8 @@ class HijoSimulado(unittest.TestCase):
         self.assertEqual(hijo["entrada"], "mensaje-mcp")
         self.assertNotIn(SECRETO, r.stdout + r.stderr)
 
-    def _falla(self, texto, **cambios):
-        r = self.e.lanzar(**cambios)
+    def _falla(self, texto, extra_env=None, **cambios):
+        r = self.e.lanzar(extra_env=extra_env, **cambios)
         self.assertEqual(r.returncode, 2, r.stdout)
         self.assertIn("no se arranca", r.stderr)
         self.assertIn(texto, r.stderr)
@@ -159,6 +162,29 @@ class HijoSimulado(unittest.TestCase):
             lz.comprobar_node(sys.executable, VERSION_PY, self.e.carpeta, lz.entorno_minimo(),
                               raiz=Path(sys.executable).parent)
 
+    def test_pruebas_local_solo_con_n8n_local_y_su_key(self):
+        key = {lz.VARIABLE_KEY_PRUEBAS: KEY_PRUEBAS}
+        r = self.e.lanzar(extra_env=key, modo="pruebas-local", url_n8n="http://127.0.0.1:5678")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        hijo = json.loads(r.stdout)
+        self.assertEqual(hijo["fijas"]["N8N_API_URL"], "http://127.0.0.1:5678")
+        self.assertEqual(hijo["fijas"]["N8N_API_KEY"], KEY_PRUEBAS)
+        self.assertEqual(hijo["fijas"]["N8N_MCP_ACCESS_TOKEN"], "")
+        self.assertEqual(hijo["fijas"]["WEBHOOK_SECURITY_MODE"], "moderate")
+        self.assertEqual(set(hijo["fijas"]["DISABLED_TOOLS"].split(",")), set(lz.DESHABILITADAS_PRUEBAS_LOCAL))
+        self.assertFalse(hijo["secreto_visible"])  # ni el .env ni las variables de BotOps
+        for nombre in ("BOTOPS_MAIL_TO", "N8N_KIARA_API_KEY", lz.VARIABLE_KEY_PRUEBAS):
+            self.assertNotIn(nombre, hijo["nombres"])
+
+    def test_pruebas_local_rechaza_otros_destinos_y_falta_de_key(self):
+        key = {lz.VARIABLE_KEY_PRUEBAS: KEY_PRUEBAS}
+        self._falla(f"falta la variable {lz.VARIABLE_KEY_PRUEBAS}", modo="pruebas-local",
+                    url_n8n="http://127.0.0.1:5678")
+        for url in ("https://n8n.cliente-ficticio.com", "http://10.0.0.5:5678", "http://127.0.0.1.ejemplo.com",
+                    "http://usuario@127.0.0.1:5678", "http://127.0.0.1:5678/webhook", "ftp://127.0.0.1", "", None):
+            with self.subTest(url=url):
+                self._falla("--url-n8n", extra_env=key, modo="pruebas-local", url_n8n=url)
+
     def test_sesiones_anteriores_no_impiden_arrancar(self):
         (self.e.carpeta / "sesion-anterior").mkdir()
         r = self.e.lanzar()
@@ -188,6 +214,12 @@ class Funciones(unittest.TestCase):
         for prohibido in ("secretos", "dotenv_values", "load_dotenv", "aislamiento"):
             self.assertNotIn(f"import {prohibido}", codigo)
         self.assertNotIn("shutil.which", codigo)
+
+    def test_url_local_normalizada(self):
+        self.assertEqual(lz.comprobar_url_local("http://localhost:5678/"), "http://localhost:5678")
+        self.assertEqual(lz.comprobar_url_local("http://[::1]:5678"), "http://[::1]:5678")
+        with self.assertRaises(lz.CondicionNoCumplida):
+            lz.comprobar_url_local("http://localhost:99999")
 
     def test_preparar_no_arranca_con_modo_invalido(self):
         with self.assertRaises(lz.CondicionNoCumplida):

@@ -1,4 +1,11 @@
-"""Lanzador propio de n8n-mcp en el modo A, «solo documentación y validación» (T-20261024-58).
+"""Lanzador propio de n8n-mcp (T-20261024-58; modo de pruebas locales: P111, 2026-11-16).
+
+Modos:
+  - documentacion: modo A, «solo documentación y validación», sin ninguna instancia de n8n.
+  - pruebas-local: además gestiona workflows, pero SOLO en el n8n de pruebas local. La URL tiene que
+    apuntar a 127.0.0.1, localhost o ::1 (lo comprueba este código, no el del tercero), la key se
+    toma únicamente de la variable N8N_PRUEBAS_API_KEY y quedan deshabilitadas las herramientas de
+    credenciales, de recursos de terceros y de agentes. Nunca se apunta a producción (AGENTS.md §2.3).
 
 Diseño: conocimiento/herramientas-externas/n8n-mcp/ficha-2026-10-24.md §0 y
 docs/propuestas/n8n-conexion-futura.md. n8n-mcp ejecuta dotenv sobre su directorio de trabajo y
@@ -11,13 +18,14 @@ los secretos. Este lanzador:
   - usa una ruta absoluta y una versión exacta del ejecutable y del paquete;
   - si falta cualquier condición, falla sin buscar otra instalación.
 
-No lee secretos ni el archivo de variables: en el modo A no hay credenciales. Límite: el proceso
+No lee el archivo de variables. En el modo A no hay credenciales; en pruebas-local solo la key
+del n8n de pruebas, desde su variable. Límite: el proceso
 hijo corre con el mismo usuario y puede leer cualquier archivo que ese usuario pueda leer; el
 lanzador evita que reciba secretos por el entorno o por dotenv, no lo encierra.
 
 Uso (stdio MCP; stdout queda reservado al protocolo, los errores van a stderr):
   python herramientas/botops/lanzar_mcp_n8n.py --modo documentacion --node RUTA --version-node vX.Y.Z
-      --paquete RUTA --version-paquete X.Y.Z --carpeta RUTA
+      --paquete RUTA --version-paquete X.Y.Z --carpeta RUTA [--url-n8n http://127.0.0.1:5678]
 """
 from __future__ import annotations
 
@@ -29,9 +37,10 @@ import subprocess
 import tempfile
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 RAIZ = Path(__file__).resolve().parents[2]
-MODOS = {"documentacion"}
+MODOS = {"documentacion", "pruebas-local"}
 # bin de package.json: n8n-mcp → dist/mcp/stdio-wrapper.js (ficha §3).
 ENTRADA = Path("dist") / "mcp" / "stdio-wrapper.js"
 # Las 21 herramientas que necesitan instancia (ficha §6, modo A).
@@ -57,6 +66,12 @@ FIJAS = {
     "ENABLE_MULTI_TENANT": "",
     "NODE_DB_PATH": "",
 }
+# Modo pruebas-local: n8n de pruebas en este equipo, nunca otro.
+HOSTS_LOCALES = {"127.0.0.1", "localhost", "::1"}
+VARIABLE_KEY_PRUEBAS = "N8N_PRUEBAS_API_KEY"
+# Siguen deshabilitadas: leen o usan credenciales, consultan servicios de terceros con ellas o
+# necesitan el token del MCP de instancia.
+DESHABILITADAS_PRUEBAS_LOCAL = ("n8n_manage_credentials", "n8n_explore_node_resources", "n8n_manage_agents")
 # Únicas variables que se copian del padre: rutas del sistema que Node necesita, sin secretos.
 SISTEMA = ("SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "TEMP", "TMP", "TMPDIR")
 
@@ -111,13 +126,38 @@ def comprobar_paquete(paquete: str, version: str, raiz: Path = RAIZ) -> Path:
     return entrada
 
 
-def entorno_minimo(origen=None) -> dict[str, str]:
-    """Entorno del hijo construido desde cero: rutas del sistema y las variables fijas, nada más."""
+def comprobar_url_local(url: str) -> str:
+    """Solo una URL http(s) a este equipo, sin usuario ni ruta: el n8n de pruebas local."""
+    try:
+        partes = urlsplit(url or "")
+        puerto = partes.port
+    except ValueError:
+        raise CondicionNoCumplida("--url-n8n no es una URL válida") from None
+    if partes.scheme not in ("http", "https"):
+        raise CondicionNoCumplida("--url-n8n debe ser http o https")
+    if (partes.hostname or "") not in HOSTS_LOCALES:
+        raise CondicionNoCumplida("--url-n8n solo puede apuntar al n8n de pruebas local (127.0.0.1, localhost o ::1)")
+    if partes.username or partes.password or partes.query or partes.fragment or partes.path not in ("", "/"):
+        raise CondicionNoCumplida("--url-n8n no admite usuario, ruta, consulta ni fragmento")
+    host = f"[{partes.hostname}]" if ":" in partes.hostname else partes.hostname
+    return f"{partes.scheme}://{host}" + (f":{puerto}" if puerto else "")
+
+
+def entorno_minimo(origen=None, url_local: str | None = None, key_local: str | None = None) -> dict[str, str]:
+    """Entorno del hijo construido desde cero: rutas del sistema y las variables fijas, nada más.
+
+    Con `url_local` y `key_local` (modo pruebas-local) se habilita la gestión de workflows contra ese
+    n8n local y se mantiene la protección SSRF en «moderate»: permite localhost, bloquea IP privadas.
+    """
     origen = os.environ if origen is None else origen
     env = {nombre: origen[nombre] for nombre in SISTEMA if origen.get(nombre)}
     system32 = Path(env["SYSTEMROOT"]) / "System32" if "SYSTEMROOT" in env else None
     env["PATH"] = str(system32) if system32 else "/usr/bin:/bin"
     env.update(FIJAS)
+    if url_local is not None:
+        env.update({"N8N_API_URL": comprobar_url_local(url_local), "N8N_API_KEY": key_local or "",
+                    "DISABLED_TOOLS": ",".join(DESHABILITADAS_PRUEBAS_LOCAL),
+                    "WEBHOOK_SECURITY_MODE": "moderate"})
     return env
 
 
@@ -146,26 +186,34 @@ def comprobar_node(node: str, version: str, carpeta: Path, env: dict[str, str], 
 def preparar(args, raiz: Path = RAIZ, origen=None) -> tuple[list[str], Path, dict[str, str]]:
     """Comprueba todas las condiciones y devuelve (orden, carpeta, entorno) sin arrancar nada."""
     if args.modo not in MODOS:
-        raise CondicionNoCumplida(f"modo {args.modo!r} no habilitado; solo {sorted(MODOS)} (la etapa 2 "
-                                  "requiere aprobación aparte y no usa este MCP para la instancia)")
+        raise CondicionNoCumplida(f"modo {args.modo!r} no habilitado; solo {sorted(MODOS)} (producción "
+                                  "no se conecta a este MCP: AGENTS.md §2.3)")
     for campo in ("node", "version_node", "paquete", "version_paquete", "carpeta"):
         if not getattr(args, campo, None):
             raise CondicionNoCumplida(f"falta --{campo.replace('_', '-')}")
     carpeta = comprobar_carpeta(args.carpeta, raiz)
     entrada = comprobar_paquete(args.paquete, args.version_paquete, raiz)
-    env = entorno_minimo(origen)
+    if args.modo == "pruebas-local":
+        url = comprobar_url_local(getattr(args, "url_n8n", None) or "")
+        key = (os.environ if origen is None else origen).get(VARIABLE_KEY_PRUEBAS, "")
+        if not key:
+            raise CondicionNoCumplida(f"falta la variable {VARIABLE_KEY_PRUEBAS} con la key del n8n de pruebas local")
+        env = entorno_minimo(origen, url, key)
+    else:
+        env = entorno_minimo(origen)
     node = comprobar_node(args.node, args.version_node, carpeta, env, raiz)
     return [str(node), str(entrada)], carpeta, env
 
 
 def analizar(argv=None):
-    p = argparse.ArgumentParser(description="Lanzador de n8n-mcp en modo documentación")
+    p = argparse.ArgumentParser(description="Lanzador de n8n-mcp (documentación o n8n de pruebas local)")
     p.add_argument("--modo", required=True)
     p.add_argument("--node")
     p.add_argument("--version-node")
     p.add_argument("--paquete")
     p.add_argument("--version-paquete")
     p.add_argument("--carpeta")
+    p.add_argument("--url-n8n")
     return p.parse_args(argv)
 
 

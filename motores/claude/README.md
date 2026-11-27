@@ -10,6 +10,7 @@ Configuración: `.claude/agents/`, `.claude/skills/`, `.claude/settings.json`, h
 | `investigador-lucidbot` | Dudas de capacidades o actualización de conocimiento | `conocimiento/lucidbot/` |
 | `vigia-skool` | Domingos, o cuando el informe de inicio avise: novedades del aula de Skool (necesita Chrome con la sesión iniciada) | Material de estudio fuera de Git; `tareas/vigia-skool.json` |
 | `auditor-conversacional` | Revisar conversaciones de un bot | `clientes/<id>/auditorias/` |
+| `arquitecto-bot` | **Siempre** que se pida crear, diseñar, rediseñar u orquestar el bot de un cliente: aplica el conocimiento de Lucid y coordina a los especialistas | `clientes/<id>/propuestas/AAAA-MM-DD-bot-<nombre>/` |
 | `optimizador-prompts-flujos` | Convertir hallazgos en cambios | `clientes/<id>/propuestas/` |
 | `integrador-n8n` | Conectores, n8n, webhooks, SIESA | `herramientas/`, `pruebas/`, propuestas |
 | `analista-crm-segmentacion` | Segmentos, CRM, recompra | propuestas, `reglas-comerciales.md` |
@@ -30,6 +31,7 @@ Varios agentes las tienen precargadas con el campo `skills:` de su definición: 
 | `revisar-skool` | conocimiento | Revisión semanal del aula de Skool; material restringido fuera de Git |
 | `inspeccionar-capacidades` | capacidades (solo lectura) | |
 | `auditar-conversaciones` | auditar | |
+| `construir-bot` | diseñar, construir o rediseñar un bot con el conocimiento de Lucid (se activa sola; ver hook `orquestar_hook.py`) | |
 | `proponer-mejora` | proponer | |
 | `probar-propuesta` | probar | |
 | `preparar-publicacion` | preparar publicación | sí |

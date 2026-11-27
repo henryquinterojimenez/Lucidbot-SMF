@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "n8n-docs": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "herramientas/botops/lanzar_mcp_n8n.py", "--modo", "documentacion",
+        "--node", "${USERPROFILE}\\herramientas-mcp\\node-v24.22.3-win-x64\\node.exe", "--version-node", "v24.22.3",
+        "--paquete", "${USERPROFILE}\\herramientas-mcp\\n8n-mcp-2.102.0\\node_modules\\n8n-mcp", "--version-paquete", "2.102.0",
+        "--carpeta", "${USERPROFILE}\\herramientas-mcp\\trabajo"
+      ]
+    },
+    "n8n-pruebas": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "herramientas/botops/lanzar_mcp_n8n.py", "--modo", "pruebas-local",
+        "--node", "${USERPROFILE}\\herramientas-mcp\\node-v24.22.3-win-x64\\node.exe", "--version-node", "v24.22.3",
+        "--paquete", "${USERPROFILE}\\herramientas-mcp\\n8n-mcp-2.102.0\\node_modules\\n8n-mcp", "--version-paquete", "2.102.0",
+        "--carpeta", "${USERPROFILE}\\herramientas-mcp\\trabajo",
+        "--url-n8n", "http://127.0.0.1:5678"
+      ]
+    }
+  }
+}

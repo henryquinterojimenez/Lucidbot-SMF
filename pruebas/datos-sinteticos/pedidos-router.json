@@ -1,6 +1,14 @@
 {
   "_nota": "Pedidos sintéticos para evaluar el router (ADR 0013). Clientes ficticios: cliente-alfa, cliente-beta. Sirven también como casos con resultado esperado para comparar modelos (docs/propuestas/modelos-por-tarea.md).",
   "casos": [
+    {"pedido": "Diseña el chatbot nuevo de cliente-alfa con lo que sabemos de Lucid",
+     "cliente": "cliente-alfa", "tipos": ["construir_bot"], "accion": "ejecutar", "plan": true, "skills": ["construir-bot"]},
+    {"pedido": "Rediseño del bot de Cliente Beta: menú fijo e IA como clasificador",
+     "cliente": "cliente-beta", "tipos": ["construir_bot"], "accion": "ejecutar", "plan": true, "skills": ["construir-bot"]},
+    {"pedido": "Arma un bot para atender pedidos",
+     "cliente": null, "accion": "preguntar"},
+    {"pedido": "Haz una auditoría del bot de cliente-alfa",
+     "cliente": "cliente-alfa", "tipos": ["auditar"], "accion": "ejecutar"},
     {"pedido": "Audita las conversaciones de esta semana de Cliente Alfa",
      "cliente": "cliente-alfa", "tipos": ["auditar"], "accion": "ejecutar", "plan": true, "skills": ["auditar-conversaciones"]},
     {"pedido": "Investiga qué permite la API de LucidBot con las etiquetas",

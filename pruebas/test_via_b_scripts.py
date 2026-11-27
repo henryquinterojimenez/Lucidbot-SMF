@@ -43,6 +43,14 @@ class ScriptsViaB(unittest.TestCase):
                 self.assertIn("CUENTA_ESPERADA", texto)
                 self.assertRegex(texto, r'get\("acc"\)')
                 self.assertIn("cuenta_coincide", texto)
+                # La cuenta la escribe la persona al ejecutar: ningún script lleva fija la de un cliente.
+                self.assertNotRegex(texto, r'CUENTA_ESPERADA\s*=\s*["\']\d')
+                self.assertRegex(texto, r"CUENTA_ESPERADA\s*=\s*\(?\s*(prompt|preguntar)\(")
+
+    def test_sin_parametros_de_cliente_fijos(self):
+        texto = (CARPETA / "censo_metadatos.js").read_text(encoding="utf-8")
+        self.assertNotRegex(texto, r'PREFIJO_ARCHIVO\s*=\s*["\']')
+        self.assertNotRegex(texto, r'(DESDE|HASTA)\s*=\s*["\'`]\d{4}-')
 
     def test_no_conserva_texto_ni_datos_de_contacto(self):
         for ruta in self.scripts:

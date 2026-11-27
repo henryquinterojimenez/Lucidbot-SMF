@@ -1,0 +1,111 @@
+{
+  "fecha": "2026-11-16",
+  "tarea": "T-20261116-02",
+  "cliente": "comun",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "PROC-EVALUACION-v2",
+  "aprobado": false,
+  "objeto": {
+    "descripcion": "Cambio sin commit: parámetros por cliente (cuenta, prefijo de archivo, fechas) pedidos por cuadro de diálogo en los scripts de la vía B",
+    "archivos": [
+      "conectores/lucidbot/via-b/prueba_un_contacto.js",
+      "conectores/lucidbot/via-b/censo_metadatos.js",
+      "conectores/lucidbot/via-b/README.md",
+      "pruebas/test_via_b_scripts.py",
+      "pruebas/test_via_b_simulado.py"
+    ],
+    "referencia_anterior": "HEAD 21a5a0b"
+  },
+  "recursos": [],
+  "evidencia": {
+    "pruebas_via_b": "python -m unittest discover -s pruebas -p \"test_via_b*.py\" -v (node v24.15.0): 14 pruebas, OK",
+    "suite_completa": "python -m unittest discover -s pruebas: 894 pruebas, 1 fallo, 1 omitida. Fallo: test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (cliente='mi-futuro'), por coincidencias en un archivo versionado de un cliente que no forma parte de este cambio (está en PENDIENTES_OTROS_CLIENTES de esa prueba). NO viene de este cambio.",
+    "regresion_censo": "Simulador con HEAD:censo_metadatos.js ([sal, 0]) frente a la versión nueva ([1638151, neu, 2026-07-01, '', sal, 0]): mismas solicitudes (users, conversations x3), mismo nombre de parte (neu-censo-000000-000003.jsonl), .jsonl idéntico byte a byte, mismo resumen salvo las claves nuevas desde/hasta. El filtro de periodo se comporta igual que antes.",
+    "puerta_de_cuenta": "prueba_un_contacto.js: el Account ID se valida (^\\d{4,12}$) y se compara con acc antes de pedir el contacto y antes de cualquier fetch. censo_metadatos.js: cuenta, cliente y fechas se validan y la puerta (acc) se comprueba antes de la sal y de cualquier fetch. Ningún camino inválido llega a fetch (comprobado con el simulador). La sal, el contacto y la cuenta escrita no se imprimen ni entran en resultado/resumen.",
+    "fechas_sondeadas_con_simulador": {
+      "2026-02-30 / 2026-02-31": "aceptadas: 4 solicitudes; resumen.desde/hasta guardan las fechas imposibles; V8 (Node y Chrome) las convierte en 2026-03-02 y 2026-03-03 fin del día",
+      "2026-10-05 / 2026-10-05": "mismo día aceptado; 3 mensajes del día (fin del día incluido)",
+      "2099-01-01 / vacío": "aceptada: recorre todos los contactos y no obtiene ningún mensaje",
+      "0001-01-01 / vacío": "aceptada: lee toda la historia",
+      "' 2026-07-01 ' / vacío": "se recorta y se acepta (correcto)"
+    }
+  },
+  "hallazgos": [
+    {
+      "id": "H1",
+      "gravedad": "media",
+      "archivo": "conectores/lucidbot/via-b/censo_metadatos.js",
+      "linea": "63-66",
+      "descripcion": "La validación de fechas no rechaza fechas imposibles. Date.parse('2026-02-30T00:00:00-05:00') devuelve un valor (2026-03-02) en V8, igual en Node y en Chrome, así que 2026-02-30, 2026-02-31 o 2026-04-31 pasan, se hacen solicitudes y el periodo leído se corre hasta 3 días sin aviso. Además, resumen.desde/hasta guardan el texto imposible y no la fecha usada. Esto contradice el README (línea 11: «si un dato no es válido, el script se detiene») y puede leer fuera del periodo autorizado.",
+      "correccion": "Comprobar que la fecha vuelve igual: separar a, m y d, construir new Date(Date.UTC(a, m-1, d)) y exigir que getUTCFullYear/getUTCMonth/getUTCDate coincidan, para DESDE y HASTA. Añadir el caso '2026-02-30' a test_censo_con_parametros_no_validos_no_hace_solicitudes."
+    },
+    {
+      "id": "H2",
+      "gravedad": "media",
+      "archivo": "pruebas/test_via_b_simulado.py",
+      "linea": "25, 69, 74, 109",
+      "descripcion": "Las pruebas comunes usan Account IDs reales de clientes en vez de datos sintéticos (AGENTS.md §4). '1207246', la cuenta de producción de un cliente, se introduce como «otra cuenta» y es una de las MARCAS de herramientas/empaquetar_equipo.py:53. Comprobado: marcas_en('pruebas/test_via_b_simulado.py') = ['1207246'] y el archivo está en la lista blanca ('pruebas'), así que el empaquetado para el equipo se abortaría. En HEAD la cuenta no aparecía en este archivo. '1638151', la cuenta real de otro cliente, se repite como CUENTA y en 'acc=1638151'. Viene del simulador (pruebas/datos-sinteticos/via_b_simulador.js:31, anterior a este cambio, aunque su cabecera dice «Datos 100 % ficticios»). Juntar en un archivo común las cuentas de dos clientes va contra el objetivo del propio cambio.",
+      "correccion": "Usar cuentas sintéticas, por ejemplo '1000001' en el simulador (location.search) y en CUENTA, y '1000002' como «otra cuenta», en las líneas 25, 69, 74 y 109 y en el simulador."
+    },
+    {
+      "id": "H3",
+      "gravedad": "baja",
+      "archivo": "conectores/lucidbot/via-b/censo_metadatos.js",
+      "linea": "65-66",
+      "descripcion": "Las fechas no tienen límites razonables. Con un DESDE futuro y el fin vacío no salta la comprobación «fin anterior al inicio», porque solo se aplica si HASTA existe: el censo recorre todos los contactos (unas 6 horas de solicitudes a la plataforma) y no obtiene ningún mensaje. Con DESDE 0001-01-01 lee toda la historia.",
+      "correccion": "Rechazar un DESDE posterior al momento actual (también con HASTA vacío) y fijar un año mínimo razonable, o pedir confirmación cuando el periodo pase de, por ejemplo, 400 días."
+    },
+    {
+      "id": "H4",
+      "gravedad": "baja",
+      "archivo": "conectores/lucidbot/via-b/censo_metadatos.js",
+      "linea": "64, 205",
+      "descripcion": "El fin del día se fija en T23:59:59 y el filtro descarta t > hasta. Los mensajes con marca en milisegundos entre 23:59:59.001 y 23:59:59.999 del último día quedan fuera, aunque el fin se anuncia «incluido».",
+      "correccion": "Usar un límite exclusivo, el inicio del día siguiente, descartando t >= hasta; o fijar T23:59:59.999. Añadir una prueba con un mensaje en el último segundo del día de fin."
+    },
+    {
+      "id": "H5",
+      "gravedad": "baja",
+      "archivo": "conectores/lucidbot/via-b/censo_metadatos.js",
+      "linea": "56-77",
+      "descripcion": "En el censo, la puerta de cuenta se comprueba después de los cuatro primeros cuadros de diálogo (cuenta, cliente, inicio y fin). En prueba_un_contacto.js se comprueba justo después de la cuenta. No afecta a la seguridad, porque no hay solicitudes antes, pero quien está en la pestaña equivocada escribe tres datos de más antes de enterarse.",
+      "correccion": "Comprobar acc justo después de validar CUENTA_ESPERADA, como en prueba_un_contacto.js."
+    },
+    {
+      "id": "H6",
+      "gravedad": "baja",
+      "archivo": "pruebas/test_via_b_simulado.py; pruebas/test_via_b_scripts.py",
+      "linea": "test_via_b_simulado.py 107-124; test_via_b_scripts.py 50-53",
+      "descripcion": "La cobertura de los caminos nuevos es incompleta. Faltan casos para la fecha imposible (fallaría hoy), para inicio y fin el mismo día, para el límite de fin del día incluido y para un DESDE futuro. Los casos no válidos solo comprueban que no hay solicitudes y no comprueban el motivo (resultado.detenido). La prueba estática test_sin_parametros_de_cliente_fijos solo cubre comillas simples o dobles, no plantillas `...`. Las pruebas anteriores no se han debilitado: se conservan sus aserciones y solo cambian las respuestas a los cuadros de diálogo.",
+      "correccion": "Añadir esos casos y comprobar d['resultado']['detenido'] en cada caso no válido (cuenta, cliente, fechas). Ampliar la expresión estática a [\"'`]."
+    },
+    {
+      "id": "H7",
+      "gravedad": "baja",
+      "archivo": "conectores/lucidbot/via-b/censo_metadatos.js; conectores/lucidbot/via-b/README.md",
+      "linea": "censo 40; README 39",
+      "descripcion": "La zona horaria sigue fija (ZONA = '-05:00') en un script común. AGENTS.md §4 sitúa la zona en el perfil de cada cliente. Con un cliente de otra zona, el periodo se correría sin aviso. Está documentado en el README («hora de Colombia») y no estaba entre los parámetros que pedía la tarea.",
+      "correccion": "Pedir la zona (validada con ^[+-]\\d{2}:\\d{2}$ y -05:00 por defecto) o indicar en el README que hay que contrastar ZONA con el perfil del cliente antes de ejecutar."
+    },
+    {
+      "id": "H8",
+      "gravedad": "baja",
+      "archivo": "conectores/lucidbot/via-b/censo_metadatos.js",
+      "linea": "82",
+      "descripcion": "Anterior a este cambio. Un índice de reanudación negativo (por ejemplo -5) se acepta: contactos[-5] es undefined y el script falla con TypeError después de haber listado los contactos. No se hace ninguna solicitud indebida.",
+      "correccion": "Limitar reanudar a 0 <= reanudar y detenerse con un mensaje si es mayor o igual que contactos.length."
+    }
+  ],
+  "verificado_sin_hallazgo": [
+    "Puerta de cuenta: la cuenta escrita se compara con acc de la URL antes de cualquier solicitud en los dos scripts; se rechazan '', 'acc=1638151' y '16381x1' (pruebas y simulador).",
+    "Ningún camino con datos no válidos hace solicitudes: comprobado para cuenta, cliente, inicio y fin en formato no válido y fin anterior al inicio. La excepción son las fechas imposibles (H1).",
+    "La sal, el contacto y la cuenta escrita no se imprimen ni entran en resumen/resultado. resumen añade solo desde, hasta y censo (prefijo del cliente).",
+    "No cambian OPERACIONES_PERMITIDAS (solo lecturas), CAMPOS_MENSAJE (sin texto), el HMAC ni PAUSA_MS/PAUSA_PAGINA_MS (ritmo).",
+    "DESDE a las 00:00:00 y HASTA a las 23:59:59 en -05:00; el mismo día se acepta; el fin anterior al inicio se rechaza.",
+    "El README y los textos de los cuadros de diálogo son coherentes con el orden real: censo (cuenta, cliente, inicio, fin, sal, índice) y prueba (cuenta, contacto).",
+    "Los scripts ya no llevan cuenta, prefijo ni fechas de ningún cliente."
+  ],
+  "no_evaluado": [
+    "Comportamiento en Chrome real contra el panel: no se abrió el navegador por indicación de la tarea. Lo de Date.parse se comprobó en Node (V8, el mismo motor que Chrome)."
+  ]
+}

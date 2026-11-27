@@ -82,6 +82,14 @@ Una sección por cada tipo de la tabla `TIPOS` de `herramientas/botops/router.py
 - **Artefacto**: código en `herramientas/botops/` + `pruebas/test_*.py`, o `clientes/<id>/propuestas/AAAA-MM-DD-<tema>/`.
 - **Terminado cuando**: `python -m unittest discover -s pruebas` pasa, el conector tiene pruebas de rechazo por política y no hay llamadas de red reales.
 
+## construir_bot
+- **Entrada**: cliente y la necesidad o el bot que se crea o rediseña. Sin cliente, se pregunta una vez.
+- **Pasos**: 1) `permitir <id> escritura_local`; 2) skill `construir-bot` con el agente `arquitecto-bot`, que recorre entero el mapa de conocimiento, diseña con fuente en cada decisión y coordina a `analista-crm-segmentacion`, `integrador-n8n` u `optimizador-prompts-flujos` si hacen falta; 3) siguiente paso: `probar`. El sandbox y la publicación los invoca una persona.
+- **Controles**: no se toca el bot real; toda decisión cita fuente y estado; el material de cursos no se copia a `clientes/`; casos de prueba sintéticos, también adversos.
+- **Evaluación independiente**: siempre, en el tipo `probar`; comprueba además que cada decisión tenga fuente.
+- **Artefacto**: `clientes/<id>/propuestas/AAAA-MM-DD-bot-<nombre>/` con `propuesta.md`, `diseno/`, `conocimiento-aplicado.json` y `casos-prueba.json`.
+- **Terminado cuando**: existen los cuatro elementos, los dos JSON son válidos, `conocimiento-aplicado.json` cubre las 17 áreas del mapa (usadas o «no aplica» con motivo) y `propuesta.md` lista plan de construcción, riesgos y reversión.
+
 ## proponer
 - **Entrada**: cliente y auditoría (`clientes/<id>/auditorias/`). La versión vigente del bot requiere acceso pendiente (P3, P4); sin ella la propuesta se marca «sin instantánea».
 - **Pasos**: 1) `permitir <id> escritura_local`; 2) skill `proponer-mejora` con el agente `optimizador-prompts-flujos` (o `integrador-n8n` si es integración); 3) siguiente paso: `probar`.
