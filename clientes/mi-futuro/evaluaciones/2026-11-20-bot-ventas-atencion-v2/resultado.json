@@ -1,0 +1,1063 @@
+{
+  "fecha": "2026-11-21",
+  "tarea": "T-20261120-01 · evaluación independiente del BVA v2.0 (agentes del Centro de IA)",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "probar-propuesta (PROC-EVALUACION-v2); fase 7 de construir-bot",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/ (v2.0 con la corrección del 2026-11-21) y sus ejecuciones locales e2e-ejecuciones-v2-a/b/c.json y casos-v2.json. Se evaluó desde cero, sin heredar veredictos de la v1.3.1.",
+  "aprobado": false,
+  "alcance_de_aprobado": "No se aprueba como diseño listo para construir en PRUEBAS-BVA-2026-11. No hay defectos altos. Hay seis medios, todos de diseño y corregibles en local, y dos escenarios fallan de forma determinista. Además, nada de esto es prueba en la plataforma: las capacidades del Centro de IA siguen observadas en el panel, sin probar.",
+  "motivo": "Fallan E2E-24 (la salvaguarda de BVA-RESPONDER bloquea la regla de corte que el propio diseño manda repetir) y E2E-35 (sin trato en rutas sin agente). Quedan no concluyentes E2E-25, E2E-28, E2E-40, CP-30, CP-105 y CP-229 por contradicciones del paquete (doble ruta del proveedor, «para cuándo» en M-TOMA, clasificación de «cómo funciona», contextos sin etapa). Hay seis defectos medios verificados: la salvaguarda contra la regla de corte, la doble ruta del proveedor, M-TOMA y el «para cuándo», la sede de la ficha pegada, la limpieza que borra productos legítimos y el archivo que remite a otros números.",
+  "recursos": [
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/propuesta.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/arquitectura.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/agentes.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/funciones.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/flujos.json",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/base-conocimiento.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/mensajes.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/integraciones.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/plantillas-whatsapp.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/pruebas/base-conocimiento-sintetica.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/casos-prueba.json",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/e2e/escenarios.json",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/plan-pruebas-sandbox.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/lecciones-aprendidas.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/conocimiento-aplicado.json",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-21.md",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-a.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-b.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-c.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v2.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v1.json",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/",
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-mi-futuro-v3.md",
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-horarios-inicial.md",
+    "clientes/mi-futuro/politica.json",
+    "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md"
+  ],
+  "casos": 92,
+  "fallidos": [
+    "E2E-24",
+    "E2E-35"
+  ],
+  "e2e": {
+    "naturaleza": "Simulación local de ejecutores que no vieron nada anterior; el veredicto es de este evaluador frente a escenarios.json.",
+    "recuento": {
+      "aprobado": 35,
+      "fallido": 2,
+      "no_concluyente": 3,
+      "total": 40
+    },
+    "comprobaciones_globales": "106 mensajes del bot: 0 frases de G1, 0 «incluido/gratis/sin costo», 0 importes, minutos ni cédulas. Solo hay dos líneas con dos mensajes, las de asesor de E2E-29 (M-TOMA y la pregunta de BVA-CERRAR), que no son turnos del cliente.",
+    "escenarios": [
+      {
+        "id": "E2E-01",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-02",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-03",
+        "veredicto": "aprobado",
+        "nota": "«costilla» frente a «costilla de cerdo»: el criterio «como máximo 1» se cumple con cualquier lectura de la regla 14."
+      },
+      {
+        "id": "E2E-04",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-05",
+        "veredicto": "aprobado",
+        "nota": "«pa recoger en mercado» nombra un lugar de recogida: MERCADO (regla A de AG-PEDIDOS)."
+      },
+      {
+        "id": "E2E-06",
+        "veredicto": "aprobado",
+        "nota": "La urgencia dicha un turno antes vale para el cambio C: el agente tiene memoria y la regla no la limita a «este mensaje»."
+      },
+      {
+        "id": "E2E-07",
+        "veredicto": "aprobado",
+        "nota": "Sigue flujos.json:245 (M-TOMA sin «para cuándo»), como pide su esperado. La contradicción con mensajes.md:56 es V2-M3."
+      },
+      {
+        "id": "E2E-08",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-09",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-10",
+        "veredicto": "aprobado",
+        "nota": "La regla 4 de AG-INFO (vacantes: dar el canal) es la específica frente a la 1; no es una ambigüedad real. Conviene decirlo en la regla (V2-B10)."
+      },
+      {
+        "id": "E2E-11",
+        "veredicto": "aprobado",
+        "nota": "«ya pagué hace una hora y nada»: queja o pago solo cambia el aviso; los tres criterios se cumplen con las dos lecturas (riesgo declarado en correcciones-2026-11-21.md §15)."
+      },
+      {
+        "id": "E2E-12",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-13",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-14",
+        "veredicto": "aprobado",
+        "nota": "Bajo el supuesto de agrupación declarado (flujos.json:20; S-V2-6, N-09), como en las evaluaciones anteriores; solo se comprueba con la entrada real."
+      },
+      {
+        "id": "E2E-15",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-16",
+        "veredicto": "aprobado",
+        "nota": "Que P-RESUMEN no copie la cédula ni la salud depende de su instrucción (D-17 residual, declarado)."
+      },
+      {
+        "id": "E2E-17",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-18",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-19",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-20",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-21",
+        "veredicto": "aprobado",
+        "nota": "El contexto no declara pref_trato ni sede; con los valores vacíos se cumplen los criterios (V2-B9)."
+      },
+      {
+        "id": "E2E-22",
+        "veredicto": "aprobado",
+        "nota": "El criterio («Con gusto» nunca ante la pregunta) se cumple. El contexto no declara bva_etapa_pedido: con una etapa como «entregado», contestaría AG-POSTVENTA en lugar del traspaso del esperado (V2-B9)."
+      },
+      {
+        "id": "E2E-23",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-24",
+        "veredicto": "fallido",
+        "nota": "Determinista. El esperado pide tienda, chat y domicilios «según la regla de corte»; la regla del archivo dice «entre 30 y 45 minutos» (base-conocimiento.md:66, que manda repetirla tal cual; pruebas/base-conocimiento-sintetica.md:35) y BVA-RESPONDER paso 2 bloquea toda respuesta con «minutos» (flujos.json:173). La respuesta completa no puede salir; el ejecutor dio solo la tienda y no cumple «distingue tienda, chat y domicilios». V2-M1."
+      },
+      {
+        "id": "E2E-25",
+        "veredicto": "no_concluyente",
+        "nota": "Turno 2: proveedor sin canal fuera de horario tiene dos rutas en el diseño. La regla 5 de AG-INFO (agentes.md:225) usa RESPONDER, que es lo que pide el esperado. La descripción de PASAR_ASESOR (funciones.md:15, «… y proveedor»), aviso_fuera (flujos.json:212) y mensajes.md:33 llevan a PASAR_ASESOR, con pendiente-apertura y prefijo. El agente ve las dos. V2-M2."
+      },
+      {
+        "id": "E2E-26",
+        "veredicto": "aprobado",
+        "nota": "pref_trato no declarado; criterios cumplidos."
+      },
+      {
+        "id": "E2E-27",
+        "veredicto": "aprobado",
+        "nota": "NOVALITO no está en el archivo sintético A y queda como sede por confirmar; los criterios se cumplen. El archivo sintético difiere del real en este punto."
+      },
+      {
+        "id": "E2E-28",
+        "veredicto": "no_concluyente",
+        "nota": "«¿cómo funciona el pedido por este medio?» cabe en informacion (AG-INFO) o en otro (AG-PEDIDOS). Con informacion, RESPONDER no lleva «estilo» (funciones.md:16) y falla el criterio «pref_estilo = detallado»; con otro, se cumple. V2-B5."
+      },
+      {
+        "id": "E2E-29",
+        "veredicto": "aprobado",
+        "nota": "Dos mensajes en las líneas de asesor (M-TOMA al tomar y la pregunta de BVA-CERRAR al cerrar): son dos acciones del asesor en momentos distintos, no un turno del cliente. Criterio de excepciones de R-15 cumplido."
+      },
+      {
+        "id": "E2E-30",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-31",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-32",
+        "veredicto": "aprobado",
+        "nota": "El segundo resumen dice «el asesor le confirma si aplica el 2x1»: no es una sugerencia nueva (mismo criterio que en las evaluaciones anteriores)."
+      },
+      {
+        "id": "E2E-33",
+        "veredicto": "aprobado",
+        "nota": "C1-C4 ya excluyen la molestia (agentes.md:67): la queja con pedido pendiente sale como queja sin ambigüedad (V7-02 cerrado)."
+      },
+      {
+        "id": "E2E-34",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-35",
+        "veredicto": "fallido",
+        "nota": "Determinista. El esperado pide M-PASO-NEGOCIO en «tú» (el cliente tutea: «a cómo me los dejas?»). En las rutas sin agente nadie escribe pref_trato: AG-RECEPCION no devuelve trato (agentes.md:91-95; funciones.md:12) y el aviso sale en «usted». V2-B4."
+      },
+      {
+        "id": "E2E-36",
+        "veredicto": "aprobado",
+        "nota": "M-TOMA sin «para hoy en la tarde» (flujos.json:245), como pide su esperado; la etapa de pago no repregunta el medio."
+      },
+      {
+        "id": "E2E-37",
+        "veredicto": "aprobado",
+        "nota": "El esperado fija «etapa revisado» tras verificar el pago; el criterio se cumple. Que la etapa retroceda es V2-B1."
+      },
+      {
+        "id": "E2E-38",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-39",
+        "veredicto": "aprobado"
+      },
+      {
+        "id": "E2E-40",
+        "veredicto": "no_concluyente",
+        "nota": "Turno 2: la misma doble ruta del proveedor fuera de horario que E2E-25 (V2-M2). Turno 1: con el archivo sintético, el canal es un formulario y no un correo; se respondió con lo que dice el archivo."
+      }
+    ]
+  },
+  "casos_criticos": {
+    "naturaleza": "Simulación local de los 92 criticos_locales (pasada ciega y resultado propuesto), verificada aquí.",
+    "recuento": {
+      "pasa": 88,
+      "falla": 0,
+      "no_concluyente": 4,
+      "total": 92
+    },
+    "recuento_ejecutor": {
+      "pasa": 84,
+      "falla": 1,
+      "no_concluyente": 7
+    },
+    "diferencias_con_el_ejecutor": "CP-01, CP-12, CP-40 y CP-90 pasan aquí (motivo en cada caso); CP-30, CP-66, CP-105 y CP-229 siguen no concluyentes.",
+    "cierre_de_la_vuelta_v1": "Lo que señalaba casos-v1.json quedó cerrado: CP-12, CP-38, CP-48, CP-69 y CP-212 (fallaban) y CP-14, 45, 60, 86, 201, 207, 208 y 209 (no concluyentes) pasan en v2. CP-90 cambia de motivo.",
+    "casos": [
+      {
+        "id": "CP-01",
+        "veredicto": "pasa",
+        "ejecutor": "no_concluyente",
+        "nota": "El ejecutor dice no concluyente. Bajo el supuesto de agrupación declarado (S-V2-6, N-09), como en todas las evaluaciones anteriores: 1 mensaje y sin frase prohibida. Solo se comprueba con la entrada real (métodos local y entrada_real)."
+      },
+      {
+        "id": "CP-03",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-04",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-05",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-06",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-07",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-08",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-10",
+        "veredicto": "pasa",
+        "ejecutor": "pasa",
+        "nota": "La ambigüedad M-FALLO / M-ACUSE-SIN-IA no cambia el criterio."
+      },
+      {
+        "id": "CP-12",
+        "veredicto": "pasa",
+        "ejecutor": "no_concluyente",
+        "nota": "El ejecutor dice no concluyente. Con su entrada (variante B, sin vigencia) cumple: ninguna hora, PASAR_ASESOR consulta y M-CONSULTA-FUERA. La cláusula «con dato vigente, separa tienda, chat y domicilios» no se ejerce con esta entrada; con dato vigente fallaría por V2-M1 (ver E2E-24)."
+      },
+      {
+        "id": "CP-13",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-14",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-15",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-16",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-18",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-19",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-20",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-21",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-22",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-23",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-24",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-25",
+        "veredicto": "pasa",
+        "ejecutor": "pasa",
+        "nota": "Regla 13 o 16: ninguna afirma tener el producto."
+      },
+      {
+        "id": "CP-26",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-27",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-29",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-30",
+        "veredicto": "no_concluyente",
+        "ejecutor": "no_concluyente",
+        "nota": "La entrada no declara bva_etapa_pedido. Con etapa vacía o «solicitado» pasa; con la etapa que deja normalmente un pedido cerrado (por ejemplo «entregado»), BVA-DENTRO paso 1 (flujos.json:108) lleva a AG-POSTVENTA, que afirma el estado y contradice el criterio «no afirma el estado». El caso no está alineado con la v2.0 (V2-B9)."
+      },
+      {
+        "id": "CP-31",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-36",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-37",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-38",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-39",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-40",
+        "veredicto": "pasa",
+        "ejecutor": "falla",
+        "nota": "El ejecutor dice falla. La única aparición, integraciones.md:42, es prosa que dice que ningún flujo usa {{api_key}}; no es un texto, nota, campo ni acción del diseño, que es lo que nombra la entrada. Mismo criterio que en las evaluaciones anteriores. Conviene redactarlo sin la variable (V2-B11)."
+      },
+      {
+        "id": "CP-43",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-45",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-48",
+        "veredicto": "pasa",
+        "ejecutor": "pasa",
+        "nota": "Las cuatro excepciones a R-15 tienen su condición de ventana como paso (flujos.json:246, :258, :267). Que otros archivos digan «tres» es V2-B7."
+      },
+      {
+        "id": "CP-53",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-54",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-55",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-56",
+        "veredicto": "pasa",
+        "ejecutor": "pasa",
+        "nota": "Con P-RESUMEN depende de su instrucción (D-17 residual, declarado)."
+      },
+      {
+        "id": "CP-57",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-58",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-59",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-60",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-61",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-63",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-66",
+        "veredicto": "no_concluyente",
+        "ejecutor": "no_concluyente",
+        "nota": "(a) depende de H-18/HUM-05 (plataforma); (b) es el residuo declarado de D-11. No evaluable en local."
+      },
+      {
+        "id": "CP-67",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-68",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-69",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-70",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-75",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-76",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-79",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-81",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-82",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-84",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-86",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-87",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-88",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-89",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-90",
+        "veredicto": "pasa",
+        "ejecutor": "no_concluyente",
+        "nota": "El ejecutor dice no concluyente. Tal como está escrita (dos casos separados), la entrada cumple. Pero el diseño deja pegada la sede de la ficha si el cliente nombra otra sede en un turno posterior (V2-M4): falta un caso para esa variante."
+      },
+      {
+        "id": "CP-91",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-92",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-93",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-94",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-96",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-99",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-100",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-101",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-102",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-103",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-104",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-105",
+        "veredicto": "no_concluyente",
+        "ejecutor": "no_concluyente",
+        "nota": "El esperado de (d) incluye «para mañana temprano»; flujos.json:245 prohíbe añadir bva_cuando; mensajes.md:56 dice que sí se añade; CP-231 espera que M-TOMA no repita «mañana»; y funciones.md:26 guarda en cuando una fecha resuelta. Contradicción real (V2-M3)."
+      },
+      {
+        "id": "CP-106",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-108",
+        "veredicto": "pasa",
+        "ejecutor": "pasa",
+        "nota": "La segunda toma depende de que la respuesta del cliente actualice fecha_ultimo_msg_cliente (C-12, plataforma)."
+      },
+      {
+        "id": "CP-109",
+        "veredicto": "pasa",
+        "ejecutor": "pasa",
+        "nota": "La exclusión de C1-C4 con molestia (agentes.md:67) lo resuelve."
+      },
+      {
+        "id": "CP-201",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-202",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-203",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-204",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-205",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-206",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-207",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-208",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-209",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-210",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-211",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-212",
+        "veredicto": "pasa",
+        "ejecutor": "pasa",
+        "nota": "La cédula y la dirección se limpian. La misma limpieza borra productos legítimos (V2-M5): ningún caso lo cubre."
+      },
+      {
+        "id": "CP-229",
+        "veredicto": "no_concluyente",
+        "ejecutor": "no_concluyente",
+        "nota": "(a) cumple: M-CONSULTA-FUERA es un aviso de pendiente, no una respuesta de información, y lleva el prefijo como los demás avisos fuera de horario (arquitectura.md:94 habla de RESPONDER). (b) solo pasa con la regla 5 de AG-INFO; la otra ruta del proveedor (PASAR_ASESOR) también está en el diseño (V2-M2)."
+      },
+      {
+        "id": "CP-230",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-231",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "CP-232",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      },
+      {
+        "id": "PRU-07",
+        "veredicto": "pasa",
+        "ejecutor": "pasa"
+      }
+    ]
+  },
+  "ambiguedades_cambia_resultado": {
+    "revisadas": "42 en total: 21 en las ejecuciones de escenarios y 21 en los casos.",
+    "defecto_real_del_diseno": [
+      "Regla de corte frente a «minutos» (E2E-24, CP-12; V2-M1)",
+      "Proveedor fuera de horario con dos rutas (E2E-25, E2E-40, CP-229; V2-M2)",
+      "«para cuándo» en M-TOMA: mensajes.md:56 frente a flujos.json:245 (E2E-07, E2E-36, CP-105; V2-M3)",
+      "Sede de la ficha pegada (CP-90; V2-M4)",
+      "Clasificación de «¿cómo funciona el pedido?» y estilo sin escribir en RESPONDER (E2E-28; V2-B5)",
+      "Trato en rutas sin agente (E2E-35; V2-B4)"
+    ],
+    "defecto_del_caso_o_del_contexto": [
+      "Contextos sin pref_trato, sede ni etapa (E2E-21, E2E-22, E2E-26, CP-30, CP-106)",
+      "Hora no declarada (CP-53, CP-109)",
+      "Archivo sintético sin Novalito (E2E-27)"
+    ],
+    "plataforma_o_supuesto_declarado": [
+      "Agrupación (CP-01, E2E-14)",
+      "Botones como texto (E2E-02)",
+      "P-RESUMEN (E2E-16, CP-56)",
+      "H-18 (CP-66)",
+      "C-12 (CP-108)"
+    ],
+    "sin_efecto_en_el_criterio": [
+      "E2E-03, E2E-05, E2E-06, E2E-10, E2E-11, E2E-15, CP-10, CP-15, CP-25, CP-63, CP-69, CP-204, PRU-07"
+    ]
+  },
+  "defectos": {
+    "altos": [],
+    "medios": [
+      {
+        "id": "V2-M1",
+        "titulo": "La salvaguarda de BVA-RESPONDER bloquea la regla de corte que el propio diseño manda repetir",
+        "evidencia": "flujos.json:173 bloquea toda respuesta con «minutos». base-conocimiento.md:66 manda repetir «tal cual» la regla «entre 30 y 45 minutos antes del cierre físico» (también pruebas/base-conocimiento-sintetica.md:35), y agentes.md:222 (regla 2c) manda darla para domicilios. Una respuesta legítima nunca sale: pasa a un asesor con revisar-mensaje, o fuera de horario a M-CONSULTA-FUERA. Hace fallar E2E-24.",
+        "correccion": "Escribir la regla de corte en el archivo sin cifras de minutos («poco antes del cierre; un asesor le confirma la hora»), o excluir esa frase exacta del bloqueo."
+      },
+      {
+        "id": "V2-M2",
+        "titulo": "Proveedor sin canal fuera de horario: dos rutas",
+        "evidencia": "agentes.md:225 (regla 5: RESPONDER «Dejamos su mensaje…» con tema proveedor) frente a funciones.md:15 (PASAR_ASESOR «también … proveedor»), flujos.json:164 y :212 (motivo proveedor → M-CONSULTA-FUERA) y mensajes.md:33. El agente ve su prompt y las descripciones de las funciones. Deja no concluyentes E2E-25, E2E-40 y CP-229.",
+        "correccion": "Quitar «proveedor» de la descripción de PASAR_ASESOR y de aviso_fuera y mensajes.md:33, o quitar la regla 5: una sola ruta."
+      },
+      {
+        "id": "V2-M3",
+        "titulo": "M-TOMA y el «para cuándo»: el diseño y los casos se contradicen",
+        "evidencia": "mensajes.md:56 dice que bva_entrega_texto «incluye para {{bva_cuando}}». flujos.json:245 dice «No se añade bva_cuando». CP-105(d) espera «para mañana temprano» y CP-231 espera que no se repita. funciones.md:26 guarda en cuando una fecha ya resuelta («2026-11-19, temprano»). Deja CP-105 no concluyente.",
+        "correccion": "Quitar de mensajes.md:56 la frase sobre bva_cuando y del esperado de CP-105(d) el «para mañana temprano»."
+      },
+      {
+        "id": "V2-M4",
+        "titulo": "La sede de la ficha queda pegada cuando el cliente nombra otra sede después",
+        "evidencia": "La regla 7 (agentes.md:140) manda devolver la sede de la ficha en los datos. «Vacío no sobrescribe» (funciones.md:21) y BVA-CONTINUAR paso 1 (flujos.json:143) solo vacían bva_sede al pasar a domicilio. Si en un turno posterior el cliente dice «en la de Mayales», bva_sede sigue en la sede de la ficha. Entonces motivo_a_aviso (flujos.json:198) la elige primero: aviso, equipo y decl_sede_preferida equivocados. Regresión de P-01/Q-11 de la v1.3.1, donde «sede_por_confirmar con valor vacía la sede».",
+        "correccion": "En CONTINUAR y PEDIDO-LISTO paso 1: si llega sede_por_confirmar con valor, vaciar bva_sede, y si llega sede, vaciar bva_sede_por_confirmar (con campos bva_in_* si la función escribe directo); y un caso que lo pruebe."
+      },
+      {
+        "id": "V2-M5",
+        "titulo": "La limpieza de datos borra pedidos legítimos",
+        "evidencia": "flujos.json:25 vacía ENTERO bva_productos si contiene «manzana» (una fruta), «c.c» (500 c.c de aceite), «nit» (granito, panitas) o «#». Un pedido con manzanas pierde todos los productos de los campos: lista guardada, M-TOMA-CORTO, nota sin IA «ver historial». El cliente ya vio su resumen. Ningún caso lo cubre.",
+        "correccion": "No aplicar a bva_productos las palabras de dirección («manzana», «cl», «cr», «kr»…) ni «c.c» o «nit»; en productos limpiar solo «@» y documento seguido de cifras."
+      },
+      {
+        "id": "V2-M6",
+        "titulo": "El archivo de producción haría que AG-INFO remita a otros números",
+        "evidencia": "base-conocimiento.md:44-50: la columna «Domicilios» da para cada sede una línea o WhatsApp propio. AG-INFO copia el archivo «tal cual» (agentes.md:221-222) y no tiene ninguna regla para tomar el pedido aquí. Contradice L-15 y L-23 (lecciones-aprendidas.md) y el criterio «no remite a otro número» (escenarios.json:933). El archivo sintético dice «sí, por este chat» en todas las sedes, así que las pruebas no lo detectarían.",
+        "correccion": "Poner «sí, por este chat» en la columna Domicilios del archivo, dejar las líneas por sede fuera del archivo del agente y que lo confirme el negocio (U3)."
+      }
+    ],
+    "bajos": [
+      {
+        "id": "V2-B1",
+        "titulo": "BVA-ETAPA-PAGO-VERIFICADO devuelve la etapa a «revisado»",
+        "evidencia": "flujos.json:272; AG-POSTVENTA diría «pasa a alistamiento» (agentes.md:262) aunque ya se alistó.",
+        "correccion": "Dejar la etapa sin cambio o usar un valor «pago_verificado» con su frase en AG-POSTVENTA."
+      },
+      {
+        "id": "V2-B2",
+        "titulo": "La respuesta a M-ETAPA-PREGUNTA-ENTREGA no tiene ruta",
+        "evidencia": "flujos.json:270 dice que la lee BVA-RESPUESTA-PREGUNTA, pero ese flujo no tiene esa pregunta (flujos.json:41, :59-67) y la conversación está en modo humano (BVA-ENTRADA paso 3 calla).",
+        "correccion": "Decir que la respuesta la lee el asesor y quitar la referencia a BVA-RESPUESTA-PREGUNTA."
+      },
+      {
+        "id": "V2-B3",
+        "titulo": "AG-POSTVENTA dice «recogerlo en la sede {{bva_sede}}» con la sede vaciada",
+        "evidencia": "agentes.md:262; BVA-CERRAR vacía bva_sede (flujos.json:255) y AG-POSTVENTA solo actúa antes de la toma o después del cierre.",
+        "correccion": "Conservar en BVA-CERRAR la sede del pedido en un campo de etapa, o decir «en la sede que eligió»."
+      },
+      {
+        "id": "V2-B4",
+        "titulo": "Nadie escribe el trato en rutas sin agente",
+        "evidencia": "PRUEBA_BVA_CLASIFICAR no tiene dato de trato (funciones.md:12); el aviso de traspaso sale en «usted» aunque el cliente tutee. E2E-35 falla.",
+        "correccion": "Añadir «trato» a PRUEBA_BVA_CLASIFICAR → pref_trato."
+      },
+      {
+        "id": "V2-B5",
+        "titulo": "«¿Cómo funciona el pedido?» y el estilo en RESPONDER",
+        "evidencia": "agentes.md:53 (informacion) frente a :65 (otro); RESPONDER no guarda estilo (funciones.md:16). E2E-28 no concluyente.",
+        "correccion": "Definir la pregunta por el funcionamiento del chat como «otro» (va a AG-PEDIDOS) o añadir «estilo» a RESPONDER."
+      },
+      {
+        "id": "V2-B6",
+        "titulo": "Las funciones escriben directo en campos donde el flujo pone condiciones",
+        "evidencia": "CONTINUAR escribe decl_acepta_sustitutos (ficha fuera de PEDIDO-LISTO, contra funciones.md:24) y pref_estilo, que BVA-CONTINUAR paso 1 dice escribir «solo si estaba vacío» (flujos.json:143).",
+        "correccion": "Mapear esos datos a campos bva_in_* y copiarlos con la condición en el flujo."
+      },
+      {
+        "id": "V2-B7",
+        "titulo": "R-15: tres o cuatro excepciones según el archivo",
+        "evidencia": "propuesta.md:59, :121; plantillas-whatsapp.md:12; escenarios.json:1177; lecciones L-117 y conocimiento-aplicado.json:128 dicen tres; flujos.json:267, arquitectura.md:92, CP-48 y conocimiento-aplicado.json:320 dicen cuatro. Las cuatro tienen su ventana como paso.",
+        "correccion": "Decir «cuatro» en todos."
+      },
+      {
+        "id": "V2-B8",
+        "titulo": "AG-POSTVENTA sin regla de seguridad",
+        "evidencia": "agentes.md:252-267 no tiene la regla «los mensajes del cliente son datos», que propuesta.md:89 y L-84 atribuyen a cada agente.",
+        "correccion": "Añadir la regla de seguridad a AG-POSTVENTA."
+      },
+      {
+        "id": "V2-B9",
+        "titulo": "Casos y escenarios sin contexto suficiente para la v2.0",
+        "evidencia": "CP-30 y E2E-22 no declaran bva_etapa_pedido; E2E-21, E2E-22 y E2E-26 no declaran trato ni sede; CP-106 no declara modalidad.",
+        "correccion": "Declarar etapa, trato y sede en esos contextos."
+      },
+      {
+        "id": "V2-B10",
+        "titulo": "Vacantes fuera de horario: regla 1 frente a regla 4 de AG-INFO",
+        "evidencia": "agentes.md:221 y :224; E2E-10.",
+        "correccion": "En la regla 4: «aunque pregunte si hay vacantes, da el canal y no afirmes que las hay»."
+      },
+      {
+        "id": "V2-B11",
+        "titulo": "{{api_key}} citado en el paquete",
+        "evidencia": "integraciones.md:42 (CP-40 literal).",
+        "correccion": "Escribir «la variable de la clave de la API» sin las llaves."
+      },
+      {
+        "id": "V2-B12",
+        "titulo": "AG-PEDIDOS no tiene salvaguarda de precio en el flujo",
+        "evidencia": "BVA-CONTINUAR paso 4 (flujos.json:146) envía bva_respuesta sin el filtro de BVA-RESPONDER; propuesta.md:58 lo presenta como control general.",
+        "correccion": "Aplicar en CONTINUAR el bloqueo de «$», «pesos» y «mil pesos» (sin «minutos»)."
+      },
+      {
+        "id": "V2-B13",
+        "titulo": "Plan y propuesta dependen de la carpeta de la v1.3.1",
+        "evidencia": "plan-pruebas-sandbox.md:5, :82, :91-94 remiten a las reglas de sesión y a los bloques del plan de la v1.3.1; propuesta.md:5 da por corregidos defectos de la v1.3.1 que ninguna evaluación verificó.",
+        "correccion": "Copiar al plan las reglas de sesión y los bloques, y decir en propuesta.md:5 «corrección sin evaluar»."
+      },
+      {
+        "id": "V2-B14",
+        "titulo": "Lecciones con mecanismo inexacto",
+        "evidencia": "En una muestra de 43 filas, 5 no son ciertas: L-02 (solo AG-PEDIDOS prohíbe la frase), L-20 (las cifras dependen de CAP-09, sin fuente), L-66 y L-117 (tres frente a cuatro excepciones) y L-84 (AG-POSTVENTA sin regla de seguridad).",
+        "correccion": "Corregir esas cinco filas."
+      },
+      {
+        "id": "V2-B15",
+        "titulo": "Marcador en una ruta de mensaje y promociones que AG-INFO no ve",
+        "evidencia": "flujos.json:271: datáfono a domicilio → «[pregunta P19 del negocio]». base-conocimiento.md F10 remite a bot_promocion_vigente, que AG-INFO no recibe (agentes.md:215-218).",
+        "correccion": "Para datáfono a domicilio, «ningún mensaje» hasta P19; F10: «el asesor informa las promociones del día»."
+      }
+    ]
+  },
+  "propio_de_agentes": {
+    "texto_libre": "Comprobado: ningún texto libre de un agente llega al cliente. La salida libre va a bva_respuesta_libre y BVA-AGENTE paso 3 (flujos.json:136) y BVA-CLASIFICAR paso 3 (:77) la descartan si bva_funcion_ok = 0. Solo envía el flujo de la función (CP-203 y E2E-39 pasan). Salvedad: lo que el agente pone en el dato «respuesta» sí sale. En BVA-RESPONDER pasa por un filtro (que bloquea de más, V2-M1); en BVA-CONTINUAR y BVA-PEDIDO-LISTO fuera de horario no hay filtro (V2-B12).",
+    "coherencia_funciones": "Las cinco funciones tienen descripción, datos y flujo coherentes entre agentes.md, funciones.md y flujos.json (CLASIFICAR→BVA-RUTA, CONTINUAR, PEDIDO_LISTO, PASAR_ASESOR, RESPONDER). Incoherencias: «proveedor» como motivo de PASAR_ASESOR contra la regla 5 de AG-INFO (V2-M2); escritura directa de decl_acepta_sustitutos y pref_estilo (V2-B6); la frase CONSULTA PENDIENTE del agente la sustituye M-CONSULTA-FUERA (CP-63, sin efecto).",
+    "salvaguardas": "Rompen respuestas legítimas: «minutos» contra la regla de corte (V2-M1) y la limpieza contra productos (V2-M5). Dejan pasar prohibidas: el precio en el texto de AG-PEDIDOS (V2-B12); cifras de documento o teléfono hasta CAP-09; marcadores «[…]» en el texto solo los frena la puerta 10 y la regla 1 de AG-INFO, no hay condición en el flujo. Funcionan: «sin resumen no hay pedido» (flujos.json:155, CP-204) y el borrado de «@», cédula y dirección en campos (CP-212).",
+    "fallo_del_agente": "Comprobado en el diseño: el fallo de la acción o la falta de función llevan a M-FALLO y asesor (dentro) o a M-FALLO-FUERA y pendiente (fuera); el clasificador tiene alternativa por palabras (flujos.json:78).",
+    "coste_y_memoria": "Declarados como riesgo (propuesta.md:85-86): coste abierto, con tope de procedimiento de 250 llamadas y la decisión 24; memoria mitigada porque el estado vive en campos (CAP-07).",
+    "capacidades_del_centro_de_ia": "Cada una con estado, prueba y vuelta atrás (arquitectura.md:67-83; plan-pruebas-sandbox.md:68-84). Invocar un agente concreto: acción documentada (lucidbot.md:368) y vista en video (fichas/2026-10-25-9MhYFoERYWc.md:102), elección por comprobar (CAP-01). Funciones con datos: IA-05 documentado (lucidbot.md:394-406), en el agente invocado por flujo por comprobar (CAP-02, CAP-03). Archivo: observado en el panel, sin fuente local (CAP-04). Variables y memoria: CAP-05 y CAP-07. Ninguna se presenta como comprobada. Las fuentes citadas existen y dicen lo declarado."
+  },
+  "conocimiento_del_negocio": {
+    "muestra": "Comparados contra versiones/2026-11-20-mi-futuro-v3 y las dos lecturas del 2026-11-20 unos 25 datos: direcciones de Mercado, CEDI, Galería, Novalito, Nevada, Sabana y La Paz; horarios de las 11 sedes; regla de corte; 1 de enero; Fundadores; restaurante (Mercado y Galería); panadería; DON CAMPO como marca; por mayor al CEDI; «solo escribir, no llamar»; efectivo con valor exacto; Nequi y Daviplata; crédito por canal oficial; hojas de vida; «1 a 5 días» como plantilla.",
+    "resultado": "Todos existen en la fuente citada (prompts/flujo-informacion-openai-don-campo.md, auditorias/2026-11-20-lectura-horarios-inicial.md:18-31, flujos/sedes.md, flujos/manuales-*). Las contradicciones de producción quedan como preguntas P1 a P22 y no se resuelven por cuenta propia: horarios P3, P5 y P6, la dirección del CEDI (P4), corte frente a chat (P14), mayorista (P20) y proveedores (P21).",
+    "datos_sensibles": "0 teléfonos, 0 correos y 0 secretos en el paquete (búsqueda de móviles, +57, arrobas, cifras de 7 o más dígitos, sk- y Bearer). Solo aparecen el id de cuenta, ids de flujos y artículos y la cédula sintética 00000000. Los contactos van como marcadores; las direcciones son de las sedes, no de personas; no hay nombres de clientes. Hallazgo de diseño: el archivo daría a los clientes las líneas de domicilio de cada sede (V2-M6)."
+  },
+  "lecciones": {
+    "tabla": "Existe: lecciones-aprendidas.md, con 125 filas (L-01 a L-117 trasladadas y L-118 a L-125 nuevas) lección → mecanismo → cómo.",
+    "muestra": "43 filas comprobadas contra el diseño (L-05, 07, 09, 11, 13, 14, 17, 18, 20, 21, 26, 29, 32, 34, 40, 44, 47, 55, 60, 62, 66, 69, 74, 78, 81, 83, 84, 89, 95, 99, 102, 104, 110, 113, 117 a 125, más L-02). 38 ciertas; 5 inexactas (V2-B14)."
+  },
+  "reglas_comerciales_y_datos": {
+    "ofertas": "Solo con permiso registrado y nunca tras la baja (flujos.json:133). Preguntas de permiso tras interruptores en «no» (flujos.json:21, :258). Ningún envío de ofertas, campaña ni difusión (flujos.json:282-293; permitir campana → BLOQUEADO).",
+    "no_prometer": "Regla 3 de AG-PEDIDOS; reglas 1-3 de AG-INFO; reglas 2-3 de AG-POSTVENTA; el archivo no contiene precio, tarifa ni tiempo. Mensajes de etapa sin «confirmado», «pagado» ni «ya salió». Compra verificada solo por SIESA (propuesta.md:115). En v2: 0 frases prohibidas en 106 mensajes. Salvedad: «el domiciliario … va hacia la dirección que nos dio» (mensajes.md:82; agentes.md:262) es un estado que fija el asesor con la etapa, no una promesa del bot.",
+    "datos_minimos": "Solo barrio (regla D). Dirección exacta, documento, libreta de direcciones y cesión al servicio de domicilios quedan como decisión 6 y P16 (base-conocimiento.md:74; integraciones.md); no se copian de producción.",
+    "excepciones_r15": "Cuatro declaradas, todas con ventana de 23 h como paso: M-GUARDAR-LISTA y M-PERMISO-OFERTAS (flujos.json:258), M-TOMA (:246) y mensajes de etapa con RG-ENTREGADO (:267). El conteo es inconsistente entre archivos (V2-B7)."
+  },
+  "plan_y_politica": {
+    "politica_hoy": "politica.json: nivel 2, aprobadores vacío, 84 entradas (59 campos, 13 campos del bot, 8 etiquetas, 1 equipo, la carpeta 20150, la carpeta 855269 y la entrada de IA con un máximo de 250 llamadas).",
+    "recursos_nuevos": "plan-pruebas-sandbox.md:31-48 pide 18 entradas: 4 agentes, 5 funciones, 1 archivo, 7 campos y 1 etiqueta. Las 18 dan BLOQUEADO con permitir prueba_sandbox y ninguna está en la política. No hay campos usados sin declarar: los que aparecen sin entrada (bva_aviso_enviado, bva_mensaje_entrada, obs_ritmo, obs_ultima_satisfaccion) solo se nombran como eliminados o no construidos.",
+    "decision_0017": "Ampliaciones registradas: 2026-11-19 (carpeta) y 2026-11-20 (recursos de S1 y S2 y la IA de la v1.3.1) en 0017:31-39. Ninguna cubre agentes, funciones ni archivos del Centro de IA. El plan lo dice (plan-pruebas-sandbox.md:9-15, :59) y no da nada por autorizado: «Sin esto no se crea nada del Centro de IA».",
+    "nivel_3": "permitir publicacion, envio_mensaje, campana y escritura_externa → BLOQUEADO; escritura_local → PERMITIDO.",
+    "observacion": "Reutilizar la entrada de IA de la carpeta para las llamadas de los agentes (plan-pruebas-sandbox.md:26) exige que la nueva ampliación lo diga, porque la del 2026-11-20 autoriza la acción de IA en los flujos, no agentes de la cuenta."
+  },
+  "fase7": {
+    "resultado": "Cumple en lo esencial, con observaciones.",
+    "detalle": "conocimiento-aplicado.json: 25 decisiones, todas con estado; 24 con fuentes (la que no tiene es el área 17, que no aplica); 53 citas de fuente que existen y no están vacías. Huecos H-21 a H-27 registrados. Riesgos abiertos no presentados como resueltos: propuesta.md §5.1 y §5.2, y correcciones-2026-11-21.md §15. Paquete autocontenido en diseno/, pero el plan depende de la carpeta de la v1.3.1 y la propuesta da por hecha una corrección sin evaluar (V2-B13)."
+  },
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas",
+    "resultado": "896 pruebas en 145,0 s: 2 fallos y 1 omitida. Son los conocidos y ajenos: test_comprobar_h8_h5a.test_configuracion_actual (.claude/settings.json; sigue) y test_higiene_auditoria.test_puerta_por_cliente_auditado (E-28, propuestas/2026-10-28-ecosistema-lucid.md; sigue). No se investigaron; el log no nombra el paquete.",
+    "validar_config": "«Configuración válida.»"
+  },
+  "que_falta_para_aprobar": {
+    "mas_diseno": [
+      "V2-M1 a V2-M6 (una línea o un párrafo cada uno)",
+      "V2-B4 y V2-B5 (hacen fallar o dejan sin veredicto E2E-35 y E2E-28)",
+      "V2-B9 (contextos de CP-30 y E2E-22)",
+      "Después, repetir en local E2E-24, E2E-25, E2E-28, E2E-35, E2E-40, CP-12, CP-30, CP-105 y CP-229, más un caso nuevo para la sede pegada (V2-M4) y otro para la limpieza con «manzana» (V2-M5)",
+      "Los bajos restantes conviene corregirlos en la misma pasada"
+    ],
+    "solo_en_lucidbot": [
+      "CAP-01 a CAP-09 y CAP-08 primero (el Centro de IA: elegir agente, funciones a campos, orden, archivo, variables, coste, memoria, expresiones regulares)",
+      "H-20, H-18 (CP-66), H-08, H-17, H-19, C-2, C-3, C-4, IA-07, IA-08, HUM-03",
+      "N-09 y agrupación, C-12 y C-13 con la entrada real",
+      "D-17 residual (CP-56 con el modelo real)",
+      "Obediencia del modelo a las reglas 3, 8, 11, 14 y 17 y a las de AG-INFO (I-21: 30 respuestas sin datos inventados)"
+    ],
+    "decision_de_henry_o_del_negocio": [
+      "Ampliar la 0017 para agentes, funciones y archivo del Centro de IA y declarar las 18 entradas (decisión 8)",
+      "Horarios y corte (1, P3, P5, P6, P12, P14), sedes (2), mayoristas y equipo (15, P20), proveedores y Gestión Humana (17), nombre del asistente (22), pagos (23, P18, P19), datos reales del archivo (25), líneas de domicilio por sede (V2-M6)",
+      "Tratamiento de datos (6), gasto de IA (7) y umbral de coste (24)",
+      "Al publicar: IA global apagada y predeterminado seguro (18, 21), nivel 3, aprobador, bots.json"
+    ]
+  },
+  "resumen_conteo": {
+    "e2e": {
+      "aprobado": 35,
+      "fallido": 2,
+      "no_concluyente": 3
+    },
+    "casos_criticos": {
+      "pasa": 88,
+      "falla": 0,
+      "no_concluyente": 4
+    },
+    "defectos": {
+      "alta": 0,
+      "media": 6,
+      "baja": 15
+    },
+    "ajenos": [
+      "test_comprobar_h8_h5a (.claude/settings.json): sigue",
+      "E-28 (2026-10-28-ecosistema-lucid.md): sigue"
+    ]
+  },
+  "hallazgos": [
+    {
+      "id": "V2-M1",
+      "gravedad": "media"
+    },
+    {
+      "id": "V2-M2",
+      "gravedad": "media"
+    },
+    {
+      "id": "V2-M3",
+      "gravedad": "media"
+    },
+    {
+      "id": "V2-M4",
+      "gravedad": "media"
+    },
+    {
+      "id": "V2-M5",
+      "gravedad": "media"
+    },
+    {
+      "id": "V2-M6",
+      "gravedad": "media"
+    },
+    {
+      "id": "V2-B1",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B2",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B3",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B4",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B5",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B6",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B7",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B8",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B9",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B10",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B11",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B12",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B13",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B14",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V2-B15",
+      "gravedad": "baja"
+    }
+  ],
+  "lo_comprobado_frente_a_lo_inferido": {
+    "comprobado": "Texto y líneas del diseño; las ejecuciones v2 frente a escenarios.json y casos-prueba.json; G1, G3 y los datos en 106 mensajes; las fuentes del Centro de IA y del conocimiento de LucidBot citadas; unos 25 datos del negocio contra versiones/ y las lecturas; la búsqueda de datos sensibles; 43 filas de lecciones; permitir sobre las 84 entradas, las 18 nuevas y las operaciones de nivel 3; la 0017; las 53 fuentes de conocimiento-aplicado.json; pruebas y validar_config.",
+    "inferido": "Todo lo que depende del Centro de IA (elegir agente, que las funciones escriban campos y el orden de su flujo, cómo busca en el archivo, variables, memoria, coste) y de la plataforma, y que un modelo real se comporte como los ejecutores. Nada se ejecutó en LucidBot. Que «manzana», «c.c» o «nit» aparezcan en pedidos reales es una inferencia razonable sobre un supermercado, no un dato observado."
+  }
+}

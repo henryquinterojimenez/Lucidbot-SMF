@@ -1,0 +1,389 @@
+{
+ "cliente": "mi-futuro",
+ "fecha": "2026-11-24",
+ "version": "avisos-equipo-1.3",
+ "procedimiento": "PROC-CONSTRUIR-BOT-v1",
+ "busquedas": [
+  "notificación WhatsApp administrador disparador plantilla",
+  "enviar flujo a otro contacto por teléfono API send",
+  "administradores a notificar campo del bot número",
+  "aplicación móvil notificaciones push celular asesor",
+  "otro contacto enviar mensaje a un número distinto",
+  "inbox link enlace a la conversación",
+  "botón plantilla respuesta rápida payload variable",
+  "pipeline oportunidad descripción mover etapa",
+  "grupo de WhatsApp API no puede",
+  "Telegram canal"
+ ],
+ "areas": [
+  {
+   "area": 1,
+   "nombre": "Producto",
+   "decision": "LucidBot para todo lo construible; n8n solo como puente de producción (nivel 3); LucidCalls descartado",
+   "fuentes": [
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:29",
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:33",
+    "clientes/mi-futuro/perfil.md:8",
+    "clientes/mi-futuro/perfil.md:21",
+    "clientes/mi-futuro/perfil.md:29-34"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 2,
+   "nombre": "Canales",
+   "decision": "WhatsApp, mismo número; sin grupos (la API no puede pertenecer a grupos); Telegram como alternativa para el equipo: el canal aparece en Ajustes > Canales de la cuenta (sonda 2026-11-24), sin plantillas ni coste por mensaje según la sonda; por evaluar",
+   "fuentes": [
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-X09zm4AF2Qg.md:18",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-enudtAyao6I.md:73",
+    "conocimiento/lucidbot/api-swagger.md:93",
+    "conocimiento/lucidbot/ecosistema/catalogo.md:83",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:128 (CAN-06)"
+   ],
+   "estado": "observada en video (grupos); canal Telegram visto en la cuenta, funcionamiento por comprobar",
+   "riesgos": [
+    "R-AV-4 calidad del número (CAN-06)"
+   ]
+  },
+  {
+   "area": 3,
+   "nombre": "Flujos",
+   "decision": "18 flujos nuevos apagados en la carpeta; equipo y cliente unidos por un puente de prueba; copias de versión antes de cambiar; toda rama conectada",
+   "fuentes": [
+    "FLU-01 conocimiento/lucidbot/procedimientos/lucidbot.md:219",
+    "FLU-02 conocimiento/lucidbot/procedimientos/lucidbot.md:233",
+    "FLU-03 conocimiento/lucidbot/procedimientos/lucidbot.md:243",
+    "FLU-04 conocimiento/lucidbot/procedimientos/lucidbot.md:258",
+    "FLU-05 conocimiento/lucidbot/procedimientos/lucidbot.md:268",
+    "FLU-06 conocimiento/lucidbot/procedimientos/lucidbot.md:278"
+   ],
+   "estado": "documentada; «Iniciar Flujo», condiciones por campo y por etiqueta comprobadas en la cuenta",
+   "riesgos": [
+    "R-AV-10 botones y captura con el bot pausado"
+   ]
+  },
+  {
+   "area": 4,
+   "nombre": "IA",
+   "decision": "No aplica: ningún flujo nuevo usa IA; el resumen con IA ya construido (NOTA, P-RESUMEN) se reutiliza para la descripción de la tarjeta; la guarda de equipo evita llamadas de IA",
+   "fuentes": [
+    "HUM-07 conocimiento/lucidbot/procedimientos/lucidbot.md:608",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md:108"
+   ],
+   "estado": "comprobada en la cuenta (NOTA construida)",
+   "riesgos": [
+    "R-AV-19"
+   ]
+  },
+  {
+   "area": 5,
+   "nombre": "Disparadores y acciones",
+   "decision": "Acciones de flujo (etiquetas, campos, notas, Notificar, Iniciar Flujo); no hay evento «mensaje recibido»; ninguna regla nueva de Disparadores; solicitud de API externa solo en producción",
+   "fuentes": [
+    "DES-01 conocimiento/lucidbot/procedimientos/lucidbot.md:493",
+    "DES-03 conocimiento/lucidbot/procedimientos/lucidbot.md:509-517",
+    "DES-04 conocimiento/lucidbot/procedimientos/lucidbot.md:519-531"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "R-AV-18 etiquetas o campos que disparan reglas"
+   ]
+  },
+  {
+   "area": 6,
+   "nombre": "Paso a humano, equipos, notificación",
+   "decision": "«Notificar a Administradores» queda como respaldo (llega por correo o Messenger); el aviso por WhatsApp va a un contacto del equipo; el asesor sigue siendo dueño; sin asignar a personas reales en pruebas",
+   "fuentes": [
+    "clientes/mi-futuro/evaluaciones/2026-11-24-avisos-equipo-whatsapp/sondas-2026-11-24.md",
+    "HUM-06 conocimiento/lucidbot/procedimientos/lucidbot.md:595-606",
+    "HUM-08 conocimiento/lucidbot/procedimientos/lucidbot.md:618",
+    "HUM-09 conocimiento/lucidbot/procedimientos/lucidbot.md:628",
+    "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/construccion-bloque1.md:32",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Eyov0r-NJdY.md:45-48",
+    "conocimiento/lucidbot/videos/fichas/2026-11-08-5tOVSeR2cXw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-08-iZdd6K_kjSA.md"
+   ],
+   "estado": "acción comprobada en la cuenta; canal de entrega y plantilla de la tienda observados en video. Sonda del 2026-11-24: entre 79 acciones no hay ninguna que envíe a otro contacto (comprobado por nombre); «Iniciar Paso Externo» y «Solicitud de notificación» (Pro) sin abrir",
+   "riesgos": [
+    "R-AV-1",
+    "R-AV-3"
+   ]
+  },
+  {
+   "area": 7,
+   "nombre": "Horario y respaldo",
+   "decision": "El horario del chat no aplica al equipo: la guarda va antes de la condición de horario; copias de versión (FLU-02/HOR-05) antes de cambiar",
+   "fuentes": [
+    "HOR-03 conocimiento/lucidbot/procedimientos/lucidbot.md:674",
+    "HOR-05 conocimiento/lucidbot/procedimientos/lucidbot.md:698"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 8,
+   "nombre": "Campos, etiquetas, CRM y embudo",
+   "decision": "19 campos/etiquetas nuevos; tablero 279321 con 11 etapas; ganado = entregado según el equipo, nunca compra verificada; solo los flujos de etapa crean tarjeta (CRM-SYNC, estado abierto), el resto solo comenta (CRM-COMENTARIO), corporativos con CRM-CORP, ganado o perdido del pedido vivo con CRM-CIERRE como último paso de FINALIZADO (con guarda contra repetición) y PERDIDO, y CRM-CIERRE lanza CERRAR en serie; CRM-CIERRE ya no crea tarjetas; CERRAR solo pone perdido a un pedido intermedio y deja abiertos el Lead sin pedido y los pedidos en espera; PEDIDO-LISTO pierde una tarjeta en espera no retomada (V-AE-15 a V-AE-17); invariante: con crm_tarjeta la etapa es del ciclo de la tarjeta (V-AE-01, V-AE-10, V-AE-11); descripción = resumen y comentario por etapa",
+   "fuentes": [
+    "CAM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:712",
+    "CAM-02 conocimiento/lucidbot/procedimientos/lucidbot.md:722",
+    "CAM-03 conocimiento/lucidbot/procedimientos/lucidbot.md:732-744",
+    "CAM-05 conocimiento/lucidbot/procedimientos/lucidbot.md:756-764",
+    "docs/modelo-comercial.md:28-30",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-druHoS6jJaY.md:18",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-druHoS6jJaY.md:47",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-EJWjxo93f3w.md:83",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-mgAYA5xG8no.md:17",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/recursos.md:165"
+   ],
+   "estado": "observada en video (con fotogramas para «Agregar»; solo audio para «agregar comentario»); acción «Pipelines» (Pro) vista en la cuenta sin abrir (sonda 2026-11-24); lógica v1.3 validada con un modelo sintético local de 11 escenarios (una ganada por entrega, también con FINALIZADO repetido; recoger cerrado antes de entregar sin perdido falso; día siguiente no retomado cerrado como perdido al llegar un pedido nuevo); por comprobar en la cuenta",
+   "riesgos": [
+    "R-AV-15",
+    "R-AV-16",
+    "R-AV-17",
+    "R-AV-21"
+   ]
+  },
+  {
+   "area": 9,
+   "nombre": "WhatsApp: ventana y plantillas",
+   "decision": "«Estoy en turno» abre la ventana; aviso libre con botones dentro de 24 h; plantillas de Utilidad pedido_para_alistar y orden_de_domicilio solo de respaldo; relleno «sin dato» por #131008",
+   "fuentes": [
+    "clientes/mi-futuro/evaluaciones/2026-11-24-avisos-equipo-whatsapp/sondas-2026-11-24.md (plantillas aprobadas existentes: alerta_cliente_nuevo, contacto, encuesta_investigacion_digital_mi_futuro_v1, gran_50tazo_fruver y ruteo_sedes_compra son de MARKETING; tempo_prueba_aviso es de Utilidad y de otro proyecto: ninguna sirve para el aviso al equipo)",
+    "WA-01 conocimiento/lucidbot/procedimientos/lucidbot.md:770-781",
+    "WA-02 conocimiento/lucidbot/procedimientos/lucidbot.md:783-797",
+    "WA-03 conocimiento/lucidbot/procedimientos/lucidbot.md:799-812",
+    "WA-09 conocimiento/lucidbot/procedimientos/lucidbot.md:869-877",
+    "conocimiento/lucidbot/videos/fichas/2026-11-08-7EHCrghp1V8.md:14",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-2GXEkvGrmfY.md:33",
+    "clientes/mi-futuro/evaluaciones/2026-11-04-alternativa-sencilla/ejecuciones.json:376-394"
+   ],
+   "estado": "documentada; condición «Interactuado en las últimas 24h» comprobada (rama Sí)",
+   "riesgos": [
+    "R-AV-5",
+    "R-AV-6",
+    "R-AV-12"
+   ]
+  },
+  {
+   "area": 10,
+   "nombre": "Integraciones",
+   "decision": "Puente n8n (webhooks aviso-equipo, turno, vuelta) preparado para nivel 3; dueño: LucidBot (pedido), n8n (turno y emparejamiento); se desactiva quitando la solicitud del PUENTE. La acción «Hojas de Google» (Pro) existe en la cuenta (sonda 2026-11-24): registro opcional de pedidos y novedades en la hoja del cliente, nivel 3 (D-H8); no sirve para avisar",
+   "fuentes": [
+    "clientes/mi-futuro/evaluaciones/2026-11-24-avisos-equipo-whatsapp/sondas-2026-11-24.md",
+    "INT-01 conocimiento/lucidbot/procedimientos/lucidbot.md:883",
+    "INT-04 conocimiento/lucidbot/procedimientos/lucidbot.md:921-929",
+    "conocimiento/lucidbot/ecosistema/matriz-integraciones.md:96-98",
+    "conocimiento/lucidbot/ecosistema/escenarios-y-pruebas.md (S13, S14)"
+   ],
+   "estado": "por comprobar (mención en video y especificación sin probar)",
+   "riesgos": [
+    "R-AV-2"
+   ]
+  },
+  {
+   "area": 11,
+   "nombre": "API",
+   "decision": "Operaciones de envío y escritura de la especificación (send/{flow_id}, custom_fields, POST /contacts con actions) solo desde n8n en nivel 3; la Key y {{api_key}} no las usa Claude",
+   "fuentes": [
+    "API-01 conocimiento/lucidbot/procedimientos/lucidbot.md:959",
+    "API-05 conocimiento/lucidbot/procedimientos/lucidbot.md:999-1007",
+    "conocimiento/lucidbot/api-swagger.md:87-92",
+    "conocimiento/lucidbot/sintesis-plataforma-api-crm.md:118",
+    "conocimiento/lucidbot/sintesis-plataforma-api-crm.md:315",
+    "AGENTS.md §2.6"
+   ],
+   "estado": "documentada en especificación, no probada (solo GET /accounts/me comprobado)",
+   "riesgos": [
+    "R-AV-3"
+   ]
+  },
+  {
+   "area": 12,
+   "nombre": "Reportes y línea base",
+   "decision": "I-AV1 a I-AV5 sin metas; primer mes = línea base",
+   "fuentes": [
+    "REP-01 conocimiento/lucidbot/procedimientos/lucidbot.md:1023",
+    "REP-02 conocimiento/lucidbot/procedimientos/lucidbot.md:1033",
+    "REP-04 conocimiento/lucidbot/procedimientos/lucidbot.md:1053"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 13,
+   "nombre": "Pruebas",
+   "decision": "PRU-05 y PRU-06 aplicados; 53 casos (37 críticos) y 2 escenarios; el caso entre contactos queda explícitamente fuera del nivel 2",
+   "fuentes": [
+    "PRU-05 conocimiento/lucidbot/procedimientos/lucidbot.md:1141",
+    "PRU-06 conocimiento/lucidbot/procedimientos/lucidbot.md:1155",
+    "PRU-07 conocimiento/lucidbot/procedimientos/lucidbot.md:1165",
+    "conocimiento/lucidbot/ecosistema/escenarios-y-pruebas.md"
+   ],
+   "estado": "observada en video",
+   "riesgos": []
+  },
+  {
+   "area": 14,
+   "nombre": "Riesgos y contradicciones",
+   "decision": "Recorridas las 23 contradicciones y las 8 afirmaciones: aplican la 6 (Continuación, heredada), 8 (ventana 24 h), 9 (webhooks), 12 (categorías de plantillas), 19 (marca «Pro» en Esperar y Plantilla de Mensaje Pro) y la afirmación 8 (causas de bloqueos de Meta); el resto no toca este diseño",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1177-1200",
+    "conocimiento/lucidbot/ecosistema/afirmaciones-a-verificar.md:102-111"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "R-AV-1 a R-AV-20"
+   ]
+  },
+  {
+   "area": 15,
+   "nombre": "LucidSales, LucidCalls, LucidVoice",
+   "decision": "No aplica: el cliente no los usa",
+   "fuentes": [
+    "clientes/mi-futuro/perfil.md:8"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 16,
+   "nombre": "Casos reales del canal de video",
+   "decision": "Notificación al administrador por WhatsApp con plantilla y botón «enviar flujo» (ponente); el disparador «envía a través del API»; mismo número en varios contactos de prueba falla; acciones de CRM (agregar, mover, estado, comentario)",
+   "fuentes": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Eyov0r-NJdY.md:45-48",
+    "conocimiento/lucidbot/videos/fichas/2026-11-08-iZdd6K_kjSA.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-08-5tOVSeR2cXw.md",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-EJWjxo93f3w.md:83",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-NE_Z6v_3beE.md:94"
+   ],
+   "estado": "observada en video (solo audio salvo fotogramas citados)",
+   "riesgos": [
+    "R-AV-1"
+   ]
+  },
+  {
+   "area": 17,
+   "nombre": "Material de cursos (fuera de Git)",
+   "decision": "No se consultó; ninguna decisión depende de él",
+   "fuentes": [],
+   "estado": "no aplica",
+   "riesgos": []
+  }
+ ],
+ "decisiones": [
+  {
+   "id": "D-AV-1",
+   "decision": "Mensaje entre contactos: puente de prueba (Iniciar Flujo en el mismo contacto) ahora; n8n en producción; «Notificar a Administradores» con {{inbox_link}} como respaldo",
+   "fuentes": [
+    "DES-03",
+    "DES-04",
+    "HUM-06",
+    "matriz-integraciones.md:96-97"
+   ],
+   "estado": "prueba: comprobada la pieza («Iniciar Flujo»); producción: por comprobar"
+  },
+  {
+   "id": "D-AV-2",
+   "decision": "Vuelta del botón: referencia eq_cliente_id ({{user_id}} del cliente) en el contacto del equipo; los botones abren flujos fijos; aplicación por el mismo flujo de cliente ya construido",
+   "fuentes": [
+    "WA-03 conocimiento/lucidbot/procedimientos/lucidbot.md:806",
+    "conocimiento/lucidbot/sintesis-plataforma-api-crm.md:103",
+    "api-swagger.md:92"
+   ],
+   "estado": "por comprobar (SO-9 para {{user_id}}; nivel 3 para la API)"
+  },
+  {
+   "id": "D-AV-3",
+   "decision": "Guarda de equipo como Condición #0 de ENTRADA (etiqueta equipo → EQ-ENTRADA, sin IA, antes del horario)",
+   "fuentes": [
+    "FLU-05",
+    "construccion-bloque1.md:31"
+   ],
+   "estado": "criterio Etiquetas comprobado en la cuenta; la guarda no se ha ejecutado (CP-403)"
+  },
+  {
+   "id": "D-AV-4",
+   "decision": "Ventana de 24 h abierta por «Estoy en turno»; plantilla solo si no hay ventana",
+   "fuentes": [
+    "WA-01",
+    "WA-03"
+   ],
+   "estado": "documentada"
+  },
+  {
+   "id": "D-AV-5",
+   "decision": "Dos plantillas de Utilidad sin emojis, encabezado y pie de aviso interno, botones «enviar flujo»; la de turno no se recomienda",
+   "fuentes": [
+    "WA-02",
+    "7EHCrghp1V8.md:14",
+    "iZdd6K_kjSA.md"
+   ],
+   "estado": "documentada / observada"
+  },
+  {
+   "id": "D-AV-6",
+   "decision": "Un pedido a la vez por persona en prueba; cola y emparejamiento en n8n",
+   "fuentes": [
+    "CAM-03:740 (análogo)",
+    "escenarios-y-pruebas S14"
+   ],
+   "estado": "supuesto SUP-AV-3"
+  },
+  {
+   "id": "D-AV-7",
+   "decision": "Datos al domiciliario: nombre de pila, barrio, dirección, pago y valor; teléfono solo por decisión de Henry",
+   "fuentes": [
+    "decisión 6 de la v2.0",
+    "manuales-6-pedido-listo-para-entrega.md (cesión actual)"
+   ],
+   "estado": "decisión del negocio pendiente (D-H3)"
+  },
+  {
+   "id": "D-AV-8",
+   "decision": "Nota-resumen en flujos de etapa, paso, cierre y equipo; una por día en conversaciones del bot; ninguna en flujos por mensaje; texto único en bva_resumen_crm",
+   "fuentes": [
+    "HUM-09 conocimiento/lucidbot/procedimientos/lucidbot.md:631",
+    "HUM-07"
+   ],
+   "estado": "documentada; variables en notas por comprobar (SO-9)"
+  },
+  {
+   "id": "D-AV-9",
+   "decision": "CRM-SYNC solo desde flujos de etapa (alta con estado abierto y descripción = resumen; reutiliza sin reabrir; mover; comentario); CRM-COMENTARIO (nunca crea) desde NOTA, TOMAR, RUTAS-FIJAS, PAGO, NOVEDAD y ENCUESTA; CRM-CORP vacía la etapa heredada y crea un Lead abierto; CRM-CIERRE (último paso de FINALIZADO y PERDIDO) pone ganado o perdido con la etapa recién fijada, no crea tarjetas y lanza CERRAR; FINALIZADO con guarda contra repetición; CERRAR solo pone perdido a un pedido intermedio, nunca ganado, y deja abiertos Lead sin pedido y pedidos en espera; PEDIDO-LISTO cierra como perdida una tarjeta en espera no retomada",
+   "fuentes": [
+    "CAM-03",
+    "druHoS6jJaY.md:18",
+    "EJWjxo93f3w.md:83"
+   ],
+   "estado": "observada en video; por comprobar (SO-10, SO-11)"
+  },
+  {
+   "id": "D-AV-10",
+   "decision": "Estado ganado solo en Entregado y rotulado «entregado (equipo)»; compra verificada solo SIESA",
+   "fuentes": [
+    "docs/modelo-comercial.md:28-30",
+    "CAM-05"
+   ],
+   "estado": "documentada"
+  }
+ ],
+ "huecos": [
+  "H-AV-1 Acción nativa que envíe a otro contacto: no hay ninguna con ese nombre entre 79 acciones (sonda 2026-11-24); quedan «Iniciar Paso Externo» (SO-1b) y «Solicitud de notificación» (SO-2b)",
+  "H-AV-2 Estructura del «disparador de notificación de WhatsApp» y si usa la clave de la cuenta (SO-2, SO-3; posible actualizar-conocimiento)",
+  "H-AV-3 Canal real de «Notificar a Administradores» en esta cuenta (SO-4, CP-401)",
+  "H-AV-4 Si un flujo enviado por API (send/{flow_id}) se ejecuta en una conversación en modo humano (nivel 3)",
+  "H-AV-5 Reglas de Meta sobre variables (saltos de línea, longitud, posición, proporción de variables frente a texto) no documentadas en la base local (CP-446)",
+  "H-AV-6 Botones con dato variable (payload) en plantillas o mensajes de LucidBot: sin evidencia",
+  "H-AV-7 Etapa inicial y estado en «Agregar contacto al pipeline» (SO-10)",
+  "H-AV-8 «Agregar comentario» y «cambiar descripción» en la cuenta; comentario en tarjeta cerrada (SO-11)",
+  "H-AV-9 Efecto de «Limitar el número de tickets abiertos por contacto» (SO-12)",
+  "H-AV-10 Condición con valor variable y criterio «Tiene oportunidad» (SO-13)",
+  "H-AV-11 Aplicación móvil solo para iOS según un directo (NE_Z6v_3beE.md:94): alternativa para el aviso del panel, por comprobar",
+  "H-AV-12 Canal Telegram en LucidBot: visto en Ajustes > Canales (sonda 2026-11-24); sin procedimiento en la base; funcionamiento para avisos al equipo por evaluar",
+  "H-AV-13 Qué hace «Solicitud de notificación» (Pro) del menú de contenido; inferencia sin comprobar: podría ser la solicitud de notificación de Messenger (WA-01 cita OTN y notificación recurrente)",
+  "H-AV-14 Qué hacen hoy en producción las plantillas de Marketing alerta_cliente_nuevo y ruteo_sedes_compra (SO-14, solo para conocer producción; no se reutilizan para el aviso al equipo)",
+  "H-AV-15 Si «Iniciar Flujo» espera a que termine el flujo lanzado (SO-15): la cuenta muestra que el flujo sigue después de lanzar otro (construccion-2026-11-23.md:194), sin saber si espera; la cadena de cierre ya va en serie (v1.3) y el resto queda en R-AV-21"
+ ]
+}

@@ -250,6 +250,11 @@ Rige para cualquier cuenta de LucidBot, **incluida la futura cuenta de pruebas**
    - avisar a Henry;
    - registrarlo en este informe sin el valor.
 
+7. **Bandeja (añadido el 2026-11-21; medidas de `2026-11-15-incidencia-conversacion-ajena.md` §5, aprobadas por Henry ese día):** el agente no hace clic en la lista de conversaciones ni en el panel derecho por referencia de elemento. Al contacto de prueba se llega por su URL directa o por la búsqueda, y antes de cualquier clic se comprueba que la conversación abierta es la suya.
+8. **Si se abre otra conversación:** se para, se anota la hora y se avisa a Henry en ese mismo turno. La restauración la decide Henry.
+
+**Cambio del 2026-11-20 (Henry, expreso):** el punto 1 deja de prohibir la entrada a Ajustes; el agente puede entrar a todos los menús del panel cuando la tarea lo necesite. Se mantienen los puntos 3 a 6 y la regla de secretos: la Key de Ajustes > General no se captura, no se copia ni se repite, y se evita esa pestaña si no hace falta (`CLAUDE.md`, «Hacerlo, no encargarlo»).
+
 **Límite técnico:** este procedimiento sigue siendo una regla de conducta.
 
 - Un hook podría bloquear `navigate` hacia URL con `/settings` y los volcados de texto en `panel.lucidbot.co`.

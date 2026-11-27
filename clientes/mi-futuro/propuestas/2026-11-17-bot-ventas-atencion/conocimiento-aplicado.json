@@ -1,0 +1,523 @@
+{
+ "cliente": "mi-futuro",
+ "fecha": "2026-11-17",
+ "procedimiento": "PROC-CONSTRUIR-BOT-v1, fase 2 (mapa .claude/skills/construir-bot/mapa-conocimiento.md recorrido entero, filas 1 a 17); v1.3: mapa recorrido entero otra vez el 2026-11-19 (17 filas); cada decisión nueva en «decisiones_v1_3» con fuente archivo:línea y estado",
+ "busquedas": [
+  "consultar_conocimiento.py: «agrupar mensajes retraso respuesta», «ventana 24 horas plantilla», «paso a humano resumen asesor», «fuera de horario condicion hora actual», «Lugares cerca de mi sede ubicacion», «baja difusiones opt-in permiso», «clasificar intencion IA flujo», «botones respuestas rapidas whatsapp», «nota de voz audio transcripcion cliente», «imagen comprobante pago», «campos personalizados carpeta tipo», «pipeline oportunidad etapa», «instrucciones embebidas prompt seguridad», «palabra clave prioridad respaldo», «secuencia inactividad seguimiento», «anuncio origen atribucion last_ad»",
+  "consultar_conocimiento.py (2026-11-19, v1.3): «venta cruzada sugerencia producto relacionado» (sin resultados), «upsell» (LS-19 de LucidSales, no aplica), «ofertas», «permiso marketing», «recompra» (secuencias como causa de bloqueos, escenarios-y-pruebas.md:65)",
+  "consultar_conocimiento.py (2026-11-20, decisión 11): «nombre del agente asignado variable», «administrador asignado nombre», «nombre del usuario que envia mensaje», «respuestas guardadas variables», «agente asignado»; resultados útiles: assigned_admin_name y admin_name (sintesis-plataforma-api-crm.md:110-111), uso en un mensaje de flujo (videos/fichas/2026-10-25-Eyov0r-NJdY.md:41), asignación desde la bandeja (auditoria-centro-ayuda-2026-11-14.md:50) y desde un flujo con administrador fijo (HUM-03)"
+ ],
+ "areas": [
+  {
+   "area": 1,
+   "nombre": "Producto",
+   "decision": "Solo LucidBot; no se añade LucidSales, LucidCalls ni LucidVoice; n8n y SIESA quedan para fases posteriores y no son requisito del bot",
+   "fuentes": [
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:30",
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:51",
+    "clientes/mi-futuro/perfil.md:8",
+    "clientes/mi-futuro/propuestas/2026-11-08-fichas-integraciones.md:7",
+    "conocimiento/lucidbot/ecosistema/matriz-integraciones.md:148"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "pedir llamada (pref_contacto) no se puede atender con el bot: pasa a asesor; no se usa LucidCalls"
+   ]
+  },
+  {
+   "area": 2,
+   "nombre": "Canales y conexión",
+   "decision": "WhatsApp (canal ya conectado) como canal de diseño; Instagram y Messenger por la misma entrada; ningún cambio de canal, número ni conexión",
+   "fuentes": [
+    "CAN-06 conocimiento/lucidbot/procedimientos/lucidbot.md:128-145",
+    "CAN-08 conocimiento/lucidbot/procedimientos/lucidbot.md:160-171",
+    "clientes/mi-futuro/auditorias/2026-11/HANDOFF.md:36",
+    "clientes/mi-futuro/auditorias/2026-10-30-recorrido-y-confirmacion.md:20"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "envíos no solicitados pueden afectar la calidad del número (CAN-06, afirmaciones tema 8): v1 no envía nada no solicitado",
+    "Instagram sin probar con el método de la carpeta"
+   ]
+  },
+  {
+   "area": 3,
+   "nombre": "Estructura de flujos",
+   "decision": "Un flujo de entrada como respaldo y subflujos por proceso; sin pasos «esperar respuesta»; estado en campo; flujos nuevos con prefijo y sin tocar los de producción; versiones para revertir",
+   "fuentes": [
+    "FLU-01 conocimiento/lucidbot/procedimientos/lucidbot.md:219-231",
+    "FLU-02 conocimiento/lucidbot/procedimientos/lucidbot.md:233-241",
+    "FLU-05 conocimiento/lucidbot/procedimientos/lucidbot.md:268-276",
+    "FLU-10 conocimiento/lucidbot/procedimientos/lucidbot.md:323-331",
+    "conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md",
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md:70-71"
+   ],
+   "estado": "documentada (FLU-02, FLU-05, FLU-10); observada (FLU-01); entrada automática por el respaldo por comprobar (C-13)",
+   "riesgos": [
+    "restaurar versión no comprobada en la cuenta (FLU-02)",
+    "borrar y recrear un campo rompe condiciones (FLU-10)",
+    "un flujo nuevo nace activado (observado en la cuenta 2026-11-08)"
+   ]
+  },
+  {
+   "area": 4,
+   "nombre": "IA",
+   "decision": "IA como clasificador con salida a campo y agente de pedidos dentro de acciones de flujo; interruptor de IA global apagado; sin herramientas en las acciones (se quita connect_user_to_human); prompts con estructura IA-04; memoria solo en el agente; borrar memoria tras cambios de prompt; agrupación con el ajuste de la cuenta. v1.1: contador único de «sin avance» en el flujo con hubo_avance si/no/neutro; clasificador con intención anterior y pregunta pendiente; P-HORARIO de salida cerrada para horarios (D-02, D-07, D-14). v1.3: P-CLASIFICAR con frontera estado_pedido/pedido/consulta_producto por estado y pregunta pendiente; P-AGENTE devuelve en el JSON los datos tomados de la ficha y una clave sede_por_confirmar; P-HORARIO con líneas de formato fijo y fecha de vigencia; si {{chat_history_details}} incluye audios y fotos queda por comprobar (H-19), con respaldo en bva_adjunto_texto. Tras la cuarta evaluación: P-CLASIFICAR con datos_personales y C0 de crédito; P-AGENTE recibe la fecha de hoy y solo usa promociones vigentes; la regla 3 deja pasar las promociones de la regla 14",
+   "fuentes": [
+    "IA-02 conocimiento/lucidbot/procedimientos/lucidbot.md:351-362",
+    "IA-03 conocimiento/lucidbot/procedimientos/lucidbot.md:364-378",
+    "IA-04 conocimiento/lucidbot/procedimientos/lucidbot.md:380-392",
+    "IA-05 conocimiento/lucidbot/procedimientos/lucidbot.md:394-406",
+    "IA-06 conocimiento/lucidbot/procedimientos/lucidbot.md:408-416",
+    "IA-07 conocimiento/lucidbot/procedimientos/lucidbot.md:418-432",
+    "IA-08 conocimiento/lucidbot/procedimientos/lucidbot.md:434-445",
+    "IA-09 conocimiento/lucidbot/procedimientos/lucidbot.md:447-455",
+    "IA-10 conocimiento/lucidbot/procedimientos/lucidbot.md:457-468",
+    "clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md:8-14"
+   ],
+   "estado": "documentada (IA-02, IA-03, IA-07); observada (IA-04, IA-06, IA-08, IA-09, IA-10); opciones de la acción OpenAI observadas en la cuenta el 2026-11-08",
+   "riesgos": [
+    "prioridad IA frente a flujo contradictoria (contradicción 4)",
+    "connect_user_to_human contradictorio (contradicción 5): se quita y el traspaso lo hace el flujo",
+    "salida a campo propio no vista en la cuenta (C-4)",
+    "«Obtener datos de JSON» solo observado en video",
+    "sin límite de tokens de entrada ni de gasto"
+   ]
+  },
+  {
+   "area": 5,
+   "nombre": "Disparadores y acciones",
+   "decision": "Ningún disparador nuevo en v1; acciones de flujo (etiquetas, campos, notas) dentro de los flujos; antes de cada sesión se comprueba que las 12 reglas existentes siguen inactivas",
+   "fuentes": [
+    "DES-01 conocimiento/lucidbot/procedimientos/lucidbot.md:484-497",
+    "DES-03 conocimiento/lucidbot/procedimientos/lucidbot.md:509-517",
+    "clientes/mi-futuro/propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md:43",
+    "clientes/mi-futuro/propuestas/2026-11-04-pruebas-carpeta-cuenta-real.md:198"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "una etiqueta nueva puede activar una regla (CAM-02, API-05): mitigado con la comprobación previa"
+   ]
+  },
+  {
+   "area": 6,
+   "nombre": "Paso a humano",
+   "decision": "Traspaso determinista desde el flujo: aviso al cliente, resumen en nota (IA o campos), asignación al equipo de la sede, transferir a humano; modo humano ≠ atendido; bot en silencio en modo humano. v1.1: un solo aviso por traspaso (tabla motivo → mensaje); BVA-TOMAR pasa a humano antes de que el asesor escriba; BVA-CERRAR quita la asignación y devuelve la conversación al bot (D-01, D-04, D-11). v1.3.1 (decisión 11 de Henry): el asesor se asigna la conversación en la bandeja y ejecuta BVA-TOMAR, que pasa a humano y envía UN saludo M-TOMA con {{assigned_admin_name}} y la entrega anotada; alternativa sin nombre si el campo no trae a la persona (H-20)",
+   "fuentes": [
+    "HUM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:537-548",
+    "HUM-02 conocimiento/lucidbot/procedimientos/lucidbot.md:550-558",
+    "HUM-03 conocimiento/lucidbot/procedimientos/lucidbot.md:560-568",
+    "HUM-06 conocimiento/lucidbot/procedimientos/lucidbot.md:595-606",
+    "HUM-07 conocimiento/lucidbot/procedimientos/lucidbot.md:608-616",
+    "HUM-09 conocimiento/lucidbot/procedimientos/lucidbot.md:628-636",
+    "HUM-10 conocimiento/lucidbot/procedimientos/lucidbot.md:638-646",
+    "docs/guia-auditoria-gerencial-chatbot.md:73-81",
+    "clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md:152-161",
+    "clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md:223-227",
+    "HUM-04 conocimiento/lucidbot/procedimientos/lucidbot.md:570-578 (Quitar Tarea)",
+    "HUM-05 conocimiento/lucidbot/procedimientos/lucidbot.md:580-593 (condición «conversación asignada»)",
+    "R1-11 conocimiento/lucidbot/sintesis-plataforma-api-crm.md:110",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Eyov0r-NJdY.md:41",
+    "HUM-03 conocimiento/lucidbot/procedimientos/lucidbot.md:560-568",
+    "conocimiento/lucidbot/auditoria-centro-ayuda-2026-11-14.md:50"
+   ],
+   "estado": "comprobada en lo básico (condición de modo humano, 2026-11-08); documentada (HUM-01, HUM-02, HUM-03, HUM-09); observada (HUM-06, HUM-07, HUM-10); Quitar Tarea: observada (HUM-04); condición «conversación asignada»: observada solo en audio (HUM-05), por comprobar",
+   "riesgos": [
+    "asignar a equipo solo según el artículo (contradicción 16, PROC:564)",
+    "no se sabe si los mensajes en modo humano ejecutan flujos (C-12)",
+    "no se sabe si el cierre manual ejecuta «Cerrar» (C-5)",
+    "si el asesor no ejecuta BVA-CERRAR, la conversación puede quedar en modo humano (C-5/H-10): abierto, medido con I-16"
+   ]
+  },
+  {
+   "area": 7,
+   "nombre": "Horario y respaldo",
+   "decision": "Fuente única de horarios por sede y concepto en campos del bot; condición de hora y día en el flujo (horario sintético en pruebas); respuestas que no dependen de persona antes del horario; aviso ≤ 1 cada 6 h; nada se archiva; respaldo nuevo solo al publicar (Henry), con copia del actual. v1.1: la franja de hoy por sede la extrae P-HORARIO; el comprobante pasa por la condición de horario (D-14). Datos del negocio (2026-11-20): horario de tienda de 11 sedes y regla de corte de pedidos (30-45 min antes del cierre físico) leídos en el flujo «Inicial»; horario de atención por chat lun-sáb 06:00-16:30, dom-fest 06:00-12:30; valores propuestos para producción sin fecha «vigente hasta» (campos-etiquetas-embudo.md §1.4); la regla de corte solo como texto en P-HORARIO, sin calcular horas",
+   "fuentes": [
+    "HOR-01 conocimiento/lucidbot/procedimientos/lucidbot.md:654-662",
+    "HOR-03 conocimiento/lucidbot/procedimientos/lucidbot.md:674-682",
+    "HOR-04 conocimiento/lucidbot/procedimientos/lucidbot.md:684-696",
+    "HOR-05 conocimiento/lucidbot/procedimientos/lucidbot.md:698-706",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:652",
+    "clientes/mi-futuro/autorizaciones/2026-11-01-p2-decision-y-lectura-v1-v6.md:7-15",
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-horarios-inicial.md:17-31",
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md:60"
+   ],
+   "estado": "observada (HOR-03, HOR-04); documentada (HOR-01, HOR-05); horario laboral nativo: observado solo en material de cursos, por comprobar",
+   "riesgos": [
+    "dónde se configura el horario laboral (contradicción 22)",
+    "alcance del flujo de respaldo frente a «respuesta por defecto» (contradicción 3)",
+    "horarios reales del negocio pendientes (A-3, A-4, A-5)"
+   ]
+  },
+  {
+   "area": 8,
+   "nombre": "Campos, etiquetas, CRM y embudo",
+   "decision": "Ficha con orígenes decl_/obs_/pref_ (conserva la del plan del 2026-11-16) y campos operativos de P-2/P-3; etiquetas mínimas; tablero «Pedidos chat» que el flujo solo crea en «Pedido solicitado»; el bot nunca marca compra verificada; atribución con last_ctwa/last_ad. v1.1: el pedido en curso vive en campos bva_*; la ficha decl_ solo se escribe al confirmar y una clave vacía no sobrescribe (D-12); Pipelines solo si existe el tablero (D-19). v1.3: campos permiso_ofertas/permiso_fecha/permiso_origen (solo captura), bva_sede_por_confirmar, bva_categorias_ctx (categorías solo con permiso), bva_fecha_hoy y bot_promociones_por_categoria; la ficha decl_ solo cambia dentro de horario; pref_estilo solo lo actualiza BVA-PERFIL. Tras la cuarta evaluación: campos del bot interruptores bot_lo_de_siempre_activo y bot_permiso_ofertas_activo (por defecto «no»), bot_texto_vacantes_usted/_tu, bva_sin_ofertas; la baja escribe permiso_ofertas = no",
+   "fuentes": [
+    "CAM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:712-720",
+    "CAM-02 conocimiento/lucidbot/procedimientos/lucidbot.md:722-730",
+    "CAM-03 conocimiento/lucidbot/procedimientos/lucidbot.md:732-744",
+    "CAM-05 conocimiento/lucidbot/procedimientos/lucidbot.md:756-764",
+    "docs/modelo-comercial.md:5-32",
+    "conocimiento/lucidbot/sintesis-plataforma-api-crm.md:144-163",
+    "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/perfil-cliente.md:5-39"
+   ],
+   "estado": "documentada (CAM-01, CAM-02, campos del sistema); observada (CAM-03 desde flujo, CAM-05)",
+   "riesgos": [
+    "varias oportunidades: las acciones afectan a la última (PROC:740)",
+    "dato en el campo equivocado (IA-05)",
+    "campos y etiquetas son de toda la cuenta"
+   ]
+  },
+  {
+   "area": 9,
+   "nombre": "WhatsApp: 24 h, plantillas, masivos",
+   "decision": "v1 no envía nada no solicitado; sin secuencias ni difusiones; una plantilla de Utilidad para que el asesor retome solicitudes de más de 24 h (la crea Henry; efecto en producción); marketing en fase 3 con permiso y nivel 3. v1.1: excepción declarada M-GUARDAR-LISTA (al cerrar, dentro de 24 h desde el último mensaje del cliente, una vez por contacto, sin no-contactar) (D-10). v1.3: segunda excepción del mismo tipo, M-PERMISO-OFERTAS, en BVA-CERRAR y nunca en la misma conversación que M-GUARDAR-LISTA; registrar el permiso no autoriza ningún envío (WA-05, campaña de nivel 3); no se publica sin las decisiones 7 y 8 del plan. Tras la séptima evaluación: M-TOMA es la tercera excepción a R-15 y solo sale con el último mensaje del cliente de hace menos de 23 h; si no, nota para usar PL-RETOMA (WA-04)",
+   "fuentes": [
+    "WA-01 conocimiento/lucidbot/procedimientos/lucidbot.md:770-781",
+    "WA-02 conocimiento/lucidbot/procedimientos/lucidbot.md:783-797",
+    "WA-04 conocimiento/lucidbot/procedimientos/lucidbot.md:814-822",
+    "WA-05 conocimiento/lucidbot/procedimientos/lucidbot.md:824-832",
+    "WA-07 conocimiento/lucidbot/procedimientos/lucidbot.md:844-857",
+    "WA-08 conocimiento/lucidbot/procedimientos/lucidbot.md:859-867",
+    "WA-09 conocimiento/lucidbot/procedimientos/lucidbot.md:869-877"
+   ],
+   "estado": "documentada (WA-01, WA-02, WA-04, WA-05, WA-07); observada (WA-08, WA-09)",
+   "riesgos": [
+    "costos de plantillas sin verificar",
+    "categoría la decide Meta (contradicción 12)",
+    "la IA no sabe qué se envió en una plantilla (WA-08)",
+    "M-GUARDAR-LISTA es un mensaje que no responde a un mensaje inmediato: acotado por ventana, una vez y baja; no es plantilla"
+   ]
+  },
+  {
+   "area": 10,
+   "nombre": "Integraciones",
+   "decision": "Ninguna en v1; dueños de datos definidos; Google Sheets, MasterShop y n8n de producción no se tocan; ningún uso de {{api_key}}; integraciones D1-D4 del plan para fases posteriores",
+   "fuentes": [
+    "INT-01 conocimiento/lucidbot/procedimientos/lucidbot.md:883-895",
+    "INT-04 conocimiento/lucidbot/procedimientos/lucidbot.md:921-929",
+    "DES-04 conocimiento/lucidbot/procedimientos/lucidbot.md:519-531",
+    "conocimiento/lucidbot/ecosistema/matriz-integraciones.md:90-113",
+    "conocimiento/lucidbot/capacidades.md:37",
+    "clientes/mi-futuro/informes/2026-11-01-incidente-key-panel.md:56"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "webhooks sin documentar (contradicción 9)",
+    "Key expuesta sin rotar"
+   ]
+  },
+  {
+   "area": 11,
+   "nombre": "API y lo comprobado",
+   "decision": "El bot no usa la API; la medición de tiempos de asesor puede usar GET /inbox/admins/replies (lectura, documentada, no usada); escrituras por API bloqueadas (nivel 3)",
+   "fuentes": [
+    "API-02 conocimiento/lucidbot/procedimientos/lucidbot.md:969-977",
+    "API-03 conocimiento/lucidbot/procedimientos/lucidbot.md:979-987",
+    "API-04 conocimiento/lucidbot/procedimientos/lucidbot.md:989-997",
+    "API-05 conocimiento/lucidbot/procedimientos/lucidbot.md:999-1007",
+    "conocimiento/lucidbot/capacidades.md:13"
+   ],
+   "estado": "comprobada (solo GET /accounts/me); documentada el resto",
+   "riesgos": [
+    "el prompt no se puede leer por API: respaldo manual (capacidades fila 12)"
+   ]
+  },
+  {
+   "area": 12,
+   "nombre": "Reportes, trazabilidad y línea base",
+   "decision": "Etiqueta bva-atendido y campos bva_* para medir desde el primer día; indicadores I-01 a I-15 sin metas hasta la línea base; depuración con acciones ejecutadas y registro de errores",
+   "fuentes": [
+    "REP-01 conocimiento/lucidbot/procedimientos/lucidbot.md:1023-1031",
+    "REP-02 conocimiento/lucidbot/procedimientos/lucidbot.md:1033-1041",
+    "REP-04 conocimiento/lucidbot/procedimientos/lucidbot.md:1053-1061",
+    "REP-05 conocimiento/lucidbot/procedimientos/lucidbot.md:1063-1071",
+    "REP-06 conocimiento/lucidbot/procedimientos/lucidbot.md:1073-1081",
+    "docs/guia-auditoria-gerencial-chatbot.md:50-81",
+    "clientes/mi-futuro/auditorias/2026-11/evidencia/F0-periodo-2026-11-15.md"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "cifras del panel en tiempo calendario y con trampas conocidas",
+    "medir con conversaciones reales exige la decisión de datos"
+   ]
+  },
+  {
+   "area": 13,
+   "nombre": "Pruebas",
+   "decision": "Mínimos PRU-01 a PRU-07 evaluados (01-04 no aplicables por ser producción o estar excluidos); casos CP-01 a CP-104 y PRU-01 a PRU-07 con método normalizado (local, sandbox, entrada_real, no_ejecutable) y lista de críticos locales; 33 escenarios e2e sintéticos; pruebas en la carpeta propia PRUEBAS-BVA-2026-11 (ampliación de la 0017 del 2026-11-19; id observado 855269; construcción pendiente de la entrada por id) con «Enviar flujo»; lo observado en la 20150 es antecedente; la entrada automática no se puede probar así",
+   "fuentes": [
+    "PRU-01 a PRU-07 conocimiento/lucidbot/procedimientos/lucidbot.md:1097-1173",
+    "conocimiento/lucidbot/ecosistema/escenarios-y-pruebas.md:21",
+    "conocimiento/lucidbot/ecosistema/escenarios-y-pruebas.md:27-36",
+    "clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md:38-45",
+    "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md",
+    "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md:31-34"
+   ],
+   "estado": "documentada; método «Enviar flujo» con bot apagado comprobado en la sonda del 2026-11-08",
+   "riesgos": [
+    "C-13 sin probar: bloquea la publicación",
+    "el webchat de Reportes es producción"
+   ]
+  },
+  {
+   "area": 14,
+   "nombre": "Riesgos y contradicciones",
+   "decision": "Recorridas las 23 contradicciones del catálogo, los 8 temas de afirmaciones-a-verificar, §5 de la auditoría del centro de ayuda y §9 de la matriz; cada riesgo clasificado en propuesta.md §5",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1177-1201",
+    "conocimiento/lucidbot/ecosistema/afirmaciones-a-verificar.md:10-118",
+    "conocimiento/lucidbot/auditoria-centro-ayuda-2026-11-14.md:66-75",
+    "conocimiento/lucidbot/ecosistema/matriz-integraciones.md:115-129"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "ver propuesta.md §5"
+   ]
+  },
+  {
+   "area": 15,
+   "nombre": "LucidSales, LucidCalls, LucidVoice",
+   "decision": "No aplica: Mi Futuro usa solo LucidBot; los componentes con «LucidSales» en el nombre son de una plantilla instalada en LucidBot y el bot nuevo no depende de ellos. v1.3: la venta sugerida no usa el upsell de LucidSales (LS-19 exige catálogo e integración de tienda en línea); la hace el agente con un campo del bot",
+   "fuentes": [
+    "clientes/mi-futuro/perfil.md:8",
+    "clientes/mi-futuro/auditorias/2026-10-30-auditoria-tecnica.md:3",
+    "LS-19 conocimiento/lucidbot/procedimientos/lucidsales.md:294-302"
+   ],
+   "estado": "no aplica",
+   "riesgos": []
+  },
+  {
+   "area": 16,
+   "nombre": "Casos del canal de video",
+   "decision": "Usados como apoyo con minuto: envío manual de un flujo con IA procesa el último mensaje (por comprobar), comprobantes con bot apagado unos segundos, baja de difusiones, prioridad del respaldo, origen por anuncio. v1.3: sin evidencia local en video sobre venta cruzada o permiso de ofertas (consultar_conocimiento.py «venta cruzada…», «ofertas», «permiso marketing»: sin resultados aplicables); la decisión se apoya en el modelo comercial y en el plan del cliente",
+   "fuentes": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-4seGJ_-JmoA.md:52",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-I5yEgCuYJiU.md:35",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-I5yEgCuYJiU.md:40",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-TNzomMSxARY.md:41",
+    "conocimiento/lucidbot/videos/fichas/2026-10-26-ixR5kMLH0BY.md:13"
+   ],
+   "estado": "observada",
+   "riesgos": [
+    "dichos de ponentes en directo, sin especificación"
+   ]
+  },
+  {
+   "area": 17,
+   "nombre": "Material de cursos (fuera de Git)",
+   "decision": "Consultado solo para razonar (índice y cuatro procedimientos). Refuerza tres puntos que ya tienen fuente pública o del cliente: bienvenida única con condición, validar lo que la IA guardó antes de confirmar y la existencia de una condición nativa de horario laboral. Ninguna decisión depende solo de él; la condición de horario laboral queda «práctica observada, por comprobar» y el diseño usa la condición de hora (HOR-03). No se copia texto ni identificadores de curso",
+   "fuentes": [
+    "material de cursos fuera de Git (no se cita)",
+    "HOR-03 conocimiento/lucidbot/procedimientos/lucidbot.md:674-682",
+    "API-04 conocimiento/lucidbot/procedimientos/lucidbot.md:992"
+   ],
+   "estado": "observada",
+   "riesgos": [
+    "no usar como hecho hasta la prueba"
+   ]
+  }
+ ],
+ "huecos": [
+  "H-01 Orden real de prioridad entre palabra clave, IA global y flujo de respaldo (contradicciones 3 y 4); necesario para el corte a producción",
+  "H-02 Si cada mensaje sin flujo abierto entra en el respaldo (C-13) y si los mensajes en modo humano ejecutan algún flujo (C-12)",
+  "H-03 Comparar y guardar fecha y hora en un campo (C-2, C-3) y alcance de la condición «Interactuado en las últimas 24h»",
+  "H-04 Salida de la acción de IA a un campo propio en esta cuenta (C-4) y «Obtener datos de JSON» (IA-08)",
+  "H-05 Voz a texto y análisis de imagen con el proveedor conectado de la cuenta (afirmaciones tema 2)",
+  "H-06 Asignar a un equipo desde un flujo (contradicción 16) y crear equipos (solo en Ajustes)",
+  "H-07 Dónde se configura el horario laboral de la cuenta y si existe la condición nativa (contradicción 22)",
+  "H-08 Botones en mensajes de flujo de WhatsApp y su acción «establecer campo»",
+  "H-09 «Lugares cerca de mí» en WhatsApp de esta cuenta y dónde se crea la lista",
+  "H-10 Si el cierre manual de un asesor ejecuta «Cerrar» o deja rastro de actividad legible (C-5)",
+  "H-11 Si abrir una conversación en la bandeja marca leído hacia el cliente",
+  "H-12 Tiempo de agrupación efectivo del «Retraso de respuesta» (afirmaciones tema 5)",
+  "H-13 Costos reales de plantillas por categoría en Colombia (WA-09)",
+  "H-14 Dónde se crea un tablero del CRM y si la acción Pipelines mueve tarjetas desde un flujo",
+  "H-15 Si «Recordar conversación» conserva la memoria entre envíos manuales del mismo flujo",
+  "H-16 Nombre exacto del campo del sistema con el nombre de pila del contacto (R1-11)",
+  "H-17 Si «Transferir conversación a bot» y «Quitar Tarea» funcionan desde un flujo enviado a mano por el asesor (BVA-CERRAR) y si el flujo «Cerrar» de producción puede iniciarlo",
+  "H-18 Si la condición «conversación asignada» distingue a un asesor de un equipo (salvaguarda de BVA-ENTRADA paso 3b, v1.2)",
+  "H-19 Si la variable {{chat_history_details}} que recibe P-RESUMEN incluye los audios transcritos y las fotos analizadas; respaldo: bva_adjunto_texto en el contexto de P-RESUMEN (v1.3); se comprueba en el bloque 2 del plan de sandbox",
+  "H-20 Si el campo del sistema {{assigned_admin_name}} trae, en un flujo enviado a mano (BVA-TOMAR), el nombre de la persona asignada, y qué trae con la conversación asignada a un equipo o sin asignar. Documentado (R1-11) y observado en video; no visto en la cuenta. Ningún hallazgo local de un campo con el nombre del administrador que ENVÍA el flujo (admin_name es quien envía un mensaje desde la bandeja). Se cierra con CP-107 en el bloque 4; alternativa: M-TOMA-SIN-NOMBRE o un BVA-TOMAR por asesor"
+ ],
+ "propuesta_de_investigacion": "Los huecos H-01, H-02, H-03, H-04, H-06, H-10 y H-15 se cierran con los bloques 1, 2 y 4 del plan de sandbox; H-07, H-09, H-13, H-14 y H-16 con la skill actualizar-conocimiento (investigador-lucidbot) y lectura de la ayuda; H-11 con la observación opcional de Henry; H-12 con la comparativa 15/30 s en la entrada real. H-19 se cierra en el bloque 2 del plan de sandbox (v1.3).",
+ "version": "1.1 (2026-11-18): correcciones de evaluaciones/2026-11-17-bot-ventas-atencion/resultado.json; ver correcciones-2026-11-18.md; 1.2 (2026-11-18): segunda corrección (resultado-2.json); 1.3 (2026-11-19, T-20261119-01): tercera corrección (resultado-3.json), cobertura del plan del 2026-11-16 y de la auditoría, permiso de ofertas (solo captura), venta sugerida y oferta según gustos con permiso, carpeta de pruebas propia; ver correcciones-2026-11-19.md y cobertura-plan-y-auditoria.md; corrección tras la cuarta evaluación (resultado-4.json, 2026-11-19): interruptores de decisión, intención datos_personales, baja que revoca el permiso, promociones solo vigentes; ver correcciones-2026-11-19.md §5; 1.3.1 (2026-11-20, T-20261120-01): decisión 11 de Henry (saludo del asesor en BVA-TOMAR) y V6-01 a V6-04; ver correcciones-2026-11-20.md; tras la séptima evaluación (resultado-7.json): M-TOMA tercera excepción de R-15 y solo dentro de la ventana de 24 h, C2 no convierte quejas en pedidos, horarios y sedes leídos en la configuración el 2026-11-20",
+ "decisiones_v1_3": [
+  {
+   "decision": "Pedir el permiso de ofertas (M-PERMISO-OFERTAS) al cerrar una atención con pedido, en la conversación siguiente a la de M-GUARDAR-LISTA; guardar sí/no, fecha y origen; «no» por defecto; ningún envío; tras el interruptor bot_permiso_ofertas_activo, apagado hasta las decisiones 6 y 14 (Q-06); la baja lo revoca (Q-02)",
+   "fuentes": [
+    "docs/modelo-comercial.md:34-35",
+    "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/textos-propuestos.md:92",
+    "DES-03 conocimiento/lucidbot/procedimientos/lucidbot.md:509",
+    "CAM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:712-720",
+    "WA-01 conocimiento/lucidbot/procedimientos/lucidbot.md:770-781"
+   ],
+   "estado": "documentada (acciones); envío fuera de la ventana: no aplica",
+   "donde": "diseno/mensajes.md:86-88; diseno/flujos.json:230 (BVA-CERRAR paso 4) y :59-60 (BVA-RESPUESTA-PREGUNTA 6b, 6c); :87 (la baja revoca el permiso)",
+   "casos": [
+    "CP-75",
+    "CP-87",
+    "E2E-29",
+    "CP-101",
+    "CP-104"
+   ]
+  },
+  {
+   "decision": "Sugerencia según gustos solo dentro del resumen, una por conversación, y con las categorías del cliente solo si permiso_ofertas = si; nunca a quien pidió la baja (bva_sin_ofertas) y solo con promociones de «vigente hasta» igual o posterior a hoy (Q-02, Q-04)",
+   "fuentes": [
+    "docs/modelo-comercial.md:34-35",
+    "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md:116",
+    "IA-04 conocimiento/lucidbot/procedimientos/lucidbot.md:380"
+   ],
+   "estado": "por comprobar (efecto en ventas: oportunidad por validar hasta la línea base)",
+   "donde": "diseno/prompts.md:116 (regla 14); diseno/flujos.json:122 (BVA-AGENTE-PEDIDOS paso 0)",
+   "casos": [
+    "CP-84",
+    "CP-88",
+    "CP-89",
+    "E2E-30",
+    "E2E-31",
+    "E2E-32",
+    "E2E-33",
+    "CP-101",
+    "CP-102"
+   ]
+  },
+  {
+   "decision": "Ofertas, recordatorios y difusiones no existen en v1.3, aunque el cliente dé permiso",
+   "fuentes": [
+    "WA-05 conocimiento/lucidbot/procedimientos/lucidbot.md:824-832",
+    "conocimiento/lucidbot/ecosistema/escenarios-y-pruebas.md:65",
+    "docs/modelo-comercial.md:35"
+   ],
+   "estado": "documentada; bloqueada por nivel 3",
+   "donde": "diseno/personalizacion.md:53",
+   "casos": [
+    "CP-77",
+    "CP-79",
+    "CP-80"
+   ]
+  },
+  {
+   "decision": "El agente devuelve en el JSON los datos tomados de la ficha y una sede no oficial en sede_por_confirmar; «Obtener datos de JSON» con «tiene algún valor» antes de escribir",
+   "fuentes": [
+    "IA-08 conocimiento/lucidbot/procedimientos/lucidbot.md:434-445"
+   ],
+   "estado": "observada (IA-08); por comprobar en la carpeta (bloque 2)",
+   "donde": "diseno/prompts.md:109-110 (reglas 7 y 8), :148 (sede_por_confirmar); diseno/flujos.json:124 (Obtener datos de JSON), :142 (clave sede_por_confirmar)",
+   "casos": [
+    "CP-90",
+    "E2E-19",
+    "E2E-23"
+   ]
+  },
+  {
+   "decision": "Horarios por sede en bot_horarios_sedes con formato fijo y «vigente hasta»; vencido o ausente → SIN_DATO",
+   "fuentes": [
+    "CAM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:712-720",
+    "HOR-03 conocimiento/lucidbot/procedimientos/lucidbot.md:674"
+   ],
+   "estado": "documentada (campos del bot); fecha actual en un campo: C-3 por comprobar",
+   "donde": "diseno/prompts.md:207 (P-HORARIO)",
+   "casos": [
+    "CP-12",
+    "CP-64",
+    "E2E-24"
+   ]
+  },
+  {
+   "decision": "La pregunta pendiente caduca al empezar una conversación nueva, salvo guardar_lista y permiso_ofertas",
+   "fuentes": [
+    "FLU-05 conocimiento/lucidbot/procedimientos/lucidbot.md:268"
+   ],
+   "estado": "documentada (condición); comparación de fechas C-2 por comprobar",
+   "donde": "diseno/flujos.json:32 (BVA-ENTRADA paso 4)",
+   "casos": [
+    "CP-96",
+    "E2E-13"
+   ]
+  },
+  {
+   "decision": "Carpeta de pruebas propia PRUEBAS-BVA-2026-11 con los dos pasos de la 0017",
+   "fuentes": [
+    "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md:31-34",
+    "clientes/mi-futuro/politica.json:5"
+   ],
+   "estado": "carpeta observada (id 855269, según el coordinador); entrada por id pendiente de Henry",
+   "donde": "plan-pruebas-sandbox.md §0",
+   "casos": []
+  },
+  {
+   "decision": "Interruptores de decisión en campos del bot (bot_lo_de_siempre_activo, bot_permiso_ofertas_activo), «no» por defecto, en las condiciones de BVA-DENTRO paso 3, BVA-CERRAR paso 4 y BVA-AGENTE-PEDIDOS paso 0",
+   "fuentes": [
+    "CAM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:712-720",
+    "FLU-05 conocimiento/lucidbot/procedimientos/lucidbot.md:268"
+   ],
+   "estado": "documentada (campos del bot y condiciones)",
+   "donde": "diseno/flujos.json:20 (convenciones), :99 (BVA-DENTRO paso 3), :122 (BVA-AGENTE-PEDIDOS paso 0), :230 (BVA-CERRAR paso 4)",
+   "casos": [
+    "CP-104",
+    "E2E-29"
+   ]
+  },
+  {
+   "decision": "Intención datos_personales (borrar o no guardar datos) con prioridad sobre baja: traspaso sin agente, baja registrada y sin promesa de borrado",
+   "fuentes": [
+    "docs/modelo-comercial.md:34-35",
+    "HUM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:537-548"
+   ],
+   "estado": "documentada (traspaso); procedimiento de supresión: decisión de Henry",
+   "donde": "diseno/prompts.md:27 (P-CLASIFICAR, datos_personales); diseno/flujos.json:97 (BVA-DENTRO paso 1), :112 (BVA-FUERA paso 4)",
+   "casos": [
+    "CP-99"
+   ]
+  },
+  {
+   "decision": "Decisión 11 de Henry: el asesor abre siempre con BVA-TOMAR, que pasa a humano y envía UN saludo M-TOMA con su nombre ({{assigned_admin_name}}) y la entrega anotada; sustituye a RG-APERTURA",
+   "fuentes": [
+    "R1-11 conocimiento/lucidbot/sintesis-plataforma-api-crm.md:110",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Eyov0r-NJdY.md:41",
+    "HUM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:537-548",
+    "HUM-03 conocimiento/lucidbot/procedimientos/lucidbot.md:560-568"
+   ],
+   "estado": "campo documentado y observado en video; en un flujo enviado a mano, por comprobar (H-20)",
+   "donde": "diseno/flujos.json (BVA-TOMAR); diseno/mensajes.md §3b",
+   "casos": [
+    "CP-105",
+    "CP-106",
+    "CP-107",
+    "E2E-07"
+   ]
+  },
+  {
+   "decision": "Horarios de tienda de 11 sedes, horario de chat y regla de corte de pedidos como valores propuestos para producción; la regla de corte solo como texto en P-HORARIO («un asesor le confirma la hora»)",
+   "fuentes": [
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-horarios-inicial.md:17-31",
+    "clientes/mi-futuro/auditorias/2026-11-01-lectura-v1-v6.md:60"
+   ],
+   "estado": "observado en la configuración vigente, indicado por Henry como fuente; pendiente de confirmar vigencia con el negocio",
+   "donde": "diseno/campos-etiquetas-embudo.md §1.4; diseno/prompts.md (P-HORARIO, regla 4)",
+   "casos": [
+    "CP-12",
+    "CP-64",
+    "E2E-24"
+   ]
+  },
+  {
+   "decision": "M-TOMA solo dentro de la ventana de 24 h (tercera excepción de R-15); fuera, nota para usar PL-RETOMA",
+   "fuentes": [
+    "WA-01 conocimiento/lucidbot/procedimientos/lucidbot.md:770-781",
+    "WA-04 conocimiento/lucidbot/procedimientos/lucidbot.md:814-822"
+   ],
+   "estado": "regla documentada; comparar fechas por comprobar (C-2)",
+   "donde": "diseno/flujos.json (BVA-TOMAR pasos 3 y 5)",
+   "casos": [
+    "CP-108",
+    "CP-48",
+    "E2E-29"
+   ]
+  }
+ ]
+}

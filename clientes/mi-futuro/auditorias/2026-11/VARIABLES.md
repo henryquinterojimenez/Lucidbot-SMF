@@ -11,7 +11,7 @@ Especificación: `docs/auditoria/AUDITORIA_LUCIDBOT_TRIMESTRAL_CLAUDE_CODE.md` �
 | `{{ACCOUNT_ID}}` | `1207246` | decisión 0017; Reportes leído el 2026-11-08 |
 | `{{URL_PANEL}}` | `https://panel.lucidbot.co/en/inbox?acc=1207246` | derivada |
 | `{{CANALES}}` | WhatsApp (6.331 contactos), Messenger (239), Instagram (171) y Webchat (1), en todo el historial. Estado de conexión de cada canal: `POR VERIFICAR` | Reportes, exportación del 2026-11-15 (`evidencia/F0-periodo-2026-11-15.md`) |
-| `{{PERIODO}}` | **Propuesto: 2026-08-01 a 2026-10-31**, pendiente de aprobación. Los tres meses tienen actividad; los eventos de asignación, transferencia, archivo y seguimiento existen solo desde el 2026-08-23/24 | `evidencia/F0-periodo-2026-11-15.md` |
+| `{{PERIODO}}` | **2026-08-01 a 2026-10-31**, aprobado por Henry el 2026-11-16. Los tres meses tienen actividad; los eventos de asignación, transferencia, archivo y seguimiento existen solo desde el 2026-08-23/24 | `evidencia/F0-periodo-2026-11-15.md` |
 | `{{ZONA_HORARIA}}` | `America/Bogota` (en el perfil figura «confirmar») | `perfil.md` |
 | `{{HORARIO_ATENCION}}` | Configurado en el flujo «Inicial»: lun-sáb 06:00-16:30; domingos y festivos 06:00-12:30. Horario real con asesores, por sede: `POR VERIFICAR` | `propuestas/2026-10-31-p1-p3-horarios-fuera-horario-respuestas.md` P-1 |
 | `{{MOTIVO}}` | Revisión periódica, a pedido de Henry el 2026-11-15 («la auditoría trimestral nueva, como la de Neumocesar») | sesión del 2026-11-15 |

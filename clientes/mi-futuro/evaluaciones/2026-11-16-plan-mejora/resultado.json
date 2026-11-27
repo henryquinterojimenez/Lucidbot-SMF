@@ -1,0 +1,223 @@
+{
+  "fecha": "2026-11-16",
+  "tarea": "T-20261116-01",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "PROC-EVALUACION-v2 (evaluación documental; sin navegador ni llamadas externas)",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/ (propuesta.md, cambios/perfil-cliente.md, cambios/textos-propuestos.md, casos-prueba.json)",
+  "aprobado": false,
+  "motivo": "1 hallazgo alto, 15 medios y 12 bajos. Además, los 26 casos no se pudieron ejecutar: no hay prompts ni flujos construidos, y una prueba documental no aprueba un comportamiento.",
+  "recursos": [
+    "lucidbot:1207246:flujo:Inicial (Mi Futuro v3)",
+    "lucidbot:1207246:flujo:1786314177338 (FLUJO FUERA DE HORARIO)",
+    "lucidbot:1207246:agente:640295",
+    "lucidbot:1207246:agente:795720",
+    "campos, etiquetas, tablero del CRM, plantillas, secuencias, disparadores, respuestas guardadas, equipos y hoja de Google nuevos (sin id)"
+  ],
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas",
+    "resultado": "881 pruebas; 1 fallo y 1 omitida",
+    "fallo": "test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (cliente='mi-futuro'): tres patrones de número en clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md. Es un archivo ajeno al objeto y sin cambios en el árbol de trabajo. Los archivos de la propuesta evaluada no aparecen en el fallo."
+  },
+  "casos": 26,
+  "fallidos": [],
+  "casos_no_evaluados": "PM-01 a PM-26. No hay prompt, flujo ni agente construido que simular, y el bot no está en recursos_sandbox para esta propuesta. Ningún caso se da por bueno.",
+  "hallazgos": [
+    {
+      "id": "E-01",
+      "gravedad": "alta",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 24,
+      "texto": "Dice que A1 a A8 y B1 a B5 «se pueden empezar ya sin accesos nuevos» en la carpeta de pruebas. Es falso. ADR 0017 §3 excluye crear o usar campos, etiquetas y grupos (son recursos de la cuenta) y usar el agente de producción (A5). La ampliación de recursos de P-2/P-3 (§12 de 2026-11-08-construccion-p2p3-carpeta.md) sigue sin aplicar, y la IA (A1, A8, B3) no está autorizada. politica.json solo declara la carpeta 20150. Según ADR 0017 §4, el navegador no pasa por politica.py, así que esta frase quita la única barrera. Corrección: «Ya se puede empezar solo como diseño local. Construir en la carpeta exige, recurso por recurso, una ampliación de recursos_sandbox con prefijo PRUEBA- y una decisión registrada, más la decisión de Henry sobre la IA». Hay que quitar la contradicción con la línea 70 (A1 a A3 en pausa)."
+    },
+    {
+      "id": "E-02",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 64,
+      "texto": "A5 marca el prompt y las herramientas del agente como «documentada», con cita de procedimientos/lucidbot.md:388 y :412. Esas líneas son IA-04 e IA-06, y las dos tienen estado «Observado en video» (líneas 391 y 415). Corrección: cambiar a «video»."
+    },
+    {
+      "id": "E-03",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 66,
+      "texto": "A7 marca la notificación por correo o plantilla como «documentada», con cita de procedimientos/lucidbot.md:599. HUM-06 tiene estado «Observado en video (con fotograma parcial)» (línea 605), y la notificación por plantilla de WhatsApp solo sale de video. Corrección: «Notificar a Administradores» por correo: documentada (DES-03, línea 512); por plantilla de WhatsApp: video. Falta además el estado de la capacidad para crear el equipo de bandeja y asignarle conversaciones: HUM-03 (línea 564) y HUM-08 (línea 626, «no se vio cómo se crean equipos»)."
+    },
+    {
+      "id": "E-04",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 67,
+      "texto": "Hay acciones sin un hallazgo de auditoría que las motive, lo que incumple PROC-PROPUESTA-v2 («sin hallazgo no hay cambio»). Son A8 (línea 67), B1 a B4 (82-85), B6 y B7 (87-88), C3 (98), C4 (99), C5 (100) y C8 (103): su columna «Problema» es una afirmación de criterio, no una fila C-x ni H-x del consolidado o de la auditoría técnica. Corrección: citar el hallazgo que exista (por ejemplo, C-17 o C-11 para C1 y C3, si aplican) o pasar estas acciones a «oportunidades por validar con la línea base», fuera del alcance aprobable de la propuesta."
+    },
+    {
+      "id": "E-05",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 101,
+      "texto": "C6 se apoya en «6 de 200 con evidencia explícita» como pedidos que se quedan a medias. En el consolidado (§2, línea 52) esa cifra es «Pedido no concretado con evidencia explícita»: en conv-0038 el cliente compró en la sede y en conv-0076 dice que irá, y en ambos «no consta pérdida para el negocio». Además, la muestra no es representativa. No demuestra que haya carritos abandonados que justifiquen un mensaje del bot. Corrección: citar la métrica con su nombre y sus excepciones, o retirar C6 hasta tener evidencia de pedidos abandonados."
+    },
+    {
+      "id": "E-06",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 86,
+      "texto": "B5 tiene citas que no respaldan lo que afirman. procedimientos/lucidbot.md:852 (WA-07, salida «sin interés» de una secuencia) no dice que no exista un ajuste nativo de opt-in. sintesis-plataforma-api-crm.md:244 es «Referidos»; la baja está en la línea 246, y además es el evento «Baja del bot», no una palabra clave «BAJA» que deje activo el servicio de pedidos. El mecanismo de T9 y T10 (palabra «BAJA» → permiso_ofertas = no y etiqueta, sin cortar el bot) queda por comprobar y sin alternativa. Corrección: cambiar el estado a «por comprobar» y nombrar la vía (respuesta automatizada por frase IA-11, línea 473, o un botón del flujo). Como alternativa, que un botón «No quiero ofertas» ponga la etiqueta. Hay que advertir que IA-11 puede pisar el flujo por defecto o la IA (línea 475)."
+    },
+    {
+      "id": "E-07",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 85,
+      "texto": "B4, tal como está descrito, no es viable. Mueve etapas «desde el flujo» por hechos del asesor (confirmado, pago confirmado, entregado), pero los mensajes del asesor no pasan por ningún flujo (2026-11-08-construccion-p2p3-carpeta.md:236) y no existe un evento «mensaje recibido» (procedimientos/lucidbot.md:493). PM-24 (casos-prueba.json:30) espera que la oportunidad avance porque el asesor escribe «PAGO CONFIRMADO». Corrección: el asesor mueve la tarjeta a mano, o pone una etiqueta que dispara una regla DES-02 (video). PM-24 debe reescribirse con ese mecanismo. B4 depende además de U7 («CRM de LucidBot o externo», tareas/registro.md:77), que el plan no cita."
+    },
+    {
+      "id": "E-08",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 99,
+      "texto": "C4 promete «máximo una por semana» y «quien no abre tres seguidas sale de la lista» (también oferta-pausada en perfil-cliente.md:48) sin capacidad citada ni mecanismo. No hay campo de fecha de la última oferta ni contador de ofertas sin abrir, y no consta que LucidBot permita filtrar por lectura de una difusión. La cita :873 habla de costos, no de límites de envío. Corrección: añadir los campos de control (por ejemplo obs_fecha_ultima_oferta y obs_ofertas_sin_respuesta) o marcar «por comprobar» con una alternativa manual (exclusión revisada por una persona antes de cada envío). Hay que quitar «límite inicial de envíos» de la cita :873."
+    },
+    {
+      "id": "E-09",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/textos-propuestos.md",
+      "linea": 96,
+      "texto": "T9 promete «Máximo una por semana», pero el plan suma C4 (oferta semanal), C5 y T13 (recompra), C6 (inactividad) y el segmento «Dormido» (perfil-cliente.md:60) sin tope común. Un mismo contacto podría recibir 2 o 3 mensajes promocionales por semana: eso rompe la promesa del permiso y arriesga bloqueos y la calificación del número. Corrección: fijar un tope único para todo mensaje saliente no solicitado (por ejemplo, 1 por semana entre C4, C5, C6 y Dormido), con un campo de fecha del último envío como filtro obligatorio, y reflejarlo en los segmentos y en un caso de prueba."
+    },
+    {
+      "id": "E-10",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/textos-propuestos.md",
+      "linea": 111,
+      "texto": "T11 muestra {obs_ultimo_pedido} al saludar, sin verificar quién escribe. En un número compartido (familia, negocio, empleado) expone la compra de otra persona: es el mismo riesgo que el plan prueba en PM-21, pero provocado por el propio bot. Además, perfil-cliente.md:25 guarda la lista «tal como se pidió», y un pedido de supermercado puede revelar datos de salud (medicamentos, productos para diabéticos, pañales de adulto, pruebas de embarazo). Eso choca con la regla 4 de la ficha (línea 10) y con tratamiento-datos-pendiente.md. Corrección: preguntar primero «¿Quieres repetir tu último pedido?» y mostrar la lista solo si responde que sí. Guardar categorías o productos de una lista cerrada que excluya categorías sensibles. Añadir un caso adverso de número compartido y otro de producto sensible."
+    },
+    {
+      "id": "E-11",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/textos-propuestos.md",
+      "linea": 31,
+      "texto": "Hay textos que prometen tiempos o prioridades sin confirmar. T2: «Mañana a las [hora] un asesor lo revisa de primero y te confirma». «Mañana» es falso si escriben después de medianoche, en sábado con un domingo distinto o en festivo (H4). «De primero» depende de A3, que está por comprobar. «Te confirma» compromete una respuesta que C-4 no observa en 21 de 40 casos. T1 (línea 16): «en un momento», y T1 lleva {sede} aunque la sede puede faltar. T3 (línea 39): «Mientras llega», también fuera de horario. T12 (línea 129): «Se lo paso ya al supervisor». Corrección: «Cuando abramos ({próxima apertura} según la regla de horarios confirmada) un asesor revisa tu pedido», sin «de primero» ni «ya». T1 necesita una variante sin sede y sin plazo, y T3 una variante fuera de horario."
+    },
+    {
+      "id": "E-12",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 123,
+      "texto": "El paso 3 publica «la etapa 1 y la ficha» sin poner como condición la decisión 7 de tratamiento de datos, aunque perfil-cliente.md:12 y propuesta.md:141 dicen que la ficha no se publica sin ella. Tampoco exige un aprobador (politica.json tiene aprobadores vacío) ni las puertas de publicación (AUT-ID, instantánea de 24 h, evaluación aprobada; docs/politica-autonomia.md:17-24). Además, A1, A8 y B3 envían conversaciones reales a la IA con finalidades nuevas (clasificar, resumir, perfilar), y tratamiento-datos-pendiente.md:7 lo prohíbe mientras no se resuelva. Corrección: el paso 3 debe exigir las decisiones 7, 9 y 11, un AUT-ID por recurso y la instantánea, y A1, A8 y B3 también deben depender de la decisión 7."
+    },
+    {
+      "id": "E-13",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 68,
+      "texto": "A9 (archivar flujos de producción, festivos) no figura en el orden de trabajo (líneas 116-126), aunque §6 (línea 156) dice que va «primero». Además, cambia el bot real y no lo marca como tal: archivar flujos productivos exige nivel 3, un AUT-ID y una instantánea, aunque lo haga Henry. Corrección: añadir A9 como paso previo, con dos partes: el inventario de dependencias (solo lectura, nivel 1-2) y el archivo, marcado como cambio de producción con autorización y reversión (desarchivar)."
+    },
+    {
+      "id": "E-14",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 164,
+      "texto": "Hay una contradicción: «Capacidad de API: ninguna en las etapas 1 a 3», pero obs_ritmo (perfil-cliente.md:28) se calcula fuera de LucidBot sobre la hoja B6 y C5 (etapa 3) lo necesita en un campo del contacto. Para escribirlo hace falta la API (nivel 3), n8n (H22) o una importación de contactos (CAM-04, con riesgo de cobro). Corrección: declarar cómo vuelve el valor a LucidBot y su capacidad, o calcular el ritmo dentro del flujo con obs_fecha_ultimo_pedido y obs_pedidos_solicitados."
+    },
+    {
+      "id": "E-15",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 109,
+      "texto": "D1 no explica cómo se une el contacto de LucidBot con el cliente de SIESA. La única consulta de compras permitida es compras_cliente_por_documento (conectores/siesa/consultas-permitidas.json), pero la regla 4 de la ficha (perfil-cliente.md:10) prohíbe guardar el número de documento. Corrección: declarar la clave de unión (por ejemplo, el teléfono si SIESA lo tiene) como dependencia con su decisión de tratamiento y su consulta nueva revisada por una persona. Corregir también D2 (línea 110): sí existe la consulta de ejemplo disponibilidad_producto (existencias); lo que falta es la de precios."
+    },
+    {
+      "id": "E-16",
+      "gravedad": "media",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/casos-prueba.json",
+      "linea": 24,
+      "texto": "PM-18 necesita una base de 10 contactos sintéticos en la cuenta real y abrir la pantalla de difusión hasta el recuento previo a confirmar. ADR 0017 solo cubre el contacto de prueba de Henry y no autoriza retransmisiones; abrir el formulario de envío masivo en producción es un riesgo de envío accidental. Corrección: probar el filtro en local con herramientas/botops/segmentacion.py y datos de pruebas/datos-sinteticos/. Dejar la verificación del recuento en el panel para la puerta de nivel 3, con autorización."
+    },
+    {
+      "id": "E-17",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 9,
+      "texto": "«Las personas escriben el 61 % de los mensajes» aparece junto a la muestra de 200, pero sale de Reportes de todo el historial (2025-11-20 a 2026-11-15), es una cifra de contraste (F0, línea 6), y en el panel «humano» no está definido (¿asesores o clientes?). Corrección: «En Reportes (todo el historial, cifra de contraste), el 61 % de los mensajes figura como «humano»»."
+    },
+    {
+      "id": "E-18",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 33,
+      "texto": "A «24 de 120 (20 %)» le falta el contexto obligatorio del consolidado (§2.1, línea 70): solo los bloques 5 a 10, con criterio explícito, no extrapolable. A «45 de 200» (línea 31), la nota de criterio distinto en el bloque 1. A «unos 208 nuevos al mes» (línea 39): es la cifra de agosto a octubre de 2026; en el año varía de 205 a 542. Hay que decir también que el total de 6.742 difiere en 4 de la serie acumulada (F0 §4). Corrección: añadir esas precisiones a cada fila."
+    },
+    {
+      "id": "E-19",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 54,
+      "texto": "«Solo dos cosas están comprobadas»: las dos condiciones se comprobaron solo en lo básico, en la carpeta 20150. «Interactuado en las últimas 24h» no equivale a la regla de bienvenida (construccion §13.2 b), y el modo humano solo demuestra que el bot está apagado, no que un asesor atienda (§13.1, línea 223). A2 (línea 61) promete «el bot calla cuando ya atiende un asesor». Corrección: precisar ese alcance en la línea 54 y en A2, y remitir a la alternativa L3 del diseño."
+    },
+    {
+      "id": "E-20",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 62,
+      "texto": "Hay citas con una línea que no cuadra. A3: la asignación desde el flujo es HUM-03 (procedimientos/lucidbot.md:563), no :541 (transferir a humano). B2 (línea 83): :262 es FLU-04, con estado «Documentado», no «video». C1 (línea 96): los 3 botones están en sintesis-plataforma-api-crm.md:210 y son de contenido dinámico; para flujos, la fuente es la ficha I5yEgCuYJiU [04:07]. Además, :716 dice que los campos normales admiten hasta 6.000 caracteres, no el texto largo. B7 (línea 88): videos/fichas/2026-10-27-B7blUrdFRXI.md:21 describe una función futura de la plantilla («aún no disponible»); conviene citar FLU-04 (:262) e INT-01 (:891). C2 (línea 97): «Documentada» sin cita."
+    },
+    {
+      "id": "E-21",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 98,
+      "texto": "Hay capacidades «por comprobar» sin una alternativa propia: C3 (selección por categoría), A3 («no archivar sin atender») y A1 (que remite al diseño sin nombrar la alternativa). Corrección: C3, el asesor elige la sugerencia con una respuesta guardada; A3 y A1, remitir a la limitación concreta de §5 de 2026-11-04-alternativa-sencilla-p2-p3.md."
+    },
+    {
+      "id": "E-22",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 144,
+      "texto": "U7 aparece como «canal de alertas» (también en la línea 111), pero en tareas/registro.md:77 U7 es «CRM: ¿CRM de LucidBot o externo?». Corrección: usar el identificador correcto o crear uno nuevo para el canal de alertas, y citar U7 en B4 y C7."
+    },
+    {
+      "id": "E-23",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/perfil-cliente.md",
+      "linea": 58,
+      "texto": "Los segmentos «Recurrente» y «Dormido», y decl_tipo_cliente (hogar, negocio, institución), usan términos que docs/modelo-comercial.md reserva para compras verificadas (recurrente, inactivo) y para el tipo minorista, mayorista o sin_clasificar. La nota de la línea 64 lo aclara, pero el nombre induce a error en los informes. Corrección: renombrar (por ejemplo «pide seguido» o «sin pedidos en el chat») y mapear decl_tipo_cliente a tipo comercial como dato declarado, no verificado."
+    },
+    {
+      "id": "E-24",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/perfil-cliente.md",
+      "linea": 46,
+      "texto": "La etiqueta `pedido-pendiente` no coincide con la de A3 en el diseño de P-2/P-3 (`pendiente-apertura`, construccion §12). PM-05 dice solo «etiqueta de pendiente». Corrección: un solo nombre en la ficha, en el diseño y en los casos."
+    },
+    {
+      "id": "E-25",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/cambios/textos-propuestos.md",
+      "linea": 137,
+      "texto": "T13: «Tu pedido habitual está listo para repetir» puede leerse como que el pedido ya está preparado. Corrección: «¿Quieres repetir tu pedido habitual? Lo dejas listo con un toque y un asesor te confirma»."
+    },
+    {
+      "id": "E-26",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/casos-prueba.json",
+      "linea": 28,
+      "texto": "Los casos adversos están incompletos. PM-22 se apoya en una «lista de comprobación previa al envío» que el plan no define, y no prueba la barrera real (`cli.py permitir mi-futuro ...` sin AUT-ID → BLOQUEADO). No hay ningún caso de petición de otro cliente de TICDS (aislamiento): PM-21 trata otro contacto del mismo cliente. Tampoco hay casos de pedido ambiguo, ni casos para A6, A8, C3, C5, C6, C7 y C8, aunque el paso 2 exige «casos aprobados» para A4 a A8. Corrección: definir la lista de comprobación o probar con permitir, y añadir esos casos."
+    },
+    {
+      "id": "E-27",
+      "gravedad": "baja",
+      "archivo": "clientes/mi-futuro/propuestas/2026-11-16-plan-mejora-atencion-ventas/propuesta.md",
+      "linea": 161,
+      "texto": "A la lista de recursos afectados le faltan secuencias (C5, C6), disparadores o respuestas por frase (B5), respuestas guardadas (A6, C2), equipos (A7), Lugares cerca de mí (A4), la hoja de Google y el flujo «Subir pedido Google Sheet» (B6), con su reversión. Corrección: completarla."
+    },
+    {
+      "id": "E-28",
+      "gravedad": "baja",
+      "archivo": "pruebas/test_higiene_auditoria.py",
+      "linea": 95,
+      "texto": "Ajeno al objeto: la suite tiene 1 fallo (test_puerta_por_cliente_auditado), por patrones de número en clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md. Mientras siga, ninguna evaluación de mi-futuro puede salir aprobada. Se debe corregir aparte."
+    }
+  ]
+}

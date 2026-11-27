@@ -1,0 +1,97 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-24",
+  "procedimiento": "PROC-EVALUACION-v2",
+  "evaluador": "evaluador-independiente (no participó en el diseño ni en las correcciones)",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/ versión 1.2 (propuesta.md §17), tercera evaluación tras resultado-2.json",
+  "aprobado": false,
+  "motivo_no_aprobado": "No queda ningún hallazgo alto. Pero «aprobado» exige que todo haya pasado con evidencia y no es así: hay 2 hallazgos medios en el diseño del cierre del CRM (V-AE-15 y V-AE-16), ningún caso de sandbox se ha ejecutado y la suite tiene 2 fallos conocidos y ajenos al paquete. El diseño sí sirve para construir en nivel 2 (ver apto_para_construir)",
+  "apto_para_construir": true,
+  "apto_para_construir_detalle": "Con la opción 1 pegada por Henry (141 entradas) se puede construir en nivel 2 todo el plan §11 (pasos 0-14) en la carpeta 855269 y el tablero 279321, incluidos los cambios de CERRAR y CORPORATIVO que en resultado-2 quedaron en espera: V-AE-10 y V-AE-11 están corregidos. Nada escribe a terceros ni abre nivel 3. Recomendación: antes del paso 12, aplicar en el diseño la corrección de V-AE-15 (pocos pasos: una guarda en ETAPA-FINALIZADO y quitar o acotar la rama 1 de CRM-CIERRE) y la de V-AE-16 (CERRAR al final de CRM-CIERRE). Si se construye sin ellas, el tablero de prueba puede registrar un ganado doble o perdido en casos de error que hoy no tienen caso de prueba",
+  "recursos": [
+    "lucidbot:1207246:carpeta:855269:PRUEBAS-BVA-2026-11",
+    "lucidbot:1207246:pipeline:PRUEBA-BVA-PEDIDOS",
+    "19 recursos nuevos (intervencion-henry.md §2.1) y 12 de la línea A del bloque 2 (opción 1)"
+  ],
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas (desde la raíz)",
+    "resultado": "Ran 903 tests in 111.3 s — FAILED (failures=2, skipped=1)",
+    "fallos": [
+      "test_comprobar_h8_h5a.Comprobador.test_configuracion_actual (cambio de Henry en .claude/settings.json). Ajeno",
+      "test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (mi-futuro): solo propuestas/2026-10-28-ecosistema-lucid.md. Ajeno; ningún archivo del paquete ni de evaluaciones/2026-11-24-avisos-equipo-whatsapp aparece"
+    ]
+  },
+  "politica_verificada": {
+    "confirmacion": "La línea no cambia respecto a resultado-2. La opción 1 es exactamente las 110 entradas vigentes, en su orden, más las 12 de la línea A de propuestas/2026-11-24-bva-proceso-pedido/intervencion-henry-2026-11-24.md, más las 19 de §2.1 (comparación de listas: idéntica). Es la misma composición validada en resultado-2",
+    "comprobacion": "politica.permitir sobre copias en memoria (script propio; politica.json sin tocar). Opción 1: 141 entradas, 0 duplicados, todas PERMITIDO en prueba_sandbox. Opción 1 con teléfono: 142, OK. Opción 2: 129, OK. Las dos plantilla-wa dan BLOQUEADO en las tres. Nivel ≥ 3 (escritura_externa, envio_mensaje, publicacion, campana, monitoreo_programado): BLOQUEADO con recurso nulo, con la cuenta entera y con todas las entradas. Cuenta entera en prueba_sandbox: BLOQUEADO. recursos_hojas intacto. Con §2.4 añadido (143), las plantillas pasan a PERMITIDO sin abrir nivel 3",
+    "flujo_nuevo": "CRM-CIERRE no necesita ningún recurso nuevo: actúa en la carpeta y en el tablero ya declarados"
+  },
+  "integridad": "casos-prueba.json, conocimiento-aplicado.json y diseno/flujos.json son JSON válidos. diseno/notas-crm.md: 184 líneas, 0 caracteres de control y 0 de reemplazo, coherente con flujos.json v1.2 (CRM-SYNC, CRM-COMENTARIO, CRM-CORP, CRM-CIERRE, CERRAR). Casos: 50 con ids únicos, 34 críticos (coincide con el recuento)",
+  "modelo_sintetico": {
+    "metodo": "Modelo propio en Python, distinto del del arquitecto y del de resultado-2, de la lógica escrita en flujos.json v1.2 y notas-crm.md §3-§4. Hechos heredados: CERRAR conserva bva_etapa_pedido; ETAPA-FINALIZADO del bloque 2 (F1 fija entregado, F2 mensaje, F3 CERRAR) no tiene guarda contra una segunda ejecución. Ejecución secuencial salvo en E6b. Recuento final: tarjetas / ganadas / perdidas / abiertas",
+    "pedidos_por_el_coordinador": {
+      "E1_pedido_normal_entregado": "1/1/0/0. OK",
+      "E2_perdido_y_consulta": "1/0/1/0. OK",
+      "E3_corporativo_con_ultimo_pedido_entregado_consulta_y_cierre": "2/1/0/1: Lead abierto, 0 ganadas nuevas. OK (V-AE-10 corregido)",
+      "E4_lead_sin_pedido_vuelve_otro_dia_y_hace_pedido": "Tras cerrar y volver: 1/0/0/1, el Lead se reutiliza. Tras el pedido entregado: 1/1/0/0, la misma tarjeta. OK",
+      "E5_dia_siguiente_cerrado_por_la_noche_y_retomado": "Tras CERRAR: 1/0/0/1. Retomado y entregado: 1/1/0/0, sin perdido falso. OK (V-AE-11 corregido)",
+      "E6a_cierre_interrumpido_entre_ganado_y_quitar_etiqueta": "CERRAR quita la etiqueta sin un segundo ganado: 1/1/0/0. OK",
+      "E6b_CRM_CIERRE_no_termina_antes_de_CERRAR": "1/0/0/1: la entrega queda sin ganado y la tarjeta queda abierta en «Con domiciliario» y sin etiqueta. Es la carrera de R-AV-21, ya declarada; falla por defecto, no por exceso (V-AE-16)",
+      "E7_consulta_y_encuesta_tras_cierre_y_pedido_nuevo": "Sin cambios tras la consulta y la encuesta (1/1/0/0); el pedido nuevo crea una 2.ª tarjeta abierta (2/1/0/1). OK"
+    },
+    "adicionales_del_evaluador": {
+      "E8_ETAPA_FINALIZADO_lanzado_dos_veces": "FALLA: 2/2/0/0. El segundo lanzamiento entra por la rama 1 de CRM-CIERRE («entregado y sin etiqueta» → crear) y suma una segunda ganada (V-AE-15)",
+      "E9_listo_para_recoger_cerrado_antes_de_la_entrega": "FALLA: 2/1/1/0. CERRAR pone perdido («cerrada sin entrega») y, al marcar la entrega después, la rama 1 crea otra tarjeta ganada (V-AE-15)",
+      "E10_dia_siguiente_nunca_retomado_y_pedido_nuevo_dias_despues": "1/0/0/1: el pedido nuevo se mueve sobre la tarjeta del pedido abandonado (V-AE-17)"
+    },
+    "resultado": "10 de 14 escenarios como se espera. Los 7 pedidos pasan, salvo la variante de carrera E6b, que estaba declarada"
+  },
+  "casos": 50,
+  "casos_detalle": {
+    "criticos": 34,
+    "ejecutados": {"CP-435": "Repetido en la v1.1 y sin cambios de texto que lo afecten en la v1.2 (plantillas-whatsapp.md solo cambia la nota de cabecera)"},
+    "revisados": {
+      "CP-409": "Corregido: usa el aviso ya pendiente y no lanza otro",
+      "CP-423": "Corregido: descripción R-PEDIDO por CRM-SYNC desde PEDIDO-LISTO, R-CHAT como comentario; la desviación se registra para R-AV-21",
+      "CP-422": "Redefinido: con el Lead de CP-447 abierto, CRM-CORP solo comenta. Coherente con el modelo (E4a)",
+      "CP-447": "Cubre E3 (corporativo con etapa heredada «entregado» → 0 ganadas nuevas). Coherente",
+      "CP-448": "Lead que pasa a pedido en la misma tarjeta. Coherente (E4b, con CERRAR en revisado → perdido)",
+      "CP-449": "Cubre E5 (día siguiente cerrado y retomado en la misma tarjeta). Coherente",
+      "CP-450": "Cubre E6a. No es crítico. No cubre E6b",
+      "orden": "Recorrido de estados entre casos: CP-449 deja una tarjeta abierta en «Alistando» que CP-428 cierra como perdida; CP-401 crea otra; CP-450 la cierra sin ganado; CP-447, CP-422 y CP-448 trabajan sobre el Lead. Encaja. Excepción a D-PP-8 en el bloque del pedido y no_contactar quitada después de CP-443: OK"
+    },
+    "sin_caso": "E8 (FINALIZADO dos veces), E9 (recoger cerrado antes de la entrega), E6b (carrera) y E10",
+    "no_evaluados": "Casos de sandbox, tras aprobación de Meta y de nivel 3: no ejecutados, no se dan por buenos"
+  },
+  "estado_hallazgos_anteriores": {
+    "V-AE-10": "Resuelto. CRM-CIERRE gana o pierde con la etapa recién fijada; CERRAR nunca pone ganado; CRM-CORP vacía la etapa heredada al crear el Lead; el Lead sin pedido queda abierto y se reutiliza (E3, E4, CP-447, CP-422, CP-448). Vaciar la etapa no afecta a AG-POSTVENTA porque los corporativos no pasan por la IA (Condición #5), según el diseño citado",
+    "V-AE-11": "Resuelto para el día siguiente (E5, CP-449). El mismo patrón sigue abierto para otras esperas: V-AE-15 (E9)",
+    "V-AE-12": "Resuelto: CRM-SYNC ya no reabre; el residual (corte entre «Cambiar estado» y «Quitar etiqueta») queda declarado en R-AV-16",
+    "V-AE-13": "Resuelto (a)-(e): CP-409, CP-423, excepción a D-PP-8, quitar no_contactar y paso 1 del plan con SO-1b, SO-2b y SO-14",
+    "V-AE-14": "Resuelto: las plantillas existentes figuran como Marketing (y tempo_prueba_aviso, ajena) y no se reutilizan; SO-14 queda solo para conocer producción"
+  },
+  "hallazgos": [
+    {
+      "id": "V-AE-15",
+      "gravedad": "media",
+      "titulo": "La rama 1 de CRM-CIERRE (entregado sin etiqueta → crear) no distingue un pedido que nunca tuvo tarjeta de uno cuya tarjeta ya se cerró",
+      "evidencia": "Modelo propio. (E8) ETAPA-FINALIZADO lanzado dos veces, por ejemplo el botón «Entregado» del domiciliario y el asesor por el panel (respaldo C de §4.2), o un reenvío: la primera vez gana la tarjeta y quita la etiqueta; la segunda entra por la rama 1, crea otra tarjeta y la pone ganada. Resultado: 2 ganadas para 1 entrega, el mismo daño que V-AE-01. ETAPA-FINALIZADO (bloque 2) no tiene guarda contra repetición; R-AV-9 solo cubre el botón repetido del equipo. (E9) Un pedido «listo para recoger» (o en despacho o con el domiciliario) cuya conversación cierra el asesor antes de la entrega: CERRAR pone perdido «cerrada sin entrega» y, cuando se marca la entrega, la rama 1 crea otra tarjeta ganada. Resultado: 1 perdido falso y 2 tarjetas para 1 pedido. V-AE-11 solo protegió dia_siguiente. La rama 1 es nueva en la v1.2 (en la v1.1 un FINALIZADO repetido no hacía nada en el CRM). Ningún caso lo cubre",
+      "que_haria_falta": "Una guarda al principio de ETAPA-FINALIZADO, antes de F1: si bva_etapa_pedido ya es entregado, no repetir ni la etapa, ni el mensaje, ni el CRM. Quitar la rama 1, o limitarla a un pedido que nunca tuvo tarjeta, cosa que con los campos actuales no se puede saber. Decidir qué hace CERRAR con las etapas de espera (listo_recoger, listo_despacho, con_domiciliario): dejarlas abiertas como dia_siguiente, o declarar que el asesor no cierra antes de la entrega. Añadir casos: FINALIZADO dos veces → 1 ganada; recoger cerrado y entregado después → 1 tarjeta, 0 perdidas"
+    },
+    {
+      "id": "V-AE-16",
+      "gravedad": "media",
+      "titulo": "Si «Iniciar Flujo» no espera, CERRAR puede adelantarse a CRM-CIERRE y la entrega queda sin ganado",
+      "evidencia": "ETAPA-FINALIZADO lanza CRM-CIERRE y después CERRAR. Si «Continuar» sigue sin esperar (H-AV-15, sin comprobar; la cuenta muestra que el flujo sigue después de lanzar otro, construccion-2026-11-23.md:194), CERRAR puede ver la etiqueta puesta con etapa «entregado» y quitarla sin ganado, y CRM-CIERRE ya no encuentra la etiqueta. En el modelo (E6b): la entrega no cuenta y la tarjeta queda abierta en «Con domiciliario» sin etiqueta, huérfana. notas-crm.md §4.5 (c) lo admite («se pierde, como mucho, un ganado»), pero en esa carrera no es un caso raro: ocurriría en cada entrega. CP-416 lo detectaría en la cuenta",
+      "que_haria_falta": "Encadenar en serie: que CRM-CIERRE lance CERRAR como su último paso, en lugar de que ETAPA-FINALIZADO y ETAPA-PERDIDO lancen los dos, o poner «Esperar» antes de CERRAR. Lo mismo en ETAPA-PERDIDO"
+    },
+    {
+      "id": "V-AE-17",
+      "gravedad": "baja",
+      "titulo": "Un pedido «día siguiente» nunca retomado deja la tarjeta abierta, y el pedido nuevo se mueve sobre ella",
+      "evidencia": "Modelo (E10). Con la v1.2, CERRAR deja abierta y con etiqueta la tarjeta en dia_siguiente; si nadie lanza ETAPA-PERDIDO, el siguiente pedido del contacto, días después, la reutiliza. Pasa lo mismo con un Lead corporativo que nunca se cierra, aunque ahí es deliberado",
+      "que_haria_falta": "Dejar escrito que un pedido de día siguiente que no se retoma se cierra con ETAPA-PERDIDO, o que CRM-SYNC desde PEDIDO-LISTO cierre como perdida una tarjeta en «Día siguiente» de una fecha anterior"
+    }
+  ],
+  "resumen": "La v1.2 corrige V-AE-10 a V-AE-14. La línea de política es la misma que validé (141 = 110 + 12 + 19; las plantilla-wa y el nivel 3, BLOQUEADO). Mi modelo propio da el resultado correcto en los recorridos pedidos: entrega normal, perdido, corporativo con etapa heredada «entregado», Lead que vuelve y hace pedido, día siguiente retomado, cierre cortado entre ganado y etiqueta, y consulta y encuesta tras el cierre. Queda la carrera ya declarada. No hay hallazgos altos. Hay dos medios: la rama 1 nueva de CRM-CIERRE suma un segundo ganado si FINALIZADO se lanza dos veces y deja un perdido falso más una tarjeta extra si se cierra un pedido de recoger antes de la entrega (V-AE-15); y si «Iniciar Flujo» no espera, CERRAR se adelanta y la entrega queda sin ganado (V-AE-16). Hay uno bajo (V-AE-17). Se puede construir todo en nivel 2 con la línea de 141; conviene aplicar antes V-AE-15 y V-AE-16, que son cambios pequeños. Unittest: 903 pruebas, solo los 2 fallos conocidos y ajenos."
+}

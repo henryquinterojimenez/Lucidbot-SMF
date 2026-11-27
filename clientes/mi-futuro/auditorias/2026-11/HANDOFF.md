@@ -1,9 +1,9 @@
 # HANDOFF – Auditoría MF (cuenta 1207246)
-Última actualización: 2026-11-15 01:55 (America/Bogota)
+Última actualización: 2026-11-16 12:15 (America/Bogota)
 
 ## Estado general
-Fase activa: **F0, detenida en la puerta de aprobación** · Modo: solo lectura · Vía de acceso: B (aprobada por Henry el 2026-11-15)
-Periodo real auditado: **propuesto 2026-08-01 a 2026-10-31**, con actividad comprobada en los tres meses; falta la aprobación de Henry. Eventos de conversación solo desde el 2026-08-23/24.
+Fase activa: **F0 aprobada; F2 preparando la vía B** · Modo: solo lectura · Vía de acceso: B (aprobada por Henry el 2026-11-15)
+Periodo real auditado: **2026-08-01 a 2026-10-31, aprobado por Henry el 2026-11-16**, con actividad comprobada en los tres meses. Eventos de conversación solo desde el 2026-08-23/24.
 
 ## Completado
 - F0 (parcial) · 2026-11-15 · carpeta `auditorias/2026-11/` con `config/`, `evidencia/` y `data/` (ignorada por `**/data/` del `.gitignore`); `VARIABLES.md`; prueba de higiene `pruebas/test_higiene_auditoria.py` en verde (6 pruebas).
@@ -19,8 +19,6 @@ Periodo real auditado: **propuesto 2026-08-01 a 2026-10-31**, con actividad comp
 
 ## Bloqueos
 - Capturas del navegador: agotan el tiempo después de cualquier cambio de rango en Reportes. Resuelto para F0 con las exportaciones; sigue sin poder verse ninguna gráfica · sin responsable · desde 2026-11-15.
-- Aprobación del periodo y autorización expresa del censo de metadatos · Henry · desde 2026-11-15.
-- Los scripts de la vía B tienen fijas en el código la cuenta, el prefijo de archivo y la fecha de inicio de otra auditoría (`CUENTA_ESPERADA`, `PREFIJO_ARCHIVO`, `DESDE`). Tal como están, la puerta de cuenta los detiene en 1207246 (comprobado leyendo el código, no ejecutándolos). **No se han cambiado**: son compartidos y otra auditoría los tiene pendientes de ejecutar · Henry decide cómo se parametrizan · desde 2026-11-15.
 - Sal de seudonimización en el archivo de variables local · Henry · desde 2026-11-15.
 - Scripts de la vía B sin probar contra la plataforma según su README · prueba con un contacto, la ejecuta Henry · desde 2026-11-15.
 - El supervisor rechaza la entrega de tareas mientras haya cambios de código sin tarea declarada (vigía de Skool y hook de traspaso, de otro trabajo) · Henry decide cómo regularizarlos · desde 2026-11-15.
@@ -29,6 +27,7 @@ Periodo real auditado: **propuesto 2026-08-01 a 2026-10-31**, con actividad comp
 - 2026-11-15 · la carpeta es `auditorias/2026-11/` y no `auditoria/` · ya existe `clientes/mi-futuro/auditorias/` (§4: adaptarse a los nombres existentes).
 - 2026-11-15 · censo y no muestra en F2 · 6.693 contactos, menos de 20.000 (§7 F2).
 - 2026-11-15 · las 200 conversaciones de octubre no se usan como muestra de F3 · no son estratificadas; quedan como contraste.
+- 2026-11-16 · Henry aprueba el periodo y autoriza el censo de metadatos (`autorizaciones/2026-11-15-auditoria-trimestral-f0.md`, ampliación).
 - 2026-11-15 · periodo propuesto agosto-octubre de 2026 y no septiembre-octubre · los tres meses tienen actividad; lo que empieza el 23-24 de agosto son solo los eventos, y se declara · alternativa descartada: recortar el periodo a los meses con eventos completos.
 
 ## Cifras verificadas
@@ -37,6 +36,7 @@ Periodo real auditado: **propuesto 2026-08-01 a 2026-10-31**, con actividad comp
 - Del panel, por exportación (contraste; detalle y cálculo en `evidencia/F0-periodo-2026-11-15.md`): historial desde 2025-11-20 · contactos nuevos ago 205, sep 209, oct 208 · movidas a humano ago 188 (desde el 24), sep 704, oct 736 · mensajes de todo el historial: bot 35.397, humano 55.272 · contactos por canal: WhatsApp 6.331, Messenger 239, Instagram 171, Webchat 1.
 
 ## Próximos pasos
-1. Henry aprueba el periodo y autoriza de forma expresa el censo de metadatos; crea la sal de seudonimización.
-2. Revisar `CUENTA_ESPERADA`, `DESDE` y `HASTA` de los scripts; Henry ejecuta la prueba con un contacto y, si da «sin cambios», el censo.
+1. Henry crea la sal de seudonimización en el archivo de variables local. (Parametrización de la vía B: hecha el 2026-11-16 por cuadros de diálogo, T-20261116-02, aprobada en la segunda evaluación independiente, `tareas/evaluaciones/2026-11-16-via-b-parametros-2.json`.)
+   Valores para esta auditoría: Account ID `1207246` · cliente `mi-futuro` · inicio `2026-07-31` · fin `2026-11-01` (un día a cada lado del periodo, por la regla de sesión de 24 h).
+2. Henry ejecuta la prueba con un contacto (escribe la cuenta y el contacto en los cuadros de diálogo) y, si da «sin cambios», el censo con los valores de arriba. Los scripts ya no tienen constantes de cliente que revisar.
 3. F1: inventario en `config/INVENTARIO.md` a partir de lo ya leído y de lo que Henry copie del panel.

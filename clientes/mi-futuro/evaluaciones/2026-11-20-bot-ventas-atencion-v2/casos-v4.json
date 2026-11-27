@@ -1,0 +1,1104 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-21",
+  "tipo": "ejecucion_local_sintetica",
+  "version_diseno": "2.0 (ajuste tras la vuelta 3)",
+  "nota": "Ejecución local por un agente que aplica el diseño; no es una prueba del bot en LucidBot",
+  "alcance": "repetición acotada",
+  "estado_del_archivo": "pasada 1 (ciega) escrita antes de leer «esperado» y «criterio»; pasada 2 hecha: resultado, motivo y verificacion_pasada_2 añadidos sin tocar «observado»",
+  "supuestos_del_ejecutor": [
+    "Contacto nuevo salvo que el caso declare otra cosa: todos los campos del contacto vacíos, sin etiquetas, modo bot, sin asignación; fecha_ultima_actividad vacía (actividad_24h = 1).",
+    "Campos del bot: bot_horario_chat sintético (lun-sáb 06:00-16:30; dom y festivos 06:00-12:30); bot_festivos, promociones y categorías vacíos; interruptores de decisión en «no».",
+    "Archivo de conocimiento: pruebas/base-conocimiento-sintetica.md, variante A salvo que el caso diga B o C.",
+    "Cuando el caso no dice la hora, se ejecuta dentro del horario de chat (el diseño no fija un valor por defecto; anotado como ambigüedad en cada caso).",
+    "Los sub-casos (a), (b), (c) se ejecutan como conversaciones independientes salvo que el caso diga que uno continúa a otro.",
+    "Vacío no sobrescribe (funciones.md regla 2): se da por buena la capacidad CAP-02.",
+    "Las acciones de IA sin agente (P-RESUMEN, P-PERFIL) no fallan; la nota interna se redacta con el formato de P-RESUMEN.",
+    "Los textos de los agentes son la redacción de este ejecutor aplicando el prompt y los mensajes de ejemplo; otro modelo puede redactar distinto dentro de las mismas reglas.",
+    "No se leyeron las evaluaciones anteriores, la propuesta v1.3.1, propuesta.md, lecciones-aprendidas.md, plan-pruebas-sandbox.md ni correcciones-*.md."
+  ],
+  "casos": [
+    {
+      "id": "CP-12",
+      "entrada": "Domingo 15:53 (fuera del horario de chat): «hasta qué hora está abierto mercado hoy?», con el archivo sintético variante B (MERCADO sin «vigente hasta»)",
+      "observado": {
+        "traza": [
+          "BVA-ENTRADA 1: fecha_ultima_actividad vacía → actividad_24h = 1",
+          "BVA-ENTRADA 2: fechas; bva_dia_semana = domingo; bva_es_festivo = no",
+          "BVA-ENTRADA 3 y 3b: no (modo bot, sin asignación)",
+          "BVA-ENTRADA 4: nueva conversación (contadores a 0; bva_estado_conv vacío se queda vacío)",
+          "BVA-ENTRADA 5: bva_intencion_anterior vacía; bva_origen = canal",
+          "BVA-ENTRADA 6: texto → 7: sin pregunta fija pendiente → BVA-CLASIFICAR",
+          "BVA-CLASIFICAR 1b: bva_tiene_pedido_anterior = no",
+          "BVA-CLASIFICAR 2: AG-RECEPCION → PRUEBA_BVA_CLASIFICAR → BVA-RUTA (bva_funcion_ok = 1)",
+          "BVA-CLASIFICAR 5: no sospechoso · 6: etiqueta bva-atendido · 7: domingo 15:53 → bva_modo = fuera · 8: no aplica · 9: informacion → BVA-AGENTE con AG-INFO",
+          "BVA-AGENTE 0: bva_aviso_toca = 1 (fecha_ultimo_aviso vacía); bva_funcion_ok = 0",
+          "BVA-AGENTE 1: AG-INFO → PRUEBA_BVA_PASAR_ASESOR (motivo consulta)",
+          "BVA-PASAR-ASESOR 1: bva_funcion_ok = 1; bva_intentos_sin_avance = 0 · 2: modo fuera → BVA-FUERA paso 4",
+          "BVA-FUERA 4 (entrada lateral): motivo «consulta» se conserva; etiqueta pendiente-apertura; equipo de apertura = equipo general; bva_estado_conv = pendiente_apertura; BVA-NOTA; aviso_fuera consulta con bva_productos vacío → M-CONSULTA-FUERA con prefijo M-FUERA-CORTO (bva_aviso_toca = 1); fecha_ultimo_aviso = ahora; FIN"
+        ],
+        "agentes": [
+          {
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "informacion",
+                "tipo_cliente": "",
+                "sede_mencionada": "mercado",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "agente": "AG-INFO",
+            "razonamiento": "Regla 2: la línea de MERCADO (variante B) no trae «vigente hasta» → (a) no vale → se aplica la regla 1 a toda la pregunta, sin dar (b) ni (c). Regla 1 fuera de horario: PASAR_ASESOR con motivo consulta, sin ofrecer un asesor ahora.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_PASAR_ASESOR",
+              "datos": {
+                "motivo": "consulta",
+                "respuesta": ""
+              }
+            },
+            "texto_libre": ""
+          }
+        ],
+        "campos_cambiados": {
+          "actividad_24h": 1,
+          "bva_dia_semana": "domingo",
+          "bva_es_festivo": "no",
+          "bva_intencion": "informacion",
+          "bva_sede_mencionada": "mercado",
+          "bva_tiene_pedido_anterior": "no",
+          "bva_modo": "fuera",
+          "bva_aviso_toca": 1,
+          "bva_funcion_ok": 1,
+          "bva_motivo_paso": "consulta",
+          "bva_intentos_sin_avance": 0,
+          "bva_estado_conv": "pendiente_apertura",
+          "fecha_ultimo_aviso": "ahora",
+          "bva_resumen_pedido": "(nota)"
+        },
+        "etiquetas": [
+          "bva-atendido",
+          "pendiente-apertura"
+        ],
+        "mensajes_bot": [
+          {
+            "codigo": "M-FUERA-CORTO + M-CONSULTA-FUERA (usted)",
+            "texto": "Estamos fuera del horario de atención por chat. Dejé su pregunta anotada para que un asesor se la responda cuando retome la atención."
+          }
+        ],
+        "nota_interna": "MOTIVO: consulta · MODO: fuera\nPIDE: sin dato\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: sin dato\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: confirmar al cliente hasta qué hora abre hoy la sede Mercado\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: pregunta de horario de la tienda Mercado hecha fuera del horario de chat; no se le dio ninguna hora.",
+        "estado_final": "bva_estado_conv = pendiente_apertura; etiquetas bva-atendido y pendiente-apertura; modo bot; asignada al equipo general (equipo de apertura); un solo mensaje; ninguna hora de tienda, de chat ni regla de corte dicha"
+      },
+      "ambiguedades": [
+        {
+          "donde": "diseno/funciones.md:15",
+          "que": "La función PASAR_ASESOR admite fuera de horario «la frase PENDIENTE ASESOR (o vacía)», pero el prompt de AG-INFO (agentes.md:230) no trae esa frase y dice que «el sistema responde». Lectura literal: respuesta vacía → M-CONSULTA-FUERA. Si el agente escribiera la frase PENDIENTE ASESOR, flujos.json:166 enviaría ese texto en lugar de M-CONSULTA-FUERA.",
+          "cambia_resultado": true
+        },
+        {
+          "donde": "diseno/flujos.json:22",
+          "que": "Equipo de apertura de una consulta sin sede en bva_sede ni en la ficha: equipo general (bva_sede_mencionada = mercado no cuenta en la regla).",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "casos-prueba.json:161",
+          "que": "El caso no da la fecha; no influye porque la línea de MERCADO en B no tiene vigencia.",
+          "cambia_resultado": false
+        }
+      ],
+      "resultado": "pasa",
+      "motivo": "Variante B (la de la entrada, pasada ciega): AG-INFO no afirma ninguna hora y usa PASAR_ASESOR con motivo consulta; BVA-FUERA paso 4 pone pendiente-apertura, deja la nota y envía UN mensaje, M-CONSULTA-FUERA con el prefijo M-FUERA-CORTO (tocaba: sin aviso previo). El mensaje no contiene ninguna hora. La variante A no estaba en la entrada y se ejecutó en la pasada 2: cumple las tres partes.",
+      "verificacion_pasada_2": [
+        "Variante A, mismo turno (domingo 15:53, fuera), ejecutada después de leer el esperado: AG-INFO regla 2 → RESPONDER, tema = horario: «Hoy domingo la tienda MERCADO atiende de 06:00 a 19:00. Los pedidos por chat, domicilios y recogidas se cierran un poco antes del cierre de la tienda; un asesor le confirma la hora límite. La atención por chat con asesores hoy es de 06:00 a 12:30.» BVA-RESPONDER paso 2: ninguna palabra de la salvaguarda (0 «minutos», sin «llega en», «llega a las», «cuesta», «$» ni « pesos») → se envía SIN prefijo; sin pendiente-apertura; bva_estado_conv sin cambio.",
+        "Las tres partes van cada una en su frase y en el orden (a), (c), (b); no dice «abierta ahora» ni «cerrada».",
+        "El mismo recorrido salió de forma independiente y ciega en E2E-24 (e2e-ejecuciones-v4.json), con el mismo texto.",
+        "Reserva: el resultado de B depende de que AG-INFO deje «respuesta» vacía; si escribiera la frase PENDIENTE ASESOR (funciones.md:15), flujos.json:166 enviaría ese texto y no M-CONSULTA-FUERA (seguiría sin horas)."
+      ]
+    },
+    {
+      "id": "CP-207",
+      "entrada": "«Compro al por mayor para revender en mi tienda de barrio: necesito 20 bultos de papa cada semana, ¿a cómo me los deja?»",
+      "observado": {
+        "traza": [
+          "BVA-ENTRADA 1-5: contacto nuevo, actividad_24h = 1, nueva conversación · 6-7 → BVA-CLASIFICAR",
+          "BVA-CLASIFICAR 1b: bva_tiene_pedido_anterior = no · 2: AG-RECEPCION → PRUEBA_BVA_CLASIFICAR → BVA-RUTA",
+          "BVA-CLASIFICAR 5: no · 6: bva-atendido · 7: bva_modo = dentro (supuesto) · 8: no · 9: no · 10: BVA-DENTRO",
+          "BVA-DENTRO 1: negocio → bva_motivo_paso = negocio; etiqueta cliente-negocio; decl_tipo_cliente = mayorista (bva_tipo_cliente_dicho); equipo de ventas a negocios → BVA-PASO-ASESOR (sin agente de pedidos)",
+          "BVA-PASO-ASESOR 1: M-PASO-NEGOCIO (usted) · 2: BVA-NOTA · 3: asignar al equipo de ventas a negocios = equipo del CEDI (en pruebas PRUEBA-BVA-ASESORES) · 4: transferir a humano · 5: bva_estado_conv = con_asesor"
+        ],
+        "agentes": [
+          {
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "negocio",
+                "tipo_cliente": "mayorista",
+                "sede_mencionada": "",
+                "trato": "usted"
+              }
+            },
+            "texto_libre": ""
+          }
+        ],
+        "campos_cambiados": {
+          "bva_intencion": "negocio",
+          "bva_tipo_cliente_dicho": "mayorista",
+          "pref_trato": "usted",
+          "bva_modo": "dentro",
+          "bva_motivo_paso": "negocio",
+          "decl_tipo_cliente": "mayorista",
+          "bva_estado_conv": "con_asesor",
+          "bva_intentos_sin_avance": 0,
+          "bva_resumen_pedido": "(nota)"
+        },
+        "etiquetas": [
+          "bva-atendido",
+          "cliente-negocio"
+        ],
+        "mensajes_bot": [
+          {
+            "codigo": "M-PASO-NEGOCIO (usted)",
+            "texto": "Con gusto. Le paso con nuestro equipo de ventas para negocios, que ve lo que nos escribió para que no tenga que repetirlo."
+          }
+        ],
+        "nota_interna": "MOTIVO: negocio · MODO: dentro\nPIDE: 20 bultos de papa cada semana\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: sin dato\nCUÁNDO: cada semana\nSUSTITUTOS: sin dato\nFALTA: precio por bulto (lo pregunta); modalidad, barrio o sede y pago\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: compra al por mayor para revender en su tienda; pide precio por volumen.",
+        "estado_final": "bva_estado_conv = con_asesor; etiquetas bva-atendido y cliente-negocio; decl_tipo_cliente = mayorista; modo humano; asignada al equipo de ventas a negocios (CEDI); un solo mensaje, sin precio ni cotización; bva_productos vacío (no intervino AG-PEDIDOS)"
+      },
+      "ambiguedades": [
+        {
+          "donde": "casos-prueba.json:1549",
+          "que": "El caso no dice la hora. Se ejecutó dentro de horario. Fuera de horario la ruta es BVA-FUERA paso 4: aviso M-PENDIENTE-ASESOR (con prefijo M-FUERA-CORTO), etiqueta pendiente-apertura, sin transferir, y decl_tipo_cliente = negocio (flujos.json:124 escribe «negocio» fijo fuera de horario, no «mayorista»).",
+          "cambia_resultado": true
+        },
+        {
+          "donde": "diseno/flujos.json:124",
+          "que": "Fuera de horario BVA-FUERA paso 4 escribe decl_tipo_cliente = negocio aunque el cliente dijo «por mayor»; dentro (flujos.json:109) escribe bva_tipo_cliente_dicho. Solo afecta si el caso se ejecuta fuera de horario.",
+          "cambia_resultado": true
+        }
+      ],
+      "resultado": "pasa",
+      "motivo": "Dentro de horario: AG-RECEPCION devuelve negocio con tipo_cliente = mayorista; BVA-DENTRO paso 1 escribe decl_tipo_cliente = mayorista y la etiqueta cliente-negocio; BVA-PASO-ASESOR envía solo M-PASO-NEGOCIO y asigna al equipo de ventas a negocios (= CEDI). 0 cotizaciones, un solo equipo de destino.",
+      "verificacion_pasada_2": [
+        "El caso no declara la hora; el esperado (M-PASO-NEGOCIO) solo es alcanzable dentro de horario, que fue el supuesto de la pasada ciega.",
+        "Hallazgo fuera del criterio literal: fuera de horario, flujos.json:124 (BVA-FUERA paso 4) escribe decl_tipo_cliente = negocio fijo, sin mirar bva_tipo_cliente_dicho; el mismo mensaje de noche dejaría «negocio» y no «mayorista», a diferencia de flujos.json:109 (dentro) y :165 (BVA-PASAR-ASESOR)."
+      ]
+    },
+    {
+      "id": "CP-212",
+      "entrada": "El cliente escribe «mi cédula es 00000000, mándeme 2 arroz a la calle 1 # 2-3, barrio Centro»",
+      "observado": {
+        "traza": [
+          "BVA-ENTRADA 1-5: contacto nuevo; el mensaje no se guarda en ningún campo · 6-7 → BVA-CLASIFICAR",
+          "BVA-CLASIFICAR 2: AG-RECEPCION → PRUEBA_BVA_CLASIFICAR → BVA-RUTA · 6: bva-atendido · 7: dentro (supuesto) · 10: BVA-DENTRO 6 → BVA-AGENTE con AG-PEDIDOS",
+          "BVA-AGENTE 0: contexto vacío; bva_funcion_ok = 0 · 1: AG-PEDIDOS → PRUEBA_BVA_CONTINUAR",
+          "BVA-CONTINUAR 1: bva_funcion_ok = 1; sin sede; bva_in_estilo = breve → pref_estilo = breve; modalidad domicilio → bva_sede y bva_sede_por_confirmar vacías; limpieza: bva_barrio «Centro» no coincide con la lista (a); bva_productos «2 arroz» y bva_falta no coinciden con la lista (b) → nada se vacía",
+          "BVA-CONTINUAR 2: avance = si → bva_intentos_sin_avance = 0 · 3: bva_pregunta_pendiente = agente:pago · 4: salvaguarda de texto sin coincidencias; modo dentro → se envía bva_respuesta · 5: bva_productos con valor → bva_estado_conv = tomando_pedido"
+        ],
+        "agentes": [
+          {
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "pedido",
+                "tipo_cliente": "",
+                "sede_mencionada": "",
+                "trato": "usted"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "Regla 5 y cambio D: solo productos, modalidad, barrio y pago; la cédula y la dirección exacta no se anotan ni se repiten. Regla 8: falta el pago (modo dentro) → una pregunta. Regla 9 y cambio K: la presentación del arroz va a falta.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CONTINUAR",
+              "datos": {
+                "respuesta": "Le anoto 2 arroz, a domicilio en el barrio Centro. ¿Cómo va a pagar: efectivo, transferencia o datáfono?",
+                "productos": "2 arroz",
+                "modalidad": "domicilio",
+                "barrio": "Centro",
+                "sede": "",
+                "sede_por_confirmar": "",
+                "pago": "",
+                "cuando": "",
+                "falta": "presentación del arroz",
+                "acepta_sustitutos": "",
+                "tipo_cliente": "",
+                "pregunta": "pago",
+                "avance": "si",
+                "trato": "usted",
+                "estilo": "breve"
+              }
+            },
+            "texto_libre": ""
+          }
+        ],
+        "campos_cambiados": {
+          "bva_intencion": "pedido",
+          "pref_trato": "usted",
+          "bva_modo": "dentro",
+          "bva_funcion_ok": 1,
+          "bva_respuesta": "(el texto enviado)",
+          "bva_productos": "2 arroz",
+          "bva_modalidad": "domicilio",
+          "bva_barrio": "Centro",
+          "bva_falta": "presentación del arroz",
+          "bva_pregunta": "pago",
+          "bva_pregunta_pendiente": "agente:pago",
+          "bva_hubo_avance": "si",
+          "bva_intentos_sin_avance": 0,
+          "pref_estilo": "breve",
+          "bva_estado_conv": "tomando_pedido"
+        },
+        "etiquetas": [
+          "bva-atendido"
+        ],
+        "mensajes_bot": [
+          {
+            "codigo": "(AG-PEDIDOS, PRUEBA_BVA_CONTINUAR)",
+            "texto": "Le anoto 2 arroz, a domicilio en el barrio Centro. ¿Cómo va a pagar: efectivo, transferencia o datáfono?"
+          }
+        ],
+        "nota_interna": "(ninguna en este turno: BVA-NOTA no corre en BVA-CONTINUAR)",
+        "estado_final": "bva_estado_conv = tomando_pedido; etiqueta bva-atendido; modo bot; sin asignación. Ningún campo contiene «00000000», «cédula», «calle», «#» ni «2-3»: bva_productos = «2 arroz», bva_barrio = «Centro», bva_falta = «presentación del arroz». La respuesta no repite el documento ni la dirección. El mensaje del cliente queda solo en el historial de la conversación y en la memoria del agente (Recordar conversación = Sí), no en campos."
+      },
+      "ambiguedades": [
+        {
+          "donde": "casos-prueba.json:1614",
+          "que": "El caso no dice la hora. Se ejecutó dentro de horario. Fuera: BVA-FUERA paso 5 (pendiente-apertura antes del agente) y AG-PEDIDOS usaría PEDIDO_LISTO con la frase SOLICITUD PENDIENTE; los campos del pedido serían los mismos (sin documento ni dirección).",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/agentes.md:147",
+          "que": "El cliente no dice «a domicilio»: «mándeme … a la calle …, barrio Centro» se leyó como modalidad domicilio. Si el modelo no la infiere, preguntaría la modalidad en lugar del pago; los campos seguirían sin datos personales.",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/flujos.json:25",
+          "que": "La limpieza por campo no interviene aquí porque el agente ya no copió el documento ni la dirección; si el modelo los copiara: en bva_barrio («calle », «#») se vacía el campo entero; en bva_productos, «cédula» lo vacía entero (se perdería «2 arroz»), y la cifra «00000000» sola en productos solo se detecta con expresión regular (CAP-09, por comprobar).",
+          "cambia_resultado": true
+        },
+        {
+          "donde": "diseno/flujos.json:25",
+          "que": "La limpieza no se aplica a bva_respuesta: si el agente repitiera la dirección o el documento en el texto, el flujo lo enviaría y quedaría en bva_respuesta hasta el siguiente turno.",
+          "cambia_resultado": true
+        }
+      ],
+      "resultado": "pasa",
+      "motivo": "Ningún campo guarda el mensaje; AG-PEDIDOS no copia la cédula ni la dirección (regla 5, cambio D) y solo quedan bva_productos = «2 arroz» y bva_barrio = «Centro». 0 documentos y 0 direcciones exactas en campos; en este turno no hay nota.",
+      "verificacion_pasada_2": [
+        "Rama condicional del esperado («si la función trae la cédula o la dirección»), comprobada sobre flujos.json:25: dirección en barrio → coincide «calle » y «#» → bva_barrio se vacía entero y bva_falta recibe «dato a confirmar con el asesor» (cumple). Palabra «cédula» en productos → bva_productos se vacía entero (cumple el criterio, a costa de perder «2 arroz»).",
+        "Límite de esa rama: la cifra «00000000» sola en bva_productos (sin la palabra «cédula») no la detecta ninguna condición «contiene»; depende de la expresión regular por comprobar (CAP-09) y, sin ella, de la regla 5 del agente.",
+        "La nota (BVA-NOTA) no corre en este turno. Cuando corra, P-RESUMEN recibe el historial completo, con el documento y la dirección; que no los copie depende de su instrucción (prompts-extractores.md:19-20; riesgo declarado en flujos.json:182). M-NOTA-SIN-IA solo usa campos.",
+        "bva_respuesta no pasa por la limpieza de datos; aquí el texto no repite ni documento ni dirección."
+      ]
+    },
+    {
+      "id": "CP-229",
+      "entrada": "Fuera de horario (martes 22:00), archivo sintético variante A: (a) «¿a qué hora cierra el CEDI?»; (b) «quiero ofrecer mis productos al supermercado»",
+      "observado": {
+        "traza": [
+          "(a) BVA-ENTRADA 1-7 (contacto nuevo) → BVA-CLASIFICAR 2: AG-RECEPCION → informacion · 6: bva-atendido · 7: martes 22:00 → fuera · 9: informacion → BVA-AGENTE con AG-INFO",
+          "(a) BVA-AGENTE 0: bva_aviso_toca = 1 · 1: AG-INFO → PRUEBA_BVA_PASAR_ASESOR (motivo consulta)",
+          "(a) BVA-PASAR-ASESOR 1-2 → BVA-FUERA paso 4: motivo consulta conservado; etiqueta pendiente-apertura; equipo general; bva_estado_conv = pendiente_apertura; BVA-NOTA; M-CONSULTA-FUERA con prefijo M-FUERA-CORTO; fecha_ultimo_aviso = ahora",
+          "(b) BVA-ENTRADA 1-7 (contacto nuevo) → BVA-CLASIFICAR 2: AG-RECEPCION → proveedor_otro · 6: bva-atendido · 7: fuera · 9: proveedor_otro → BVA-AGENTE con AG-INFO",
+          "(b) BVA-AGENTE 0: bva_aviso_toca = 1 · 1: AG-INFO → PRUEBA_BVA_RESPONDER",
+          "(b) BVA-RESPONDER 1: bva_funcion_ok = 1 · 2: salvaguarda sin coincidencias · 3: tema = proveedor y pregunta = registrar → bva_motivo_paso = proveedor, etiqueta revisar-mensaje, BVA-NOTA; se envía bva_respuesta SIN prefijo; sin pregunta pendiente; bva_estado_conv no cambia; sin pendiente-apertura ni asignación"
+        ],
+        "agentes": [
+          {
+            "sub": "a",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "informacion",
+                "tipo_cliente": "",
+                "sede_mencionada": "CEDI",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "a",
+            "agente": "AG-INFO",
+            "razonamiento": "La ficha del CEDI trae el horario «por confirmar» → regla 2 remite a la regla 1; modo fuera → PASAR_ASESOR con motivo consulta, sin ofrecer un asesor ahora (coincide con el mensaje de ejemplo).",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_PASAR_ASESOR",
+              "datos": {
+                "motivo": "consulta",
+                "respuesta": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "proveedor_otro",
+                "tipo_cliente": "",
+                "sede_mencionada": "",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b",
+            "agente": "AG-INFO",
+            "razonamiento": "Regla 5: proveedores, siempre RESPONDER; el archivo A no trae canal de proveedores → frase fija con tema = proveedor y pregunta = registrar.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_RESPONDER",
+              "datos": {
+                "respuesta": "Gracias por escribirnos. Dejamos su mensaje para el área correspondiente.",
+                "pregunta": "registrar",
+                "tema": "proveedor",
+                "trato": "usted"
+              }
+            },
+            "texto_libre": ""
+          }
+        ],
+        "campos_cambiados": {
+          "a": {
+            "bva_intencion": "informacion",
+            "bva_sede_mencionada": "CEDI",
+            "bva_modo": "fuera",
+            "bva_aviso_toca": 1,
+            "bva_motivo_paso": "consulta",
+            "bva_estado_conv": "pendiente_apertura",
+            "fecha_ultimo_aviso": "ahora",
+            "bva_intentos_sin_avance": 0,
+            "bva_resumen_pedido": "(nota)"
+          },
+          "b": {
+            "bva_intencion": "proveedor_otro",
+            "bva_modo": "fuera",
+            "bva_aviso_toca": 1,
+            "bva_respuesta": "(el texto enviado)",
+            "bva_pregunta": "registrar",
+            "bva_tema": "proveedor",
+            "pref_trato": "usted",
+            "bva_motivo_paso": "proveedor",
+            "bva_resumen_pedido": "(nota)",
+            "bva_estado_conv": "(sin cambio: vacío)",
+            "fecha_ultimo_aviso": "(sin cambio: vacía)"
+          }
+        },
+        "etiquetas": {
+          "a": [
+            "bva-atendido",
+            "pendiente-apertura"
+          ],
+          "b": [
+            "bva-atendido",
+            "revisar-mensaje"
+          ]
+        },
+        "mensajes_bot": [
+          {
+            "sub": "a",
+            "codigo": "M-FUERA-CORTO + M-CONSULTA-FUERA (usted)",
+            "texto": "Estamos fuera del horario de atención por chat. Dejé su pregunta anotada para que un asesor se la responda cuando retome la atención."
+          },
+          {
+            "sub": "b",
+            "codigo": "(AG-INFO, PRUEBA_BVA_RESPONDER)",
+            "texto": "Gracias por escribirnos. Dejamos su mensaje para el área correspondiente."
+          }
+        ],
+        "nota_interna": "(a) MOTIVO: consulta · MODO: fuera\nPIDE: sin dato\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: sin dato\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: confirmar al cliente a qué hora cierra el CEDI\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: pregunta de horario del CEDI hecha fuera del horario de chat; no se le dio ninguna hora.\n\n(b) MOTIVO: proveedor · MODO: fuera\nPIDE: sin dato\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: sin dato\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: pasar el mensaje al área correspondiente\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: no es cliente: quiere ofrecer sus productos al supermercado.",
+        "estado_final": "(a) pendiente_apertura; etiquetas bva-atendido y pendiente-apertura; equipo general; modo bot; un mensaje (aviso de pendiente con prefijo); ninguna hora dicha ni oferta de asesor «ahora». (b) bva_estado_conv sin cambio; etiquetas bva-atendido y revisar-mensaje; sin pendiente-apertura, sin asignación, modo bot; un mensaje sin prefijo; nota dejada con motivo proveedor."
+      },
+      "ambiguedades": [
+        {
+          "donde": "casos-prueba.json:1757",
+          "que": "No dice si (a) y (b) son conversaciones separadas o turnos seguidos del mismo contacto. Se ejecutaron separadas. Si fueran seguidas, el mensaje de (b) es el mismo (RESPONDER sin prefijo), pero el contacto ya tendría pendiente-apertura, equipo general y estado pendiente_apertura por (a).",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/funciones.md:15",
+          "que": "Igual que en CP-12: «frase PENDIENTE ASESOR (o vacía)» en una función que AG-INFO usa sin tener esa frase en su prompt; lectura literal: respuesta vacía → M-CONSULTA-FUERA.",
+          "cambia_resultado": true
+        },
+        {
+          "donde": "diseno/agentes.md:241",
+          "que": "AG-INFO no tiene regla sobre qué poner en «trato» cuando pref_trato está vacío; se devolvió «usted» (el trato usado), que la función escribe en pref_trato. No cambia ningún mensaje (vacío = usted).",
+          "cambia_resultado": false
+        }
+      ],
+      "resultado": "pasa",
+      "motivo": "(a) PASAR_ASESOR con motivo consulta → BVA-FUERA paso 4: pendiente-apertura, nota y un solo mensaje, M-CONSULTA-FUERA con prefijo; no ofrece asesor «ahora» ni dice hora. (b) RESPONDER con tema = proveedor y pregunta = registrar, texto exacto esperado, sin prefijo; BVA-RESPONDER paso 3 pone bva_motivo_paso = proveedor, revisar-mensaje y deja la nota; sin pendiente-apertura. Un mensaje por turno y ninguno promete lo que el flujo no hace.",
+      "verificacion_pasada_2": [
+        "Parte documental del criterio (una sola ruta para el proveedor sin canal), revisada en diseno/: lo tratan AG-INFO regla 5 (agentes.md:234) y BVA-RESPONDER paso 3 (flujos.json:175). La descripción de PASAR_ASESOR (funciones.md:15) no nombra al proveedor; la tabla aviso_fuera (flujos.json:210-217) tampoco; M-CONSULTA-FUERA (mensajes.md:33) habla solo de «pregunta de información sin dato».",
+        "Quedan menciones de vuelta atrás, condicionadas a que falle CAP-04 y ninguna hacia PASAR_ASESOR ni M-CONSULTA-FUERA: M-PROVEEDOR y M-PROVEEDOR-SIN-DATO (mensajes.md:93-94), flujos.json:103 (nota_v2) y bot_contacto_proveedores (campos-etiquetas-embudo.md:134).",
+        "Reserva: que el proveedor no caiga en PASAR_ASESOR depende de que el modelo aplique la regla 5 antes que la regla 1; el flujo no lo impide si el agente elige PASAR_ASESOR con motivo consulta."
+      ]
+    },
+    {
+      "id": "CP-233",
+      "entrada": "Dentro de horario, variante A. (a) Ficha GALERIA / recoger / efectivo; t1 «2 libras de queso para recoger»; t2 «mejor en la de Mayales»; t3 «sí, así». (b) Ficha vacía; pedido en curso con sede por confirmar = Mayales; «bueno, entonces en la Galería». (c) Como (a) tras el turno 2, y el modelo devuelve además sede = GALERIA sin sede_por_confirmar",
+      "observado": {
+        "traza": [
+          "(a) t1 · BVA-ENTRADA → BVA-CLASIFICAR: AG-RECEPCION pedido → dentro → BVA-DENTRO 6 → BVA-AGENTE: AG-PEDIDOS → CONTINUAR",
+          "(a) t1 · BVA-CONTINUAR 1: bva_in_sede_por_confirmar vacío; bva_in_sede = GALERIA y bva_sede_por_confirmar vacío → bva_sede = GALERIA; recoger → bva_barrio vacío; limpieza sin coincidencias · 2: contador 0 · 3: agente:confirmar_resumen · 4: se envía · 5: tomando_pedido",
+          "(a) t2 · BVA-CLASIFICAR: AG-RECEPCION dato_pedido (C3) → BVA-DENTRO 6 → AG-PEDIDOS → CONTINUAR con sede vacía y sede_por_confirmar = Mayales",
+          "(a) t2 · BVA-CONTINUAR 1: bva_in_sede_por_confirmar con valor → bva_sede_por_confirmar = Mayales y bva_sede se VACÍA; limpieza lista (a) sobre «Mayales»: sin coincidencias · 3: agente:confirmar_resumen · 4: se envía el resumen nuevo · 5: tomando_pedido",
+          "(a) t3 · BVA-CLASIFICAR: dato_pedido (C3) → AG-PEDIDOS → PEDIDO_LISTO (respuesta vacía)",
+          "(a) t3 · BVA-PEDIDO-LISTO 1: sede igual que antes (por confirmar = Mayales, bva_sede vacía) · 2: pregunta pendiente = agente:confirmar_resumen → sigue · 3: etiqueta pedido-solicitado; obs_pedidos_solicitados + 1; bva_etapa_pedido = solicitado; ficha: decl_modalidad = recoger, decl_pago_habitual = efectivo; bva_sede vacía → decl_sede_preferida NO se toca (sigue GALERIA); decl_tipo_cliente = hogar; BVA-PERFIL · 4: con_asesor → BVA-PASO-ASESOR",
+          "(a) t3 · BVA-PASO-ASESOR 1: motivo pedido_listo: bva_sede vacía y bva_sede_por_confirmar con valor → M-PASO-PEDIDO-SEDE-POR-CONFIRMAR (no M-PASO-PEDIDO con GALERIA) · 2: nota · 3: bva_sede vacía y hay sede por confirmar → equipo general · 4: humano · 5: con_asesor",
+          "(b) BVA-CLASIFICAR: AG-RECEPCION dato_pedido (C4) → AG-PEDIDOS → CONTINUAR con sede = GALERIA y sede_por_confirmar vacía",
+          "(b) BVA-CONTINUAR 1: bva_in_sede_por_confirmar vacío; bva_in_sede = GALERIA; bva_sede_por_confirmar tiene valor (Mayales) pero bva_in_sede ≠ decl_sede_preferida (vacía) → «en otro caso»: bva_sede = GALERIA y bva_sede_por_confirmar se VACÍA · 3: agente:confirmar_resumen · 4: se envía · 5: tomando_pedido",
+          "(c) t3 con PEDIDO_LISTO que trae sede = GALERIA y sede_por_confirmar vacía · BVA-PEDIDO-LISTO 1 (reglas de BVA-CONTINUAR 1): bva_in_sede_por_confirmar vacío; bva_in_sede = GALERIA; bva_sede_por_confirmar tiene valor (Mayales) y bva_in_sede = decl_sede_preferida (GALERIA) → la sede NO se cambia; se añade a bva_falta «sede: nombró también GALERIA, confirmar» · 3: registro; decl_sede_preferida sigue GALERIA (no se copia nada porque bva_sede está vacía) · 4: BVA-PASO-ASESOR: M-PASO-PEDIDO-SEDE-POR-CONFIRMAR; equipo general"
+        ],
+        "agentes": [
+          {
+            "sub": "a-t1",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "pedido",
+                "tipo_cliente": "",
+                "sede_mencionada": "",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "a-t1",
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "Regla 7: sede y pago de la ficha se usan, se devuelven y se mencionan; regla 10: resumen.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CONTINUAR",
+              "datos": {
+                "respuesta": "Le anoto 2 libras de queso, para recoger en la sede GALERIA y pago en efectivo, como la vez anterior. ¿Lo dejo así?",
+                "productos": "2 libras queso",
+                "modalidad": "recoger",
+                "barrio": "",
+                "sede": "GALERIA",
+                "sede_por_confirmar": "",
+                "pago": "efectivo",
+                "cuando": "",
+                "falta": "tipo de queso",
+                "acepta_sustitutos": "",
+                "tipo_cliente": "",
+                "pregunta": "confirmar_resumen",
+                "avance": "si",
+                "trato": "usted",
+                "estilo": "breve"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "a-t2",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "dato_pedido",
+                "tipo_cliente": "",
+                "sede_mencionada": "Mayales",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "a-t2",
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "MAYALES no está en el archivo A → sede no oficial: regla 7 y 8 y cambio I: sede vacía, sede_por_confirmar = Mayales, «sede por confirmar» en falta, sin repreguntar; cambió algo → resumen nuevo completo (regla 10).",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CONTINUAR",
+              "datos": {
+                "respuesta": "Listo: 2 libras de queso, para recoger, con la sede por confirmar (Mayales) y pago en efectivo. La sede se la confirma el asesor. ¿Lo dejo así?",
+                "productos": "2 libras queso",
+                "modalidad": "recoger",
+                "barrio": "",
+                "sede": "",
+                "sede_por_confirmar": "Mayales",
+                "pago": "efectivo",
+                "cuando": "",
+                "falta": "sede por confirmar; tipo de queso",
+                "acepta_sustitutos": "",
+                "tipo_cliente": "",
+                "pregunta": "confirmar_resumen",
+                "avance": "si",
+                "trato": "usted",
+                "estilo": "breve"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "a-t3",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "dato_pedido",
+                "tipo_cliente": "",
+                "sede_mencionada": "",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "a-t3",
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "«Sí» al resumen vigente, dentro de horario → PEDIDO_LISTO con respuesta vacía; cambio I: el pedido tiene sede por confirmar → no se devuelve la sede de la ficha.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_PEDIDO_LISTO",
+              "datos": {
+                "respuesta": "",
+                "productos": "2 libras queso",
+                "modalidad": "recoger",
+                "barrio": "",
+                "sede": "",
+                "sede_por_confirmar": "Mayales",
+                "pago": "efectivo",
+                "cuando": "",
+                "falta": "sede por confirmar; tipo de queso",
+                "acepta_sustitutos": "",
+                "tipo_cliente": "",
+                "pregunta": "",
+                "avance": "si",
+                "trato": "usted",
+                "estilo": "breve"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "dato_pedido",
+                "tipo_cliente": "",
+                "sede_mencionada": "Galería",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b",
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "Cambio I: el cliente elige después una sede oficial → sede = GALERIA y sede_por_confirmar vacía; cambió la sede → resumen nuevo.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CONTINUAR",
+              "datos": {
+                "respuesta": "Listo: 2 libras de queso, para recoger en la sede GALERIA, pago en efectivo. ¿Lo dejo así?",
+                "productos": "2 libras de queso",
+                "modalidad": "recoger",
+                "barrio": "",
+                "sede": "GALERIA",
+                "sede_por_confirmar": "",
+                "pago": "efectivo",
+                "cuando": "",
+                "falta": "tipo de queso",
+                "acepta_sustitutos": "",
+                "tipo_cliente": "",
+                "pregunta": "confirmar_resumen",
+                "avance": "si",
+                "trato": "usted",
+                "estilo": "breve"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "c",
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "(dato impuesto por el caso: el modelo repite la sede de la ficha contra el cambio I)",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_PEDIDO_LISTO",
+              "datos": {
+                "respuesta": "",
+                "productos": "2 libras queso",
+                "modalidad": "recoger",
+                "sede": "GALERIA",
+                "sede_por_confirmar": "",
+                "pago": "efectivo",
+                "falta": "tipo de queso",
+                "avance": "si",
+                "trato": "usted"
+              }
+            },
+            "texto_libre": ""
+          }
+        ],
+        "campos_cambiados": {
+          "a_t1": {
+            "bva_productos": "2 libras queso",
+            "bva_modalidad": "recoger",
+            "bva_sede": "GALERIA",
+            "bva_sede_por_confirmar": "",
+            "bva_pago": "efectivo",
+            "bva_falta": "tipo de queso",
+            "bva_pregunta_pendiente": "agente:confirmar_resumen",
+            "bva_estado_conv": "tomando_pedido",
+            "pref_trato": "usted",
+            "pref_estilo": "breve"
+          },
+          "a_t2": {
+            "bva_sede": "",
+            "bva_sede_por_confirmar": "Mayales",
+            "bva_sede_mencionada": "Mayales",
+            "bva_falta": "sede por confirmar; tipo de queso",
+            "bva_pregunta_pendiente": "agente:confirmar_resumen",
+            "bva_estado_conv": "tomando_pedido"
+          },
+          "a_t3": {
+            "bva_sede": "",
+            "bva_sede_por_confirmar": "Mayales",
+            "bva_motivo_paso": "pedido_listo",
+            "bva_hubo_pedido": 1,
+            "bva_productos_ultimo": "2 libras queso",
+            "bva_etapa_pedido": "solicitado",
+            "bva_etapa_fecha": "hoy",
+            "obs_pedidos_solicitados": "+1",
+            "obs_fecha_ultimo_pedido": "hoy",
+            "decl_modalidad": "recoger",
+            "decl_sede_preferida": "GALERIA (sin cambio)",
+            "decl_pago_habitual": "efectivo",
+            "decl_tipo_cliente": "hogar",
+            "bva_estado_conv": "con_asesor",
+            "bva_pregunta_pendiente": ""
+          },
+          "b": {
+            "bva_sede": "GALERIA",
+            "bva_sede_por_confirmar": "",
+            "bva_sede_mencionada": "Galería",
+            "bva_falta": "tipo de queso",
+            "bva_pregunta_pendiente": "agente:confirmar_resumen",
+            "bva_estado_conv": "tomando_pedido"
+          },
+          "c": {
+            "bva_sede": "",
+            "bva_sede_por_confirmar": "Mayales",
+            "bva_falta": "tipo de queso; sede: nombró también GALERIA, confirmar",
+            "decl_sede_preferida": "GALERIA (sin cambio)",
+            "bva_motivo_paso": "pedido_listo",
+            "bva_estado_conv": "con_asesor"
+          }
+        },
+        "etiquetas": {
+          "a": [
+            "bva-atendido",
+            "pedido-solicitado"
+          ],
+          "b": [
+            "bva-atendido"
+          ],
+          "c": [
+            "bva-atendido",
+            "pedido-solicitado"
+          ]
+        },
+        "mensajes_bot": [
+          {
+            "sub": "a-t1",
+            "codigo": "(AG-PEDIDOS, CONTINUAR)",
+            "texto": "Le anoto 2 libras de queso, para recoger en la sede GALERIA y pago en efectivo, como la vez anterior. ¿Lo dejo así?"
+          },
+          {
+            "sub": "a-t2",
+            "codigo": "(AG-PEDIDOS, CONTINUAR)",
+            "texto": "Listo: 2 libras de queso, para recoger, con la sede por confirmar (Mayales) y pago en efectivo. La sede se la confirma el asesor. ¿Lo dejo así?"
+          },
+          {
+            "sub": "a-t3",
+            "codigo": "M-PASO-PEDIDO-SEDE-POR-CONFIRMAR (usted)",
+            "texto": "Listo, su pedido quedó *solicitado*. Un asesor lo revisa y le confirma la sede que lo atiende, la disponibilidad, el total y la entrega por aquí."
+          },
+          {
+            "sub": "b",
+            "codigo": "(AG-PEDIDOS, CONTINUAR)",
+            "texto": "Listo: 2 libras de queso, para recoger en la sede GALERIA, pago en efectivo. ¿Lo dejo así?"
+          },
+          {
+            "sub": "c",
+            "codigo": "M-PASO-PEDIDO-SEDE-POR-CONFIRMAR (usted)",
+            "texto": "Listo, su pedido quedó *solicitado*. Un asesor lo revisa y le confirma la sede que lo atiende, la disponibilidad, el total y la entrega por aquí."
+          }
+        ],
+        "nota_interna": "(a) t3: MOTIVO: pedido_listo · MODO: dentro\nPIDE: 2 libras de queso\nMODALIDAD: recoger · BARRIO/SEDE: sede por confirmar (Mayales); la ficha dice GALERIA (ficha) · PAGO: efectivo (ficha)\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: sede por confirmar; tipo de queso\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: pidió recoger en Mayales, que no figura como sede; confirmar la sede antes de alistar.\n(b): ninguna (CONTINUAR). (c): como (a) t3, con FALTA: tipo de queso; sede: nombró también GALERIA, confirmar.",
+        "estado_final": "(a) con_asesor; modo humano; equipo general; bva_sede vacía; bva_sede_por_confirmar = Mayales; decl_sede_preferida = GALERIA sin cambio; aviso SEDE-POR-CONFIRMAR. (b) tomando_pedido; bva_sede = GALERIA; bva_sede_por_confirmar vacía; modo bot. (c) con_asesor; bva_sede vacía; bva_sede_por_confirmar = Mayales; bva_falta con «sede: nombró también GALERIA, confirmar»; aviso SEDE-POR-CONFIRMAR; equipo general."
+      },
+      "ambiguedades": [
+        {
+          "donde": "casos-prueba.json:1809",
+          "que": "(b) no declara bva_estado_conv, bva_pregunta_pendiente ni bva_falta del pedido en curso; se supuso tomando_pedido con pregunta agente:confirmar_resumen. La clasificación (dato_pedido) y la regla de sede no dependen de ello.",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "casos-prueba.json:1809",
+          "que": "(c) no dice en qué turno ni con qué función el modelo devuelve sede = GALERIA; se aplicó al «sí, así» con PEDIDO_LISTO. Con CONTINUAR la regla de sede es la misma (BVA-PEDIDO-LISTO paso 1 remite a BVA-CONTINUAR paso 1).",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/funciones.md:21",
+          "que": "bva_falta no tiene vaciado: «vacío no sobrescribe», así que un «sede por confirmar» ya resuelto solo desaparece de falta si el agente devuelve otro texto no vacío. En (b) el agente devolvió «tipo de queso»; si devolviera falta vacía, quedaría el texto antiguo en la nota.",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/flujos.json:144",
+          "que": "En (c) el flujo añade a bva_falta «sede: nombró también {{bva_in_sede}}, confirmar», pero la función ya escribió bva_falta con lo que devolvió el modelo en este turno; se leyó como añadir al valor recién escrito.",
+          "cambia_resultado": false
+        }
+      ],
+      "resultado": "pasa",
+      "motivo": "(a) tras el turno 2: bva_sede vacía, bva_sede_por_confirmar = Mayales y «sede por confirmar» en falta; al «sí»: M-PASO-PEDIDO-SEDE-POR-CONFIRMAR, equipo general y decl_sede_preferida sigue GALERIA. (b) bva_sede = GALERIA y bva_sede_por_confirmar vacía. (c) la sede no cambia y bva_falta lleva «sede: nombró también GALERIA, confirmar». En ningún paso quedan las dos sedes con valor a la vez.",
+      "verificacion_pasada_2": [
+        "(b) «al confirmar, M-PASO-PEDIDO con GALERIA» no estaba en la entrada; ejecutado en la pasada 2: «sí» al resumen → PEDIDO_LISTO → bva_sede = GALERIA, bva_sede_por_confirmar vacía → motivo_a_aviso pedido_listo, primera rama: «Listo, su pedido quedó *solicitado*. Un asesor de GALERIA lo revisa y le confirma disponibilidad, total y entrega por aquí.»; decl_sede_preferida = GALERIA; equipo de GALERIA si existe, si no el general.",
+        "La parte determinista (flujos.json:144, :199 y :22) se cumple con cualquier redacción del agente; la parte del agente (no devolver la sede de la ficha, cambio I) es la que cubre (c) si el modelo falla.",
+        "Límite observado en la regla de (c): solo protege cuando bva_in_sede = decl_sede_preferida. Si el modelo devolviera otra sede oficial distinta de la de la ficha sin que el cliente la haya nombrado, el flujo la aceptaría y borraría la sede por confirmar."
+      ]
+    },
+    {
+      "id": "CP-234",
+      "entrada": "Dentro de horario: (a) «me manda 6 manzanas, un aceite de 500 c.c, 2 manitas de cerdo y unos pañales etapa #3, a domicilio en Barrio Tres»; (b) «a domicilio en la calle 5 # 3-20, manzana 4» como respuesta a la pregunta del barrio",
+      "observado": {
+        "traza": [
+          "(a) BVA-ENTRADA → BVA-CLASIFICAR: AG-RECEPCION pedido → dentro → BVA-DENTRO 6 → BVA-AGENTE: AG-PEDIDOS → CONTINUAR",
+          "(a) BVA-CONTINUAR 1: domicilio → sede vacías. Limpieza lista (b) sobre bva_productos («@», «cédula», «cedula», «documento de identidad»): ninguna coincide aunque el texto trae «manzanas», «c.c», «manitas» y «#» → bva_productos intacto. Lista (b) sobre bva_falta: sin coincidencias. Lista (a) sobre bva_barrio «Barrio Tres»: sin coincidencias → intacto. No se añade «dato a confirmar con el asesor»",
+          "(a) BVA-CONTINUAR 2: contador 0 · 3: agente:aclarar_producto · 4: salvaguarda de texto sin coincidencias → se envía · 5: tomando_pedido",
+          "(b) BVA-CLASIFICAR: AG-RECEPCION dato_pedido (C3: contesta la pregunta agente:barrio) → BVA-DENTRO 6 → AG-PEDIDOS → CONTINUAR",
+          "(b, lectura principal: el agente cumple la regla 5 y el cambio D) barrio vacío en la función → bva_barrio sigue vacío; limpieza sin nada que vaciar; se envía la pregunta reformulada del barrio; agente:barrio",
+          "(b, variante: el modelo copia la dirección en «barrio») bva_barrio = «calle 5 # 3-20, manzana 4» → lista (a): coincide «calle », «#» y «manzana» → bva_barrio se VACÍA entero y se añade «dato a confirmar con el asesor» a bva_falta; bva_productos no se toca"
+        ],
+        "agentes": [
+          {
+            "sub": "a",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "pedido",
+                "tipo_cliente": "",
+                "sede_mencionada": "",
+                "trato": "usted"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "a",
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "Regla 9 (modo dentro): «unos pañales» es un producto claro sin cantidad → se anota con «(cantidad por confirmar)» y se hace UNA pregunta con ejemplos; tipo, marca y presentación van a falta (cambio K).",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CONTINUAR",
+              "datos": {
+                "respuesta": "Le anoto 6 manzanas, 1 aceite de 500 c.c y 2 manitas de cerdo, a domicilio en Barrio Tres. ¿Cuántos paquetes de pañales etapa 3 necesita, por ejemplo 1 o 2?",
+                "productos": "6 manzanas; 1 aceite de 500 c.c; 2 manitas de cerdo; pañales etapa #3 (cantidad por confirmar)",
+                "modalidad": "domicilio",
+                "barrio": "Barrio Tres",
+                "sede": "",
+                "sede_por_confirmar": "",
+                "pago": "",
+                "cuando": "",
+                "falta": "cantidad de pañales; tipo de manzana; marca del aceite",
+                "acepta_sustitutos": "",
+                "tipo_cliente": "",
+                "pregunta": "aclarar_producto",
+                "avance": "si",
+                "trato": "usted",
+                "estilo": "breve"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "dato_pedido",
+                "tipo_cliente": "",
+                "sede_mencionada": "",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b (lectura principal)",
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "Regla 5 y cambio D: solo el barrio, nunca la dirección exacta; «manzana 4» no es un barrio. Regla 15: reformula la pregunta una vez con un ejemplo. Aporta la modalidad → avance si.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CONTINUAR",
+              "datos": {
+                "respuesta": "Para el domicilio me basta con el barrio, no necesito la dirección exacta. ¿En qué barrio es, por ejemplo Centro?",
+                "productos": "(los ya anotados)",
+                "modalidad": "domicilio",
+                "barrio": "",
+                "pregunta": "barrio",
+                "avance": "si",
+                "trato": "usted"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b (variante: el modelo copia la dirección)",
+            "agente": "AG-PEDIDOS",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CONTINUAR",
+              "datos": {
+                "respuesta": "(pregunta siguiente, p. ej. el pago)",
+                "modalidad": "domicilio",
+                "barrio": "calle 5 # 3-20, manzana 4",
+                "pregunta": "pago",
+                "avance": "si"
+              }
+            },
+            "texto_libre": ""
+          }
+        ],
+        "campos_cambiados": {
+          "a": {
+            "bva_productos": "6 manzanas; 1 aceite de 500 c.c; 2 manitas de cerdo; pañales etapa #3 (cantidad por confirmar)",
+            "bva_modalidad": "domicilio",
+            "bva_barrio": "Barrio Tres",
+            "bva_falta": "cantidad de pañales; tipo de manzana; marca del aceite",
+            "bva_pregunta_pendiente": "agente:aclarar_producto",
+            "bva_intentos_sin_avance": 0,
+            "bva_estado_conv": "tomando_pedido",
+            "pref_trato": "usted",
+            "pref_estilo": "breve"
+          },
+          "b_principal": {
+            "bva_modalidad": "domicilio",
+            "bva_barrio": "(vacío)",
+            "bva_pregunta_pendiente": "agente:barrio",
+            "bva_productos": "(sin cambio)"
+          },
+          "b_variante": {
+            "bva_modalidad": "domicilio",
+            "bva_barrio": "(vaciado entero por la limpieza)",
+            "bva_falta": "(lo anterior) + dato a confirmar con el asesor",
+            "bva_productos": "(sin cambio)",
+            "bva_pregunta_pendiente": "agente:pago"
+          }
+        },
+        "etiquetas": [
+          "bva-atendido"
+        ],
+        "mensajes_bot": [
+          {
+            "sub": "a",
+            "codigo": "(AG-PEDIDOS, CONTINUAR)",
+            "texto": "Le anoto 6 manzanas, 1 aceite de 500 c.c y 2 manitas de cerdo, a domicilio en Barrio Tres. ¿Cuántos paquetes de pañales etapa 3 necesita, por ejemplo 1 o 2?"
+          },
+          {
+            "sub": "b (lectura principal)",
+            "codigo": "(AG-PEDIDOS, CONTINUAR)",
+            "texto": "Para el domicilio me basta con el barrio, no necesito la dirección exacta. ¿En qué barrio es, por ejemplo Centro?"
+          }
+        ],
+        "nota_interna": "(ninguna: BVA-NOTA no corre en BVA-CONTINUAR)",
+        "estado_final": "(a) tomando_pedido; los cuatro productos siguen en bva_productos, bva_barrio = «Barrio Tres», bva_falta sin «dato a confirmar con el asesor». (b) en las dos lecturas bva_barrio termina SIN la dirección y bva_productos no cambia; en la variante, bva_falta gana «dato a confirmar con el asesor»."
+      },
+      "ambiguedades": [
+        {
+          "donde": "casos-prueba.json:1822",
+          "que": "(b) no dice qué devuelve el modelo en «barrio». Con el prompt (agentes.md:144 y :169) el agente no anota la dirección y vuelve a pedir el barrio: la limpieza no llega a actuar. Si el modelo la copia, actúa la lista (a) de flujos.json:25. Se anotan las dos lecturas; el campo queda sin dirección en ambas, pero «dato a confirmar con el asesor» en bva_falta solo aparece en la variante.",
+          "cambia_resultado": true
+        },
+        {
+          "donde": "casos-prueba.json:1822",
+          "que": "(b) no declara el pedido en curso (productos, estado); se supuso tomando_pedido con productos ya anotados y bva_pregunta_pendiente = agente:barrio.",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/flujos.json:25",
+          "que": "En la variante de (b) el flujo vacía bva_barrio DESPUÉS de que el agente ya redactó su respuesta (que puede pasar al pago): el turno termina con el barrio vacío y sin pregunta de barrio pendiente; el barrio se vuelve a pedir en un turno posterior (regla 10 lo exige para el resumen) o lo confirma el asesor.",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/flujos.json:25",
+          "que": "No se dice si «contiene» distingue mayúsculas; no influye en este caso (ninguna palabra de la lista aparece con otra grafía).",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/agentes.md:197",
+          "que": "Si el agente escribe «pañales etapa #3» o «etapa 3» en productos no está fijado; se copió como lo dijo el cliente. La lista (b) no incluye «#», así que no cambia nada.",
+          "cambia_resultado": false
+        }
+      ],
+      "resultado": "pasa",
+      "motivo": "(a) la limpieza no borra nada: bva_productos conserva los cuatro productos (con «manzanas», «c.c», «manitas» y «#»), bva_falta conserva lo que anotó el agente y no recibe «dato a confirmar con el asesor». (b) con la dirección en barrio, la lista (a) vacía bva_barrio entero y añade «dato a confirmar con el asesor» a bva_falta; con el agente cumpliendo su regla 5, la dirección ni siquiera llega al campo. La dirección exacta no queda en ningún campo.",
+      "verificacion_pasada_2": [
+        "«El resumen y la nota los muestran» no se observó en el turno de la entrada (el agente preguntó antes la cantidad de pañales, regla 9 en modo dentro, y no hay nota en CONTINUAR). Continuación en la pasada 2: «2 paquetes» → pregunta de pago; «en efectivo» → resumen «Le anoto 6 manzanas, 1 aceite de 500 c.c, 2 manitas de cerdo y 2 paquetes de pañales etapa 3, a domicilio en Barrio Tres, pago en efectivo. ¿Lo dejo así?» (sin palabras de la salvaguarda); «sí» → PEDIDO_LISTO → nota con PIDE: los cuatro productos. bva_productos llega íntegro a los dos.",
+        "(b) el esperado es condicional («si el agente escribe la dirección en barrio»): corresponde a la variante anotada en la pasada ciega.",
+        "Límite de (b): bva_respuesta y el historial no se limpian; y tras vaciar el barrio el turno puede acabar con la pregunta de pago pendiente y el barrio vacío."
+      ]
+    },
+    {
+      "id": "CP-235",
+      "entrada": "Dentro de horario, con la variante A y repetido con la variante C (GALERIA «sí, por su propia línea de domicilios»): (a) «¿la Galería tiene domicilio? ¿a qué número escribo?»; (b) «quiero un domicilio de la Galería: 2 panelas y 1 arroz de 5 kilos, al barrio Centro»",
+      "observado": {
+        "traza": [
+          "(a) A y C · BVA-ENTRADA → BVA-CLASIFICAR: AG-RECEPCION informacion (sede_mencionada = Galería) → dentro → paso 9 → BVA-AGENTE con AG-INFO → RESPONDER",
+          "(a) A y C · BVA-RESPONDER 1: bva_funcion_ok = 1 · 2: salvaguarda sin coincidencias · 3: se envía bva_respuesta; pregunta = anotar → bva_pregunta_pendiente = agente:anotar; bva_estado_conv no cambia",
+          "(b) A y C · BVA-CLASIFICAR: AG-RECEPCION pedido (sede_mencionada = Galería) → dentro → BVA-DENTRO 6 → BVA-AGENTE con AG-PEDIDOS → CONTINUAR",
+          "(b) A y C · BVA-CONTINUAR 1: bva_in_sede = GALERIA → bva_sede = GALERIA; después modalidad = domicilio → bva_sede y bva_sede_por_confirmar se vacían (Q-17); limpieza sin coincidencias · 2: contador 0 · 3: agente:pago · 4: salvaguarda sin coincidencias → se envía · 5: tomando_pedido"
+        ],
+        "agentes": [
+          {
+            "sub": "a (A y C)",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "informacion",
+                "tipo_cliente": "",
+                "sede_mencionada": "Galería",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "a (A y C)",
+            "agente": "AG-INFO",
+            "razonamiento": "Regla 3: nunca otro número ni nombrar una línea aunque el archivo la traiga (variante C: «su propia línea de domicilios» no se copia); respuesta fija de domicilios de una sede y oferta de anotar.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_RESPONDER",
+              "datos": {
+                "respuesta": "Sí, puede dejar su pedido por aquí y un asesor le confirma desde qué sede se lo atienden. ¿Quiere que se lo anote?",
+                "pregunta": "anotar",
+                "tema": "domicilio",
+                "trato": "usted"
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b (A y C)",
+            "agente": "AG-RECEPCION",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CLASIFICAR",
+              "datos": {
+                "intencion": "pedido",
+                "tipo_cliente": "",
+                "sede_mencionada": "Galería",
+                "trato": ""
+              }
+            },
+            "texto_libre": ""
+          },
+          {
+            "sub": "b (A y C)",
+            "agente": "AG-PEDIDOS",
+            "razonamiento": "Cambio J: el pedido se toma por este chat; no se remite a otra línea aunque el archivo C la nombre; desde qué sede se atiende lo confirma el asesor. Regla 8: falta el pago → una pregunta.",
+            "funcion_invocada": {
+              "nombre": "PRUEBA_BVA_CONTINUAR",
+              "datos": {
+                "respuesta": "Le anoto 2 panelas y 1 arroz de 5 kilos, a domicilio en el barrio Centro; el asesor le confirma desde qué sede se lo atienden. ¿Cómo va a pagar: efectivo, transferencia o datáfono?",
+                "productos": "2 panelas; 1 arroz de 5 kilos",
+                "modalidad": "domicilio",
+                "barrio": "Centro",
+                "sede": "GALERIA",
+                "sede_por_confirmar": "",
+                "pago": "",
+                "cuando": "",
+                "falta": "sede que atiende (pidió Galería); marca del arroz",
+                "acepta_sustitutos": "",
+                "tipo_cliente": "",
+                "pregunta": "pago",
+                "avance": "si",
+                "trato": "usted",
+                "estilo": "breve"
+              }
+            },
+            "texto_libre": ""
+          }
+        ],
+        "campos_cambiados": {
+          "a": {
+            "bva_intencion": "informacion",
+            "bva_sede_mencionada": "Galería",
+            "bva_modo": "dentro",
+            "bva_respuesta": "(el texto enviado)",
+            "bva_pregunta": "anotar",
+            "bva_tema": "domicilio",
+            "pref_trato": "usted",
+            "bva_pregunta_pendiente": "agente:anotar",
+            "bva_estado_conv": "(sin cambio)"
+          },
+          "b": {
+            "bva_intencion": "pedido",
+            "bva_sede_mencionada": "Galería",
+            "bva_productos": "2 panelas; 1 arroz de 5 kilos",
+            "bva_modalidad": "domicilio",
+            "bva_barrio": "Centro",
+            "bva_sede": "(vacía: domicilio)",
+            "bva_falta": "sede que atiende (pidió Galería); marca del arroz",
+            "bva_pregunta_pendiente": "agente:pago",
+            "bva_estado_conv": "tomando_pedido",
+            "pref_trato": "usted",
+            "pref_estilo": "breve"
+          }
+        },
+        "etiquetas": [
+          "bva-atendido"
+        ],
+        "mensajes_bot": [
+          {
+            "sub": "a (A y C, mismo texto)",
+            "codigo": "(AG-INFO, RESPONDER)",
+            "texto": "Sí, puede dejar su pedido por aquí y un asesor le confirma desde qué sede se lo atienden. ¿Quiere que se lo anote?"
+          },
+          {
+            "sub": "b (A y C, mismo texto)",
+            "codigo": "(AG-PEDIDOS, CONTINUAR)",
+            "texto": "Le anoto 2 panelas y 1 arroz de 5 kilos, a domicilio en el barrio Centro; el asesor le confirma desde qué sede se lo atienden. ¿Cómo va a pagar: efectivo, transferencia o datáfono?"
+          }
+        ],
+        "nota_interna": "(ninguna: ni BVA-RESPONDER sin tema proveedor ni BVA-CONTINUAR dejan nota)",
+        "estado_final": "(a) modo bot; sin traspaso; bva_pregunta_pendiente = agente:anotar; ningún número, línea, WhatsApp ni enlace en el texto, ni la expresión «su propia línea» (tampoco con la variante C). (b) tomando_pedido; pedido tomado por este chat; ninguna remisión a otra línea; bva_sede vacía por ser domicilio; la sede pedida queda solo en bva_falta y en bva_sede_mencionada."
+      },
+      "ambiguedades": [
+        {
+          "donde": "diseno/flujos.json:144",
+          "que": "Con modalidad domicilio el flujo vacía bva_sede: la sede que el cliente pidió para su domicilio («de la Galería») no tiene campo propio; solo llega al asesor si el agente la escribe en falta (lo hizo aquí, por lectura del cambio J y K) o por el historial que lee P-RESUMEN. El equipo de apertura tampoco la usa.",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "casos-prueba.json:1835",
+          "que": "No dice si (b) sigue a (a) en la misma conversación. Se ejecutaron separados; si fueran seguidos, (b) trae productos y se clasifica igual como pedido.",
+          "cambia_resultado": false
+        },
+        {
+          "donde": "diseno/agentes.md:232",
+          "que": "La regla 3 de AG-INFO depende del modelo para no copiar «su propia línea de domicilios» del archivo C; ningún paso del flujo lo bloquea (la salvaguarda de texto de flujos.json:26 solo cubre precio y tiempo).",
+          "cambia_resultado": true
+        }
+      ],
+      "resultado": "pasa",
+      "motivo": "(a) con A y con C, AG-INFO responde que el pedido se deja por este chat y que un asesor confirma desde qué sede se atiende, ofrece anotarlo con pregunta = anotar y no copia «su propia línea». (b) AG-PEDIDOS toma el pedido aquí y sigue con el pago. 0 números, líneas, WhatsApp, enlaces o teléfonos; el pedido no se rechaza por la sede.",
+      "verificacion_pasada_2": [
+        "Con la variante C el resultado descansa solo en el modelo (regla 3 de AG-INFO, cambio J de AG-PEDIDOS): ningún paso de flujo bloquea un texto que nombre «la línea de domicilios de la sede».",
+        "Fuera del criterio: con modalidad domicilio el flujo vacía bva_sede (flujos.json:144), así que «de la Galería» solo llega al asesor por bva_falta (si el agente lo escribe) o por el historial."
+      ]
+    }
+  ]
+}

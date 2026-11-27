@@ -1,0 +1,82 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-24",
+  "procedimiento": "PROC-EVALUACION-v2",
+  "evaluador": "evaluador-independiente (no participó en el diseño ni en las correcciones)",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/ versión 1.3 (propuesta.md §18). Cuarta evaluación, acotada a V-AE-15, V-AE-16, V-AE-17, CP-451 a CP-453, CP-416/SO-15, regresiones y política",
+  "aprobado": false,
+  "aprobado_a_falta_solo_de_la_ejecucion_en_la_cuenta": true,
+  "motivo": "No queda ningún hallazgo alto ni medio: V-AE-15, V-AE-16 y V-AE-17 están resueltos en el diseño y no hay regresiones (20 de 20 escenarios del modelo propio). «aprobado» sigue en false solo porque exige evidencia de ejecución: los casos de sandbox no se han ejecutado en la cuenta, y la suite tiene 2 fallos conocidos y ajenos al paquete. Los 3 hallazgos bajos (V-AE-18 a V-AE-20) no bloquean; conviene resolverlos antes de la sesión de pruebas",
+  "apto_para_construir": true,
+  "apto_para_construir_detalle": "Con la opción 1 pegada por Henry (141 entradas) se puede construir en nivel 2 todo el plan §11 (pasos 0 a 14) en la carpeta 855269 y el tablero 279321. Nada escribe a terceros ni abre nivel 3. Recomendado antes de construir CRM-CIERRE: conectar las salidas de fallo de sus acciones a CERRAR (V-AE-18). Antes de la sesión de pruebas: ajustar el orden de CP-449, CP-452 y CP-428 (V-AE-19)",
+  "politica_verificada": {
+    "identica": "Sí. La opción 1 es exactamente las 110 entradas vigentes, en su orden, más las 12 de la línea A del paquete 2026-11-24-bva-proceso-pedido, más las 19 de §2.1: comparación de listas idéntica, como en resultado-2 y resultado-3. La opción 1 con teléfono (142) añade solo PRUEBA_BVA_eq_cliente_tel; la opción 2 (129) son las 110 más las 19",
+    "comprobacion": "politica.permitir sobre copias en memoria (script propio; politica.json sin tocar): 141, 142 y 129 entradas sin duplicados, todas PERMITIDO en prueba_sandbox. Las dos plantilla-wa dan BLOQUEADO. Nivel ≥ 3: BLOQUEADO con recurso nulo, con la cuenta entera y con todas las entradas. Cuenta entera en prueba_sandbox: BLOQUEADO. Con §2.4 (143), las plantillas pasan a PERMITIDO sin abrir nivel 3. La v1.3 no añade recursos"
+  },
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas (desde la raíz)",
+    "resultado": "Ran 903 tests in 108.1 s — FAILED (failures=2, skipped=1)",
+    "fallos": [
+      "test_comprobar_h8_h5a.Comprobador.test_configuracion_actual (cambio de Henry en .claude/settings.json). Ajeno",
+      "test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (mi-futuro): solo propuestas/2026-10-28-ecosistema-lucid.md. Ajeno; nada del paquete ni de esta carpeta de evaluación aparece"
+    ]
+  },
+  "integridad": "casos-prueba.json (53 casos, ids únicos, 37 críticos, coincide con el recuento), conocimiento-aplicado.json y diseno/flujos.json son JSON válidos. diseno/notas-crm.md: 187 líneas, 0 caracteres de control y 0 de reemplazo. R-SUSTITUIDA y R-FINALIZADO-REPETIDO están definidos en §2",
+  "modelo_sintetico": {
+    "metodo": "Modelo propio en Python, nuevo para la v1.3, de la lógica escrita en flujos.json: CRM-CIERRE sin rama de alta y con CERRAR como último paso; guarda de ETAPA-FINALIZADO; CERRAR que deja abiertos el Lead vacío y los pedidos en espera; paso previo de PEDIDO-LISTO con R-SUSTITUIDA. Modela «Iniciar Flujo» síncrono y asíncrono (el flujo lanzado se encola y el llamador sigue). Recuento: tarjetas / ganadas / perdidas / abiertas, más mensajes de entrega y ejecuciones de CERRAR. Datos sintéticos",
+    "V-AE-15": {
+      "E8_FINALIZADO_repetido": "1/1/0/0; 1 mensaje de entrega; CERRAR 1 vez; la segunda ejecución solo deja R-FINALIZADO-REPETIDO. OK",
+      "E9_recoger_cerrado_antes_de_entregar_y_entregado_despues": "Tras CERRAR: 1/0/0/1, con la etiqueta puesta. Tras FINALIZADO: 1/1/0/0, la misma tarjeta, sin perdido falso. OK"
+    },
+    "V-AE-16": {
+      "cadena_FINALIZADO_CRM-CIERRE_CERRAR": "1/1/0/0 y CERRAR 1 vez, tanto síncrono como asíncrono: ganado antes de CERRAR. OK",
+      "cadena_PERDIDO_CRM-CIERRE_CERRAR": "1/0/1/0, síncrono y asíncrono. OK"
+    },
+    "V-AE-17": {
+      "E10_dia_siguiente_no_retomado_y_pedido_nuevo_por_el_chat": "2/0/1/1: la tarjeta anterior queda perdida con R-SUSTITUIDA y la nueva, abierta. OK"
+    },
+    "regresion": "Sin regresiones: E1 entrega normal 1/1/0/0; E7 consulta y encuesta tras cierre, sin cambios; E7b pedido nuevo 2/1/0/1; E2 perdido y consulta 1/0/1/0; E3 corporativo con etapa heredada «entregado» 2/1/0/1 (Lead abierto, 0 ganadas nuevas); E4 Lead que vuelve 1/0/0/1 y que luego hace pedido 1/1/0/0; E5 día siguiente cerrado 1/0/0/1 y retomado 1/1/0/0; E6a cierre cortado después del ganado 1/1/0/0; REVISADO dos veces 1/0/0/1; pedido intermedio cerrado 1/0/1/0",
+    "riesgos_declarados_reproducidos": "R-AV-24: un pedido nuevo que llega directo al asesor tras uno entregado y solo recibe FINALIZADO queda bloqueado por la guarda (0 mensajes de entrega nuevos; nota R-FINALIZADO-REPETIDO que indica lanzar antes ETAPA-REVISADO). Un pedido entregado que nunca tuvo tarjeta queda fuera del tablero (0/0/0/0). Las dos cosas están declaradas. Además: con una tarjeta en espera abierta, un pedido nuevo que entra por ETAPA-REVISADO (no por PEDIDO-LISTO) se monta sobre esa tarjeta (V-AE-20)",
+    "resultado": "20/20 escenarios verificados como se espera"
+  },
+  "casos": 53,
+  "casos_detalle": {
+    "criticos": 37,
+    "revisados": {
+      "CP-451": "Correcto: FINALIZADO otra vez justo después de CP-416 → solo R-FINALIZADO-REPETIDO, sin mensaje, encuesta ni tarjeta nueva, ganadas sin cambio (E8)",
+      "CP-452": "Lógica correcta (E9). Problema de orden en la sesión: V-AE-19",
+      "CP-453": "Correcto (E10)",
+      "CP-416_SO-15": "CP-416 espera la cadena CRM-CIERRE → CERRAR y pide anotar el orden y la hora en «Ver acciones ejecutadas» (SO-15). SO-15 está en §9 y en R-AV-21. Coherente; con la cadena en serie el resultado ya no depende de SO-15"
+    },
+    "no_evaluados": "Casos de sandbox, tras aprobación de Meta y de nivel 3: no ejecutados; no se dan por buenos"
+  },
+  "estado_hallazgos_anteriores": {
+    "V-AE-15": "Resuelto: guarda en ETAPA-FINALIZADO, CRM-CIERRE ya no crea tarjetas y CERRAR deja abiertos los pedidos en espera (E8, E9; CP-451, CP-452). El coste, que un pedido nuevo directo al asesor tras uno entregado necesite ETAPA-REVISADO antes, está declarado (R-AV-24) y la nota lo indica",
+    "V-AE-16": "Resuelto: cadena en serie FINALIZADO/PERDIDO → CRM-CIERRE → CERRAR, correcta también con «Iniciar Flujo» asíncrono; SO-15 en CP-416. Queda un efecto lateral bajo (V-AE-18)",
+    "V-AE-17": "Resuelto: R-SUSTITUIDA en PEDIDO-LISTO, procedimiento con ETAPA-PERDIDO y R-AV-23 (E10; CP-453). Residual bajo (V-AE-20)"
+  },
+  "hallazgos": [
+    {
+      "id": "V-AE-18",
+      "gravedad": "baja",
+      "titulo": "Ahora CERRAR depende de que CRM-CIERRE termine",
+      "evidencia": "Antes, ETAPA-FINALIZADO y ETAPA-PERDIDO lanzaban CERRAR directamente. En la v1.3 solo lo lanza CRM-CIERRE como último paso. Si una acción de Pipelines falla y el flujo se detiene, por ejemplo porque el tablero no existe en producción o una acción da error, CERRAR no corre: la conversación sigue en modo humano, los campos no se vacían y la encuesta no queda pendiente. El diseño no dice cómo conectar las salidas de fallo (notas-crm.md solo menciona una salida «Fallo» a propósito de SO-12)",
+      "que_haria_falta": "En SO-10 y SO-11, mirar si las acciones de Pipelines tienen salida de fallo y, si la tienen, conectarla al paso 3 (Iniciar CERRAR). En CP-416 y CP-428, comprobar en «Ver acciones ejecutadas» que CERRAR corre"
+    },
+    {
+      "id": "V-AE-19",
+      "gravedad": "baja",
+      "titulo": "El orden de casos deja abierta la tarjeta de CP-449 antes de CP-452",
+      "evidencia": "Orden: «CP-421 → CP-449 → CP-452 → CP-453 → CERRAR → CP-428 …». CP-449 termina con la tarjeta abierta en «Alistando» y con la etiqueta puesta. CP-452 empieza con ETAPA-REVISADO, que la reutiliza en lugar de crear una tarjeta nueva, así que su «1 tarjeta» es la de CP-449. En la v1.2, CP-428 venía justo después de CP-449 y la cerraba; ahora va más tarde y su entrada («con etapa alistando») necesita prepararse",
+      "que_haria_falta": "Después de CP-449, lanzar ETAPA-PERDIDO (o mover CP-428 justo detrás) antes de CP-452, y escribir la preparación de CP-428"
+    },
+    {
+      "id": "V-AE-20",
+      "gravedad": "baja",
+      "titulo": "Residuales de los pedidos en espera sin caso o sin declarar del todo",
+      "evidencia": "Con una tarjeta en espera abierta (por ejemplo «Listo para recoger»), un pedido nuevo que entra directo al asesor por ETAPA-REVISADO, y no por PEDIDO-LISTO, se monta sobre esa tarjeta (modelo). R-AV-23 solo menciona la vía del chat y el caso del contacto que no vuelve. R-AV-24 (guarda que bloquea un pedido nuevo directo al asesor tras uno entregado) está declarado, pero sin caso",
+      "que_haria_falta": "Añadir a R-AV-23 la vía ETAPA-REVISADO con la regla de procedimiento (cerrar antes el pedido en espera) y añadir un caso no crítico para R-AV-24: un pedido nuevo directo al asesor tras uno entregado, en el que FINALIZADO deja la nota y, tras ETAPA-REVISADO, sí se entrega"
+    }
+  ],
+  "resumen": "La v1.3 resuelve V-AE-15, V-AE-16 y V-AE-17. Con mi modelo propio pasan los 20 escenarios: FINALIZADO repetido (1 ganada), recoger cerrado antes de entregar y entregado después (1 tarjeta, 0 perdidas), día siguiente no retomado más pedido nuevo (R-SUSTITUIDA), la cadena de cierre en serie incluso con «Iniciar Flujo» asíncrono, y todos los recorridos anteriores sin regresión. CP-451 a CP-453 y CP-416/SO-15 son coherentes. La línea de política es idéntica (141 = 110 + 12 + 19). Sin hallazgos altos ni medios; 3 bajos (V-AE-18 a V-AE-20). Apto para construir en nivel 2. Quedaría aprobado a falta solo de la ejecución en la cuenta. Unittest: 903 pruebas, solo los 2 fallos conocidos y ajenos."
+}

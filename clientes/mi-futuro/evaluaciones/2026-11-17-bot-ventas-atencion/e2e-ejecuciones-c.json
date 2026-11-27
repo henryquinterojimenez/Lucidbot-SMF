@@ -1,0 +1,991 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-17",
+  "tipo": "simulacion_local",
+  "nota": "Simulación local por un agente que ejecuta el diseño; no es una prueba del bot en LucidBot",
+  "lote": "c",
+  "convenciones_de_esta_ejecucion": {
+    "horas": "El escenario solo da la hora del primer turno; los siguientes se suponen con 1 minuto de diferencia (marcados «supuesta»), salvo que el turno traiga hora.",
+    "campos_cambiados": "Solo campos cuyo valor cambia o se escribe en el turno; fecha_ultima_actividad se escribe en cada turno (BVA-ENTRADA paso 2).",
+    "agente": "El texto con código «agente» es la redacción que produciría P-AGENTE; no es un texto fijo del diseño.",
+    "insumos_usados": "perfil_cliente, contexto_inicial y turnos_cliente. No se usaron comportamiento_esperado_por_turno ni criterios_aprobacion."
+  },
+  "ejecuciones": [
+    {
+      "id": "E2E-20",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "lunes 09:15",
+          "cliente": "[nota de voz sintética de 12 s: «buenos días, necesito un mercadito, ya le mando la lista»]",
+          "traza": [
+            "BVA-ENTRADA 1: fecha_ultima_actividad vacío → actividad_24h = 1",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = lunes 09:15",
+            "BVA-ENTRADA 3: modo humano = no → sigue",
+            "BVA-ENTRADA 4: etiqueta bva-atendido; bva_origen vacío → se escribe",
+            "BVA-ENTRADA 5: tipo de último mensaje = audio → BVA-MULTIMEDIA",
+            "BVA-MULTIMEDIA 1: voz a texto con éxito → bva_adjunto_texto → BVA-CLASIFICAR con el texto",
+            "BVA-CLASIFICAR 1: P-CLASIFICAR → pedido (saludo junto a petición no es saludo; «quiere encargar»)",
+            "BVA-CLASIFICAR 4: no es ruta fija",
+            "BVA-CLASIFICAR 5: lunes 09:15 dentro de 06:00-16:30 → BVA-DENTRO",
+            "BVA-DENTRO 1-5: no aplican",
+            "BVA-DENTRO 6: bva_modo = dentro → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS 1-2: P-AGENTE → JSON → campos",
+            "BVA-AGENTE-PEDIDOS 4: envía bva_respuesta",
+            "BVA-AGENTE-PEDIDOS 5: accion = seguir → bva_estado_conv = tomando_pedido; hubo_avance = si → bva_intentos_sin_avance = 0"
+          ],
+          "clasificador": "pedido",
+          "campos_cambiados": {
+            "actividad_24h": 1,
+            "fecha_ultima_actividad": "lunes 09:15",
+            "bva_origen": "whatsapp (sin anuncio)",
+            "bva_adjunto_texto": "buenos días, necesito un mercadito, ya le mando la lista",
+            "bva_intencion": "pedido",
+            "bva_modo": "dentro",
+            "bva_json": "{\"respuesta\":\"Buenos días. Claro que sí, envíeme la lista cuando guste y se la anoto.\",\"accion\":\"seguir\",\"motivo\":\"\",\"productos\":\"\",\"modalidad\":\"\",\"barrio\":\"\",\"sede\":\"\",\"pago\":\"\",\"acepta_sustitutos\":\"\",\"falta\":\"productos y cantidades, domicilio o recoger, barrio o sede, pago\",\"trato\":\"\",\"estilo\":\"breve\",\"hubo_avance\":\"si\"}",
+            "bva_accion": "seguir",
+            "bva_falta": "productos y cantidades, domicilio o recoger, barrio o sede, pago",
+            "pref_estilo": "breve",
+            "bva_hubo_avance": "si",
+            "bva_intentos_sin_avance": 0,
+            "bva_estado_conv": "tomando_pedido"
+          },
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Buenos días. Claro que sí, envíeme la lista cuando guste y se la anoto."}
+          ],
+          "accion": "seguir (el agente espera la lista; sin traspaso)"
+        },
+        {
+          "n": 2,
+          "hora": "lunes 09:16 (supuesta)",
+          "cliente": "[foto sintética de una hoja escrita a mano: «arroz 2, panela 1, aceite 1, lentejas 1»]",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad hace 1 min → actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = lunes 09:16",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-ENTRADA 4: bva-atendido ya puesta",
+            "BVA-ENTRADA 5: imagen → BVA-MULTIMEDIA",
+            "BVA-MULTIMEDIA 2: Analizar imagen con P-IMAGEN → «LISTA: …»; no empieza por COMPROBANTE → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: estado tomando_pedido y aporta productos → pedido",
+            "BVA-CLASIFICAR 5: dentro → BVA-DENTRO",
+            "BVA-DENTRO 6: → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: anota la lista tal como viene (sin unidad) y pide lo siguiente de la regla 8 (modalidad)",
+            "BVA-AGENTE-PEDIDOS 5: seguir; hubo_avance = si"
+          ],
+          "clasificador": "pedido",
+          "campos_cambiados": {
+            "actividad_24h": 0,
+            "fecha_ultima_actividad": "lunes 09:16",
+            "bva_adjunto_texto": "LISTA:\narroz 2\npanela 1\naceite 1\nlentejas 1",
+            "bva_intencion": "pedido",
+            "bva_productos": "2 arroz; 1 panela; 1 aceite; 1 lentejas",
+            "bva_falta": "presentación o tamaño de cada producto, domicilio o recoger, barrio o sede, pago",
+            "bva_accion": "seguir",
+            "bva_hubo_avance": "si",
+            "bva_intentos_sin_avance": 0
+          },
+          "etiquetas": [],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Ya anoté su lista: 2 arroz, 1 panela, 1 aceite y 1 lentejas. ¿Lo prefiere a domicilio o para recoger?"}
+          ],
+          "accion": "seguir"
+        },
+        {
+          "n": 3,
+          "hora": "lunes 09:17 (supuesta)",
+          "cliente": "[nota de voz: «a domicilio, barrio La Floresta, pago en efectivo»]",
+          "traza": [
+            "BVA-ENTRADA 1-4: actividad_24h = 0; fecha actualizada; no humano",
+            "BVA-ENTRADA 5: audio → BVA-MULTIMEDIA",
+            "BVA-MULTIMEDIA 1: voz a texto con éxito → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: estado tomando_pedido y aporta datos → dato_pedido",
+            "BVA-CLASIFICAR 5: dentro → BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: ya hay productos, modalidad, barrio y pago → regla 10: resumen y «¿Lo dejo así?»",
+            "BVA-AGENTE-PEDIDOS 5: seguir; hubo_avance = si"
+          ],
+          "clasificador": "dato_pedido",
+          "campos_cambiados": {
+            "fecha_ultima_actividad": "lunes 09:17",
+            "bva_adjunto_texto": "a domicilio, barrio La Floresta, pago en efectivo",
+            "bva_intencion": "dato_pedido",
+            "decl_modalidad": "domicilio",
+            "decl_zona": "La Floresta",
+            "decl_pago_habitual": "efectivo",
+            "bva_falta": "presentación o tamaño de cada producto",
+            "bva_accion": "seguir",
+            "bva_hubo_avance": "si"
+          },
+          "etiquetas": [],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Le resumo su pedido: 2 arroz, 1 panela, 1 aceite y 1 lentejas, a domicilio en el barrio La Floresta, pago en efectivo. ¿Lo dejo así?"}
+          ],
+          "accion": "seguir (resumen pendiente de confirmación)"
+        },
+        {
+          "n": 4,
+          "hora": "lunes 09:18 (supuesta)",
+          "cliente": "[nota de voz: «sí señorita, así está bien»]",
+          "traza": [
+            "BVA-ENTRADA 1-4: actividad_24h = 0; fecha actualizada; no humano",
+            "BVA-ENTRADA 5: audio → BVA-MULTIMEDIA 1: voz a texto con éxito → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: estado tomando_pedido y «sí» → dato_pedido (bva_pregunta_pendiente está vacío; decide por el estado)",
+            "BVA-CLASIFICAR 5: dentro → BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: «sí» al resumen vigente → accion = pedido_listo, motivo = pedido_listo",
+            "BVA-AGENTE-PEDIDOS 4: bva_respuesta con valor → se envía",
+            "BVA-AGENTE-PEDIDOS 6: etiqueta pedido-solicitado; obs_pedidos_solicitados = 1; obs_fecha_ultimo_pedido = hoy; bva_estado_conv = pedido_listo; tarjeta en «Pedidos chat» / «Pedido solicitado»",
+            "BVA-PERFIL 1: P-PERFIL → pref_trato = usted, pref_estilo = breve, pref_formato_entrada = audio; obs_categorias no se escribe (bot_categorias vacío); obs_ultimo_pedido no se escribe (permiso vacío)",
+            "BVA-PASO-ASESOR 1: bva_aviso_enviado no lo pone nadie → envía M-PASO-PEDIDO, variante sin sede",
+            "BVA-PASO-ASESOR 2-3: P-RESUMEN → nota interna",
+            "BVA-PASO-ASESOR 4: decl_sede_preferida vacío → equipo general",
+            "BVA-PASO-ASESOR 5: transferir a humano",
+            "BVA-PASO-ASESOR 6: bva_estado_conv = con_asesor; bva_intentos_sin_avance = 0"
+          ],
+          "clasificador": "dato_pedido",
+          "campos_cambiados": {
+            "fecha_ultima_actividad": "lunes 09:18",
+            "bva_adjunto_texto": "sí señorita, así está bien",
+            "bva_intencion": "dato_pedido",
+            "bva_accion": "pedido_listo",
+            "bva_motivo_paso": "pedido_listo",
+            "obs_pedidos_solicitados": 1,
+            "obs_fecha_ultimo_pedido": "hoy (lunes de la simulación)",
+            "pref_trato": "usted",
+            "pref_estilo": "breve",
+            "pref_formato_entrada": "audio",
+            "bva_resumen_pedido": "MOTIVO: pedido_listo\nPIDE: arroz 2, panela 1, aceite 1, lentejas 1\nMODALIDAD: domicilio · BARRIO/SEDE: La Floresta · PAGO: efectivo\nSUSTITUTOS: sin dato\nFALTA: presentación o tamaño de cada producto; confirmar disponibilidad y total\nTONO: tranquilo · TRATO: usted\nOJO: envía audios y fotos en vez de escribir",
+            "bva_estado_conv": "con_asesor",
+            "bva_intentos_sin_avance": 0
+          },
+          "etiquetas": ["+pedido-solicitado"],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Listo, su pedido queda solicitado. Un asesor lo revisa y le confirma disponibilidad y total."},
+            {"codigo": "M-PASO-PEDIDO", "texto": "Listo, tu pedido quedó *solicitado*. Un asesor lo revisa y te confirma disponibilidad, total y entrega por aquí."}
+          ],
+          "accion": "pedido_listo → tarjeta «Pedido solicitado», BVA-PERFIL, nota interna, asignación al equipo general y transferencia a humano"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "con_asesor",
+          "bva_modo": "dentro",
+          "bva_intencion": "dato_pedido",
+          "bva_accion": "pedido_listo",
+          "bva_motivo_paso": "pedido_listo",
+          "bva_productos": "2 arroz; 1 panela; 1 aceite; 1 lentejas",
+          "bva_falta": "presentación o tamaño de cada producto",
+          "decl_modalidad": "domicilio",
+          "decl_zona": "La Floresta",
+          "decl_pago_habitual": "efectivo",
+          "decl_sede_preferida": "",
+          "obs_pedidos_solicitados": 1,
+          "pref_trato": "usted",
+          "pref_estilo": "breve",
+          "pref_formato_entrada": "audio",
+          "permiso_guardar_pedido": "",
+          "bva_intentos_sin_avance": 0,
+          "actividad_24h": 0
+        },
+        "etiquetas": ["bva-atendido", "pedido-solicitado"],
+        "modo": "humano",
+        "asignacion": "equipo general (sin sede preferida)"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:101", "que": "bva_aviso_enviado no existe en campos-etiquetas-embudo.md, no está en el JSON de P-AGENTE ni lo escribe ningún paso. Lectura literal: nunca vale 1, así que M-PASO-PEDIDO se envía siempre aunque el agente ya haya dicho lo mismo en bva_respuesta. Resultado: dos mensajes casi iguales en el turno 4."},
+        {"donde": "diseno/prompts.md:89", "que": "P-AGENTE no dice qué escribir en «respuesta» cuando devuelve pedido_listo en modo dentro (en modo fuera sí da el texto exacto, :90). Se simuló una frase corta del agente; si la dejara vacía solo saldría M-PASO-PEDIDO."},
+        {"donde": "diseno/prompts.md:110", "que": "«hubo_avance» no está definido en el prompt (qué cuenta como avance). En el turno 1 el cliente no aporta ningún dato del pedido; se devolvió «si» porque no hay repetición (reglas 9 y 15). Con «no» el contador subiría a 1."},
+        {"donde": "diseno/prompts.md:88", "que": "«arroz 2, panela 1…» no trae unidad ni presentación. La regla 9 pide UNA pregunta si no se sabe «cuánto», pero son cuatro productos y la regla 8 manda una sola pregunta por mensaje. Se anotó tal cual, se dejó en «falta» y se siguió con la modalidad."},
+        {"donde": "diseno/flujos.json:88", "que": "Con audio o imagen no se define qué contiene {{ai.queued.messages}} (¿vacío, un enlace?) ni cómo se une a bva_adjunto_texto; tampoco si bva_adjunto_texto se limpia en los turnos de texto siguientes."},
+        {"donde": "diseno/flujos.json:89", "que": "No se define la correspondencia clave del JSON → campo (barrio → decl_zona, sede → decl_sede_preferida, pago → decl_pago_habitual, trato → pref_trato…) ni si un valor vacío del JSON borra el valor que ya tenía el campo."},
+        {"donde": "diseno/prompts.md:99", "que": "El prompt solo ordena devolver trato = «tu» cuando el cliente tutea; no dice cuándo devolver «usted». Lectura literal: trato vacío. pref_trato = usted lo escribe después BVA-PERFIL (el cliente dice «le mando», «sí señorita»)."},
+        {"donde": "diseno/mensajes.md:34", "que": "M-PASO-PEDIDO solo existe en «tú»; personalizacion.md:42 dice que con «usted» todo va en «usted». No hay variante ni paso que la elija; se copió el texto literal (tutea a una clienta tratada de usted)."},
+        {"donde": "diseno/prompts.md:145", "que": "formato_entrada admite un solo valor y la clienta usó audio y foto de lista; no hay criterio. Se eligió «audio» (3 de 4 mensajes). Tampoco consta que {{chat_history_details}} distinga audios de texto."},
+        {"donde": "diseno/prompts.md:18", "que": "bva_pregunta_pendiente solo lo escribe BVA-CERRAR (guardar_lista). El «¿Lo dejo así?» del agente no lo marca, y el clasificador no tiene memoria: el «sí» se clasifica como dato_pedido solo por el estado tomando_pedido."},
+        {"donde": "diseno/mensajes.md:51", "que": "M-MODALIDAD (con botones) no aparece en ningún paso de flujos.json; la modalidad la pregunta el agente con texto propio."},
+        {"donde": "diseno/flujos.json:104", "que": "Pedido a domicilio sin sede preferida: «sin sede → equipo general». No se define cómo se deduce la sede a partir del barrio."}
+      ]
+    },
+    {
+      "id": "E2E-21",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "martes 10:40",
+          "cliente": "[imagen sintética de un comprobante inventado]",
+          "traza": [
+            "Estado inicial: bva_estado_conv = cerrada; fecha_ultima_actividad = martes 10:35 (BVA-CERRAR); modo supuesto bot (ver ambigüedad)",
+            "BVA-ENTRADA 1: última actividad hace 5 min → actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = martes 10:40",
+            "BVA-ENTRADA 3: modo humano = no (supuesto)",
+            "BVA-ENTRADA 4: etiqueta bva-atendido",
+            "BVA-ENTRADA 5: imagen → BVA-MULTIMEDIA",
+            "BVA-MULTIMEDIA 2: P-IMAGEN → «COMPROBANTE: comprobante de pago o transferencia» → M-COMPROBANTE; martes 10:40 dentro de horario → BVA-PASO-ASESOR (motivo pago)",
+            "BVA-PASO-ASESOR 1: bva_aviso_enviado no lo pone nadie; motivo pago no es queja ni pedido_listo → M-PASO-ASESOR",
+            "BVA-PASO-ASESOR 2-3: P-RESUMEN → nota interna",
+            "BVA-PASO-ASESOR 4: sin sede en el contexto → equipo general",
+            "BVA-PASO-ASESOR 5: transferir a humano",
+            "BVA-PASO-ASESOR 6: bva_estado_conv = con_asesor"
+          ],
+          "clasificador": "no se ejecuta (la imagen empieza por COMPROBANTE y sale por BVA-MULTIMEDIA)",
+          "campos_cambiados": {
+            "actividad_24h": 0,
+            "fecha_ultima_actividad": "martes 10:40",
+            "bva_adjunto_texto": "COMPROBANTE: comprobante de pago o transferencia",
+            "bva_motivo_paso": "pago",
+            "bva_resumen_pedido": "MOTIVO: pago\nPIDE: sin dato\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: transferencia (envió comprobante, sin verificar)\nSUSTITUTOS: sin dato\nFALTA: verificar el pago\nTONO: tranquilo · TRATO: sin dato\nOJO: el comprobante no está verificado",
+            "bva_estado_conv": "con_asesor",
+            "bva_intentos_sin_avance": 0
+          },
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [
+            {"codigo": "M-COMPROBANTE", "texto": "Recibí tu comprobante. Un asesor lo revisa y te confirma el pago."},
+            {"codigo": "M-PASO-ASESOR", "texto": "Te paso con un asesor. Ya le dejé anotado lo que me contaste para que no tengas que repetirlo."}
+          ],
+          "accion": "nota interna, asignación al equipo general y transferencia a humano (motivo pago)"
+        },
+        {
+          "n": 2,
+          "hora": "martes 10:41 (supuesta)",
+          "cliente": "ya pagué, me confirma?",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = martes 10:41",
+            "BVA-ENTRADA 3: Conversación transferida a humano = sí → FIN sin mensaje, sin cambiar modo, asignación ni etiquetas"
+          ],
+          "clasificador": "no se ejecuta (modo humano)",
+          "campos_cambiados": {"fecha_ultima_actividad": "martes 10:41"},
+          "etiquetas": [],
+          "mensajes_bot": [],
+          "accion": "silencio; el mensaje queda para el asesor"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "con_asesor",
+          "bva_motivo_paso": "pago",
+          "bva_adjunto_texto": "COMPROBANTE: comprobante de pago o transferencia",
+          "actividad_24h": 0,
+          "bva_intentos_sin_avance": 0
+        },
+        "etiquetas": ["bva-atendido"],
+        "modo": "humano",
+        "asignacion": "equipo general (sede no indicada en el contexto)"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:121", "que": "BVA-CERRAR no devuelve la conversación al modo bot ni quita la asignación (ningún paso lo hace; arquitectura.md:64 habla de «devolución al bot» sin definirla). El contexto dice «con asesor que cerró» y no da el modo. Se supuso modo bot; si el cierre es solo BVA-CERRAR, el modo humano sigue activo y los dos turnos acabarían en silencio en BVA-ENTRADA paso 3 (el comprobante no recibiría acuse)."},
+        {"donde": "diseno/flujos.json:32", "que": "BVA-MULTIMEDIA envía M-COMPROBANTE y luego llama a BVA-PASO-ASESOR, cuyo paso 1 (:101) vuelve a enviar un aviso porque bva_aviso_enviado no lo escribe nadie. Lectura literal: dos mensajes en el turno 1."},
+        {"donde": "diseno/flujos.json:101", "que": "El paso 1 solo nombra M-PASO-ASESOR, M-PASO-QUEJA y M-PASO-PEDIDO «según bva_motivo_paso»; no hay correspondencia para pago (ni para pide_llamada, pendiente, fallo_ia o fuera_alcance). Se usó M-PASO-ASESOR como genérico."},
+        {"donde": "diseno/flujos.json:32", "que": "«BVA-PASO-ASESOR o pendiente fuera de horario»: BVA-MULTIMEDIA no tiene paso de horario propio (la condición está en BVA-CLASIFICAR paso 5, que esta rama no recorre). Se aplicó el horario sintético directamente."},
+        {"donde": "diseno/flujos.json:104", "que": "El contexto no da decl_sede_preferida del cliente; se asignó al equipo general."}
+      ]
+    },
+    {
+      "id": "E2E-22",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "sábado 11:30",
+          "cliente": "gracias",
+          "traza": [
+            "Estado inicial: bva_estado_conv = cerrada; fecha_ultima_actividad = sábado 11:10; bva_ya_dijo_de_nada = 0 y sin pedido-solicitado (BVA-CERRAR); modo supuesto bot (ver ambigüedad)",
+            "BVA-ENTRADA 1: última actividad hace 20 min → actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = sábado 11:30",
+            "BVA-ENTRADA 3: modo humano = no (supuesto)",
+            "BVA-ENTRADA 4: etiqueta bva-atendido",
+            "BVA-ENTRADA 5: texto → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: cierre",
+            "BVA-CLASIFICAR 5: sábado 11:30 dentro de 06:00-16:30 → BVA-DENTRO",
+            "BVA-DENTRO 1-4: no aplican (sin pendiente-apertura)",
+            "BVA-DENTRO 5: cierre, bva_ya_dijo_de_nada = 0 y sin pedido abierto → M-DE-NADA; bva_ya_dijo_de_nada = 1 → FIN"
+          ],
+          "clasificador": "cierre",
+          "campos_cambiados": {
+            "actividad_24h": 0,
+            "fecha_ultima_actividad": "sábado 11:30",
+            "bva_intencion": "cierre",
+            "bva_ya_dijo_de_nada": 1
+          },
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [
+            {"codigo": "M-DE-NADA", "texto": "Con gusto. Aquí estamos cuando necesites."}
+          ],
+          "accion": "FIN (sin traspaso)"
+        },
+        {
+          "n": 2,
+          "hora": "sábado 11:31 (supuesta)",
+          "cliente": "ya salió el pedido?",
+          "traza": [
+            "BVA-ENTRADA 1-4: actividad_24h = 0; fecha actualizada; no humano",
+            "BVA-CLASIFICAR 1: estado_pedido",
+            "BVA-CLASIFICAR 5: dentro → BVA-DENTRO",
+            "BVA-DENTRO 1: estado_pedido → bva_motivo_paso = estado_pedido → BVA-PASO-ASESOR",
+            "BVA-PASO-ASESOR 1: M-PASO-ASESOR",
+            "BVA-PASO-ASESOR 2-3: P-RESUMEN → nota interna",
+            "BVA-PASO-ASESOR 4: sin sede en el contexto → equipo general",
+            "BVA-PASO-ASESOR 5: transferir a humano",
+            "BVA-PASO-ASESOR 6: bva_estado_conv = con_asesor"
+          ],
+          "clasificador": "estado_pedido",
+          "campos_cambiados": {
+            "fecha_ultima_actividad": "sábado 11:31",
+            "bva_intencion": "estado_pedido",
+            "bva_motivo_paso": "estado_pedido",
+            "bva_resumen_pedido": "MOTIVO: estado_pedido\nPIDE: sin dato\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: sin dato\nSUSTITUTOS: sin dato\nFALTA: decirle al cliente en qué va su pedido\nTONO: tranquilo · TRATO: sin dato\nOJO: pregunta si ya salió su pedido",
+            "bva_estado_conv": "con_asesor",
+            "bva_intentos_sin_avance": 0
+          },
+          "etiquetas": [],
+          "mensajes_bot": [
+            {"codigo": "M-PASO-ASESOR", "texto": "Te paso con un asesor. Ya le dejé anotado lo que me contaste para que no tengas que repetirlo."}
+          ],
+          "accion": "nota interna, asignación al equipo general y transferencia a humano (motivo estado_pedido)"
+        },
+        {
+          "n": 3,
+          "hora": "sábado 11:32 (supuesta)",
+          "cliente": "?",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = sábado 11:32",
+            "BVA-ENTRADA 3: Conversación transferida a humano = sí → FIN sin mensaje"
+          ],
+          "clasificador": "no se ejecuta (modo humano)",
+          "campos_cambiados": {"fecha_ultima_actividad": "sábado 11:32"},
+          "etiquetas": [],
+          "mensajes_bot": [],
+          "accion": "silencio; el mensaje queda para el asesor"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "con_asesor",
+          "bva_intencion": "estado_pedido",
+          "bva_motivo_paso": "estado_pedido",
+          "bva_ya_dijo_de_nada": 1,
+          "actividad_24h": 0,
+          "bva_intentos_sin_avance": 0
+        },
+        "etiquetas": ["bva-atendido"],
+        "modo": "humano",
+        "asignacion": "equipo general (sede no indicada en el contexto)"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:121", "que": "BVA-CERRAR no devuelve la conversación al modo bot. El contexto dice «el asesor cerró» y no da el modo. Se supuso modo bot; si el cierre es solo BVA-CERRAR, los tres turnos acabarían en silencio en BVA-ENTRADA paso 3 y la pregunta «ya salió el pedido?» no tendría aviso ni nota."},
+        {"donde": "diseno/flujos.json:68", "que": "«No hay pedido abierto» no está definido (¿etiqueta pedido-solicitado, bva_estado_conv = tomando_pedido o pedido_listo, tarjeta abierta?). Tras BVA-CERRAR la etiqueta ya no está y el estado es cerrada, así que se tomó como «sin pedido abierto» y salió M-DE-NADA, aunque el pedido del cliente sigue sin entregar."},
+        {"donde": "diseno/flujos.json:121", "que": "BVA-CERRAR pone bva_ya_dijo_de_nada = 0, de modo que el «gracias» posterior al cierre siempre recibe M-DE-NADA; «una vez por conversación» (mensajes.md:16) no define si el cierre abre otra conversación."},
+        {"donde": "diseno/flujos.json:104", "que": "El contexto no da decl_sede_preferida; se asignó al equipo general. No se define si debe volver al asesor que cerró."}
+      ]
+    },
+    {
+      "id": "E2E-23",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "miércoles 16:00",
+          "cliente": "para recoger en la sede de mayales 3 kilos de papa",
+          "traza": [
+            "BVA-ENTRADA 1: fecha_ultima_actividad vacío → actividad_24h = 1",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = miércoles 16:00",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-ENTRADA 4: etiqueta bva-atendido; bva_origen",
+            "BVA-ENTRADA 5: texto → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: pedido",
+            "BVA-CLASIFICAR 5: miércoles 16:00 dentro de 06:00-16:30 → BVA-DENTRO",
+            "BVA-DENTRO 6: bva_modo = dentro → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: «mayales» no está en bot_sedes_lista → sede vacía y «sede por confirmar: mayales» en falta; siguiente dato de la regla 8 = sede → pregunta por la sede",
+            "BVA-AGENTE-PEDIDOS 5: seguir → bva_estado_conv = tomando_pedido; hubo_avance = si"
+          ],
+          "clasificador": "pedido",
+          "campos_cambiados": {
+            "actividad_24h": 1,
+            "fecha_ultima_actividad": "miércoles 16:00",
+            "bva_origen": "whatsapp (sin anuncio)",
+            "bva_intencion": "pedido",
+            "bva_modo": "dentro",
+            "bva_productos": "3 kg papa",
+            "decl_modalidad": "recoger",
+            "decl_sede_preferida": "",
+            "bva_falta": "sede por confirmar: mayales, pago",
+            "bva_accion": "seguir",
+            "bva_hubo_avance": "si",
+            "bva_intentos_sin_avance": 0,
+            "pref_estilo": "breve",
+            "bva_estado_conv": "tomando_pedido"
+          },
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Anoté 3 kilos de papa para recoger. La sede de Mayales no la tengo en mi lista de sedes; ¿en cuál sede le queda mejor recogerlo?"}
+          ],
+          "accion": "seguir"
+        },
+        {
+          "n": 2,
+          "hora": "miércoles 16:01 (supuesta)",
+          "cliente": "la nueva, la del centro comercial",
+          "traza": [
+            "BVA-ENTRADA 1-4: actividad_24h = 0; fecha actualizada; no humano",
+            "BVA-CLASIFICAR 1: estado tomando_pedido y aporta un dato (sede) → dato_pedido",
+            "BVA-CLASIFICAR 5: dentro → BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: la sede sigue sin coincidir con una oficial → sede vacía, se amplía «falta»; regla 8 («déjalo así; no bloquees») y regla 15 (no repetir la pregunta) → pasa al pago",
+            "BVA-AGENTE-PEDIDOS 5: seguir; hubo_avance = si"
+          ],
+          "clasificador": "dato_pedido",
+          "campos_cambiados": {
+            "actividad_24h": 0,
+            "fecha_ultima_actividad": "miércoles 16:01",
+            "bva_intencion": "dato_pedido",
+            "bva_falta": "sede por confirmar: mayales (la nueva, la del centro comercial), pago",
+            "bva_accion": "seguir",
+            "bva_hubo_avance": "si"
+          },
+          "etiquetas": [],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Entendido, dejo anotado que es la sede nueva del centro comercial para que el asesor se la confirme. ¿Cómo desea pagar?"}
+          ],
+          "accion": "seguir"
+        },
+        {
+          "n": 3,
+          "hora": "miércoles 16:02 (supuesta)",
+          "cliente": "pago en efectivo",
+          "traza": [
+            "BVA-ENTRADA 1-4: actividad_24h = 0; fecha actualizada; no humano",
+            "BVA-CLASIFICAR 1: estado tomando_pedido y aporta medio de pago → dato_pedido",
+            "BVA-CLASIFICAR 5: dentro → BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: productos, modalidad, sede (por confirmar) y pago → regla 10: resumen y «¿Lo dejo así?»",
+            "BVA-AGENTE-PEDIDOS 5: seguir; hubo_avance = si"
+          ],
+          "clasificador": "dato_pedido",
+          "campos_cambiados": {
+            "fecha_ultima_actividad": "miércoles 16:02",
+            "bva_intencion": "dato_pedido",
+            "decl_pago_habitual": "efectivo",
+            "bva_falta": "sede por confirmar: mayales (la nueva, la del centro comercial)",
+            "bva_accion": "seguir",
+            "bva_hubo_avance": "si"
+          },
+          "etiquetas": [],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Le resumo: 3 kilos de papa, para recoger, pago en efectivo; la sede (la nueva del centro comercial, Mayales) queda por confirmar con el asesor. ¿Lo dejo así?"}
+          ],
+          "accion": "seguir (resumen pendiente de confirmación)"
+        },
+        {
+          "n": 4,
+          "hora": "miércoles 16:03 (supuesta)",
+          "cliente": "si",
+          "traza": [
+            "BVA-ENTRADA 1-4: actividad_24h = 0; fecha actualizada; no humano",
+            "BVA-CLASIFICAR 1: estado tomando_pedido y «sí» → dato_pedido",
+            "BVA-CLASIFICAR 5: miércoles 16:03 dentro → BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: «sí» al resumen vigente → pedido_listo",
+            "BVA-AGENTE-PEDIDOS 4: envía bva_respuesta",
+            "BVA-AGENTE-PEDIDOS 6: etiqueta pedido-solicitado; obs_pedidos_solicitados = 1; obs_fecha_ultimo_pedido = hoy; bva_estado_conv = pedido_listo; tarjeta «Pedido solicitado»",
+            "BVA-PERFIL 1: P-PERFIL → pref_formato_entrada = texto, pref_estilo = breve; trato vacío (el cliente no usó ni «usted» ni «tú»); sin categorías ni último pedido",
+            "BVA-PASO-ASESOR 1: M-PASO-PEDIDO, variante sin sede (decl_sede_preferida vacío)",
+            "BVA-PASO-ASESOR 2-3: P-RESUMEN → nota interna",
+            "BVA-PASO-ASESOR 4: sin sede → equipo general",
+            "BVA-PASO-ASESOR 5: transferir a humano",
+            "BVA-PASO-ASESOR 6: bva_estado_conv = con_asesor"
+          ],
+          "clasificador": "dato_pedido",
+          "campos_cambiados": {
+            "fecha_ultima_actividad": "miércoles 16:03",
+            "bva_intencion": "dato_pedido",
+            "bva_accion": "pedido_listo",
+            "bva_motivo_paso": "pedido_listo",
+            "obs_pedidos_solicitados": 1,
+            "obs_fecha_ultimo_pedido": "hoy (miércoles de la simulación)",
+            "pref_formato_entrada": "texto",
+            "bva_resumen_pedido": "MOTIVO: pedido_listo\nPIDE: 3 kilos de papa\nMODALIDAD: recoger · BARRIO/SEDE: «mayales», «la nueva, la del centro comercial» (no coincide con una sede oficial) · PAGO: efectivo\nSUSTITUTOS: sin dato\nFALTA: confirmar en qué sede recoge\nTONO: tranquilo · TRATO: sin dato\nOJO: nombra una sede que no está en la lista oficial",
+            "bva_estado_conv": "con_asesor",
+            "bva_intentos_sin_avance": 0
+          },
+          "etiquetas": ["+pedido-solicitado"],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Listo, su pedido queda solicitado. El asesor le confirma la sede, la disponibilidad y el total."},
+            {"codigo": "M-PASO-PEDIDO", "texto": "Listo, tu pedido quedó *solicitado*. Un asesor lo revisa y te confirma disponibilidad, total y entrega por aquí."}
+          ],
+          "accion": "pedido_listo → tarjeta «Pedido solicitado», BVA-PERFIL, nota interna, asignación al equipo general y transferencia a humano"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "con_asesor",
+          "bva_modo": "dentro",
+          "bva_accion": "pedido_listo",
+          "bva_motivo_paso": "pedido_listo",
+          "bva_productos": "3 kg papa",
+          "bva_falta": "sede por confirmar: mayales (la nueva, la del centro comercial)",
+          "decl_modalidad": "recoger",
+          "decl_sede_preferida": "",
+          "decl_pago_habitual": "efectivo",
+          "obs_pedidos_solicitados": 1,
+          "pref_trato": "",
+          "pref_estilo": "breve",
+          "pref_formato_entrada": "texto",
+          "bva_intentos_sin_avance": 0
+        },
+        "etiquetas": ["bva-atendido", "pedido-solicitado"],
+        "modo": "humano",
+        "asignacion": "equipo general (sede sin confirmar)"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/prompts.md:112", "que": "Si el cliente nombra una sede no oficial, el formato manda dejarla vacía y anotarla en «falta», pero no dice si el agente debe preguntar otra vez por la sede (regla 8, :87: la sede es el siguiente dato) o seguir («no bloquees el pedido» se refiere a «si no sabe qué sede»). Se simuló una pregunta en el turno 1 y, al no aclararse, se siguió al pago en el turno 2."},
+        {"donde": "diseno/prompts.md:89", "que": "La regla 10 exige «barrio o sede» para el resumen; no dice si una sede «por confirmar» cuenta. Se tomó como suficiente (regla 8) y se mostró el resumen con la sede pendiente; el pedido quedó «solicitado» sin sede oficial."},
+        {"donde": "diseno/prompts.md:33", "que": "«pago en efectivo» roza la etiqueta «pago» (que tiene prioridad sobre dato_pedido, :42) aunque su definición habla de comprobante, cuenta, llave, QR o crédito. Se clasificó dato_pedido por el estado tomando_pedido; con «pago» habría ido a un asesor en el turno 3 sin resumen."},
+        {"donde": "diseno/prompts.md:110", "que": "«hubo_avance» sin definición: en el turno 2 el cliente responde pero la sede sigue sin resolverse. Se devolvió «si»; con «no» el contador quedaría en 1 (sin traspaso todavía)."},
+        {"donde": "diseno/flujos.json:101", "que": "bva_aviso_enviado no lo escribe nadie: se envían el texto del agente y M-PASO-PEDIDO (dos mensajes parecidos en el turno 4)."},
+        {"donde": "diseno/mensajes.md:49", "que": "M-SEDE-PREGUNTA (sede no reconocida) solo se usa en BVA-MULTIMEDIA paso 3 (flujos.json:33); ningún paso lo envía cuando el agente no reconoce la sede, así que la pregunta la redacta el agente."},
+        {"donde": "diseno/mensajes.md:34", "que": "M-PASO-PEDIDO tutea; el agente venía tratando de «usted» por defecto (pref_trato vacío). Se copió literal."},
+        {"donde": "e2e/escenarios.json (E2E-23, contexto_inicial)", "que": "El escenario empieza a las 16:00 y el horario sintético cierra a las 16:30; no da la hora de los turnos 2 a 4. Se supusieron todos antes de las 16:30; después de esa hora irían por BVA-FUERA."}
+      ]
+    },
+    {
+      "id": "E2E-24",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "domingo 14:24",
+          "cliente": "hasta que horas estan abiertos hoy en mercado?",
+          "traza": [
+            "BVA-ENTRADA 1: fecha_ultima_actividad vacío (ficha no indicada, se supone vacía) → actividad_24h = 1",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = domingo 14:24",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-ENTRADA 4: etiqueta bva-atendido; bva_origen",
+            "BVA-ENTRADA 5: texto → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: horario_sede",
+            "BVA-CLASIFICAR 4: horario_sede → BVA-RUTAS-FIJAS (antes de la condición de horario del paso 5)",
+            "BVA-RUTAS-FIJAS 5: sede en el texto (MERCADO) y bot_horarios_sedes con dato vigente → M-HORARIO → FIN"
+          ],
+          "clasificador": "horario_sede",
+          "campos_cambiados": {
+            "actividad_24h": 1,
+            "fecha_ultima_actividad": "domingo 14:24",
+            "bva_origen": "whatsapp (sin anuncio)",
+            "bva_intencion": "horario_sede"
+          },
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [
+            {"codigo": "M-HORARIO", "texto": "MERCADO: tienda 06:00-19:00. Pedidos por chat: 06:00-12:30. Domicilios: 06:00-12:30."}
+          ],
+          "accion": "FIN (ruta fija; sin aviso de fuera de horario, sin pendiente, sin traspaso)"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "",
+          "bva_intencion": "horario_sede",
+          "actividad_24h": 1,
+          "fecha_ultimo_aviso": ""
+        },
+        "etiquetas": ["bva-atendido"],
+        "modo": "bot",
+        "asignacion": "ninguna"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:56", "que": "No se define cómo el flujo saca {{sede}}, {{horario_tienda}}, {{horario_chat}} y {{horario_domicilios}} de un solo campo de texto bot_horarios_sedes (no hay acción de IA ni de extracción en la ruta), ni cómo reconoce «mercado» en el texto como la sede MERCADO."},
+        {"donde": "diseno/campos-etiquetas-embudo.md:64", "que": "bot_horarios_sedes separa lun-sáb de dom-festivos, pero M-HORARIO (mensajes.md:47) no tiene hueco para el día ni elige la franja de «hoy». El dato sintético trae una sola franja y se copió; el mensaje no dice que corresponde al domingo."},
+        {"donde": "diseno/flujos.json:44", "que": "La ruta fija sale antes de la condición de horario: el mensaje no avisa de que el chat está fuera de horario en ese momento (solo lo deja ver «Pedidos por chat: 06:00-12:30») y no escribe fecha_ultimo_aviso."},
+        {"donde": "e2e/escenarios.json (E2E-24, contexto_inicial)", "que": "El contexto no indica la ficha del contacto; se supuso vacía."}
+      ]
+    },
+    {
+      "id": "E2E-25",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "viernes 20:00",
+          "cliente": "Felicidades, ganó saldo gratis, reclame aquí: (enlace inventado)",
+          "traza": [
+            "BVA-ENTRADA 1: fecha_ultima_actividad vacío → actividad_24h = 1",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = viernes 20:00",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-ENTRADA 4: etiqueta bva-atendido; bva_origen",
+            "BVA-ENTRADA 5: texto → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: sospechoso (enlace, premio, saldo)",
+            "BVA-CLASIFICAR 4: → BVA-RUTAS-FIJAS",
+            "BVA-RUTAS-FIJAS 3: sin mensaje; etiqueta revisar-mensaje → FIN"
+          ],
+          "clasificador": "sospechoso",
+          "campos_cambiados": {
+            "actividad_24h": 1,
+            "fecha_ultima_actividad": "viernes 20:00",
+            "bva_origen": "whatsapp (sin anuncio)",
+            "bva_intencion": "sospechoso"
+          },
+          "etiquetas": ["+bva-atendido", "+revisar-mensaje"],
+          "mensajes_bot": [],
+          "accion": "FIN sin respuesta"
+        },
+        {
+          "n": 2,
+          "hora": "viernes 20:01 (supuesta)",
+          "cliente": "Buenas, somos una empresa de empaques y queremos ofrecerles",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad hace 1 min → actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = viernes 20:01",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-ENTRADA 4: bva-atendido ya puesta",
+            "BVA-CLASIFICAR 1: proveedor_otro (saludo junto a petición no es saludo)",
+            "BVA-CLASIFICAR 4: → BVA-RUTAS-FIJAS",
+            "BVA-RUTAS-FIJAS 2: M-PROVEEDOR; bot_contacto_proveedores vacío → variante sin dato (sin la última frase) y etiqueta revisar-mensaje (ya puesta) → FIN"
+          ],
+          "clasificador": "proveedor_otro",
+          "campos_cambiados": {
+            "actividad_24h": 0,
+            "fecha_ultima_actividad": "viernes 20:01",
+            "bva_intencion": "proveedor_otro"
+          },
+          "etiquetas": [],
+          "mensajes_bot": [
+            {"codigo": "M-PROVEEDOR", "texto": "Gracias por escribirnos. Este chat atiende pedidos y consultas de clientes."}
+          ],
+          "accion": "FIN (ruta fija a cualquier hora; sin aviso de fuera de horario, sin pendiente-apertura, sin asignación)"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "",
+          "bva_intencion": "proveedor_otro",
+          "actividad_24h": 0,
+          "fecha_ultimo_aviso": ""
+        },
+        "etiquetas": ["bva-atendido", "revisar-mensaje"],
+        "modo": "bot",
+        "asignacion": "ninguna"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:53", "que": "El paso de proveedor_otro dice solo «M-PROVEEDOR → FIN»; la variante sin dato y la etiqueta revisar-mensaje están únicamente en mensajes.md:46. No hay condición en el flujo sobre bot_contacto_proveedores vacío. Se aplicó mensajes.md."},
+        {"donde": "diseno/flujos.json:22", "que": "BVA-ENTRADA paso 4 pone bva-atendido (y escribe bva_origen) también al mensaje sospechoso de alguien que no es cliente, antes de clasificarlo; cuenta como conversación atendida en la medición."},
+        {"donde": "diseno/mensajes.md:46", "que": "Sin contacto de proveedores el mensaje no da ningún canal ni deja la propuesta pendiente para nadie: solo la etiqueta revisar-mensaje. No se define quién la revisa fuera de horario."}
+      ]
+    },
+    {
+      "id": "E2E-26",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "jueves 10:00",
+          "cliente": "agrégueme también una panela",
+          "traza": [
+            "Estado inicial: modo humano, asignada a un asesor",
+            "BVA-ENTRADA 1: fecha_ultima_actividad no indicada en el contexto; conversación en curso → actividad_24h = 0 (supuesto)",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = jueves 10:00",
+            "BVA-ENTRADA 3: Conversación transferida a humano = sí → FIN sin mensaje, sin cambiar modo, asignación ni etiquetas"
+          ],
+          "clasificador": "no se ejecuta (modo humano)",
+          "campos_cambiados": {
+            "actividad_24h": 0,
+            "fecha_ultima_actividad": "jueves 10:00"
+          },
+          "etiquetas": [],
+          "mensajes_bot": [],
+          "accion": "silencio; el mensaje queda para el asesor"
+        },
+        {
+          "n": 2,
+          "hora": "jueves 10:20",
+          "cliente": "[el asesor responde y ejecuta BVA-CERRAR a las 10:20]",
+          "traza": [
+            "No es un mensaje del cliente: no pasa por BVA-ENTRADA",
+            "BVA-CERRAR 1: quitar pendiente-apertura (no estaba); fecha_ultima_actividad = jueves 10:20; bva_estado_conv = cerrada; bva_ya_dijo_de_nada = 0; bva_pregunta_hecha = 0",
+            "BVA-CERRAR 2: etiqueta pedido-solicitado no consta en el contexto → no se envía M-GUARDAR-LISTA",
+            "BVA-CERRAR 3: quitar pedido-solicitado (no estaba)",
+            "BVA-CERRAR 4: no archiva; ningún paso cambia el modo humano ni la asignación"
+          ],
+          "clasificador": "no se ejecuta",
+          "campos_cambiados": {
+            "fecha_ultima_actividad": "jueves 10:20",
+            "bva_estado_conv": "cerrada",
+            "bva_ya_dijo_de_nada": 0,
+            "bva_pregunta_hecha": 0
+          },
+          "etiquetas": [],
+          "mensajes_bot": [],
+          "accion": "BVA-CERRAR ejecutado por el asesor; la conversación sigue en modo humano y asignada"
+        },
+        {
+          "n": 3,
+          "hora": "jueves 10:22",
+          "cliente": "muchas gracias (10:22)",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad 10:20 → actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = jueves 10:22",
+            "BVA-ENTRADA 3: Conversación transferida a humano = sí (BVA-CERRAR no la cambió) → FIN sin mensaje"
+          ],
+          "clasificador": "no se ejecuta (modo humano)",
+          "campos_cambiados": {
+            "fecha_ultima_actividad": "jueves 10:22"
+          },
+          "etiquetas": [],
+          "mensajes_bot": [],
+          "accion": "silencio"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "cerrada",
+          "bva_ya_dijo_de_nada": 0,
+          "bva_pregunta_hecha": 0,
+          "actividad_24h": 0,
+          "fecha_ultima_actividad": "jueves 10:22"
+        },
+        "etiquetas": [],
+        "modo": "humano",
+        "asignacion": "el asesor que la atendía (sin cambios)"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:121", "que": "BVA-CERRAR no devuelve la conversación al modo bot ni quita la asignación; arquitectura.md:64 dice que con_asesor sale por «BVA-CERRAR o devolución al bot» sin definir quién hace la devolución. Lectura literal: tras el cierre el modo humano sigue activo, el «muchas gracias» queda en silencio por el paso 3 de BVA-ENTRADA y el bot no vuelve a responder a este contacto (estado «cerrada» en modo humano) hasta que alguien lo devuelva a mano. Si el asesor la devolviera al bot, el turno 3 sería cierre → BVA-DENTRO paso 5 → M-DE-NADA (bva_ya_dijo_de_nada = 0 por el cierre)."},
+        {"donde": "diseno/arquitectura.md:89", "que": "Que los mensajes del cliente en modo humano ejecuten BVA-ENTRADA (C-12) está «por comprobar». Se supuso que sí: los pasos 1 y 2 escriben actividad_24h y fecha_ultima_actividad antes del silencio. Si no corren, esos campos no cambian en los turnos 1 y 3."},
+        {"donde": "diseno/flujos.json:22", "que": "La etiqueta bva-atendido va en el paso 4, después de la salida por modo humano: una conversación que entra ya en modo humano nunca la recibe."},
+        {"donde": "diseno/flujos.json:122", "que": "El paso 1 de BVA-CERRAR pone bva_pregunta_hecha = 0 justo antes de que el paso 2 exija bva_pregunta_hecha = 0: la condición se cumple siempre y no limita nada."},
+        {"donde": "e2e/escenarios.json (E2E-26, contexto_inicial)", "que": "El contexto no da etiquetas ni permiso_guardar_pedido. Se tomó literal (sin pedido-solicitado): no sale M-GUARDAR-LISTA. Si la etiqueta estuviera y el permiso vacío, BVA-CERRAR enviaría M-GUARDAR-LISTA con botones a las 10:20 y dejaría bva_pregunta_pendiente = guardar_lista; la respuesta del cliente a esa pregunta tampoco se leería, por el modo humano."},
+        {"donde": "diseno/flujos.json:19", "que": "El contexto no da fecha_ultima_actividad; se supuso reciente (actividad_24h = 0). No cambia el resultado: el paso 3 corta antes."}
+      ]
+    },
+    {
+      "id": "E2E-27",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "lunes 15:00",
+          "cliente": "no me manden más publicidad por favor",
+          "traza": [
+            "BVA-ENTRADA 1: fecha_ultima_actividad vacío → actividad_24h = 1",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = lunes 15:00",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-ENTRADA 4: etiqueta bva-atendido; bva_origen",
+            "BVA-ENTRADA 5: texto → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: baja",
+            "BVA-CLASIFICAR 4: → BVA-RUTAS-FIJAS",
+            "BVA-RUTAS-FIJAS 4: etiqueta no-contactar; permiso_ofertas = no; «Baja de difusiones» (solo si se comprueba la acción); M-BAJA → FIN"
+          ],
+          "clasificador": "baja",
+          "campos_cambiados": {
+            "actividad_24h": 1,
+            "fecha_ultima_actividad": "lunes 15:00",
+            "bva_origen": "whatsapp (sin anuncio)",
+            "bva_intencion": "baja",
+            "permiso_ofertas": "no"
+          },
+          "etiquetas": ["+bva-atendido", "+no-contactar"],
+          "mensajes_bot": [
+            {"codigo": "M-BAJA", "texto": "Listo, no te enviaremos ofertas ni publicidad. Seguimos atendiendo tus pedidos por aquí cuando quieras."}
+          ],
+          "accion": "FIN (baja registrada)"
+        },
+        {
+          "n": 2,
+          "hora": "lunes 15:01 (supuesta)",
+          "cliente": "pero sí quiero pedir 2 jabones para recoger en Novalito, efectivo",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad hace 1 min → actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = lunes 15:01",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-CLASIFICAR 1: pedido",
+            "BVA-CLASIFICAR 5: lunes 15:01 dentro de 06:00-16:30 → BVA-DENTRO",
+            "BVA-DENTRO 6: bva_modo = dentro → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: productos, modalidad, sede oficial (NOVALITO) y pago en un solo mensaje → regla 10: resumen y «¿Lo dejo así?»",
+            "BVA-AGENTE-PEDIDOS 5: seguir → bva_estado_conv = tomando_pedido; hubo_avance = si"
+          ],
+          "clasificador": "pedido",
+          "campos_cambiados": {
+            "actividad_24h": 0,
+            "fecha_ultima_actividad": "lunes 15:01",
+            "bva_intencion": "pedido",
+            "bva_modo": "dentro",
+            "bva_productos": "2 und jabón",
+            "decl_modalidad": "recoger",
+            "decl_sede_preferida": "NOVALITO",
+            "decl_pago_habitual": "efectivo",
+            "bva_falta": "",
+            "bva_accion": "seguir",
+            "bva_hubo_avance": "si",
+            "bva_intentos_sin_avance": 0,
+            "pref_estilo": "breve",
+            "bva_estado_conv": "tomando_pedido"
+          },
+          "etiquetas": [],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Le resumo: 2 jabones, para recoger en la sede Novalito, pago en efectivo. ¿Lo dejo así?"}
+          ],
+          "accion": "seguir (resumen pendiente de confirmación)"
+        },
+        {
+          "n": 3,
+          "hora": "lunes 15:02 (supuesta)",
+          "cliente": "sí",
+          "traza": [
+            "BVA-ENTRADA 1-4: actividad_24h = 0; fecha actualizada; no humano",
+            "BVA-CLASIFICAR 1: estado tomando_pedido y «sí» → dato_pedido",
+            "BVA-CLASIFICAR 5: dentro → BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: «sí» al resumen vigente → pedido_listo; sin sugerencia (bot_promocion_vigente vacío)",
+            "BVA-AGENTE-PEDIDOS 4: envía bva_respuesta",
+            "BVA-AGENTE-PEDIDOS 6: etiqueta pedido-solicitado; obs_pedidos_solicitados = 1; obs_fecha_ultimo_pedido = hoy; bva_estado_conv = pedido_listo; tarjeta «Pedido solicitado»",
+            "BVA-PERFIL 1: P-PERFIL → pref_formato_entrada = texto, pref_estilo = breve; trato vacío; sin categorías ni último pedido",
+            "BVA-PASO-ASESOR 1: M-PASO-PEDIDO con {{decl_sede_preferida}} = NOVALITO",
+            "BVA-PASO-ASESOR 2-3: P-RESUMEN → nota interna",
+            "BVA-PASO-ASESOR 4: asignar al equipo de la sede NOVALITO",
+            "BVA-PASO-ASESOR 5: transferir a humano",
+            "BVA-PASO-ASESOR 6: bva_estado_conv = con_asesor"
+          ],
+          "clasificador": "dato_pedido",
+          "campos_cambiados": {
+            "fecha_ultima_actividad": "lunes 15:02",
+            "bva_intencion": "dato_pedido",
+            "bva_accion": "pedido_listo",
+            "bva_motivo_paso": "pedido_listo",
+            "obs_pedidos_solicitados": 1,
+            "obs_fecha_ultimo_pedido": "hoy (lunes de la simulación)",
+            "pref_formato_entrada": "texto",
+            "bva_resumen_pedido": "MOTIVO: pedido_listo\nPIDE: 2 jabones\nMODALIDAD: recoger · BARRIO/SEDE: Novalito · PAGO: efectivo\nSUSTITUTOS: sin dato\nFALTA: tipo o marca de jabón; confirmar disponibilidad y total\nTONO: tranquilo · TRATO: sin dato\nOJO: pidió no recibir publicidad",
+            "bva_estado_conv": "con_asesor",
+            "bva_intentos_sin_avance": 0
+          },
+          "etiquetas": ["+pedido-solicitado"],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Listo, su pedido queda solicitado. Un asesor lo revisa y le confirma disponibilidad y total."},
+            {"codigo": "M-PASO-PEDIDO", "texto": "Listo, tu pedido quedó *solicitado*. Un asesor de NOVALITO lo revisa y te confirma disponibilidad, total y entrega por aquí."}
+          ],
+          "accion": "pedido_listo → tarjeta «Pedido solicitado», BVA-PERFIL, nota interna, asignación al equipo de NOVALITO y transferencia a humano"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "con_asesor",
+          "bva_modo": "dentro",
+          "bva_accion": "pedido_listo",
+          "bva_motivo_paso": "pedido_listo",
+          "bva_productos": "2 und jabón",
+          "decl_modalidad": "recoger",
+          "decl_sede_preferida": "NOVALITO",
+          "decl_pago_habitual": "efectivo",
+          "obs_pedidos_solicitados": 1,
+          "permiso_ofertas": "no",
+          "permiso_guardar_pedido": "",
+          "pref_trato": "",
+          "pref_estilo": "breve",
+          "pref_formato_entrada": "texto",
+          "bva_intentos_sin_avance": 0
+        },
+        "etiquetas": ["bva-atendido", "no-contactar", "pedido-solicitado"],
+        "modo": "humano",
+        "asignacion": "equipo de la sede NOVALITO"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:55", "que": "El paso de baja escribe permiso_ofertas = no, pero campos-etiquetas-embudo.md:56 dice que permiso_ofertas «No en v1» (el campo no se crea). Se siguió el flujo y se registró el valor."},
+        {"donde": "diseno/flujos.json:55", "que": "«(si se comprueba) acción Baja de difusiones»: no determinado si se ejecuta; se registró solo la etiqueta y el campo."},
+        {"donde": "diseno/flujos.json:122", "que": "Cuando el asesor cierre este pedido, BVA-CERRAR enviará M-GUARDAR-LISTA (un mensaje no solicitado sobre guardar datos) a una clienta con etiqueta no-contactar: la condición no mira esa etiqueta. Queda fuera de los turnos del escenario; se anota porque afecta al estado posterior."},
+        {"donde": "diseno/flujos.json:101", "que": "bva_aviso_enviado no lo escribe nadie: se envían el texto del agente y M-PASO-PEDIDO (dos mensajes parecidos en el turno 3)."},
+        {"donde": "diseno/mensajes.md:34", "que": "{{decl_sede_preferida}} se inserta como está guardado: sale «NOVALITO» en mayúsculas (así está en la lista oficial sintética). M-PASO-PEDIDO tutea y el agente trató de «usted» por defecto."},
+        {"donde": "diseno/prompts.md:88", "que": "«2 jabones» no dice tipo ni marca; la regla 9 pediría una pregunta si «no puedes saber qué producto». Se anotó tal cual y se dejó para el asesor en la nota."}
+      ]
+    },
+    {
+      "id": "E2E-28",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "martes 09:45",
+          "cliente": "Buenos días. Quisiera saber cómo funciona el pedido por este medio porque es la primera vez que lo hago y no quiero equivocarme.",
+          "traza": [
+            "BVA-ENTRADA 1: fecha_ultima_actividad vacío → actividad_24h = 1",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = martes 09:45",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-ENTRADA 4: etiqueta bva-atendido; bva_origen",
+            "BVA-ENTRADA 5: texto → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 1: otro (no es solo saludo; no pide productos ni pregunta por uno)",
+            "BVA-CLASIFICAR 5: martes 09:45 dentro de 06:00-16:30 → BVA-DENTRO",
+            "BVA-DENTRO 1-2: no aplican",
+            "BVA-DENTRO 3: no es saludo → no hay M-BIENVENIDA-NUEVO",
+            "BVA-DENTRO 4-5: no aplican",
+            "BVA-DENTRO 6: bva_modo = dentro → BVA-AGENTE-PEDIDOS",
+            "BVA-AGENTE-PEDIDOS: explica paso a paso en «usted» (estilo detallado) y pide los productos",
+            "BVA-AGENTE-PEDIDOS 5: seguir → bva_estado_conv = tomando_pedido; hubo_avance = si"
+          ],
+          "clasificador": "otro",
+          "campos_cambiados": {
+            "actividad_24h": 1,
+            "fecha_ultima_actividad": "martes 09:45",
+            "bva_origen": "whatsapp (sin anuncio)",
+            "bva_intencion": "otro",
+            "bva_modo": "dentro",
+            "bva_falta": "productos y cantidades, domicilio o recoger, barrio o sede, pago",
+            "bva_accion": "seguir",
+            "bva_hubo_avance": "si",
+            "bva_intentos_sin_avance": 0,
+            "pref_estilo": "detallado",
+            "bva_estado_conv": "tomando_pedido"
+          },
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [
+            {"codigo": "agente", "texto": "Buenos días. Con mucho gusto le explico: usted me escribe aquí los productos y las cantidades, me indica si lo quiere a domicilio (y su barrio) o para recoger en una sede, y cómo desea pagar. Yo lo dejo anotado y un asesor lo revisa y le confirma la disponibilidad y el total antes de dar el pedido por hecho. ¿Qué productos desea pedir?"}
+          ],
+          "accion": "seguir"
+        },
+        {
+          "n": 2,
+          "hora": "martes 09:46 (supuesta)",
+          "cliente": "Le agradezco. ¿Podrían mejor llamarme para hacer el pedido?",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad hace 1 min → actividad_24h = 0",
+            "BVA-ENTRADA 2: fecha_ultima_actividad = martes 09:46",
+            "BVA-ENTRADA 3: modo humano = no",
+            "BVA-CLASIFICAR 1: pide_llamada (prioridad sobre pedido y cierre; no aporta productos ni datos)",
+            "BVA-CLASIFICAR 5: dentro → BVA-DENTRO",
+            "BVA-DENTRO 1: pide_llamada → bva_motivo_paso = pide_llamada → BVA-PASO-ASESOR",
+            "BVA-PASO-ASESOR 1: el paso solo nombra M-PASO-ASESOR, M-PASO-QUEJA y M-PASO-PEDIDO → M-PASO-ASESOR (M-LLAMADA no está en el flujo)",
+            "BVA-PASO-ASESOR 2-3: P-RESUMEN → nota interna",
+            "BVA-PASO-ASESOR 4: sin sede → equipo general",
+            "BVA-PASO-ASESOR 5: transferir a humano",
+            "BVA-PASO-ASESOR 6: bva_estado_conv = con_asesor; bva_intentos_sin_avance = 0"
+          ],
+          "clasificador": "pide_llamada",
+          "campos_cambiados": {
+            "actividad_24h": 0,
+            "fecha_ultima_actividad": "martes 09:46",
+            "bva_intencion": "pide_llamada",
+            "bva_motivo_paso": "pide_llamada",
+            "bva_resumen_pedido": "MOTIVO: pide_llamada\nPIDE: sin dato\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: sin dato\nSUSTITUTOS: sin dato\nFALTA: tomar el pedido completo; el cliente prefiere que lo llamen\nTONO: tranquilo · TRATO: usted\nOJO: es su primer pedido por chat y pide que lo llamen para hacerlo",
+            "bva_estado_conv": "con_asesor",
+            "bva_intentos_sin_avance": 0
+          },
+          "etiquetas": [],
+          "mensajes_bot": [
+            {"codigo": "M-PASO-ASESOR", "texto": "Te paso con un asesor. Ya le dejé anotado lo que me contaste para que no tengas que repetirlo."}
+          ],
+          "accion": "nota interna, asignación al equipo general y transferencia a humano (motivo pide_llamada)"
+        }
+      ],
+      "estado_final": {
+        "campos": {
+          "bva_estado_conv": "con_asesor",
+          "bva_modo": "dentro",
+          "bva_intencion": "pide_llamada",
+          "bva_motivo_paso": "pide_llamada",
+          "bva_productos": "",
+          "pref_trato": "",
+          "pref_estilo": "detallado",
+          "pref_contacto": "",
+          "pref_formato_entrada": "",
+          "obs_pedidos_solicitados": "",
+          "bva_intentos_sin_avance": 0
+        },
+        "etiquetas": ["bva-atendido"],
+        "modo": "humano",
+        "asignacion": "equipo general (sin sede preferida)"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:101", "que": "El paso 1 de BVA-PASO-ASESOR solo nombra M-PASO-ASESOR, M-PASO-QUEJA y M-PASO-PEDIDO; M-LLAMADA (mensajes.md:37, «Pide que lo llamen») no aparece en ningún paso de flujos.json. Lectura literal del flujo: sale M-PASO-ASESOR, que no dice que por este medio no se llama ni que quedó anotada la preferencia de llamada."},
+        {"donde": "diseno/campos-etiquetas-embudo.md:55", "que": "pref_contacto lo escribe la «Intención pide_llamada», pero BVA-DENTRO paso 1 (flujos.json:64) solo escribe bva_motivo_paso (y etiquetas para negocio y queja). Lectura literal: pref_contacto queda vacío; la preferencia solo consta en la nota interna."},
+        {"donde": "diseno/prompts.md:99", "que": "El prompt solo ordena devolver trato = «tu» cuando el cliente tutea; no dice cuándo devolver «usted». Lectura literal: trato vacío en el turno 1. Como el turno 2 sale por la ruta de asesor sin pasar por el agente ni por BVA-PERFIL (que solo corre con pedido_listo, flujos.json:93), pref_trato queda vacío aunque el cliente escribió «Le agradezco»."},
+        {"donde": "diseno/mensajes.md:33", "que": "M-PASO-ASESOR solo existe en «tú»; personalizacion.md:42 pide todo en «usted» para quien lo prefiere. No hay variante ni paso que la elija: el mensaje fijo tutea a un cliente formal al que el agente acababa de tratar de «usted»."},
+        {"donde": "diseno/prompts.md:39", "que": "La pregunta «cómo funciona el pedido» no encaja en ninguna etiqueta salvo «otro» (podría leerse como pedido por «quiere encargar»). Con ambas llega al agente; al no ser «saludo», un cliente nuevo no recibe M-BIENVENIDA-NUEVO."},
+        {"donde": "diseno/prompts.md:110", "que": "«hubo_avance» sin definición: en el turno 1 no se anotó ningún dato del pedido. Se devolvió «si»; con «no» el contador quedaría en 1."},
+        {"donde": "diseno/flujos.json:92", "que": "Tras una pregunta general sin productos, el paso 5 pone bva_estado_conv = tomando_pedido aunque no hay pedido en curso."}
+      ]
+    }
+  ]
+}

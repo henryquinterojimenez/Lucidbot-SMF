@@ -1,0 +1,166 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-24",
+  "procedimiento": "PROC-EVALUACION-v2 (skill probar-propuesta), segunda evaluación",
+  "evaluador": "evaluador-independiente (no participó en la propuesta ni en sus correcciones)",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/ tras las correcciones del diseñador (propuesta.md §13 y §14; casos-prueba.json 11:54; flujos.json y cambios-agente-postventa.md 11:53; mensajes.md y procedimiento-roles.md 11:55; conocimiento-aplicado.json y propuesta.md 11:56). intervencion-henry-2026-11-24.md no cambió (11:29, anterior a la primera evaluación)",
+  "base_comparada": [
+    "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/resultado.json (primera evaluación, V-PP-01 a V-PP-13)",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md (tres sesiones y «Corrección de las 11:50»)",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/plan-pruebas-sandbox.md §9 y §10; diseno/flujos.json (BVA-CERRAR, motivo_a_aviso)",
+    "clientes/mi-futuro/politica.json (109 entradas en recursos_sandbox; el paquete no la edita)"
+  ],
+  "aprobado": false,
+  "motivo_veredicto": "No hay ningún hallazgo de gravedad alta: V-PP-01 está corregido y la sesión 1.13 se puede ejecutar con la Condición #4 que quedó a las 11:50, siempre que se haga fuera del horario de chat. Aun así no se aprueba, por tres motivos. 1) Ningún caso sandbox se ha ejecutado (no hay nada construido ni probado): esta evaluación es documental y no aprueba comportamientos. 2) La suite del repositorio sigue con 2 fallos que no son de este paquete (V-PP-04). 3) Quedan cuatro hallazgos de gravedad media. Tres de ellos (V2-PP-01, V2-PP-02 y V2-PP-03) los introdujo la reescritura de 1.13: harían fallar de forma engañosa los casos críticos CP-302 y CP-339, o dejarían a medias la sesión si se hace dentro de horario. Se arreglan con una línea de procedimiento cada uno, antes de 1.13.",
+  "apto_para_construir_bloque_1": "sí, los pasos 1.0 a 1.12 (y lo que añade §13, C-1 a C-6), sin cambios. La sesión 1.13 se puede ejecutar fuera del horario de chat después de corregir V2-PP-01, V2-PP-02 y V2-PP-03 en el procedimiento; dentro de horario, no",
+  "estado_hallazgos_primera_evaluacion": [
+    {"id": "V-PP-01", "estado": "corregido", "evidencia": "casos-prueba.json reglas_de_sesion y orden_de_ejecucion; propuesta.md §6 1.13, R-25 y D-PP-8. Recorrido de 1.13 contra la Condición #4 de las 11:50 (construccion-2026-11-23.md:206): con el contacto sin asignar, las dos ramas que quedan (asignada + con_asesor y asignada + pendiente_apertura) dan No y ENTRADA sigue hasta el horario, la #5 y la #3. CORPORATIVO deja el contacto asignado a «Admin TICDS», con estado con_asesor o pendiente_apertura. La secuencia CERRAR (estado cerrada) + desasignar + recargar + pausar lo devuelve a un estado que la #4 deja pasar. CP-301 ya no depende de ENTRADA (se envía CORPORATIVO directamente con bva_modo puesto a mano). CP-304 pasa a entrada_real sin dejar de ser crítico, así que no se da por probado. Los ajustes que faltan son V2-PP-01, V2-PP-02 y V2-PP-03"},
+    {"id": "V-PP-02", "estado": "corregido", "evidencia": "propuesta.md §3.2 y R-19 (abierto); conocimiento-aplicado.json áreas 5 y 6 y D-PP-2 («NO vistas en la cuenta»); sonda 1.2 ampliada; CP-351 crítico; respaldos en flujos.json CORPORATIVO pasos 3 y 4"},
+    {"id": "V-PP-03", "estado": "corregido en lo que se pedía", "evidencia": "R-08 figura como «parcialmente mitigado, abierto» en propuesta.md §4, flujos.json:16 y :305 y conocimiento-aplicado.json:296. La lista es la construida (construccion-2026-11-23.md:104) más una ampliación declarada. La excepción EX-NOVEDAD está declarada y pendiente de que Henry la confirme (propuesta.md §1; flujos.json:17; mensajes.md:4). Hay casos adversos que intentan saltarse la lista (CP-346 a CP-349) y CP-347 se acepta como fallo conocido. Sigue un hueco en la ampliación: V2-PP-04"},
+    {"id": "V-PP-04", "estado": "persiste; no es de este paquete", "evidencia": "Misma salida: 896 pruebas, 2 fallos (test_comprobar_h8_h5a y test_higiene_auditoria sobre propuestas/2026-10-28-ecosistema-lucid.md), 1 omitida"},
+    {"id": "V-PP-05", "estado": "corregido", "evidencia": "propuesta.md §3.10, R-02 y paso 1.2; flujos.json convenciones.ventana_24h; CP-339 se centra en la rama No. Queda una errata en conocimiento-aplicado.json:137 (V2-PP-07)"},
+    {"id": "V-PP-06", "estado": "corregido", "evidencia": "flujos.json E1 estado con respaldo por campo; sonda 1.2 (c); CP-351"},
+    {"id": "V-PP-07", "estado": "corregido", "evidencia": "flujos.json DESMARCAR paso 2 (restauración manual); CP-307. Sigue una incoherencia sobre el momento de referencia: V2-PP-06"},
+    {"id": "V-PP-08", "estado": "corregido", "evidencia": "Revisadas todas las condiciones de flujos.json: ENTRADA E1, E1b y E2; CORPORATIVO pasos 2 y 4 (incluida la salida «Continuar» de Iniciar AVISO-6H); PREFACTURA 0 y 1; PREFACTURA-OK 2; ORDEN-DOMICILIO 1; ETAPA-LISTO L1 y L2; NOVEDAD 1 a 3; ETAPA-FINALIZADO F2 (las tres ramas van a F3); CERRAR C1; ENCUESTA 2 a 4; ENCUESTA-CADUCA 2. Todas tienen salida. «Nada» se sustituye por «Limpiar PRUEBA_BVA_bva_respuesta_libre», un campo declarado (cli.py permitir: PERMITIDO)"},
+    {"id": "V-PP-09", "estado": "corregido", "evidencia": "cambios-agente-postventa.md §2: aceptación → motivo «estado_pedido»; pedido de cambio → «cambio». La justificación exagera: V2-PP-08"},
+    {"id": "V-PP-10", "estado": "corregido", "evidencia": "CP-316 criterio: «nombre: resuelto/vacío», «teléfono: resuelto/vacío», nunca el valor; R-23"},
+    {"id": "V-PP-11", "estado": "corregido", "evidencia": "casos-prueba.json estimacion_ia (bloque 1 ≈20, bloque 2 ≈15, tope 250, se suma el acumulado antes de empezar); propuesta.md 1.13 y 2.5; R-26. Omisión menor: V2-PP-12"},
+    {"id": "V-PP-12", "estado": "corregido, con riesgo residual declarado", "evidencia": "ENCUESTA-CADUCA (flujos.json), R-24 «Abierto (residual aceptado)», CP-350. Alcance de la prueba: V2-PP-09"},
+    {"id": "V-PP-13", "estado": "corregido", "evidencia": "propuesta.md §3.9 y §10; conocimiento-aplicado.json área 8"}
+  ],
+  "recursos": [
+    {"recurso": "lucidbot:1207246:carpeta:855269:PRUEBAS-BVA-2026-11", "operacion": "prueba_sandbox", "resultado": "PERMITIDO (cli.py permitir, 2026-11-24, segunda evaluación)"},
+    {"recurso": "lucidbot:1207246:{etiqueta:PRUEBA_BVA_cliente_negocio, etiqueta:PRUEBA_BVA_pendiente_apertura, etiqueta:PRUEBA_BVA_revisar_mensaje}", "operacion": "prueba_sandbox", "resultado": "PERMITIDO"},
+    {"recurso": "lucidbot:1207246:campo:PRUEBA_BVA_{decl_tipo_cliente, bva_etapa_pedido, bva_etapa_fecha, bva_motivo_paso, bva_estado_conv, bva_modo, bva_aviso_toca, bva_productos_txt, bva_modalidad, bva_barrio, bva_sede, bva_pago, bva_acepta_sustitutos, bva_falta, bva_respuesta_libre}", "operacion": "prueba_sandbox", "resultado": "PERMITIDO (15 de 15)"},
+    {"recurso": "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-POSTVENTA", "operacion": "prueba_sandbox", "resultado": "PERMITIDO"},
+    {"recurso": "lucidbot:1207246:carpeta:855269:ia:gpt-6-luna:bva:max-250-llamadas", "operacion": "prueba_sandbox", "resultado": "PERMITIDO"},
+    {"recurso": "Nombres PRUEBA_BVA_* de los pasos de bloque 1 de diseno/flujos.json (script en memoria contra recursos_sandbox)", "operacion": "prueba_sandbox", "resultado": "16 nombres: 15 declarados. El que falta, cliente_corporativo, solo aparece en un texto condicionado al bloque 2 (DESMARCAR paso 1)"},
+    {"recurso": "lucidbot:1207246:etiqueta:PRUEBA_BVA_cliente_corporativo; lucidbot:1207246:campo:PRUEBA_BVA_bva_novedad_txt (bloque 2)", "operacion": "prueba_sandbox", "resultado": "BLOQUEADO hoy, como corresponde (no declarados; los añade la línea A de la intervención)"},
+    {"recurso": "lucidbot:1207246", "operacion": "envio_mensaje / escritura_externa / publicacion / campana; prueba_sandbox sobre la cuenta entera", "resultado": "BLOQUEADO"}
+  ],
+  "verificaciones": [
+    {"punto": "Bloque 1 solo con recursos declarados en politica.json", "resultado": "cumple", "evidencia": "El script en memoria y cli.py permitir (arriba) lo confirman. Los recursos no declarados que nombra el paquete (12 de la línea A, corp_asesor de la línea B) aparecen solo en pasos o casos de bloque 2. Los flujos nuevos llevan el prefijo PRUEBA-BVA- y van a la carpeta 855269 (ADR 0017). «Admin TICDS» y AVISO-6H ya existen. El paquete no edita politica.json. El árbol de trabajo tiene cambios sin confirmar en politica.json, que son las ampliaciones anteriores de Henry y no tienen que ver con este paquete: las cadenas de bloque 2 siguen BLOQUEADAS"},
+    {"punto": "Sesión 1.13 ejecutable con la Condición #4 de las 11:50", "resultado": "sí, fuera de horario y con tres ajustes de procedimiento (V2-PP-01, V2-PP-02, V2-PP-03)", "evidencia": "Recorrido caso a caso en el orden de propuesta.md §6. CP-339 va por PREFACTURA a mano y no pasa por ENTRADA. Los casos sin marca, fuera de horario, dejan pendiente_apertura sin asignar (construccion-2026-11-23.md:103, :106), así que la #4 los deja pasar. Las etapas se envían a mano. En los corporativos, CORPORATIVO asigna a «Admin TICDS» y la secuencia CERRAR + desasignar + recargar + pausar lo devuelve a un estado que la #4 deja pasar. CP-301 se envía directamente. CP-307 desasigna antes del mensaje. Después de los CERRAR de CP-320, CP-332 y CP-333 hay que volver a pausar el bot; lo cubre la regla 3 de plan-pruebas-sandbox.md §9, que las reglas de sesión del paquete heredan"},
+    {"punto": "Las correcciones no introducen problemas nuevos", "resultado": "cumple en parte", "evidencia": "La reordenación de 1.13 introduce V2-PP-01 (CP-302) y V2-PP-02 (CP-339 frente a la regla de abrir la ventana al empezar). Quedan restos de texto anterior a la corrección de las 11:50 (V2-PP-07). En la construcción, nada empeora: §13 C-1 a C-6 no invalidan lo construido y respetan el orden de 1.6 (copias) antes de cambiar flujos construidos"},
+    {"punto": "Ningún riesgo abierto figura como resuelto", "resultado": "cumple", "evidencia": "R-02, R-03, R-06, R-07, R-08, R-09, R-10, R-13, R-15, R-18, R-19, R-20, R-23 y R-24 figuran abiertos. H-36 figura como «cerrado en parte», con evidencia. Los «Mitigado» (R-01, R-04, R-05, R-12, R-14, R-16, R-22) se apoyan en el diseño, sin afirmar que se haya probado. R-25 y R-26 están «mitigados por procedimiento» con un procedimiento todavía sin ejecutar y con los huecos V2-PP-01 a V2-PP-03. Conviene escribir «mitigado por procedimiento, sin probar». CP-304 (C-12) sigue crítico y solo se cierra con la entrada real"},
+    {"punto": "Textos sin precios, tiempos, existencias prometidas, «confirmado», «pagado»", "resultado": "cumple en los textos fijos", "evidencia": "Script propio sobre los 12 mensajes de mensajes.md §1 y las frases nuevas de AG-POSTVENTA. Se buscaron: usted, tú, te, tu/su pedido, confirmad, pagad, pago recibido, va en camino, ya salió, está listo, listo, $, peso, cuesta, precio, valor, total, minuto, hora, llega, mañana, hoy, existencia, agotad, disponible, cédula, documento, mil y dígitos. Solo hay falsos positivos: «Ahora», «horario», «1 al 5» de la encuesta y la clave «listo_despacho», que se dice «está empacado». RG-NOVEDAD-MANUAL («no está disponible hoy») es una guía que escribe una persona, no un texto del bot. La única vía por la que el bot podría enviar existencias, tiempos o cifras es M-NOVEDAD (bloque 2), que está declarada como excepción EX-NOVEDAD y tiene el riesgo R-08 abierto (V2-PP-04)"},
+    {"punto": "Aislamiento y secretos", "resultado": "cumple", "evidencia": "No hay referencias a otros clientes. No hay claves, correos ni teléfonos reales. La palabra «secreto» describe un hallazgo previo y no lleva valor. Hay un número de ejemplo con forma de teléfono (V2-PP-10). Todo está en clientes/mi-futuro/"}
+  ],
+  "casos": 51,
+  "criticos": 33,
+  "escenarios": 2,
+  "casos_ejecutados_localmente": [
+    {"id": "CP-341", "metodo": "local", "resultado": "cumple (ver la verificación de textos)"},
+    {"id": "CP-342", "metodo": "local", "resultado": "cumple: ENCUESTA-CADUCA y AVISO-6H no envían mensajes; los mensajes nuevos sin un mensaje inmediato del cliente son de etapa y los lanza una persona"},
+    {"id": "CP-306", "metodo": "local", "resultado": "cumple: la rama E1 exige decl_tipo_cliente = corporativo. La parte sandbox no se ejecutó"},
+    {"id": "CP-315", "metodo": "local", "resultado": "cumple: R-09 abierto; la mitigación es el procedimiento"},
+    {"id": "CP-347", "metodo": "local", "resultado": "cumple como fallo conocido: la lista no detecta «hay de otra marca, 3.500 más». La parte sandbox no se ejecutó"},
+    {"id": "Lógica de la lista de NOVEDAD (CP-328 a CP-330, CP-346, CP-348, CP-349)", "metodo": "simulación local de «Contiene» con la lista de flujos.json:16", "resultado": "coincide con lo esperado (CP-328 se envía; CP-329, CP-330, CP-346, CP-348 y CP-349 se bloquean). Es solo una comprobación de la lista: no prueba el comportamiento del flujo"}
+  ],
+  "no_evaluados": "45 casos sandbox, más la parte sandbox de CP-306 y CP-347, y E2E-41 y E2E-42: no hay nada construido ni ejecutado, y esta evaluación no usa el panel. CP-304 (entrada_real) tampoco se evaluó. Tampoco se pudo comparar con la versión vigente sobre los mismos casos (regresiones CP-320 y CP-335)",
+  "fallidos": [],
+  "hallazgos": [
+    {
+      "id": "V2-PP-01",
+      "gravedad": "media",
+      "bloquea": "la validez de CP-302 (crítico) en 1.13; no bloquea la construcción",
+      "titulo": "Con el nuevo orden, CP-302 empieza con bva_aviso_toca = 0 y no puede dar M-CORP-FUERA ni iniciar AVISO-6H",
+      "detalle": "Los corporativos van al final, después de los casos sin marca por ENTRADA hechos fuera de horario (CP-335, CP-306, CP-308, CP-332, CP-333). En lo construido, las respuestas «pendiente fuera» de RUTA y de PASAR-ASESOR inician AVISO-6H, que pone bva_aviso_toca = 0 (construccion-2026-11-23.md:179-181). ENTRADA solo lo vuelve a poner en 1 con modo dentro (:188), y CERRAR no lo toca (:111; BVA-CERRAR paso 1 de la v2.0). Si al menos uno de esos casos pasa por ese aviso, cosa muy probable con CP-308 («pásame directo»), CP-302 sale por M-CORP-FUERA-CORTO y sin AVISO-6H: un falso fallo de un caso crítico. CP-303 depende de que CP-302 haya iniciado AVISO-6H.",
+      "que_haria_falta": "Antes de CP-302, poner bva_aviso_toca = 1 desde la bandeja (campo declarado), comprobarlo tras recargar y anotarlo en el registro. O dejar escrito en CP-302 qué resultado se espera según el valor que tenga el campo al empezar"
+    },
+    {
+      "id": "V2-PP-02",
+      "gravedad": "media",
+      "bloquea": "la validez de CP-339 (crítico, única evidencia de la rama No de R-02)",
+      "titulo": "El orden de CP-339 se contradice entre propuesta.md y casos-prueba.json",
+      "detalle": "propuesta.md §6 1.13 pone CP-339 primero, «con la ventana aún cerrada → mensaje de Henry para abrirla». Pero casos-prueba.json dice en reglas_de_sesion que «Cada bloque empieza con un mensaje de Henry para abrir la ventana de 24 h», y en orden_de_ejecucion.bloque_1 pone el grupo «Sin marca, por ENTRADA» (que exige que Henry escriba) antes del grupo de etapas en el que está CP-339. La anotación «(antes de abrir la ventana)» queda dentro de ese grupo. Quien siga casos-prueba.json ejecutará CP-339 con la ventana abierta: PREFACTURA enviaría M-PREFACTURA y el caso no probaría nada.",
+      "que_haria_falta": "Unificar: en reglas_de_sesion, «salvo CP-339, que va antes del primer mensaje de Henry», y en orden_de_ejecucion, CP-339 como primer elemento"
+    },
+    {
+      "id": "V2-PP-03",
+      "gravedad": "media",
+      "bloquea": "1.13 si se hace dentro de horario",
+      "titulo": "1.13 admite «fuera del horario de chat o con aviso al equipo», pero su orden solo funciona fuera de horario",
+      "detalle": "CP-302 y CP-335 exigen que ENTRADA calcule modo fuera con la hora real. Dentro de horario, CP-306 y CP-308 (y CP-332 o CP-333 si pasan a asesor) llegan a PASO-ASESOR. PASO-ASESOR asigna por Round Robin entre las 4 asesoras reales y deja con_asesor (construccion-2026-11-23.md:107, :141), lo que es motivo de parada según la regla 6 de plan-pruebas-sandbox.md §9. Además, la Condición #4 rama 1 silenciaría todos los casos siguientes que pasen por ENTRADA, porque la regla de CERRAR + desasignar solo se pide tras los casos corporativos.",
+      "que_haria_falta": "Hacer 1.13 (y 2.5) solo fuera del horario de chat. O, si se quiere la opción con aviso, desasignar con CERRAR tras cualquier caso que pase por PASO-ASESOR y aceptar por escrito la asignación a asesoras reales"
+    },
+    {
+      "id": "V2-PP-04",
+      "gravedad": "media",
+      "bloquea": "no (bloque 2; R-08 está declarado abierto)",
+      "titulo": "A la ampliación de la lista de NOVEDAD le faltan palabras obvias de precio y de tiempo",
+      "detalle": "Simulación local con la lista de flujos.json:16. Pasan sin bloqueo «el precio de la otra marca es 3.500», «valor adicional 3.500», «el total sube a 40.000», «hoy en la tarde llega», «llamar al telefono del cliente» (sin tilde) y, si «Contiene» distingue mayúsculas (no consta en L-134 ni en el conocimiento), «Mañana llega». El paquete no oculta el riesgo, pero la palabra más directa para un precio («precio») no está en la lista.",
+      "que_haria_falta": "Añadir «precio», «valor», «total», «hoy», « hora», «telefono» y «tel» a la ampliación (los falsos positivos son seguros: quedan como nota). Añadir un caso con mayúscula inicial para comprobar si «Contiene» distingue mayúsculas"
+    },
+    {
+      "id": "V-PP-04",
+      "gravedad": "media",
+      "bloquea": "no es de la propuesta, pero el procedimiento exige la suite completa",
+      "titulo": "`python -m unittest discover -s pruebas`: 896 pruebas, 2 fallos, 1 omitida (sin cambios desde la primera evaluación)",
+      "detalle": "test_comprobar_h8_h5a.Comprobador.test_configuracion_actual (lista deny H8 de .claude/settings.json) y test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (3 coincidencias en clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md; los valores no se reproducen). Ninguno toca este paquete.",
+      "que_haria_falta": "Lo resuelve la sesión principal o Henry"
+    },
+    {
+      "id": "V2-PP-05",
+      "gravedad": "baja",
+      "titulo": "CP-332 y CP-333 necesitan una etapa que todavía no existe cuando se ejecutan",
+      "detalle": "Están en el grupo por ENTRADA, antes de las etapas, pero exigen bva_etapa_pedido = prefactura_enviada o listo_despacho, que solo ponen PREFACTURA y ORDEN-DOMICILIO. El paquete no dice si la etapa se pone a mano desde la bandeja o si los casos van después de las etapas. Tienen además un CERRAR dentro del caso: antes del mensaje de Henry hay que volver a pausar el bot (regla 3 de §9, heredada; conviene repetirlo en el caso).",
+      "que_haria_falta": "Indicar el prerrequisito, o moverlos después de CP-312 y CP-316"
+    },
+    {
+      "id": "V2-PP-06",
+      "gravedad": "baja",
+      "titulo": "La restauración del contacto toma dos momentos de referencia distintos",
+      "detalle": "MARCAR paso 0 anota los valores justo antes de MARCAR, cuando CP-306 ya puso cliente_negocio y decl_tipo_cliente = negocio. CP-307 compara con lo anotado «antes de la sesión», y la lista «Antes» de 1.13 no pide anotar etiquetas ni campos al empezar. Restaurar a lo anotado en MARCAR dejaría en el contacto lo que dejó CP-306.",
+      "que_haria_falta": "Anotar al empezar la sesión las etiquetas y los campos del contacto (y la asignación) y restaurar a ese estado"
+    },
+    {
+      "id": "V2-PP-07",
+      "gravedad": "baja",
+      "titulo": "Quedan textos anteriores a la corrección de las 11:50 y a V-PP-05",
+      "detalle": "propuesta.md §2 («ENTRADA: salvaguarda 3b y modo humano») y §3.2 («después de la salvaguarda de modo humano») describen todavía la rama retirada. conocimiento-aplicado.json:137 dice «(si existe en la cuenta)» sobre «Interactuado en las últimas 24h». CP-301 indica en «esperado» «ENTRADA → CORPORATIVO», aunque la entrada del caso es un envío directo de CORPORATIVO.",
+      "que_haria_falta": "Alinear esos textos"
+    },
+    {
+      "id": "V2-PP-08",
+      "gravedad": "baja",
+      "titulo": "La corrección de V-PP-09 dice que el aviso distingue los dos motivos, y no los distingue",
+      "detalle": "cambios-agente-postventa.md §2 dice que «el aviso y la medición por motivo los distinguen». En motivo_a_aviso de la v2.0, estado_pedido y cambio dan el mismo M-PASO-ASESOR (o -CORTO). Lo que distingue la aceptación de un cambio es bva_motivo_paso, es decir, la nota y la medición, no el aviso.",
+      "que_haria_falta": "Decir «la nota y la medición por motivo los distinguen»"
+    },
+    {
+      "id": "V2-PP-09",
+      "gravedad": "baja",
+      "titulo": "CP-350 con una copia enviada a mano no prueba lo que deja abierto R-24",
+      "detalle": "El riesgo es que la espera de 24 h se cancele cuando el contacto entra en otro flujo, y ETAPA-FINALIZADO inicia CERRAR justo después de ENCUESTA-CADUCA (F2 → F3). Una copia con espera de 2 minutos enviada a mano no pasa por ese CERRAR. Si las esperas se cancelan (R-18 abierto), la caducidad casi nunca funcionaría.",
+      "que_haria_falta": "Lanzar la copia corta desde una copia de ETAPA-FINALIZADO, o registrar CP-350 como prueba de la acción y no de la supervivencia"
+    },
+    {
+      "id": "V2-PP-10",
+      "gravedad": "baja",
+      "titulo": "Ejemplo con forma de número de móvil en flujos.json:16",
+      "detalle": "«300 123 4567» ilustra un teléfono escrito con cifras. Es sintético, pero tiene el formato de un móvil real de Colombia.",
+      "que_haria_falta": "Usar un marcador que no pueda ser un número real (por ejemplo «3XX XXX XXXX»)"
+    },
+    {
+      "id": "V2-PP-11",
+      "gravedad": "baja",
+      "titulo": "CP-339 no prevé que la bandeja impida «Enviar flujo» con la ventana cerrada",
+      "detalle": "Con la ventana cerrada, la bandeja muestra «El usuario ha estado inactivo más de 24 horas» (construccion-2026-11-23.md:156). El criterio de CP-339 solo contempla la rama No o el error 470.",
+      "que_haria_falta": "Añadir el tercer resultado posible: el envío del flujo no se permite. Registrarlo como hallazgo de la plataforma"
+    },
+    {
+      "id": "V2-PP-12",
+      "gravedad": "baja",
+      "titulo": "La estimación de IA del bloque 1 no cuenta CP-307",
+      "detalle": "Tras DESMARCAR, el mensaje de CP-307 vuelve a CLASIFICAR y al agente (≈2 llamadas). Además, si la Condición #5 falla, CP-337 pasaría por «Analizar imagen». El margen de 1,5 lo cubre.",
+      "que_haria_falta": "Sumarlo a la estimación"
+    }
+  ],
+  "comandos": [
+    "python -m unittest discover -s pruebas → Ran 896 tests, FAILED (failures=2, skipped=1); ver V-PP-04",
+    "python herramientas/botops/cli.py permitir mi-futuro prueba_sandbox --recurso lucidbot:1207246:<21 cadenas del bloque 1> → PERMITIDO; etiqueta PRUEBA_BVA_cliente_corporativo y campo PRUEBA_BVA_bva_novedad_txt → BLOQUEADO (no declarados)",
+    "python herramientas/botops/cli.py permitir mi-futuro envio_mensaje|escritura_externa|publicacion|campana --recurso lucidbot:1207246 → BLOQUEADO; prueba_sandbox sobre lucidbot:1207246 → BLOQUEADO",
+    "Scripts en memoria (sin archivos): nombres PRUEBA_BVA_* del paquete contra recursos_sandbox; palabras prohibidas en mensajes.md §1 y cambios-agente-postventa.md §2; simulación de la lista de NOVEDAD; recuento de casos (51, 33 críticos, 2 escenarios) y cobertura de orden_de_ejecucion (fuera del orden solo CP-304 entrada_real, CP-315 local y CP-345 opcional)"
+  ]
+}

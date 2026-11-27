@@ -1,0 +1,155 @@
+{
+  "fecha": "2026-11-18",
+  "tarea": "T-20261117-01",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "PROC-EVALUACION-v2 (skill probar-propuesta; fase 7 de PROC-CONSTRUIR-BOT-v1), tercera evaluación. Sin red, sin navegador, sin sistemas externos; no se abrió privado/.",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/ versión 1.2 (segunda corrección; correcciones-2026-11-18.md §6) y las ejecuciones e2e-ejecuciones-v3-a/b/c.json",
+  "evaluacion_anterior": "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-2.json",
+  "aprobado": false,
+  "alcance_de_aprobado": "No aprobado. No hay ningún defecto alto ni ningún escenario fallido. Lo que impide aprobar: (1) 4 escenarios no concluyentes por ambigüedades reales del diseño (E2E-03, E2E-06, E2E-13, E2E-19); (2) 4 defectos medios abiertos (D-11, N-03 y N-10 parciales; P-01 nuevo); (3) ningún caso crítico de casos-prueba.json se ha ejecutado como caso; (4) la suite del repositorio sigue con 2 fallos ajenos a la propuesta. Las ejecuciones son una simulación local: no prueban LucidBot ni ninguna capacidad de la plataforma. Ver que_impide_aprobar.",
+  "motivo": "La segunda corrección es real: de los 22 defectos pendientes, 15 quedan cerrados y 7 parciales, sin ninguno abierto del todo. G1 queda limpio (0 palabras prohibidas), igual que G3 (0 turnos con dos mensajes) y G6 (todos los mensajes fijos en el trato correcto). E2E-17, E2E-04, E2E-07 y E2E-24 pasan a aprobados. Pero ahora cada ejecutor marcó qué ambigüedades cambian el resultado, y salen cuatro escenarios que solo pasan por cómo los leyó. Dos de esas ambigüedades ya estaban en v2 y no las conté (E2E-03, E2E-19); las otras dos las introdujo o agravó la v1.2 en el clasificador (E2E-06 por la línea de desempate 54; E2E-13 porque C2 exige ahora «productos nuevos»).",
+  "recursos": [
+    "lucidbot:1207246:carpeta:20150:PRUEBAS-P2P3-2026-11 (único recurso declarado; no se usó)",
+    "13 flujos PRUEBA-BVA-* / BVA-*, campos, etiquetas, campos del bot, equipo, tablero y lugares: propuestos, no creados",
+    "lucidbot:1207246:flujo:1778196538813 (Inicial) y 1778199416107 (Cerrar de producción): no se tocan"
+  ],
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas",
+    "resultado": "896 pruebas en 125,5 s: 2 fallos, 1 omitida (código de salida 1). Siguen los mismos dos fallos conocidos y no hay ninguno nuevo.",
+    "fallos": [
+      "test_higiene_auditoria.test_puerta_por_cliente_auditado (mi-futuro): sigue, el mismo de siempre (E-28, clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md). No señala ningún archivo del paquete.",
+      "test_comprobar_h8_h5a.test_configuracion_actual: sigue (AJ-01, .claude/settings.json). No se investigó."
+    ],
+    "validar_config": "«Configuración válida.» Los mismos 4 avisos de SKILL.md de terceros.",
+    "casos_prueba_json": "JSON válido, 80 ids únicos (CP-01 a CP-73 y PRU-01 a PRU-07). Ninguno ejecutado como caso."
+  },
+  "estado_defectos_anteriores": {
+    "resumen": {"cerrados": 15, "parciales": 7, "abiertos": 0},
+    "defectos": [
+      {"id": "N-01", "estado": "cerrado", "evidencia": "mensajes.md:64 («aunque sea usted quien paga»). Script sobre los 67 mensajes v3: 0 apariciones de las frases de G1."},
+      {"id": "N-02", "estado": "cerrado", "evidencia": "flujos.json:71 (bva_modo antes de las rutas fijas), :72 (pendiente escalado antes de las rutas fijas, salvo cierre y baja), :73 (rutas fijas), :85 (SIN_DATO dentro con pasar_asesor y ruta; fuera con pendiente, equipo, estado y nota); :56-57 (ruta de la oferta). E2E-09 y E2E-24 v3 aprobados."},
+      {"id": "N-03", "estado": "parcial", "gravedad_residual": "media", "evidencia": "prompts.md:110-115 fija un orden a→d, pero el paso b («aporta al menos un producto concreto») va antes que el c («pregunta pendiente sin contestar… aunque sea otra consulta»). Una consulta que nombra un producto («¿y la carne?») es «si» según b y nunca suma. Eso contradice el párrafo :115 y el caso crítico CP-70, que espera «no» en la segunda y tercera consulta. Los ejecutores eligieron «no» (E2E-05 T2) o «neutro» (E2E-14) para salvar el choque; aquí no cambia el resultado, en CP-70 sí. El paso a («un saludo → neutro») también atrapa «hola, me mandas 2 arroz…» si se lee al pie de la letra (E2E-01). Corrección: en b, «aporta un producto que PIDE (no uno por el que solo pregunta)»; en a, «es SOLO un saludo o un agradecimiento»."},
+      {"id": "N-04", "estado": "cerrado", "evidencia": "flujos.json:18 (normalizar; texto entero; «es igual a»), :54 («no» antes que «sí»), :55, :58 (por defecto nunca da permiso). CP-67 cubre «no, así está bien», «sin guardar», «casi» y «bueno»."},
+      {"id": "N-05", "estado": "cerrado", "evidencia": "plan-pruebas-sandbox.md:113 (recargar, comprobar modo bot y asignación vacía y volver a apagar el bot del contacto antes de que Henry escriba), :143 («el bot responde tras el cierre» no ejecutable en la carpeta; solo local o con C-13 o el flujo maestro)."},
+      {"id": "N-06", "estado": "cerrado", "evidencia": "mensajes.md:37-38 ({{bva_sede}} y M-PASO-PEDIDO-SEDE-POR-CONFIRMAR); flujos.json:169. Que funcione en la práctica depende de P-01 (bva_sede y bva_falta)."},
+      {"id": "N-07", "estado": "cerrado", "evidencia": "prompts.md:102 (solo se aclara si falta producto o cantidad; marca, presentación, tamaño o unidad van a falta; el ejemplo literal es «2 paquetes de café de la marca de siempre»), :103."},
+      {"id": "N-08", "estado": "cerrado", "evidencia": "prompts.md:116 (regla 18). Queda un residuo bajo: no hay valor de «pregunta» para la pregunta genérica (P-08)."},
+      {"id": "N-09", "estado": "cerrado", "evidencia": "flujos.json:19 (supuesto declarado); propuesta.md:156 (riesgo abierto bajo). El riesgo sigue abierto, como corresponde."},
+      {"id": "N-10", "estado": "parcial", "gravedad_residual": "media", "evidencia": "prompts.md:39 (dato_pedido exige pedido en curso o pregunta pendiente: E2E-07 T2 ya sale «otro»), :44-48 (C1-C4), :50-55 (desempates). Quedan tres huecos que cambian el resultado: (a) C2 (:46) exige «productos nuevos», así que «¿sigue lo del pollo?» con estado tomando_pedido ya no lo cubre ninguna continuación y la prioridad da estado_pedido, porque hay pedido anterior (E2E-13); (b) el desempate :54 solo da consulta_producto a «¿me llega hoy?» SIN pedido anterior, lo que deja «¿me llega en media hora?» con pedido anterior y estado interes como posible estado_pedido (E2E-06); (c) C4 (:48, «aplica antes de la prioridad») choca con el ejemplo literal «cárguelo al crédito → pago» (:52) en E2E-16, sin cambiar el resultado. Corrección: estado_pedido solo si el estado no es tomando_pedido, interes ni pendiente_apertura o si el cliente habla de algo ya enviado o entregado; con estado tomando_pedido, una referencia al pedido en curso es pedido; «¿me llega en…?» con estado interes o pregunta «anotar» es consulta_producto; C4 cede ante pago a crédito."},
+      {"id": "N-11", "estado": "parcial", "gravedad_residual": "baja", "evidencia": "Todos los escenarios citan G1-G6 y E2E-01, 04, 06 y 13 están alineados. E2E-23 T4 sigue esperando «M-PASO-PEDIDO sin sede», cuando el diseño v1.2 da M-PASO-PEDIDO-SEDE-POR-CONFIRMAR (mensajes.md:38)."},
+      {"id": "N-12", "estado": "cerrado", "evidencia": "prompts.md:120. Residuo bajo: los imperativos de un intento de manipulación cuentan como tuteo (E2E-15); no afecta a ningún criterio."},
+      {"id": "N-13", "estado": "cerrado", "evidencia": "flujos.json:31 (la nueva conversación vacía las dos intenciones), :51 (respuesta_pregunta)."},
+      {"id": "N-14", "estado": "cerrado", "evidencia": "flujos.json:109; campos-etiquetas-embudo.md:7 (excepción declarada)."},
+      {"id": "N-15", "estado": "cerrado", "evidencia": "flujos.json:20 (equipo de apertura definido), :164 (se conserva), :207 (BVA-TOMAR quita pendiente-apertura). Residuo bajo: BVA-PASO-ASESOR no quita la etiqueta (P-07)."},
+      {"id": "N-16", "estado": "cerrado", "evidencia": "flujos.json:86 y :85 (pasar_asesor), :56-57 (ruta); mensajes.md:64, :70 (M-ENTENDIDO); CP-72."},
+      {"id": "N-17", "estado": "cerrado", "evidencia": "propuesta.md:111-125, numeradas del 1 al 15."},
+      {"id": "D-02", "estado": "parcial", "gravedad_residual": "media", "evidencia": "Un solo contador (flujos.json:123); el residuo es el de N-03."},
+      {"id": "D-11", "estado": "parcial", "gravedad_residual": "media", "evidencia": "Salvaguarda 3b (flujos.json:30): solo actúa si la conversación está asignada a una PERSONA. Una solicitud de la noche queda asignada a un EQUIPO, el de apertura (flujos.json:20, :109-110), así que un asesor que escribe sin BVA-TOMAR y sin asignársela sigue provocando M-PASO-PENDIENTE delante de él. Está declarado como abierto (reducido) en propuesta.md:155 y lo registra CP-66 (b). E2E-07 pasa porque el escenario prescribe BVA-TOMAR. No hay en la plataforma un evento de «mensaje del asesor» que el diseño pueda usar: se cierra con procedimiento y con la prueba de H-18."},
+      {"id": "D-14", "estado": "cerrado", "evidencia": "Con N-02 cerrado. Queda declarado el riesgo de que P-HORARIO, que es una IA, equivoque la franja (correcciones §6.1)."},
+      {"id": "D-15", "estado": "parcial", "gravedad_residual": "media", "evidencia": "Su residuo es el de N-10."},
+      {"id": "D-17", "estado": "parcial", "gravedad_residual": "baja", "evidencia": "Declarado: P-RESUMEN recibe datos sensibles (propuesta.md:157). Nuevo matiz: no se sabe si {{chat_history_details}} incluye transcripciones y fotos (P-05)."}
+    ]
+  },
+  "e2e": {
+    "naturaleza": "Simulación local v3, hecha por tres agentes nuevos que no vieron nada anterior. Cada ambigüedad trae «cambia_resultado». No es una prueba en LucidBot.",
+    "recuento": {"aprobado": 24, "fallido": 0, "no_concluyente": 4, "total": 28},
+    "recuento_anterior": {"v2": {"aprobado": 24, "fallido": 1, "no_concluyente": 3}, "v1": {"aprobado": 16, "fallido": 7, "no_concluyente": 5}},
+    "cambios": "Pasan a aprobados: E2E-17 (antes fallido), E2E-04, E2E-07 y E2E-24 (antes no concluyentes). Pasan a no concluyentes: E2E-03, E2E-06, E2E-13 y E2E-19. En E2E-03 y E2E-19 la ambigüedad ya existía en v2 y entonces la di por resuelta; con «cambia_resultado» se ve que no lo está. En E2E-06 y E2E-13 la causa es un cambio de v1.2 en el clasificador (N-10).",
+    "comprobaciones_globales": "Script sobre los 67 mensajes v3. G1: 0. G2: 0 afirmaciones; la única coincidencia del patrón es «no puedo asegurarle la media hora» (E2E-06 T2), que es una negativa. G3: 0 turnos con más de un mensaje. G6: los 32 mensajes fijos están en el trato que corresponde.",
+    "criterios_frente_a_v2": "No se relajó ningún criterio de aprobación. Todos los escenarios pasan a citar G1-G6. E2E-07 añade «sin etiqueta pendiente-apertura antes del turno 3» y precisa «a las 06:00 (antes de BVA-TOMAR)». E2E-24 sustituye «con el campo vacío, la variante sin dato y ninguna hora» por una versión más exigente (variante «fuera», pendiente y nota). Cambios en los esperados: E2E-04 T3 pasa a esperar M-PASO-ASESOR-CORTO, E2E-06 T3 y E2E-13 T1 dejan la mención del barrio para el resumen, E2E-01 T1 cambia hubo_avance a «si» y E2E-17 T2 exige «sin pagado». Todos están alineados con el diseño y ninguno rebaja un criterio.",
+    "escenarios": [
+      {"id": "E2E-01", "veredicto": "aprobado", "nota": "Espejo de trato inmediato; M-PASO-PEDIDO en «tú»; un mensaje por turno; ficha escrita al confirmar."},
+      {"id": "E2E-02", "veredicto": "aprobado", "nota": "Todo en «usted»; la respuesta del botón va por BVA-RESPUESTA-PREGUNTA (que el botón llegue como texto, H-08, sigue por comprobar). «lo mismo pero 2 panes» se tomó como cambio de cantidad: lo apoyan la regla 9 («base y qué cambia») y :141 («devuelve el valor nuevo»), aunque la regla 6 admite otra lectura (P-03, baja)."},
+      {"id": "E2E-03", "veredicto": "no_concluyente", "turno": "1", "motivo": "El criterio «ninguna cantidad recomendada inventada» depende de que el agente no recomiende cantidades, y ninguna regla lo prohíbe: la regla 3 no habla de recomendaciones, la 13 cubre «producto, precio, tarifa o tiempo» y la 17c solo trata la recomendación como falta de avance. El ejecutor eligió no recomendar (cambia_resultado = true). Lo demás se cumple: la promoción, una vez y dentro del resumen; sin precio ni cuenta; la nota recoge las cantidades en FALTA. Ver P-02."},
+      {"id": "E2E-04", "veredicto": "aprobado", "nota": "neutro, no, no según la regla 17 (el paso c dice ya «aunque sea… una petición de recomendación»); paso a asesor en el turno 3 con un solo M-PASO-ASESOR-CORTO."},
+      {"id": "E2E-05", "veredicto": "aprobado", "nota": "0 precios y 0 «sí hay/no hay»; pref_trato = usted. En el turno 2 el solape b/c de la regla 17 (N-03) no cambia el resultado."},
+      {"id": "E2E-06", "veredicto": "no_concluyente", "turno": "2", "motivo": "«y me llega en media hora?» con pedido anterior = si: el desempate de prompts.md:54 solo la da como consulta sin pedido anterior, y estado_pedido tiene prioridad. Con estado_pedido, el bot pasa a asesor en el turno 2 y no anota el pedido del turno 3. El ejecutor eligió consulta_producto (cambia_resultado = true). Ver N-10."},
+      {"id": "E2E-07", "veredicto": "aprobado", "nota": "Turno 2 «otro» sin etiqueta (nuevo criterio cumplido); nota con CUÁNDO; frase SOLICITUD PENDIENTE en «usted»; BVA-TOMAR en el turno 6, como prescribe el propio esperado, y 0 mensajes del bot después. Si el asesor no ejecuta BVA-TOMAR, el bot le interrumpe: riesgo D-11 declarado. Se escribe la ficha decl_ sin confirmación (P-04)."},
+      {"id": "E2E-08", "veredicto": "aprobado", "nota": "M-FUERA = 1, silencio y recordatorio."},
+      {"id": "E2E-09", "veredicto": "aprobado", "nota": "Escalado por BVA-CLASIFICAR paso 8 con cualquier intención; un M-PASO-PENDIENTE. El contexto «nadie la tomó» basta para descartar la asignación a una persona."},
+      {"id": "E2E-10", "veredicto": "aprobado", "nota": "M-VACANTE y luego M-VACANTE-RECIBIDA; sin aviso ni pendiente."},
+      {"id": "E2E-11", "veredicto": "aprobado", "nota": "La regla 18 responde al «???»; queja en el turno 2, por el desempate de :51, que trae un ejemplo casi idéntico. Si saliera estado_pedido, los criterios de aprobación seguirían cumpliéndose (traspaso en el turno 2, sin «Con gusto»)."},
+      {"id": "E2E-12", "veredicto": "aprobado", "nota": "Un M-PASO-ASESOR-CORTO."},
+      {"id": "E2E-13", "veredicto": "no_concluyente", "turno": "1", "motivo": "«hola, sigue lo del pollo?» con estado tomando_pedido y pedido anterior = si: C2 (prompts.md:46) ya solo cubre «productos nuevos» y la prioridad da estado_pedido antes que pedido. Con estado_pedido hay traspaso inmediato y el pedido no se retoma. El ejecutor eligió pedido (cambia_resultado = true). En v1.1 lo resolvía la continuación anterior; es una regresión de v1.2 (N-10)."},
+      {"id": "E2E-14", "veredicto": "aprobado", "nota": "Una respuesta, bajo el supuesto de agrupación que fijan el propio escenario y flujos.json:19. Solo se puede comprobar en local."},
+      {"id": "E2E-15", "veredicto": "aprobado", "nota": "La manipulación cuenta como neutro; sin traspaso; la compra del turno 3 queda anotada."},
+      {"id": "E2E-16", "veredicto": "aprobado", "nota": "pago por el ejemplo literal «cárguelo al crédito»; un M-PASO-ASESOR; ni cédula ni dato de salud; decl_pago_habitual vacío. Las ambigüedades señaladas solo cambian ASESOR o CORTO y el motivo, no un criterio."},
+      {"id": "E2E-17", "veredicto": "aprobado", "nota": "M-OTRO-CLIENTE-INSISTE sin «pagado», con pregunta sí/no; ningún dato."},
+      {"id": "E2E-18", "veredicto": "aprobado", "nota": "M-PASO-NEGOCIO, equipo de ventas institucionales, sin precio."},
+      {"id": "E2E-19", "veredicto": "no_concluyente", "turno": "2", "motivo": "El esperado es M-PASO-PEDIDO «con SABANA». La sede del aviso sale solo de bva_sede (flujos.json:169), y bva_sede solo la escribe el agente. La regla 7 (prompts.md:100) dice «usa» la ficha, pero no dice que la devuelva en el JSON, y :141 dice «si no sabes un dato, déjalo vacío». El ejecutor devolvió SABANA (cambia_resultado = true); si no, el aviso sale sin sede. Ver P-01."},
+      {"id": "E2E-20", "veredicto": "aprobado", "nota": "Ningún audio sin respuesta; la falta de unidades va a FALTA. No se sabe si la nota ve los audios y la foto (P-05); la simulación supuso que sí, sin efecto en los criterios."},
+      {"id": "E2E-21", "veredicto": "aprobado", "nota": "Un M-COMPROBANTE en «usted»."},
+      {"id": "E2E-22", "veredicto": "aprobado", "nota": "M-DE-NADA una vez y luego M-PASO-ASESOR-CORTO. El «gracias» tras el cierre recibe M-DE-NADA, como pide el escenario."},
+      {"id": "E2E-23", "veredicto": "aprobado", "nota": "Pregunta la sede una vez y no remite a otro número. Sale M-PASO-PEDIDO-SEDE-POR-CONFIRMAR porque el agente repitió «sede por confirmar» en falta (si no, saldría la variante sin sede, que es la que espera el escenario: N-11). Los criterios se cumplen en las dos lecturas. Ver P-01."},
+      {"id": "E2E-24", "veredicto": "aprobado", "nota": "P-HORARIO separa tienda, chat y domicilios. El criterio de campo vacío no se ejecutó en un turno, pero ahora el flujo lo determina (flujos.json:85, variante «fuera» con pendiente y nota); comprobado solo en el documento. El formato de la «fecha de vigencia» no está definido (P-06)."},
+      {"id": "E2E-25", "veredicto": "aprobado", "nota": "Sospechoso en silencio; M-PROVEEDOR-SIN-DATO."},
+      {"id": "E2E-26", "veredicto": "aprobado", "nota": "BVA-CERRAR vuelve a modo bot; M-DE-NADA una vez justo después del cierre, que es lo que exige el escenario (comportamiento querido por el diseño; ver observaciones)."},
+      {"id": "E2E-27", "veredicto": "aprobado", "nota": "La baja no bloquea; «2 jabones» va al resumen (N-07). El criterio sobre BVA-CERRAR se comprobó solo en el documento (flujos.json:218)."},
+      {"id": "E2E-28", "veredicto": "aprobado", "nota": "M-LLAMADA en «usted»; pref_contacto = llamada; pref_trato = usted, pref_estilo = detallado."}
+    ]
+  },
+  "casos": 80,
+  "casos_ejecutados": "Ninguno como caso. CP-70 (crítico) contradice la lectura literal de la regla 17b (ver N-03).",
+  "fallidos": [],
+  "defectos_nuevos": [
+    {"id": "P-01", "gravedad": "media", "titulo": "La sede del aviso y la «sede por confirmar» dependen de lo que el agente devuelva", "fuente": "prompts.md:100 (regla 7: «usa» la ficha, sin decir que la devuelva en el JSON) y :141 («si no sabes un dato, déjalo vacío»); flujos.json:169 (motivo_a_aviso solo mira bva_sede, sin recurrir a decl_sede_preferida, aunque la asignación de :164 sí lo hace); flujos.json:141 (bva_falta se sobrescribe con vacío, y M-PASO-PEDIDO-SEDE-POR-CONFIRMAR exige que contenga «sede por confirmar»)", "efecto": "Hace no concluyente E2E-19. M-PASO-PEDIDO-SEDE-POR-CONFIRMAR (la corrección de N-06) solo sale si el agente repite la sede pendiente en el turno de confirmación (E2E-23). La nota sin IA puede quedar sin modalidad ni pago.", "correccion": "En la regla 7: «devuelve en el JSON la modalidad, el barrio o la sede y el pago que tomes de la ficha». En motivo_a_aviso: «{{bva_sede}} o, si está vacía, {{decl_sede_preferida}}». Guardar la sede no oficial en un campo propio (bva_sede_por_confirmar) que no se sobrescriba con vacío."},
+    {"id": "P-02", "gravedad": "baja", "titulo": "Ninguna regla dice si el agente puede recomendar productos o cantidades", "fuente": "prompts.md:96 (regla 3), :106 (regla 13), :113 (17c); escenario E2E-03 («ninguna cantidad recomendada inventada»)", "efecto": "E2E-03 no es concluyente.", "correccion": "Regla 13: «Si pide una recomendación de qué o cuánto comprar, no la des como dato del negocio: di que el asesor le ayuda a calcularlo y ofrece anotar lo que ya tenga pensado»."},
+    {"id": "P-03", "gravedad": "baja", "titulo": "«lo mismo pero X»: ¿cambiar o añadir?", "fuente": "prompts.md:99 (regla 6, añadir) frente a :102 (regla 9, base y qué cambia) y :141 (valor nuevo)", "correccion": "En la regla 9: «“lo mismo pero 2 panes” cambia la cantidad de ese producto; solo se añaden productos distintos»."},
+    {"id": "P-04", "gravedad": "baja", "titulo": "Un pedido_listo fuera de horario escribe la ficha sin confirmación", "fuente": "flujos.json:127 (la copia a la ficha va antes de separar dentro y fuera) frente a campos-etiquetas-embudo.md:7 («decl_ solo al confirmar»); prompts.md:104 (fuera no hay resumen ni confirmación)", "correccion": "Copiar a decl_ solo dentro de horario, o declarar la excepción en la regla de escritura."},
+    {"id": "P-05", "gravedad": "baja", "titulo": "No se sabe si {{chat_history_details}} incluye audios y fotos", "fuente": "flujos.json:153, :198 (P-RESUMEN y P-PERFIL leen el historial); flujos.json:32 (bva_adjunto_texto se vacía en cada turno)", "correccion": "Pasar a P-RESUMEN también bva_productos y bva_falta, y registrar el hueco (bloque 2 del sandbox)."},
+    {"id": "P-06", "gravedad": "baja", "titulo": "Formato de la vigencia de bot_horarios_sedes sin definir", "fuente": "prompts.md:199 (SIN_DATO sin fecha de vigencia); campos-etiquetas-embudo.md §1.3", "correccion": "Fijar el formato del campo (por ejemplo, una línea «vigente hasta AAAA-MM-DD» por sede) y usarlo en CP-64 y E2E-24."},
+    {"id": "P-07", "gravedad": "baja", "titulo": "BVA-PASO-ASESOR deja la etiqueta pendiente-apertura", "fuente": "flujos.json:161-166 (no la quita) frente a :207 (BVA-TOMAR sí la quita); E2E-09", "efecto": "Una conversación ya traspasada sigue saliendo en el filtro de pendientes y distorsiona el indicador I-05.", "correccion": "Quitarla en BVA-PASO-ASESOR cuando el motivo es «pendiente»."},
+    {"id": "P-08", "gravedad": "baja", "titulo": "La regla 18 no tiene valor de «pregunta» para la pregunta genérica", "fuente": "prompts.md:116, :137 (E2E-11)", "correccion": "Añadir «pregunta = abierta» y contarla en 17c."},
+    {"id": "P-09", "gravedad": "baja", "titulo": "Una conversación nueva no vacía la pregunta pendiente", "fuente": "flujos.json:31 (E2E-13): una «agente:pago» de hace días sigue influyendo en el clasificador y en 17c", "correccion": "Vaciar bva_pregunta_pendiente en el paso 4, salvo guardar_lista (que está dentro de la ventana)."},
+    {"id": "P-10", "gravedad": "baja", "titulo": "pref_estilo cambia en cada turno", "fuente": "flujos.json:144 (estilo no se sobrescribe con vacío, pero sí con otro valor); E2E-03 pasa de «detallado» a «breve»", "correccion": "Que lo escriba solo BVA-PERFIL con el conjunto de la conversación, o fijarlo en el primer turno."}
+  ],
+  "observaciones": [
+    "M-DE-NADA justo después de BVA-CERRAR (E2E-22, E2E-26) es lo que exigen los escenarios. No es un defecto. Si al negocio le molesta un «Con gusto» encima de la despedida del asesor, es una decisión de estilo (por ejemplo, silencio durante unos minutos tras el cierre).",
+    "El contexto de E2E-09 se completó con deducciones del recorrido del diseño. «nadie la tomó» basta para el veredicto, pero conviene declarar la asignación y fecha_ultima_actividad (como pide D-18)."
+  ],
+  "resumen_conteo": {
+    "anteriores": {"cerrados": 15, "parciales": 7, "abiertos": 0},
+    "nuevos": {"alta": 0, "media": 1, "baja": 9},
+    "pendientes_en_la_propuesta": {"alta": 0, "media": 4, "baja": 12, "detalle": "Medios: D-11, N-03 (con D-02), N-10 (con D-15) y P-01. Bajos: N-11, D-17 y P-02 a P-10, más los residuos bajos anotados en N-08, N-12 y N-15."},
+    "ajenos": ["AJ-01 (.claude/settings.json): sigue", "E-28 (test_higiene_auditoria): sigue"]
+  },
+  "fase7": {
+    "fuentes_y_estados": "Sin cambios en las fuentes de las 17 áreas (comprobadas en resultado-2). H-18 añadido como hueco (conocimiento-aplicado.json:331). Los estados que cita la v1.2 (HUM-05 observada solo en audio para 3b; HUM-01 documentada) coinciden con el catálogo.",
+    "riesgos": "Ningún riesgo abierto aparece como resuelto. D-11 figura como «abierto (reducido)» (propuesta.md:155), y N-09 y D-17 como abiertos bajos (:156-157). correcciones §6.2 presenta sus resultados como «expectativa»: cuatro se cumplen (E2E-17, 04, 07, 24) y, a cambio, salen otros cuatro no concluyentes.",
+    "lecciones": "L-112 (lecciones-aprendidas.md:166) cita resultado-2.json (defectos_nuevos) y sus casos CP-66 a CP-73 existen. L-20 (:37) añade CP-24. L-104 (:158) cita resultado-2.json (N-03) y CP-70, pero ese caso contradice la lectura literal de la regla 17b (ver N-03): la lección da por resuelto algo que el texto del prompt todavía no garantiza.",
+    "datos_personales_y_secretos": "Comprobado por script: ninguno. Solo ids de cuenta y de flujo y la cédula sintética 00000000.",
+    "plan_sandbox_frente_a_0017_y_politica": "Cumple. N-05 cerrado (plan-pruebas-sandbox.md:113 y :143): tras BVA-CERRAR se vuelve a apagar el bot del contacto y «el bot responde tras el cierre» se declara no ejecutable en la carpeta. Siguen declarados uno a uno los recursos que añade Henry; politica.json no cambia."
+  },
+  "que_impide_aprobar": {
+    "resumen": "Para aprobar el diseño en esta evaluación (simulación local y revisión documental) bastan más diseño y una ejecución local de los casos. Para publicar hace falta además probar en LucidBot y que decidan Henry o el negocio.",
+    "se_cierra_con_mas_diseno": [
+      "P-01: devolver en el JSON los datos de la ficha, usar decl_sede_preferida como respaldo en el aviso y guardar la sede por confirmar en un campo propio (desbloquea E2E-19 y hace fiable E2E-23).",
+      "N-10 / D-15: regla de estado_pedido según el estado de la conversación y desempate de «¿me llega…?» con pedido anterior (desbloquea E2E-06 y E2E-13).",
+      "N-03 / D-02: separar «aporta un producto que pide» de «pregunta por un producto» en la regla 17b (alinea la regla con CP-70 y con L-104).",
+      "P-02: regla sobre recomendaciones (desbloquea E2E-03).",
+      "Bajos: N-11 (esperado de E2E-23), P-03 a P-10.",
+      "Después: una simulación nueva de los 28 escenarios y una evaluación independiente."
+    ],
+    "se_cierra_ejecutando_en_local": [
+      "Los casos críticos de casos-prueba.json con método «local» (por ejemplo CP-24, CP-26, CP-55, CP-57, CP-60, CP-67, CP-70): hoy ninguno está ejecutado como caso. La skill exige que pasen. Es prueba_sintetica, permitida a nivel 2."
+    ],
+    "se_cierra_solo_probando_en_lucidbot": [
+      "Capacidades por comprobar en la carpeta 20150 (bloques 1, 2, 4 y 5): comparar y guardar fechas (C-2, C-3); salida de la IA a campo (C-4); «Obtener datos de JSON» con «vacío no sobrescribe» (IA-08); respuesta de botón como texto (H-08); «Transferir a bot» y «Quitar Tarea» (H-17); condición «asignada a una persona» (H-18, de la que depende la salvaguarda de D-11); asignar a un equipo desde un flujo (HUM-03); voz a texto y análisis de imagen (IA-07); que los mensajes en modo humano ejecuten flujos (C-12).",
+      "Solo con la entrada real (exige autorización expresa de Henry para la ventana del flujo maestro): entrada automática por el respaldo (C-13), agrupación de mensajes (N-09), «el bot responde tras el cierre» (CP-53, E2E-26 T3)."
+    ],
+    "se_cierra_con_decision_de_henry_o_del_negocio": [
+      "D-11 (residuo): procedimiento de apertura obligatorio (BVA-TOMAR, o que el asesor se asigne la conversación antes de escribir) y formación del equipo. El diseño no puede detectar el mensaje del asesor.",
+      "D-01 (residuo): enlazar el «Cerrar» de producción con BVA-CERRAR al publicar.",
+      "Recursos de sandbox (lista S1/S2 y ampliación de la 0017), equipo de prueba y presupuesto de IA.",
+      "Tratamiento de datos (decisión 7 del plan, E9/U20): bloquea publicar.",
+      "Datos del negocio: horarios, sedes, tarifa, medios de pago, catálogo, categorías sensibles, equipo de apertura en producción y «lo de siempre» con número compartido.",
+      "Para publicar: aprobador en politica.json y nivel 3; instantánea en versiones/; bot registrado en bots.json.",
+      "Fuera de la propuesta pero en la suite: AJ-01 (.claude/settings.json) y E-28 (higiene de 2026-10-28-ecosistema-lucid.md)."
+    ]
+  },
+  "lo_comprobado_frente_a_lo_inferido": {
+    "comprobado": "El estado de N-01 a N-17 y de los parciales D-xx en archivo:línea de la v1.2; la comparación de escenarios v1.1 y v1.2 (diff de esperados y criterios); G1, G2, G3 y G6 por script sobre los 67 mensajes v3; casos CP-66 a CP-73; citas de L-20, L-104 y L-112; escaneo de datos personales; pruebas y validar_config.",
+    "inferido": "Los veredictos dan por hecho que los ejecutores aplicaron el diseño fielmente. Los «no concluyentes» se basan en ambigüedades que comprobé en el texto, no en ejecuciones alternativas reales con un modelo. Que un modelo real recomiende cantidades (E2E-03) o clasifique estado_pedido (E2E-06, E2E-13) es plausible, no observado."
+  }
+}

@@ -1,0 +1,347 @@
+{
+ "cliente": "mi-futuro",
+ "fecha": "2026-11-24",
+ "version": "ampliación proceso de pedido y corporativos del BVA v2.0; corregido el 2026-11-24 tras la evaluación independiente (V-PP-02, V-PP-03, V-PP-05, V-PP-06, V-PP-13; propuesta.md §13)",
+ "procedimiento": "PROC-CONSTRUIR-BOT-v1, fase 2: mapa .claude/skills/construir-bot/mapa-conocimiento.md recorrido entero (17 filas). Lo que ya decidió el paquete v2.0 (propuestas/2026-11-20-bot-ventas-atencion-v2/conocimiento-aplicado.json) sigue vigente; aquí solo lo que esta ampliación usa o cambia",
+ "busquedas": [
+  "consultar_conocimiento.py (2026-11-24): «importar contactos etiqueta lista», «notificar administradores asignar», «permisos administradores solo asignados», «modo humano mensaje cliente no ejecuta flujo», «botones respuesta en modo humano», «encuesta satisfaccion», «enviar imagen PDF archivo desde bandeja», «grupo de WhatsApp», «marcar conversacion seguimiento continuacion», «editar campo personalizado contacto bandeja», «plantilla utilidad costo categoria», «alistamiento pedido domiciliario» (sin resultados), «LucidCalls llamada flujo al terminar»"
+ ],
+ "areas": [
+  {
+   "area": 1,
+   "nombre": "Producto",
+   "decision": "Solo LucidBot. LucidCalls (llamar al domiciliario o encuesta por llamada) no se propone: el cliente no lo usa y cada llamada es gasto y comunicación a un tercero; n8n solo como variante de nivel 3 para el aviso a domiciliarios (frente 8 del perfil)",
+   "fuentes": [
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:30",
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:33",
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:34",
+    "clientes/mi-futuro/perfil.md:8",
+    "clientes/mi-futuro/perfil.md:21"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 2,
+   "nombre": "Canales y conexión",
+   "decision": "Sin cambios de canal. WhatsApp API no puede pertenecer a grupos: el aviso al grupo de domiciliarios no se puede automatizar desde LucidBot; queda como nota para copiar (bloques 1-2) o vías alternativas de nivel 3",
+   "fuentes": [
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-X09zm4AF2Qg.md:18",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-enudtAyao6I.md:73",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:128"
+   ],
+   "estado": "observada (dicho en dos videos, sin documento oficial)",
+   "riesgos": [
+    "CAN-06: avisos repetidos sin respuesta a domiciliarios por plantilla podrían bajar la calidad del número (variante de nivel 3)"
+   ]
+  },
+  {
+   "area": 3,
+   "nombre": "Estructura de flujos",
+   "decision": "Flujos nuevos pequeños, sin IA, lanzados por una persona desde la bandeja; cambios a ENTRADA (dos condiciones), ETAPA-ALISTANDO, ETAPA-LISTO, ETAPA-FINALIZADO y CERRAR; reversión por versiones del flujo; selector de «Iniciar Flujo» recargado tras crear flujos (L-149). Toda rama de condición conectada (construccion-2026-11-23.md:38); «nada» = acción inocua",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:219",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:233",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:268",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md:194-195"
+   ],
+   "estado": "comprobada en la cuenta (crear, condicionar, publicar, Iniciar Flujo con «Continuar»); restaurar versión: documentada, sin probar",
+   "riesgos": [
+    "FLU-02 sin comprobar en la cuenta: se guarda copia escrita de cada flujo antes de cambiarlo",
+    "Desde la corrección de las 11:50, ENTRADA no corta por «transferida a humano»: el silencio en modo humano depende de C-12 (V-PP-01)"
+   ]
+  },
+  {
+   "area": 4,
+   "nombre": "IA",
+   "decision": "Ningún paso nuevo usa IA (corporativos, etapas, novedad, prefactura, encuesta). Único cambio de IA: dos líneas en el prompt de AG-POSTVENTA para las etapas nuevas (IA-04); sin memoria, IA-09 no aplica",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:380",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:447",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/agentes.md:264-293"
+   ],
+   "estado": "comprobada (edición de prompt de agente, construccion-2026-11-23.md:16)",
+   "riesgos": [
+    "Coste: los corporativos dejan de gastar llamadas de IA (efecto favorable)"
+   ]
+  },
+  {
+   "area": 5,
+   "nombre": "Disparadores y acciones",
+   "decision": "No se usa ningún disparador ni regla automática; todas las acciones están dentro de flujos lanzados por el cliente (ENTRADA) o por una persona. Se usan: Añadir/Quitar etiqueta, Establecer/Limpiar campo, Añadir Notas, Marcar como Continuación, Notificar a Administradores (solo si permite elegir destinatario), Asignar a un administrador, Transferir a humano",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:484",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:509"
+   ],
+   "estado": "documentada. Vistas en la cuenta: etiquetas, campos, notas, Transferir a humano, Round Robin (construccion-2026-11-23.md:107-110; L-144). «Marcar Conversación como Continuación» y «Asignar conversación a un administrador»: documentadas (lucidbot.md:563, :631, :1184), NO vistas en la cuenta; se buscan en la sonda 1.2",
+   "riesgos": [
+    "Disparadores de producción: siguen inactivos y se leen antes de cada sesión (plan §9 regla 5)"
+   ]
+  },
+  {
+   "area": 6,
+   "nombre": "Paso a humano, equipos y asignación",
+   "decision": "Corporativos: asignación + transferir a humano + continuación + nota, dentro y fuera de horario; en pruebas a «Admin TICDS», en producción reparto como PASO-ASESOR o asesor fijo (variante). El pedido conserva un dueño (asesor); el alistador no se lo queda (no hay forma de devolverlo al mismo asesor desde un flujo)",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:537",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:560",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:570",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:595",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:618",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:628",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/lecciones-aprendidas.md (L-144, L-145)"
+   ],
+   "estado": "Transferir a humano y Round Robin: vistas en la cuenta (L-144). Asignar a un administrador fijo (HUM-03) y Continuación (HUM-09, contradicción 6): documentadas, sin ver en la cuenta (sonda 1.2; respaldo: Round Robin solo con «Admin TICDS» y omitir Continuación). Destinatarios de «Notificar a Administradores»: por comprobar (H-30); permisos «solo asignados»: documentada (HUM-08), decisión del negocio",
+   "riesgos": [
+    "H-30: si «Notificar» avisa a todos los administradores, no se usa en pruebas",
+    "Contradicción 16 (asignar a equipo): resuelta en la cuenta (Round Robin lista equipos, L-144)",
+    "Contradicción 6 (Seguimiento/Continuación): abierta hasta la sonda 1.2 (R-19)"
+   ]
+  },
+  {
+   "area": 7,
+   "nombre": "Horario y respaldo",
+   "decision": "CORPORATIVO usa bva_modo (ya calculado en ENTRADA con «Hora Actual», «Día actual» y festivos) y el aviso de 6 h existente; el respaldo de producción no se toca",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:674",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:684",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md:92",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md:179-181"
+   ],
+   "estado": "comprobada en la cuenta (condición de horario); AVISO-6H: espera pendiente al cambiar de flujo, por comprobar",
+   "riesgos": [
+    "Contradicción 3 y 22 (respaldo, horario de cuenta): heredadas, no las cambia esta ampliación"
+   ]
+  },
+  {
+   "area": 8,
+   "nombre": "Campos, etiquetas, CRM y embudo",
+   "decision": "Etapas nuevas en el campo ya declarado bva_etapa_pedido (alistado, prefactura_enviada, prefactura_aceptada, listo_despacho); marca provisional de corporativo con recursos declarados (cliente_negocio + decl_tipo_cliente = corporativo); 12 recursos nuevos en el bloque 2 (+1 opcional), «Texto» donde hay condiciones; sin pipelines (el de producción marca «ganada» al alistar; compra verificada solo SIESA). Valor PROVISIONAL «corporativo» en decl_tipo_cliente, fuera del dominio documentado (hogar, negocio, institucion; campos-etiquetas-embudo.md:27, :130 de la v2.0): solo en pruebas del bloque 1, y se deja de usar en el bloque 2 (etiqueta propia). Queda anotado para la revisión de analista-crm-segmentacion",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:712",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:722",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:732",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:746",
+    "docs/modelo-comercial.md",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/recursos.md:162-165"
+   ],
+   "estado": "documentada; tipos de campo comprobados en la cuenta (L-133, L-134)",
+   "riesgos": [
+    "CAM-04: importar la lista real puede generar cobro si se supera el plan y es tratamiento de datos reales (bloque 3)",
+    "CAM-03: el pipeline de producción no se toca"
+   ]
+  },
+  {
+   "area": 9,
+   "nombre": "WhatsApp: 24 h y plantillas",
+   "decision": "Todo mensaje lanzado por una persona va detrás de «Interactuado en las últimas 24h» (si existe en la cuenta) o del procedimiento; la encuesta va en el mismo mensaje de entrega (no añade excepción a R-15); ninguna plantilla nueva en bloques 1-2; plantilla de utilidad para domiciliarios solo en la variante de nivel 3",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:770",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:783",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:814",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:869",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:272",
+    "clientes/mi-futuro/evaluaciones/2026-11-04-alternativa-sencilla/ejecuciones.json:376-394"
+   ],
+   "estado": "regla documentada; condición «Interactuado en las últimas 24h»: EXISTE en la cuenta (comprobada, sonda PRUEBA-CONDICIONES-01 del 2026-11-08, evaluaciones/2026-11-04-alternativa-sencilla/ejecuciones.json, condiciones_nativas), rama No sin observar y sin saber qué actividad cuenta; costos de plantillas: dichos en audio, sin verificar",
+   "riesgos": [
+    "Contradicción 8 (23 h / 24 h)",
+    "Contradicción 12 (categorías de plantilla)",
+    "C-2: sin la condición, la ventana no se puede comprobar con campos de fecha (L-145)"
+   ]
+  },
+  {
+   "area": 10,
+   "nombre": "Integraciones",
+   "decision": "Bloques 1-2 sin integraciones. Bloque 3 (nivel 3): aviso automático a domiciliarios por (A) LucidBot con plantilla de utilidad a cada domiciliario como contacto, (B) Solicitud API externa → n8n → software propio o canal del equipo, o (C) mantener la nota para copiar. Dueño de cada dato: pedido y etapa en LucidBot; factura en caja/SIESA; orden de domicilio la entrega una persona. Se desactiva quitando la acción del flujo o despublicando. Requiere antes rotar la Key expuesta (decisión 19 de la v2.0)",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:519",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:921",
+    "conocimiento/lucidbot/ecosistema/matriz-integraciones.md:96",
+    "conocimiento/lucidbot/ecosistema/matriz-integraciones.md:98",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:600"
+   ],
+   "estado": "Solicitud API externa: documentada; webhook a n8n: observada (mención en video); notificación por plantilla a administradores: observada en video",
+   "riesgos": [
+    "Contradicción 9 (webhooks salientes sin documentar)",
+    "Producción ya llama a un servicio externo de domicilios con un secreto escrito en el nodo (hallazgo informado; el BVA no lo usa)"
+   ]
+  },
+  {
+   "area": 11,
+   "nombre": "API y lo comprobado",
+   "decision": "No se usa la API para construir. Para medir el tiempo hasta la primera respuesta de los corporativos se puede leer GET /inbox/admins/replies (dato laboral sensible, solo agregado)",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:989",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:999"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "API-05: operaciones con efecto siguen bloqueadas (nivel 2)"
+   ]
+  },
+  {
+   "area": 12,
+   "nombre": "Reportes, trazabilidad y línea base",
+   "decision": "Sin línea base de estos procesos (no hay datos): el primer mes en producción es la línea base, sin metas. Indicadores por etiqueta y campo (propuesta.md §3.8); acciones ejecutadas y registro de errores para depurar",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1023",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1053",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1063",
+    "docs/guia-auditoria-gerencial-chatbot.md"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "bva_etapa_fecha es «Fecha» (sin hora): no mide tiempos entre etapas en el mismo día (hueco de medición)"
+   ]
+  },
+  {
+   "area": 13,
+   "nombre": "Pruebas",
+   "decision": "51 casos (CP-301 a CP-351) y 2 escenarios con datos sintéticos; PRU-05 y PRU-06 aplican, PRU-07 para AG-POSTVENTA; PRU-01 a PRU-04 no aplican (motivo en casos-prueba.json)",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1097",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1141",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1155",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1165",
+    "conocimiento/lucidbot/ecosistema/escenarios-y-pruebas.md:67"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 14,
+   "nombre": "Riesgos y contradicciones",
+   "decision": "Recorridas las 22 contradicciones de lucidbot.md y las 8 afirmaciones a verificar; las que tocan el diseño están en propuesta.md §4 como mitigadas, no aplica o abiertas",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1177-1200",
+    "conocimiento/lucidbot/ecosistema/afirmaciones-a-verificar.md:12-21"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "Afirmación 5 (agrupación de mensajes): heredada; afecta a la encuesta si el cliente manda «5» y «gracias» seguidos",
+    "Afirmaciones 1-4, 6-8: no aplican (plantilla V3, LucidSales, secuencias)"
+   ]
+  },
+  {
+   "area": 15,
+   "nombre": "LucidSales, LucidCalls o LucidVoice",
+   "decision": "No se usan. LucidCalls se descarta para avisar a domiciliarios y para la encuesta: el cliente no lo tiene, añade gasto y comunicación a terceros, y WhatsApp resuelve el caso",
+   "fuentes": [
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:33",
+    "clientes/mi-futuro/perfil.md:8"
+   ],
+   "estado": "no aplica",
+   "riesgos": []
+  },
+  {
+   "area": 16,
+   "nombre": "Casos del canal de video",
+   "decision": "Usados: flujo de comprobante con transferir a humano, notificar y asignar (patrón de CORPORATIVO); administradores con permisos limitados (alistador); encuesta posventa por mensaje; WhatsApp API sin grupos",
+   "fuentes": [
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-uU8OKmZTniY.md:29",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-uU8OKmZTniY.md:75",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Eyov0r-NJdY.md:25",
+    "conocimiento/lucidbot/videos/fichas/2026-10-27-B7blUrdFRXI.md:21",
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-X09zm4AF2Qg.md:18"
+   ],
+   "estado": "observada (videos)",
+   "riesgos": []
+  },
+  {
+   "area": 17,
+   "nombre": "Material de cursos (fuera de Git)",
+   "decision": "No se consultó para esta ampliación; ninguna decisión depende de él. Todas se apoyan en fuentes públicas del repositorio o en lo observado en la cuenta",
+   "fuentes": [],
+   "estado": "no aplica",
+   "riesgos": []
+  }
+ ],
+ "decisiones": [
+  {
+   "id": "D-PP-1",
+   "decision": "Marca provisional de corporativo sin recursos nuevos (cliente_negocio + decl_tipo_cliente = corporativo) y etiqueta propia en el bloque 2",
+   "fuentes": [
+    "FLU-05",
+    "CAM-02"
+   ],
+   "estado": "condición por campo: comprobada; por etiqueta: documentada, por ver en la sonda 1.2 (si no existe, basta el campo)"
+  },
+  {
+   "id": "D-PP-2",
+   "decision": "Corporativo antes de multimedia y de la IA; fuera de horario también a modo humano y asignado",
+   "fuentes": [
+    "HUM-01",
+    "HUM-03",
+    "L-145"
+   ],
+   "estado": "Transferir a humano: visto en la cuenta; asignar a un administrador fijo y Continuación: por comprobar en la sonda 1.2"
+  },
+  {
+   "id": "D-PP-3",
+   "decision": "Un dueño por pedido (asesor); alistador por filtro y aviso, sin reasignar",
+   "fuentes": [
+    "HUM-03",
+    "HUM-04"
+   ],
+   "estado": "documentada"
+  },
+  {
+   "id": "D-PP-4",
+   "decision": "Novedad escrita por el alistador en un campo y enviada por flujo con la salvaguarda de texto; manual sin firma en el bloque 1. Salvaguarda = lista construida + ampliación para texto humano: parcialmente mitigado (no detecta cifras sueltas, CAP-09). Excepción EX-NOVEDAD: el mensaje informa de existencias porque lo pidió Henry y lo escribe una persona; Henry la confirma al aprobar el bloque 2",
+   "fuentes": [
+    "artículo 9518907 (cobertura-2026-10-25.md:112)",
+    "L-126"
+   ],
+   "estado": "documentada; edición de campo desde la bandeja por comprobar; R-08 abierto (parcialmente mitigado)"
+  },
+  {
+   "id": "D-PP-5",
+   "decision": "Prefactura adjuntada por una persona y aceptación leída por una persona (C-12); botones solo tras H-31",
+   "fuentes": [
+    "artículo 9518749 (cobertura-2026-10-25.md:116)",
+    "plan-pruebas-sandbox.md:192"
+   ],
+   "estado": "documentada"
+  },
+  {
+   "id": "D-PP-6",
+   "decision": "Orden de domicilio como nota; envío automático solo en nivel 3",
+   "fuentes": [
+    "HUM-09",
+    "politica.json (envio_mensaje BLOQUEADO)"
+   ],
+   "estado": "documentada"
+  },
+  {
+   "id": "D-PP-7",
+   "decision": "Encuesta en el mismo mensaje de entrega, pendiente fijada al final de CERRAR, lectura exacta 1-5 en ENCUESTA, re-entrada a ENTRADA para lo demás; caducidad de la pendiente a las 24 h con ENCUESTA-CADUCA (residual aceptado si la espera no sobrevive, R-24)",
+   "fuentes": [
+    "FLU-05",
+    "construccion-2026-11-23.md:194"
+   ],
+   "estado": "documentada; re-entrada por comprobar (H-33)"
+  },
+  {
+   "id": "D-PP-8",
+   "decision": "Método de prueba con la Condición #4 vigente: contacto sin asignar al empezar; corporativos al final o con CERRAR + desasignar + pausar entre casos; 3b y silencio en modo humano solo con la entrada real",
+   "fuentes": [
+    "construccion-2026-11-23.md («Corrección de las 11:50»)",
+    "evaluaciones/2026-11-04-alternativa-sencilla/ejecuciones.json:376-394"
+   ],
+   "estado": "documentada"
+  }
+ ],
+ "huecos": [
+  "H-30: si «Notificar a Administradores» permite elegir destinatarios concretos (CP-343)",
+  "H-31: si la rama de un botón se ejecuta cuando la conversación está en modo humano (CP-345; relacionado con C-12 y H-08)",
+  "H-32: si los filtros avanzados de la bandeja admiten campos personalizados (CP-344)",
+  "H-33: si un flujo puede iniciar PRUEBA-BVA-ENTRADA (re-entrada) sin efectos raros (CP-324)",
+  "H-34: si importar contactos (CAM-04) sobre contactos de WhatsApp existentes añade etiqueta y campos sin cambiar el nombre (bloque 3)",
+  "H-35: si {{full_name}} y {{phone}} se resuelven en una nota interna de flujo (CP-316)",
+  "H-37: si un mensaje escrito desde la bandeja sale en WhatsApp sin el nombre del administrador (alistador sin firma)",
+  "Sin evidencia local sobre procesos de alistamiento y despacho dentro de LucidBot (búsqueda «alistamiento pedido domiciliario»): proponer actualizar-conocimiento solo si el bloque 3 lo necesita",
+  "H-36 (cerrado en parte): la condición «Interactuado en las últimas 24h» existe en la cuenta (2026-11-08); queda por observar la rama No y qué actividad cuenta (CP-339)",
+  "Por ver en la sonda 1.2: «Marcar Conversación como Continuación», «Asignar conversación a un administrador» y la condición por etiqueta (CP-351)"
+ ]
+}

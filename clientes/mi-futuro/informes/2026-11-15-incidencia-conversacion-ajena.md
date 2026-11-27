@@ -32,7 +32,7 @@
 - La restauración «Marcar como No leído» fue un cambio en la conversación de un cliente real, hecho sin autorización previa. Se hizo para devolver el estado; se registra como lo que es.
 - No consta salida de datos: comprobado en el registro local y en este informe; no se han revisado otros archivos ni la transcripción de aquella sesión.
 
-## 5. Medidas (propuestas; ninguna aplicada todavía en el procedimiento)
+## 5. Medidas (aprobadas por Henry el 2026-11-21 y añadidas ese día a §7.3 del informe del incidente, puntos 7 y 8)
 
 1. En la bandeja, el agente no hace clic en la lista de conversaciones ni en el panel derecho por referencia de elemento. Al contacto de prueba se llega por su URL directa o por la búsqueda, y antes de cualquier clic se comprueba que la conversación abierta es la suya.
 2. Si se abre otra conversación, se para, se anota la hora y se avisa a Henry en ese mismo turno. La restauración la decide Henry.

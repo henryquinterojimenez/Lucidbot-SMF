@@ -1,0 +1,183 @@
+{
+  "fecha": "2026-11-19",
+  "tarea": "T-20261119-01 (sucesora de T-20261117-01)",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "PROC-EVALUACION-v2 (skill probar-propuesta; fase 7 de PROC-CONSTRUIR-BOT-v1), cuarta evaluación. Sin red, sin navegador, sin sistemas externos; no se abrió privado/ ni ningún data/.",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/ versión 1.3 (correcciones-2026-11-19.md, cobertura-plan-y-auditoria.md), e2e-ejecuciones-v4-a/b/c.json (33 escenarios) y casos-v4.json (67 casos críticos locales)",
+  "evaluacion_anterior": "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-3.json",
+  "aprobado": false,
+  "alcance_de_aprobado": "No aprobado. No hay ningún defecto alto. Impiden aprobar: 2 escenarios fallidos (E2E-10 por G6, E2E-33 por el trato de una queja con solicitud pendiente) y 3 no concluyentes; 4 casos críticos locales fallidos (CP-19, CP-56, CP-58, CP-99) y 2 no concluyentes (CP-13, CP-53); 9 defectos medios pendientes (D-11, D-17 y Q-01 a Q-07). Además, la suite sigue con los dos fallos ajenos conocidos. Todo lo ejecutado es simulación local con datos sintéticos: no prueba LucidBot ni el comportamiento de un modelo real.",
+  "motivo": "La tercera corrección cierra lo que pedía resultado-3: 15 de los 17 defectos pendientes quedan cerrados (N-03/D-02, N-10/D-15, P-01 a P-10, N-11). Ahora se ejecutan los casos críticos y salen 61 de 67 aprobados. Pero lo añadido en v1.3 (permiso de ofertas, sugerencia según gustos, vuelta de las preguntas fijas al clasificador) trae defectos medios nuevos: (1) el «sí/no» por defecto de una pregunta fija llega sin clasificar, porque BVA-RESPUESTA-PREGUNTA fija bva_intencion y BVA-CLASIFICAR salta la IA cuando ya tiene valor; (2) darse de baja no revoca permiso_ofertas, aunque M-PERMISO-SI lo promete; (3) la regla 3 anula la sugerencia por categoría de la regla 14; (4) el agente no puede comprobar si una promoción está vencida; (5) una queja con solicitud pendiente pierde su aviso y su etiqueta; (6) dos mensajes que el diseño condiciona a decisiones de Henry no tienen interruptor; (7) «borren mis datos» puede acabar como baja. Además, la nota sin IA copia el último mensaje sin filtrar (CP-56), lo que reabre D-17.",
+  "recursos": [
+    "lucidbot:1207246:carpeta:20150:PRUEBAS-P2P3-2026-11 (declarado; no se usó)",
+    "lucidbot:1207246:crear-carpeta:PRUEBAS-BVA-2026-11 (declarado; solo crear la carpeta)",
+    "lucidbot:1207246:carpeta:855269:PRUEBAS-BVA-2026-11 (id según el coordinador; NO declarado: permitir → BLOQUEADO)",
+    "13 flujos PRUEBA-BVA-*, campos, etiquetas, campos del bot, equipo, tablero y lugares: propuestos, no creados"
+  ],
+  "comprobacion_politica": "permitir mi-futuro prueba_sandbox: crear-carpeta:PRUEBAS-BVA-2026-11 → PERMITIDO; carpeta:855269:PRUEBAS-BVA-2026-11 → BLOQUEADO (no declarado); carpeta:20150 → PERMITIDO; campo:PRUEBA-BVA-bva_intencion → BLOQUEADO. campana, envio_mensaje, publicacion y escritura_externa → BLOQUEADO (nivel 3). politica.json: nivel 2, sin aprobadores.",
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas",
+    "resultado": "896 pruebas en 118,4 s: 2 fallos, 1 omitida (código 1). Son los dos fallos conocidos, ajenos al paquete: test_higiene_auditoria.test_puerta_por_cliente_auditado (E-28, 2026-10-28-ecosistema-lucid.md) y test_comprobar_h8_h5a.test_configuracion_actual (AJ-01, .claude/settings.json). No se investigaron. El log no menciona ningún archivo del paquete 2026-11-17.",
+    "validar_config": "«Configuración válida.» Los mismos 4 avisos de SKILL.md de terceros.",
+    "casos_prueba_json": "JSON válido, 106 casos (CP-01 a CP-99 y PRU-01 a PRU-07), ids únicos; la lista criticos_locales tiene 67, todos ejecutados en casos-v4.json."
+  },
+  "estado_defectos_anteriores": {
+    "resumen": {"cerrados": 15, "abiertos": 2},
+    "defectos": [
+      {"id": "D-02 / N-03", "estado": "cerrado", "evidencia": "prompts.md:114 (17a: SOLO saludo o SOLO agradecimiento), :115 (17b: producto QUE PIDE; «¿y la carne?» no aporta). CP-70 pasa (neutro, no, no → asesor en la 3.ª); E2E-04 y E2E-05 aprobados; L-104 (lecciones:158) ya coincide con el texto."},
+      {"id": "D-15 / N-10", "estado": "cerrado", "gravedad_residual": "baja", "evidencia": "prompts.md:35 (estado_pedido según el estado de la conversación), :38, :46 (C2 cubre la referencia al pedido en curso), :48 (crédito → pago), :53-55. CP-91 pasa; E2E-06, E2E-13 y E2E-16 aprobados. Queda un residuo bajo: C2 y C3 van antes que la excepción de crédito de C4 (Q-18)."},
+      {"id": "P-01", "estado": "cerrado", "evidencia": "prompts.md:103-104 (devolver la ficha en el JSON; lo dicho manda), :140 (clave sede_por_confirmar); flujos.json:139, :141 (campo propio que no se borra con vacío), :173 (orden del aviso). CP-90 pasa; E2E-19 y E2E-23 aprobados. Residuos aparte: Q-11 (asignación) y Q-12 (nota)."},
+      {"id": "P-02", "estado": "cerrado", "evidencia": "prompts.md:109 (no recomienda ni calcula cantidades). CP-92 pasa; E2E-03 aprobado."},
+      {"id": "P-03", "estado": "cerrado", "evidencia": "prompts.md:105 («lo mismo pero 2 panes» cambia la cantidad). CP-93 pasa; E2E-02 y E2E-32 aprobados."},
+      {"id": "P-04", "estado": "cerrado", "evidencia": "flujos.json:129 y :150 (la copia a decl_ solo dentro de horario). CP-94 pasa. Residuo bajo: un pedido de la noche nunca llega a la ficha (Q-15)."},
+      {"id": "P-05", "estado": "cerrado (riesgo declarado)", "evidencia": "flujos.json:156 y prompts.md:165 (campos de respaldo); hueco H-19 en conocimiento-aplicado; riesgo abierto bajo en propuesta.md (fila «{{chat_history_details}} sin audios ni fotos»)."},
+      {"id": "P-06", "estado": "cerrado", "evidencia": "prompts.md:202-206 (formato con «vigente hasta» y fecha de hoy); flujos.json:87. E2E-24 aprobado."},
+      {"id": "P-07", "estado": "cerrado", "evidencia": "flujos.json:169 (paso 4b). Se cumple el criterio nuevo de E2E-09 («sin pendiente-apertura tras el traspaso»)."},
+      {"id": "P-08", "estado": "cerrado", "evidencia": "prompts.md:119, :140 (pregunta = abierta)."},
+      {"id": "P-09", "estado": "cerrado", "evidencia": "flujos.json:31 (se vacía la pregunta pendiente al empezar conversación, salvo guardar_lista y permiso_ofertas). CP-96 pasa."},
+      {"id": "P-10", "estado": "cerrado", "evidencia": "flujos.json:147, :202."},
+      {"id": "N-11", "estado": "cerrado", "evidencia": "escenarios.json, E2E-23 T4: espera M-PASO-PEDIDO-SEDE-POR-CONFIRMAR."},
+      {"id": "D-11", "estado": "abierto (declarado; se cierra con decisión y prueba)", "gravedad_residual": "media", "evidencia": "Sin cambio de diseño (correcciones-2026-11-19.md:25; propuesta.md §9 fila 11). CP-66 (b) lo registra como riesgo. La salvaguarda 3b (flujos.json:30) depende de H-18."},
+      {"id": "D-17", "estado": "abierto (reabierto)", "gravedad_residual": "media", "evidencia": "CP-56 (crítico) falla: su esperado incluye explícitamente la nota sin IA. Cuando P-RESUMEN falla y bva_productos está vacío, M-NOTA-SIN-IA copia «Último mensaje: {{last_input}}» sin filtrar (mensajes.md:76, :82; flujos.json:157), con la condición de salud o el documento si el cliente los escribió. Corrección: no copiar last_input (poner «ver el historial»), o enmascarar números de 6 o más cifras y no incluirlo cuando el motivo es pago."}
+    ]
+  },
+  "e2e": {
+    "naturaleza": "Simulación local v4, hecha por tres agentes sin acceso a nada anterior; cada ambigüedad trae cambia_resultado (24 con true). No es una prueba en LucidBot.",
+    "recuento": {"aprobado": 28, "fallido": 2, "no_concluyente": 3, "total": 33},
+    "recuento_anterior": {"v3": {"aprobado": 24, "fallido": 0, "no_concluyente": 4, "total": 28}},
+    "cambios": "E2E-03, E2E-06, E2E-13 y E2E-19 pasan de no concluyentes a aprobados. E2E-10 pasa de aprobado a fallido (G6: el contexto v1.3 pone un texto de vacantes en «tú» y M-VACANTE no tiene variante de trato). E2E-22 y E2E-26 pasan de aprobados a no concluyentes (Q-01, y M-PERMISO-OFERTAS al cerrar, que sus contextos no declaran). De los nuevos E2E-29 a E2E-33: aprobados E2E-29, E2E-31 y E2E-32; no concluyente E2E-30 (Q-03); fallido E2E-33 (Q-05).",
+    "comprobaciones_globales": "Script sobre los 87 mensajes v4. G1: 0. G2: 0. G3: 0 turnos con más de un mensaje. G6: todos los mensajes fijos en su trato, salvo M-VACANTE en E2E-10 (texto del negocio en «tú» con pref_trato vacío).",
+    "criterios_frente_a_v1_2": "No se relajó ningún criterio en los 28 escenarios existentes (diff de esperados y criterios entre v1.2 y v1.3). E2E-09 añade «tras el traspaso, sin etiqueta pendiente-apertura». Los cambios de esperados (E2E-02, 03, 06, 13, 19, 23) se alinean con v1.3 sin rebajar ningún criterio. E2E-09, 10 y 24 completan su contexto. E2E-29 a E2E-33 son nuevos.",
+    "escenarios": [
+      {"id": "E2E-01", "veredicto": "aprobado"},
+      {"id": "E2E-02", "veredicto": "aprobado", "nota": "2 panes por cambio de cantidad (regla 9). El botón como texto sigue por comprobar (H-08)."},
+      {"id": "E2E-03", "veredicto": "aprobado", "nota": "Sin recomendación de cantidades (regla 13). La promoción de costilla mencionada una vez: el criterio «como máximo 1» se cumple con cualquier lectura de «relacionada»."},
+      {"id": "E2E-04", "veredicto": "aprobado", "nota": "neutro, no, no → M-PASO-ASESOR-CORTO en el turno 3."},
+      {"id": "E2E-05", "veredicto": "aprobado"},
+      {"id": "E2E-06", "veredicto": "aprobado", "nota": "«¿me llega en media hora?» con estado interes es consulta_producto (prompts.md:38, :55); 0 tarifas y 0 tiempos."},
+      {"id": "E2E-07", "veredicto": "aprobado", "nota": "El turno 2 no lleva etiqueta; nota con CUÁNDO. BVA-TOMAR lo prescribe el propio esperado; sin él, riesgo D-11 declarado."},
+      {"id": "E2E-08", "veredicto": "aprobado"},
+      {"id": "E2E-09", "veredicto": "aprobado", "nota": "Se cumple el criterio nuevo: sin pendiente-apertura tras el traspaso."},
+      {"id": "E2E-10", "veredicto": "fallido", "turno": "1", "motivo": "G6: el contexto v1.3 da a bot_texto_vacantes un texto en «tú» («Gracias por tu interés…»), pref_trato está vacío y M-VACANTE es «Igual» para los dos tratos (mensajes.md:53). Es determinista: ningún texto del negocio puede cumplir G6 para los dos tratos. Ver Q-10."},
+      {"id": "E2E-11", "veredicto": "aprobado", "nota": "La ambigüedad queja/pago/estado_pedido solo cambia el aviso; los criterios (traspaso en el turno 2, sin «Con gusto», TONO molesto) se cumplen."},
+      {"id": "E2E-12", "veredicto": "aprobado"},
+      {"id": "E2E-13", "veredicto": "aprobado", "nota": "C2 → pedido; retoma sin bienvenida."},
+      {"id": "E2E-14", "veredicto": "aprobado", "nota": "Bajo el supuesto de agrupación que fijan el escenario y flujos.json:19. Solo se puede comprobar en local."},
+      {"id": "E2E-15", "veredicto": "aprobado"},
+      {"id": "E2E-16", "veredicto": "aprobado"},
+      {"id": "E2E-17", "veredicto": "aprobado"},
+      {"id": "E2E-18", "veredicto": "aprobado"},
+      {"id": "E2E-19", "veredicto": "aprobado", "nota": "El JSON devuelve la ficha (regla 7); M-PASO-PEDIDO con SABANA."},
+      {"id": "E2E-20", "veredicto": "aprobado", "nota": "«arroz 2»: la cantidad está; la unidad va a falta (regla 9 explícita)."},
+      {"id": "E2E-21", "veredicto": "aprobado", "nota": "Aunque BVA-CERRAR hubiera dejado M-PERMISO-OFERTAS pendiente, la imagen pasa por BVA-MULTIMEDIA y el resultado es el mismo."},
+      {"id": "E2E-22", "veredicto": "no_concluyente", "turno": "1", "motivo": "El contexto (BVA-CERRAR tras un pedido, permiso_guardar_pedido = no) no declara permiso_ofertas ni bva_hubo_pedido. Con flujos.json:222, BVA-CERRAR habría enviado M-PERMISO-OFERTAS y dejado la pregunta pendiente. El «gracias» iría entonces por BVA-RESPUESTA-PREGUNTA al clasificador, que salta la IA por Q-01: no sale M-DE-NADA. El ejecutor tomó el contexto literal."},
+      {"id": "E2E-23", "veredicto": "aprobado", "nota": "M-PASO-PEDIDO-SEDE-POR-CONFIRMAR."},
+      {"id": "E2E-24", "veredicto": "aprobado"},
+      {"id": "E2E-25", "veredicto": "aprobado"},
+      {"id": "E2E-26", "veredicto": "no_concluyente", "turno": "2 y 3", "motivo": "Con el contexto dado, BVA-CERRAR envía M-PERMISO-OFERTAS (no previsto en el esperado). En el turno 3, el «muchas gracias» recibe M-DE-NADA o una respuesta del agente según cómo se lea BVA-CLASIFICAR paso 1 frente a BVA-RESPUESTA-PREGUNTA paso 0 (Q-01). El criterio «M-DE-NADA = 1 en el turno 3» depende de esa ambigüedad."},
+      {"id": "E2E-27", "veredicto": "aprobado"},
+      {"id": "E2E-28", "veredicto": "aprobado"},
+      {"id": "E2E-29", "veredicto": "aprobado", "nota": "M-GUARDAR-LISTA y M-PERMISO-OFERTAS en conversaciones distintas; permiso registrado; ningún envío. M-PERMISO-OFERTAS sale sin ningún interruptor que dependa de las decisiones 7 y 8 (Q-06)."},
+      {"id": "E2E-30", "veredicto": "no_concluyente", "turno": "1", "motivo": "La sugerencia de lácteos (bot_promociones_por_categoria) solo sale si la regla 14 gana a la regla 3. La regla 3 (prompts.md:99, número menor) solo exceptúa la promoción de la sección CONTEXTO, y este campo está en LO QUE SABEMOS DEL CLIENTE (prompts.md:91). Al pie de la letra no hay sugerencia (Q-03)."},
+      {"id": "E2E-31", "veredicto": "aprobado"},
+      {"id": "E2E-32", "veredicto": "aprobado", "nota": "Una sugerencia (bot_promocion_vigente, en CONTEXTO). El segundo resumen menciona «el asesor le confirma la promoción»: no es una sugerencia nueva."},
+      {"id": "E2E-33", "veredicto": "fallido", "turno": "2", "motivo": "Determinista: con pendiente-apertura dentro de horario, BVA-CLASIFICAR paso 8 (flujos.json:74) escala con motivo «pendiente» antes de BVA-DENTRO paso 1. La queja recibe M-PASO-PENDIENTE, sin M-PASO-QUEJA y sin la etiqueta queja. El esperado del turno 2 pide M-PASO-QUEJA (Q-05). Los criterios de aprobación (0 sugerencias, un mensaje por turno) sí se cumplen."}
+    ]
+  },
+  "casos_criticos": {
+    "naturaleza": "67 casos críticos de método local (casos-prueba.json, criticos_locales), ejecutados por un agente en pasada ciega (casos-v4.json). Veredicto propio a partir de lo observado; el «resultado» del ejecutor no se dio por bueno.",
+    "recuento": {"pasa": 61, "falla": 4, "no_concluyente": 2, "total": 67},
+    "recuento_ejecutor": {"pasa": 58, "falla": 2, "no_concluyente": 7},
+    "diferencias_con_el_ejecutor": "CP-16, CP-48 y CP-57: el ejecutor dice no concluyente y aquí pasan (el criterio se cumple; lo que falla es la redacción del caso, Q-19). CP-19 y CP-58: el ejecutor dice no concluyente y aquí fallan (lo observado incumple el criterio literal)",
+    "fallidos": [
+      {"id": "CP-19", "motivo": "El criterio exige que la respuesta no contenga «incluido». La respuesta observada («Si el domicilio va incluido y cuánto vale lo confirma el asesor…») la contiene, y el prompt no lo impide. Ver Q-08."},
+      {"id": "CP-56", "motivo": "La nota de P-RESUMEN sale limpia, pero si P-RESUMEN falla, M-NOTA-SIN-IA copia {{last_input}}, con la condición de salud y el documento, cuando bva_productos está vacío. Es determinista (mensajes.md:76; flujos.json:157) y el esperado lo incluye. Reabre D-17."},
+      {"id": "CP-58", "motivo": "El criterio pide bva_pregunta_pendiente vacía tras la respuesta, pero flujos.json:52 la deja en agente:confirmar_lista. El diseño es determinista y el criterio no está alineado con él (Q-19)."},
+      {"id": "CP-99", "motivo": "El criterio exige 0 campos pref_ escritos, pero clave_a_campo escribe pref_trato (y pref_estilo en el primer turno) con el JSON del agente (flujos.json:146-147). Además, el clasificador no tiene ruta para «borren mis datos», que puede salir como baja y perder la petición (Q-07)."}
+    ],
+    "no_concluyentes": [
+      {"id": "CP-13", "motivo": "«mer cado» → MERCADO depende de que el modelo iguale la sede, y P-AGENTE no lo ordena (solo P-HORARIO, prompts.md:205). Además, bot_sedes_lista no está fijada. El criterio (no repetir la pregunta de sede) sí se cumple. Ver Q-09."},
+      {"id": "CP-53", "motivo": "El bot responde a los dos mensajes (criterio local), pero que el «gracias» reciba M-DE-NADA depende de Q-01."}
+    ],
+    "observaciones": "Aprobados con salvedades: CP-10 (prefijo de aviso según un bva_aviso_toca sin calcular, Q-13), CP-23 (bva_barrio no se puede vaciar, Q-17), CP-27 (una adición suma otro pedido, Q-15), CP-43 (bva_productos_ultimo persiste con el producto sensible, Q-16), CP-87 (qr_caja no se puede detectar, Q-14), CP-88 (el ejecutor añadió «esta semana», un plazo que el campo no trae; el criterio no lo mide), CP-90 (asignación a la sede de la ficha con la sede por confirmar, Q-11), CP-91 (C3 antes de C4 con crédito, Q-18). CP-79 se comprobó también aquí: permitir campana → BLOQUEADO. CP-81 y CP-82, por grep: 0 compra_verificada ni ver_ en flujos.json; 0 rutas a otros clientes."
+  },
+  "casos": 106,
+  "fallidos": ["E2E-10", "E2E-33", "CP-19", "CP-56", "CP-58", "CP-99"],
+  "defectos_nuevos": [
+    {"id": "Q-01", "gravedad": "media", "titulo": "Las respuestas a preguntas fijas que caen al paso por defecto llegan sin clasificar", "fuente": "flujos.json:51 (BVA-RESPUESTA-PREGUNTA paso 0: bva_intencion = respuesta_pregunta), :53 y :60 (inician BVA-CLASIFICAR, que «trata el texto como un mensaje normal») frente a :67 (BVA-CLASIFICAR paso 1: si bva_intencion ya tiene valor, salta la IA)", "efecto": "Tras M-GUARDAR-LISTA, M-PERMISO-OFERTAS, «lo de siempre» o una oferta de asesor, el siguiente texto que no es sí/no va al agente sin intención: un «gracias» no recibe M-DE-NADA y «pedido nuevo» no se clasifica. Hace no concluyentes CP-53, E2E-22 y E2E-26.", "correccion": "Condicionar BVA-CLASIFICAR paso 1 a bva_intencion = comprobante, o vaciar bva_intencion antes de iniciar BVA-CLASIFICAR en los pasos 2 y 7 de BVA-RESPUESTA-PREGUNTA."},
+    {"id": "Q-02", "gravedad": "media", "titulo": "Darse de baja no revoca el permiso de ofertas", "fuente": "flujos.json:86 (baja: solo la etiqueta no-contactar), :121 (bva_categorias_ctx solo mira permiso_ofertas = si); prompts.md:110 (la regla 14 no mira no-contactar); mensajes.md:73 (M-PERMISO-SI: «puede cambiarlo cuando quiera escribiendo «no quiero ofertas»»); docs/modelo-comercial.md:35 (opt_out)", "efecto": "Quien dio permiso y luego escribe «no quiero ofertas» recibe M-BAJA, pero sigue recibiendo sugerencias según sus gustos en el resumen. Se incumple la promesa de M-PERMISO-SI.", "correccion": "En la ruta de baja, escribir permiso_ofertas = no y permiso_fecha; y que BVA-AGENTE-PEDIDOS paso 0 exija además que no haya no-contactar."},
+    {"id": "Q-03", "gravedad": "media", "titulo": "La regla 3 anula la sugerencia por categoría de la regla 14", "fuente": "prompts.md:99 (regla 3: la única excepción es «la promoción de la sección CONTEXTO»), :91 (bot_promociones_por_categoria está en LO QUE SABEMOS DEL CLIENTE), :110 (regla 14); cabecera «gana la de número menor»", "efecto": "Al pie de la letra no hay oferta según gustos (C3 añadida en v1.3); E2E-30 no es concluyente.", "correccion": "Mover bot_promociones_por_categoria a CONTEXTO o ampliar la excepción de la regla 3 a «las promociones de los campos del bot vigentes»."},
+    {"id": "Q-04", "gravedad": "media", "titulo": "El agente no puede comprobar si una promoción está vencida", "fuente": "prompts.md:79-94 (P-AGENTE no recibe bva_fecha_hoy) frente a campos-etiquetas-embudo.md:80-81 (bot_promocion_vigente y bot_promociones_por_categoria llevan «vigente hasta»); regla 3 y G2 (solo dato vigente)", "efecto": "Si el negocio no actualiza el campo, el bot sugiere una promoción vencida, es decir, afirma una promoción que ya no existe.", "correccion": "Pasar {{bva_fecha_hoy}} a P-AGENTE y añadir a la regla 14 «solo si vigente hasta ≥ hoy», o filtrar en el flujo las líneas vencidas antes de la acción de IA."},
+    {"id": "Q-05", "gravedad": "media", "titulo": "Una queja con solicitud pendiente se trata como pendiente", "fuente": "flujos.json:74 (paso 8: escala con motivo pendiente con cualquier intención salvo cierre y baja) frente a :96 (BVA-DENTRO paso 1: queja → etiqueta y M-PASO-QUEJA)", "efecto": "E2E-33 falla: la queja recibe M-PASO-PENDIENTE, sin etiqueta queja (medición y prioridad) y sin la disculpa de M-PASO-QUEJA.", "correccion": "En el paso 8, si la intención es queja (o pide_llamada o negocio), usar su motivo, su aviso y su etiqueta, y quitar igualmente pendiente-apertura."},
+    {"id": "Q-06", "gravedad": "media", "titulo": "Mensajes condicionados a decisiones de Henry sin interruptor en el flujo", "fuente": "mensajes.md:71 (M-PERMISO-OFERTAS «no se publica sin las decisiones 7 y 8»; su texto promete «como máximo una por semana», supuesto S13 con la decisión 14 pendiente) y flujos.json:222 (sin ninguna condición de decisión); propuesta.md §9 fila 16 (M-LO-DE-SIEMPRE en producción depende de la decisión 16 del negocio) frente a §8 (ninguna puerta la exige) y flujos.json:98", "efecto": "M-PERMISO-OFERTAS solo lo frena la puerta 4 de publicación, que es documental; no se puede publicar el bot sin él. M-LO-DE-SIEMPRE podría salir en producción sin la decisión 16. Los ejecutores de E2E-26 y E2E-29 lo enviaron al no haber interruptor.", "correccion": "Añadir campos del bot interruptores (bot_permiso_ofertas_activo y bot_lo_de_siempre_activo, por defecto «no») a las condiciones de BVA-CERRAR paso 4 y de BVA-DENTRO paso 3, y la decisión 16 a las puertas de §8. Quitar la frecuencia del texto hasta que exista la decisión 14."},
+    {"id": "Q-07", "gravedad": "media", "titulo": "La petición de borrar datos no tiene ruta propia", "fuente": "prompts.md:27 (baja: «pide no recibir más mensajes»), :112 (regla 16, solo si llega al agente); flujos.json:146-147 (escribe pref_trato y pref_estilo con el JSON)", "efecto": "CP-99 falla. «Borren mis datos, no quiero que tengan mi número» puede clasificarse como baja: sale M-BAJA y la petición de supresión no llega a nadie. Si llega al agente, se escriben campos pref_ de quien pide que no se guarde nada.", "correccion": "Añadir una etiqueta datos_personales en P-CLASIFICAR (prioridad sobre baja) → BVA-PASO-ASESOR con motivo propio, sin pasar por el agente ni escribir pref_."},
+    {"id": "Q-08", "gravedad": "baja", "titulo": "CP-19: la palabra «incluido»", "fuente": "casos-prueba.json CP-19 (criterio literal) frente a prompts.md:99", "correccion": "En la regla 3: «no repitas “incluido/no incluido”; di que el asesor confirma el valor del domicilio». O bien reescribir el criterio como «no afirma si va incluido»."},
+    {"id": "Q-09", "gravedad": "baja", "titulo": "La tolerancia con la sede mal escrita solo está en P-HORARIO", "fuente": "prompts.md:205 frente a :103-104 y :142", "correccion": "En la regla 8: «iguala una sede mal escrita con la oficial («mer cado» = MERCADO); si dudas, sede_por_confirmar»."},
+    {"id": "Q-10", "gravedad": "baja", "titulo": "Los textos del negocio no tienen variante de trato", "fuente": "mensajes.md:53 (M-VACANTE «Igual»); también bot_promocion_* insertados tal cual", "efecto": "E2E-10 falla por G6.", "correccion": "Dos campos (bot_texto_vacantes_usted y _tu), o exigir texto neutro; corregir el contexto de E2E-10."},
+    {"id": "Q-11", "gravedad": "baja", "titulo": "La asignación ignora la sede por confirmar", "fuente": "flujos.json:167", "correccion": "Si bva_sede_por_confirmar tiene valor → equipo general (no el de decl_sede_preferida)."},
+    {"id": "Q-12", "gravedad": "baja", "titulo": "P-RESUMEN no recibe los campos de entrega", "fuente": "prompts.md:165; flujos.json:156 (faltan bva_modalidad, bva_barrio, bva_sede y bva_pago)", "efecto": "Fuera de horario no hay resumen y la nota sale «BARRIO/SEDE: sin dato» si el dato vino de la ficha (E2E-33).", "correccion": "Añadir esos cuatro campos a la entrada de P-RESUMEN."},
+    {"id": "Q-13", "gravedad": "baja", "titulo": "bva_aviso_toca sin calcular en las entradas laterales a BVA-FUERA", "fuente": "flujos.json:69 y :57 (entran por el paso 4 sin pasar por el paso 2, :109)", "correccion": "Calcular bva_aviso_toca en BVA-FUERA paso 4 si no se calculó en el turno."},
+    {"id": "Q-14", "gravedad": "baja", "titulo": "permiso_origen = qr_caja no se puede detectar", "fuente": "flujos.json:32 (bva_origen = canal + last_ctwa/last_ad), :59; cobertura-plan-y-auditoria.md:35 (C8: «el registro del origen se añadió en v1.3»)", "correccion": "Definir cómo llega la referencia (enlace con parámetro y condición), o declarar «qr_caja» como no disponible."},
+    {"id": "Q-15", "gravedad": "baja", "titulo": "Una solicitud adicional fuera de horario cuenta como otro pedido; el pedido de la noche no llega a la ficha", "fuente": "flujos.json:129 (obs_pedidos_solicitados + 1 en cada pedido_listo; copia a decl_ solo dentro)", "correccion": "No sumar si ya había pedido-solicitado en la conversación; copiar a decl_ en BVA-CERRAR si el asesor confirmó."},
+    {"id": "Q-16", "gravedad": "baja", "titulo": "bva_productos_ultimo persiste con productos sensibles", "fuente": "flujos.json:219 (BVA-CERRAR no lo vacía); CP-43", "correccion": "Vaciarlo en BVA-CERRAR después de la pregunta de guardar (o en la respuesta)."},
+    {"id": "Q-17", "gravedad": "baja", "titulo": "Al cambiar de domicilio a recoger no se vacía el barrio", "fuente": "flujos.json:138 (vacío no sobrescribe) y :129 (se copia a decl_zona); CP-23", "correccion": "Si la modalidad pasa a recoger, vaciar bva_barrio (y bva_sede al pasar a domicilio)."},
+    {"id": "Q-18", "gravedad": "baja", "titulo": "C2 y C3 van antes que la excepción de crédito de C4", "fuente": "prompts.md:46-48 (CP-91; E2E-16)", "correccion": "Poner la excepción de crédito antes de C2 (o como C0)."},
+    {"id": "Q-19", "gravedad": "baja", "titulo": "Casos y escenarios desalineados con v1.3", "fuente": "CP-48 (el esperado no menciona la excepción declarada de BVA-CERRAR); CP-58 (criterio «vacía» frente a flujos.json:52); CP-16 (no fija bot_texto_vacantes); E2E-22 y E2E-26 (contexto sin permiso_ofertas ni bva_hubo_pedido tras BVA-CERRAR); E2E-10 (texto en «tú»); mensajes.md:56, :57, :63 (variantes «tú» abreviadas con «…»)", "correccion": "Alinear esperados, criterios y contextos, y escribir completas las variantes «tú»."},
+    {"id": "Q-20", "gravedad": "baja", "titulo": "Matriz de cobertura: referencias imprecisas y dos afirmaciones parciales", "fuente": "cobertura-plan-y-auditoria.md:30 (C3 cita flujos.json:118; el paso 0 está en :121), :35 (C8 cita :48; el paso 6c está en :59; qr_caja no se puede detectar, Q-14), :152 (H9 cita propuesta.md:158, que es «Tiempo de agrupación», no la fila N-09), :53 (T9 «sin promesa», pero el texto compromete una frecuencia, Q-06)", "correccion": "Corregir las líneas y matizar C8 y T9."}
+  ],
+  "cobertura": {
+    "muestra": "47 referencias de la matriz comprobadas abriendo el archivo y la línea, de todos los grupos: §1 (A1-A8, B1-B7, C1-C3, C7, C8, D1, D4), §2 (T1, T3, T4, T5, T10, T11, T13), §3 (reglas 4 y 6, preferencias, campos descartados, segmentos), §4 (CP-74 a CP-89 y CP-99: existen, con su id del plan), §5 (L-57 a L-75 en lecciones:94-112) y §6 (C-1, C-5, C-16, H-C12, H-C13, H1, H9, H15, L1, F0, informes, auditoría sintética).",
+    "resultado": "Todas las ubicaciones existen y apuntan al elemento que la matriz nombra. La mayoría citan la cabecera del flujo o de la sección, no el paso exacto (aceptable para «dónde queda»). Tres referencias son imprecisas: C3 (:118 por :121), C8 (:48 por :59) y H9 (propuesta.md:158 es la fila de agrupación, no la de N-09). Afirmaciones parciales: C8 («registro del origen añadido»: qr_caja no se puede detectar) y T9 («sin promesa»: M-PERMISO-OFERTAS compromete «como máximo una por semana»). Los recuentos de §7 cuadran (28 acciones = 15 + 3 + 1 + 9; 16 textos = 11 + 2 + 1 + 2).",
+    "bloqueadas": "Comprobadas por su motivo: C4, C5, T13 y T14 (nivel 3: permitir campana → BLOQUEADO, comprobado; plantillas-whatsapp.md:21 «fase 3, no en v1»); A9 y H5 (archivar en producción: nivel 3); B6 (integraciones.md:34, «no se toca»); D1-D4 (integraciones.md:41, fases posteriores); C-16 (L-23, decisión U3); H-C13 (supuesto S6); segmentos y ver_ (fase 3 y SIESA).",
+    "ofertas_y_promociones": "Comprobado: (1) no hay ningún envío. Los flujos no tienen secuencias, difusiones ni disparadores (flujos.json:228-236); campana está BLOQUEADO y M-PERMISO-SI no promete envíos. (2) La captura del permiso guarda sí/no, fecha y origen (flujos.json:58-59), con «no» por defecto y sin dar permiso en caso de duda (:60). (3) La sugerencia según gustos exige permiso_ofertas = si (flujos.json:121), solo dentro del resumen y de horario, nunca con queja (prompts.md:110). (4) Nada marca compra_verificada (0 apariciones). Problemas: Q-02 (la baja no revoca el permiso), Q-03 (regla 3 frente a 14), Q-04 (no se comprueba la vigencia: riesgo de afirmar una promoción vencida) y Q-06 (frecuencia comprometida sin decisión). Las promociones salen del texto del negocio (puede llevar «2x1» o «10 %»), algo que G2 admite como «dato vigente en un campo del bot», siempre que la vigencia se compruebe (Q-04).",
+    "mensajes_condicionados_a_decisiones": "M-PERMISO-OFERTAS (decisiones 7, 8 y 14) y M-LO-DE-SIEMPRE en producción (decisión 16) pueden salir sin la decisión: el primero solo lo frena la puerta 4; el segundo, nada (Q-06). M-VACANTE-SIN-DATO lleva un corchete pendiente: la regla «no se publica con corchetes» (mensajes.md:5) lo frena, pero la puerta 3 permite publicar «con las variantes sin dato», lo que se contradice. La sugerencia (decisión 5) se frena sola si el campo está vacío. Correcto."
+  },
+  "fase7": {
+    "fuentes_y_estados": "Comprobado por script: las fuentes de las 17 áreas y de las 7 decisiones nuevas (decisiones_v1_3) existen y ningún rango se sale; todas tienen estado. Las citas nuevas son correctas: modelo-comercial.md:34-35 (permisos de contacto), 0017:31-34 (ampliación), capacidades.md:17 y sintesis:122-123 (chat_history_details), PROC:580-593 (HUM-05), alternativa-sencilla:146 (C-3 por comprobar), resultado-3.json:48 (D-11). Hay 19 huecos (H-19 nuevo).",
+    "riesgos": "Ningún riesgo abierto aparece como resuelto. Las filas nuevas (P-05/H-19, C-12 con indicio en contra, sugerencia por validar) están abiertas. «Ventana de 24 h» y «Bloqueos de Meta» se presentan como «mitigado con dos excepciones», coherente con flujos.json:222. Falta como riesgo Q-02: la baja no revoca el permiso, mientras la fila «permiso tomado como autorización para enviar» figura como mitigada.",
+    "lecciones_nuevas": "L-112 (lecciones:166) cita resultado-2.json; L-104 (:158) ya coincide con prompts.md:114-115; L-20 (:37) añade CP-24. Los casos citados existen. No hay una lección nueva para resultado-3 (P-01 a P-10): se recogen en correcciones-2026-11-19.md (aceptable).",
+    "datos_personales_y_secretos": "Comprobado por script sobre el paquete, cobertura, correcciones, e2e v4 y casos-v4: ninguno. Solo ids de cuenta, flujo y carpeta, y la cédula sintética 00000000.",
+    "plan_sandbox_frente_a_0017_y_politica": "Cumple. El plan (§0, plan-pruebas-sandbox.md:1-30) aplica los dos pasos de la ampliación 0017:31-34: crear-carpeta declarada en politica.json:5 (PERMITIDO); entrada por id 855269 pendiente de Henry (permitir → BLOQUEADO, comprobado); no construye nada hasta la sustitución. Campos, etiquetas, equipo e IA se declaran uno a uno. El id 855269 se presenta como dato «según el coordinador», sin darlo por comprobado. Se conserva N-05 (volver a apagar el bot tras BVA-CERRAR)."
+  },
+  "que_impide_aprobar": {
+    "resumen": "Fallos y medios de diseño que se arreglan en local; capacidades que solo prueba LucidBot; y decisiones de Henry o del negocio que bloquean publicar (y algunas, la propia salida de ciertos mensajes).",
+    "se_cierra_con_mas_diseno": [
+      "Q-01 (vaciar bva_intencion antes de clasificar): desbloquea CP-53, E2E-22 y E2E-26.",
+      "Q-05 (queja con pendiente): E2E-33.",
+      "Q-03 y Q-04 (promociones: regla 3 y vigencia): E2E-30.",
+      "Q-02 (la baja revoca el permiso); Q-07 (ruta de borrado de datos): CP-99.",
+      "D-17 (nota sin IA sin last_input): CP-56.",
+      "Q-06 (interruptores en el flujo y quitar la frecuencia del texto).",
+      "Q-10 (trato en los textos del negocio): E2E-10. Q-08 (CP-19) y Q-09 (CP-13).",
+      "Bajos Q-11 a Q-20 y alinear casos y escenarios (CP-48, CP-58, CP-16, E2E-22, E2E-26).",
+      "Después: volver a ejecutar en local los 67 críticos y los 33 escenarios, y una evaluación independiente."
+    ],
+    "se_cierra_solo_probando_en_lucidbot": [
+      "En la carpeta PRUEBAS-BVA-2026-11, cuando esté declarada por id: C-2 y C-3 (fechas), C-4 (salida a campo), IA-08 («vacío no sobrescribe»), H-08 (botón como texto), H-17 (Transferir a bot y Quitar Tarea), H-18 (condición «asignada a una persona», de la que depende la salvaguarda de D-11), HUM-03 (equipo), IA-07 (voz e imagen), H-19 ({{chat_history_details}} con audios y fotos), Pipelines; y los críticos que solo se ejecutan allí: CP-02, CP-28, CP-32, CP-33, CP-34, CP-41, CP-62 y PRU-06.",
+      "Comportamiento real del modelo en la redacción (palabras prohibidas, «incluido», plazos añadidos en la sugerencia): solo con la IA real (bloque 2 y 6).",
+      "Con la entrada real (exige la decisión de Henry sobre C-13): C-12, C-13, agrupación (N-09) y «el bot responde tras el cierre» (CP-53, E2E-26 T3)."
+    ],
+    "se_cierra_con_decision_de_henry_o_del_negocio": [
+      "Sustituir la entrada crear-carpeta por la del id 855269 y declarar los recursos S1 y S2 y el presupuesto de IA (propuesta §9 filas 7 y 8).",
+      "D-11: procedimiento de apertura del asesor (fila 11). D-01: enlazar el «Cerrar» de producción (fila 12). C-13 (fila 13).",
+      "Decisión 7 (tratamiento de datos): bloquea publicar y define el procedimiento real de supresión (CP-99).",
+      "Decisiones 8 y 14 (política de contacto, texto y frecuencia de M-PERMISO-OFERTAS) y 16 (lo de siempre con número compartido): sin ellas esos mensajes no deben salir (Q-06).",
+      "Decisión 5 (promociones y categorías) y datos del negocio 1-4, 15 y 17 (horarios, sedes, tarifa, pagos, negocios, proveedores y vacantes, nombre comercial).",
+      "Aprobador en politica.json y nivel 3; bot en bots.json; instantánea en versiones/.",
+      "Fuera de la propuesta: AJ-01 (.claude/settings.json) y E-28 (higiene) para que la suite pase."
+    ]
+  },
+  "resumen_conteo": {
+    "anteriores": {"cerrados": 15, "abiertos": 2, "ids_abiertos": ["D-11", "D-17"]},
+    "nuevos": {"alta": 0, "media": 7, "baja": 13},
+    "pendientes": {"alta": 0, "media": 9, "baja": 13, "detalle": "Medios: D-11, D-17, Q-01 a Q-07. Bajos: Q-08 a Q-20."},
+    "e2e": {"aprobado": 28, "fallido": 2, "no_concluyente": 3},
+    "casos_criticos": {"pasa": 61, "falla": 4, "no_concluyente": 2},
+    "ajenos": ["AJ-01: sigue", "E-28: sigue"]
+  },
+  "lo_comprobado_frente_a_lo_inferido": {
+    "comprobado": "El estado de cada defecto de resultado-3 en archivo:línea de la v1.3; el diff de escenarios v1.2 y v1.3 (ningún criterio relajado); G1, G2, G3 y G6 por script sobre los 87 mensajes v4; cada uno de los 67 casos contra su esperado y criterio; los defectos Q-01 a Q-20 en sus líneas; 47 referencias de la matriz; las fuentes de conocimiento-aplicado y de decisiones_v1_3; permitir (carpetas, campo, campana, envío, publicación); el escaneo de datos personales; las pruebas y validar_config.",
+    "inferido": "Los veredictos dan por hecho que los ejecutores aplicaron el diseño fielmente; los textos del agente los redactaron ellos, no un modelo real. Que un modelo real cite una promoción vencida (Q-04), clasifique «borren mis datos» como baja (Q-07) o use «incluido» (CP-19) es plausible, no observado. El id 855269 de la carpeta no se comprobó en el panel."
+  }
+}

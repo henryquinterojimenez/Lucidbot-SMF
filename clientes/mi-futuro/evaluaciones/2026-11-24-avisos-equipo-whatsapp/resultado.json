@@ -1,0 +1,123 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-24",
+  "procedimiento": "PROC-EVALUACION-v2",
+  "evaluador": "evaluador-independiente (no participó en el diseño)",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/ (propuesta.md, intervencion-henry.md, conocimiento-aplicado.json, casos-prueba.json, diseno/plantillas-whatsapp.md, diseno/flujos.json, diseno/notas-crm.md)",
+  "aprobado": false,
+  "apto_para_construir": false,
+  "apto_para_construir_detalle": "No como paquete completo: CRM-SYNC (V-AE-01) debe corregirse en el diseño antes de los pasos 6 y 12 del plan. La parte del equipo (pasos 0-5 y 7-11: sondas, recursos, EQ-*, PUENTE-*, guarda de ENTRADA) no envía nada a terceros ni abre nivel 3 y podría construirse en nivel 2 en la carpeta 855269 una vez que Henry pegue la línea de política y se resuelvan V-AE-02 y V-AE-04. Ningún caso de sandbox se ha ejecutado: lo construido seguiría necesitando su sesión de pruebas y evaluación.",
+  "recursos": [
+    "lucidbot:1207246:carpeta:855269:PRUEBAS-BVA-2026-11",
+    "lucidbot:1207246:pipeline:PRUEBA-BVA-PEDIDOS",
+    "21 recursos nuevos de intervencion-henry.md §2 (19 campos/etiquetas y 2 plantillas plantilla-wa)",
+    "12 recursos de la línea A del paquete 2026-11-24-bva-proceso-pedido (incluidos en la opción 1)"
+  ],
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas (desde la raíz)",
+    "resultado": "Ran 903 tests in 77.3 s — FAILED (failures=2, skipped=1)",
+    "fallos": [
+      "test_comprobar_h8_h5a.Comprobador.test_configuracion_actual: «H8 deny» devuelve una lista (empieza por mcp__claude_ai_Gmail__send_message) en lugar de «completo»; coherente con el cambio de Henry de hoy en .claude/settings.json. Ajeno al paquete",
+      "test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (mi-futuro): 3 patrones de teléfono en clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md. Ajeno al paquete; ningún archivo del paquete aparece"
+    ],
+    "conclusion": "Solo los 2 fallos conocidos y ajenos; el paquete (solo documentos) no introduce fallos. La suite no está en verde, así que tampoco se cumpliría por esta vía la condición «todas las pruebas pasan»."
+  },
+  "politica_verificada": {
+    "metodo": "politica.permitir importado sobre copias en memoria de clientes/mi-futuro/politica.json con cada línea propuesta (script en el scratchpad de la sesión); politica.json no se editó. Además cli.py permitir sobre la política vigente",
+    "vigente": "110 entradas; nivel 2. cli.py: envio_mensaje, escritura_externa, publicacion, campana y monitoreo_programado → BLOQUEADO; prueba_sandbox carpeta 855269 y pipeline PRUEBA-BVA-PEDIDOS → PERMITIDO; etiqueta PRUEBA_BVA_equipo → BLOQUEADO (aún no declarada)",
+    "opcion_1": "143 entradas, 0 duplicados, conserva las 110 actuales en el mismo orden; 33 nuevas, todas lucidbot:1207246:(campo|campo-bot|etiqueta|plantilla-wa); todas PERMITIDO en prueba_sandbox",
+    "opcion_1_telefono": "144 entradas, mismas comprobaciones, OK",
+    "opcion_2": "131 entradas, mismas comprobaciones, OK",
+    "nivel_3": "Para las tres opciones, ninguna operación de nivel ≥ 3 (escritura_externa, envio_mensaje, publicacion, campana, monitoreo_programado) queda permitida con recurso nulo, con la cuenta entera ni con ninguna de las entradas. La cuenta entera, 'lucidbot:1207246:plantilla-wa' y comodines dan BLOQUEADO en prueba_sandbox (coincidencia exacta)",
+    "conclusion": "Lo que dice intervencion-henry.md (comprobado con politica.permitir) se reproduce. La línea no abre nivel 3. Ver V-AE-02 sobre qué significa declarar plantilla-wa y V-AE-08 sobre la línea A anterior"
+  },
+  "casos": 42,
+  "casos_detalle": {
+    "criticos": 26,
+    "por_tipo": {"sandbox": 37, "tras_aprobacion_meta": 2, "nivel3": 2, "local": 1},
+    "ejecutados": {
+      "CP-435": "Ejecutado de nuevo por el evaluador (script local sobre 2 cuerpos de plantilla, 13 filas M-EQ-* y 24 filas R-*): 0 apariciones de «$», «pesos», «cuesta», «llega en», «minutos», «cédula», «va en camino», «ya salió»; 0 emojis; botones de 5 a 14 caracteres; nombres de plantilla [a-z_]; variables {{1}}..{{n}} en secuencia, ninguna abre o cierra el cuerpo ni van dos seguidas. PASA"
+    },
+    "validacion_estructural": "Modelo en Python, con datos sintéticos, de la lógica escrita de CRM-SYNC (diseno/flujos.json) y de CERRAR (v2: conserva bva_etapa_pedido y bva_motivo_paso; notas-crm.md §4.3: quita crm_tarjeta). Reproduce V-AE-01: (A) CP-423 → CERRAR (regla de sesión D-PP-8) → CP-425 crea una tarjeta nueva en «Pedido solicitado» (el caso espera ninguna); (B) entrega → CERRAR → respuesta a la encuesta crea una segunda tarjeta «Entregado/ganado»; el pedido siguiente reutiliza esa tarjeta, la mueve a «Pedido solicitado» y la deja en estado ganado: 2 ganadas para 1 entrega",
+    "no_evaluados": "37 casos de sandbox (nada construido; el evaluador no toca LucidBot), CP-418 y CP-420 (requieren plantillas aprobadas), CP-440, CP-441 y E2E-44 (nivel 3). No se dan por buenos",
+    "comparacion_version_vigente": "No aplica: funcionalidad nueva; los flujos de cliente que se modifican no se han ejecutado en esta evaluación"
+  },
+  "fallidos": [
+    "CP-425: en la posición del orden_de_ejecucion (después de CP-423 y del CERRAR entre casos) fallaría por diseño: CRM-SYNC crea una tarjeta (V-AE-01)",
+    "Sin caso que cubra la respuesta a la encuesta, una consulta o TOMAR después de un pedido cerrado (V-AE-01)"
+  ],
+  "comprobaciones": {
+    "1_fuentes_y_estados": "Cumple en lo esencial. Las 17 áreas, D-AV-1..10, R-AV-1..20, SO-1..13 y H-AV-1..12 llevan fuente y estado. Verificadas ~25 citas (lucidbot.md HUM-06 :595-606, DES-03 :509-517, CAM-03 :732-744 con :740 y :741, CAM-05, WA-01/02/03 con #131008 en :794, WA-09 :869-877; Eyov0r-NJdY.md :45-48 y :62; X09zm4AF2Qg.md:18; sintesis-plataforma-api-crm.md :103, :108, :118; api-swagger.md :87-93; matriz-integraciones.md :96-97; modelo-comercial.md :28-30; druHoS6jJaY.md :18 y :47; EJWjxo93f3w.md:83; 7EHCrghp1V8.md:14; plan-pruebas-sandbox.md:192 (C-12); construccion-bloque1.md :25, :31, :32, :36; ejecuciones.json 2026-11-04 :376-394; recursos.md v3 :165): todas dicen lo que se les atribuye. Puente de prueba: §6 de la propuesta, «limite_de_la_prueba» de casos-prueba.json, CP-440, CP-441 y E2E-44 (nivel3), R-AV-1 y R-AV-2 abiertos y D-AV-1 («prueba: comprobada la pieza; producción: por comprobar») dicen expresamente que el «Iniciar Flujo» en el mismo contacto NO demuestra el mensaje entre contactos ni la vuelta desde otra conversación. Excepciones: R-AV-15 y R-AV-16 figuran como «Mitigado» y no lo están (V-AE-01); D-AV-3 «comprobada» se refiere a que existe el criterio Etiquetas, no a que la guarda se haya ejecutado (V-AE-06)",
+    "2_nivel_2_y_politica": "Cumple. Lo construible solo escribe en el contacto de prueba, la carpeta 855269 y el tablero 279321; los pasos de producción (solicitudes a n8n o a la API) están marcados «no se construye»; ningún archivo del diseño usa {{api_key}} ni X-ACCESS-TOKEN (búsqueda: 0 coincidencias en diseno/); «Notificar a Administradores» solo a «Admin TICDS» (ya construido) y tarjeta sin administradores. La línea de política no abre nivel 3 (politica_verificada). Matiz en V-AE-02 (plantilla-wa)",
+    "3_plantillas": "Cumple con observaciones bajas (V-AE-07). Utilidad coherente con la base (WA-02 «pedido activo»; 7EHCrghp1V8.md:14 «notificar estados, transacciones»): sin promoción, sin emojis, encabezado y pie de aviso interno, variables numeradas con ejemplo sintético, botones «enviar flujo» ≤ 20 caracteres, relleno «sin dato» contra #131008, reclasificación por Meta como riesgo abierto (R-AV-5). Teléfono del cliente solo con D-H3; el valor a cobrar solo al domiciliario",
+    "4_notas_y_crm": "No cumple del todo. Mapeo de etapas coherente con todos los valores de bva_etapa_pedido de los diseños previos (solicitado, revisado, dia_siguiente, alistando, alistado, prefactura_enviada, prefactura_aceptada, listo_despacho, listo_recoger, con_domiciliario, entregado, perdido); ninguna etapa llamada «ganado»; ganado = «entregado (equipo)», nunca compra verificada (CP-434). Pero el control de varias oportunidades por contacto falla tras CERRAR (V-AE-01) y tres plantillas de nota afirman hechos que ningún campo respalda (V-AE-03)",
+    "5_plan_y_reversion": "Plan ordenado: sondas de solo lectura (paso 1) antes de la política y de la construcción; SO-10/SO-11 antes de CRM-SYNC; parada si SO-1 encuentra una acción a otro contacto; copias de versión (paso 11) antes de los cambios (paso 12), corrigiendo la falta del bloque 1; apagado y registro. Reversión completa y honesta («Restaurar» documentado, sin probar). Fallos en el orden de los casos (V-AE-04) y la dependencia del bloque 2 sin paso propio (V-AE-09)",
+    "6_unittest": "Ver pruebas_repositorio"
+  },
+  "hallazgos": [
+    {
+      "id": "V-AE-01",
+      "gravedad": "alta",
+      "titulo": "CRM-SYNC vuelve a crear tarjetas después de CERRAR: duplica «ganado» y reutiliza una tarjeta ganada para el pedido siguiente",
+      "evidencia": "CRM-SYNC paso 1 (diseno/flujos.json) crea la tarjeta si falta la etiqueta crm_tarjeta Y (bva_etapa_pedido tiene algún valor O bva_motivo_paso Es corporativo). CERRAR quita crm_tarjeta (notas-crm.md §4.3) pero CONSERVA bva_etapa_pedido y bva_motivo_paso (propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/flujos.json, BVA-CERRAR paso 1; AG-POSTVENTA los lee después del cierre). Cualquier flujo que llame a CRM-SYNC tras el cierre (ENCUESTA, NOTA de una consulta posterior, TOMAR, RUTAS-FIJAS) crea otra tarjeta y la mueve según la etapa conservada: con «entregado», una segunda tarjeta ganada. CRM-SYNC nunca devuelve el estado a «abierto», así que el pedido siguiente hereda esa tarjeta ganada. notas-crm.md §1 dice que ENCUESTA, TOMAR y RUTAS-FIJAS hacen «solo comentario», pero CRM-SYNC no tiene ese modo. El modelo sintético lo reproduce (2 ganadas para 1 entrega) y CP-425, en su posición del orden de ejecución, fallaría. R-AV-15 y R-AV-16 figuran como «Mitigado»",
+      "que_haria_falta": "Que el alta dependa de un pedido en curso y no del último cerrado: por ejemplo, crear solo con etapa solicitado/revisado (o corporativo del contacto actual) y bva_estado_conv distinto de cerrada, o con un campo propio que CERRAR vacíe. Añadir a CRM-SYNC un modo «solo comentario» para ENCUESTA, TOMAR, RUTAS-FIJAS y PUENTE-*. Fijar el estado «abierto» en el alta. Añadir casos: consulta tras pedido cerrado, respuesta a la encuesta tras CERRAR y pedido nuevo tras la encuesta (una tarjeta nueva y abierta, una sola ganada). Pasar R-AV-15 y R-AV-16 a «abierto» hasta entonces"
+    },
+    {
+      "id": "V-AE-02",
+      "gravedad": "media",
+      "titulo": "Declarar plantilla-wa en recursos_sandbox da PERMITIDO a crearlas, aunque viven en el número de producción y el paquete reserva su creación a Henry",
+      "evidencia": "permitir(prueba_sandbox, 'lucidbot:1207246:plantilla-wa:pedido_para_alistar') → PERMITIDO con la opción 1. Las plantillas se crean en Ajustes > Canales > WhatsApp, a nivel de cuenta y del número de producción (plantillas-whatsapp.md:3), fuera de la carpeta 855269. La política no distingue entre crearlas y usarlas. Con la regla «Hacerlo, no encargarlo» (CLAUDE.md) y Ajustes ahora accesible, un agente podría crearlas y mandarlas a Meta. Solo lo impiden el texto «las crea Henry» y la ampliación de la 0017, que es opcional («solo si Henry lo pide»). AGENTS.md §2.4 pide que los límites estén en el código",
+      "que_haria_falta": "No declarar las dos plantilla-wa hasta que Henry las cree y Meta las apruebe; solo hacen falta en el paso 16 para usarlas en la rama «sin ventana». La otra vía es que la ampliación de la 0017 deje de ser opcional y diga que crearlas y enviarlas a revisión lo hace solo una persona"
+    },
+    {
+      "id": "V-AE-03",
+      "gravedad": "media",
+      "titulo": "Plantillas de nota que afirman hechos que ningún campo respalda (pasan al CRM)",
+      "evidencia": "R-PUENTE-OK («AVISO AL EQUIPO ENVIADO») se escribe en PUENTE-ALISTAR paso 3, antes de lanzar el aviso. R-EQ-AVISO («AVISO RECIBIDO») se escribe en EQ-AVISO-* paso 1, antes de la condición de ventana: si la rama «sin ventana» no envía nada, la nota contradice N-EQ-SIN-VENTANA, y «enviado» tampoco equivale a «recibido». R-REVISADO afirma «El precio promedio lo dio el asesor en el chat», que ningún campo registra. La regla 2 de notas-crm.md §0 («solo campos; nada inventado») no se cumple en estos tres textos",
+      "que_haria_falta": "R-PUENTE-OK → «AVISO AL EQUIPO LANZADO»; R-EQ-AVISO solo en la rama que envía y con «AVISO ENVIADO»; en R-REVISADO, quitar la frase o cambiarla por «precio: no lo registra el bot»"
+    },
+    {
+      "id": "V-AE-04",
+      "gravedad": "media",
+      "titulo": "El orden_de_ejecucion pone casos donde no se cumplen sus precondiciones",
+      "evidencia": "(a) CP-406, segunda mitad (captura de EQ-FALTA con el bot pausado): va antes de cualquier pedido; sin eq_cliente_id, EQ-FALTA responde M-EQ-SIN-PEDIDO y SO-6 no se observa. (b) CP-413 va después de CP-407 y CP-408, que vaciaron eq_cliente_id, y antes de que CP-409 cree un aviso nuevo: da SIN-PEDIDO, no la cancelación. (c) CP-417 exige eq_rol = alistador, pero va después de CP-415, cuando PUENTE-DOMICILIO lo puso en «domiciliario»; si no se restaura, el texto «entregado» lanza EQ-ENTREGADO → ETAPA-FINALIZADO → CERRAR y consume CP-416. (d) CP-425 falla por V-AE-01. (e) Con la etiqueta equipo puesta, la respuesta del contacto a la encuesta del bloque 2 entra por EQ-ENTRADA y no por ENCUESTA",
+      "que_haria_falta": "Reordenar: CP-413 y la parte de captura de CP-406 después de un ETAPA-ALISTANDO; antes de CP-417, poner eq_rol = alistador y después devolverlo a «domiciliario», o mover CP-417 al bloque del alistador; quitar la etiqueta equipo (EQ-QUITAR-EQUIPO) antes de cualquier paso que espere la encuesta o la ruta de cliente"
+    },
+    {
+      "id": "V-AE-05",
+      "gravedad": "baja",
+      "titulo": "bva_resumen_crm compartido por flujos encadenados con «Iniciar Flujo»",
+      "evidencia": "ETAPA-ALISTANDO lanza CRM-SYNC y después PUENTE-ALISTAR, que reescribe bva_resumen_crm con R-PUENTE-*. Si «Continuar» sigue sin esperar al flujo lanzado (no comprobado; notas-crm.md §5 lo deja pendiente, y bva-proceso-pedido evita depender de ese orden), el comentario de la tarjeta puede llevar el texto equivocado. CP-431 lo detectaría, pero no tiene alternativa prevista",
+      "que_haria_falta": "En los flujos que lanzan más de un subflujo, CRM-SYNC como último paso, o un campo de resumen propio para los PUENTE-*"
+    },
+    {
+      "id": "V-AE-06",
+      "gravedad": "baja",
+      "titulo": "Incoherencias menores entre documentos y un estado algo optimista",
+      "evidencia": "notas-crm.md §1: PUENTE-* «solo comentario» en el CRM, pero en flujos.json los PUENTE-* no lanzan CRM-SYNC. PUENTE-DOMICILIO paso 1 no tiene «entonces» explícito. CP-428 espera «se perdió en: alistando» y R-PERDIDO dice «etapa en la que se perdió: …». La lista de notas de CP-430 omite N-NOVEDAD y R-EQ-NOVEDAD, aunque el recorrido incluye CP-409. D-AV-3 marca «comprobada» la guarda de equipo, pero solo está comprobado que existe el criterio Etiquetas (construccion-bloque1.md:31); la guarda no se ha ejecutado",
+      "que_haria_falta": "Alinear los textos y dejar D-AV-3 como «criterio comprobado; guarda por probar (CP-403)»"
+    },
+    {
+      "id": "V-AE-07",
+      "gravedad": "baja",
+      "titulo": "Plantillas: minimización y variables",
+      "evidencia": "En pedido_para_alistar, {{3}} lleva nombre y barrio del cliente al alistador, que no necesita el barrio para alistar. Nada quita los saltos de línea de bva_productos_txt al copiarlo a eq_productos (H-AV-5), y CP-418 solo prueba el valor vacío. La relación entre variables y texto (6 en unas 36 palabras) no está documentada en la base local como criterio de Meta",
+      "que_haria_falta": "En el aviso al alistador, solo el nombre de pila (o un código de pedido). Añadir un caso con productos en varias líneas. Dejar la proporción de variables dentro de H-AV-5"
+    },
+    {
+      "id": "V-AE-08",
+      "gravedad": "baja",
+      "titulo": "La opción 1 reemplaza la línea A del paquete anterior, y eso no se dice",
+      "evidencia": "La línea A de propuestas/2026-11-24-bva-proceso-pedido/intervencion-henry-2026-11-24.md (121 entradas) se calculó sobre 109. Si Henry la pegara después de la opción 1, se perderían las 33 nuevas y también lucidbot:1207246:pipeline:PRUEBA-BVA-PEDIDOS, que hoy está declarado (comprobado al comparar las listas)",
+      "que_haria_falta": "Decir en intervencion-henry.md que la opción 1 sustituye a la línea A del paquete anterior y que esa ya no debe pegarse"
+    },
+    {
+      "id": "V-AE-09",
+      "gravedad": "baja",
+      "titulo": "Los casos críticos del bloque 2 no tienen paso de construcción en el plan",
+      "evidencia": "CP-409, CP-412 y CP-414 (críticos) y CP-411 necesitan bva_novedad_txt y el flujo NOVEDAD del bloque 2, que está diseñado pero no construido. El plan §11 no lo construye ni lo pone como requisito antes del paso 15. Con la opción 2 no se pueden ejecutar",
+      "que_haria_falta": "Añadir un paso: construir el bloque 2 antes de la sesión de pruebas, o marcar esos casos como «no ejecutables» si se elige la opción 2"
+    }
+  ],
+  "resumen": "Paquete sólido en fuentes, estados y límites: deja claro que el puente de prueba no demuestra el mensaje entre contactos (§6, CP-440, CP-441, E2E-44 en nivel 3). En nivel 2 no envía nada a terceros, no usa la Key, y la línea de política propuesta, comprobada con politica.permitir sobre copias en memoria, no abre nivel 3. Las plantillas son coherentes con Utilidad y CP-435 pasa. No se aprueba por V-AE-01 (alta): según su lógica escrita, CRM-SYNC crea tarjetas duplicadas después de CERRAR, cuenta dos veces el estado ganado y reutiliza una tarjeta ganada para el pedido siguiente. Hay además 3 hallazgos medios: plantilla-wa declarada como sandbox, notas que afirman hechos no respaldados y un orden de casos que no se puede ejecutar tal como está. Unittest: 903 pruebas, solo los 2 fallos conocidos y ajenos."
+}

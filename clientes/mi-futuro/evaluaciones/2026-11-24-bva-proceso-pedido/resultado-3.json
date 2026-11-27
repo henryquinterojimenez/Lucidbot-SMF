@@ -1,0 +1,147 @@
+{
+  "cliente": "mi-futuro",
+  "tarea": "T-20261120-01",
+  "fecha": "2026-11-24",
+  "procedimiento": "PROC-EVALUACION-v2 (skill probar-propuesta), tercera evaluación, acotada a la sesión 1.13",
+  "evaluador": "evaluador-independiente (no participó en la propuesta, en sus correcciones ni en la construcción)",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-24-bva-proceso-pedido/ tras las correcciones de V2-PP-01, 02, 03, 05, 06, 08, 10 y 11 (casos-prueba.json, propuesta.md §6 1.13, diseno/flujos.json y diseno/cambios-agente-postventa.md, todos de las 12:38) y el registro de construcción del bloque 1 (evaluaciones/2026-11-24-bva-proceso-pedido/construccion-bloque1.md, 12:37; copia-prompt-ag-postventa-antes-1.10.md, 12:34)",
+  "base_comparada": [
+    "clientes/mi-futuro/evaluaciones/2026-11-24-bva-proceso-pedido/resultado-2.json (V2-PP-01 a V2-PP-12)",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md (CERRAR :111, horario de ENTRADA :92, AVISO-6H :179-181, corrección de las 11:50 :204-206)",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/ejecuciones.json:201 (un flujo con Estado apagado enviado a mano no ejecuta ni su primer paso)",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/plan-pruebas-sandbox.md §9 y §10; diseno/flujos.json BVA-CERRAR (conserva bva_etapa_pedido y no toca decl_tipo_cliente ni la etiqueta cliente_negocio)",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/recursos-creados.json (campos y etiquetas que usa 1.13)"
+  ],
+  "aprobado": false,
+  "motivo_veredicto": "No hay hallazgos de gravedad alta. Las correcciones resuelven V2-PP-01, 02, 03, 05, 06, 08, 10 y 11, y propuesta.md §6 1.13 coincide con casos-prueba.json en el orden y en las reglas. No se aprueba por tres motivos. 1) Esta evaluación es documental: no se ha ejecutado ningún caso sandbox, y una prueba documental no aprueba un comportamiento. 2) La suite sigue con los 2 fallos preexistentes y ajenos al paquete. 3) Hay tres hallazgos nuevos de gravedad media. El registro de construcción no permite comprobar 6 de los 8 flujos nuevos (V3-PP-01). Las correcciones de V2-PP-01, 05 y 06 dependen de editar campos desde la bandeja, algo que no se ha visto funcionar en la cuenta (V3-PP-02). Tres casos, dos de ellos críticos, pasarían sin demostrar lo que dicen (V3-PP-03). Los tres se resuelven con lecturas y líneas de procedimiento al empezar la sesión, sin cambiar nada construido.",
+  "apto_para_1_13": "sí, fuera del horario de chat (después de las 16:30 de hoy, martes, y antes de las 06:00), si al empezar se hacen tres cosas. a) Leer en el editor, sin cambiar nada, los 6 flujos nuevos sin evidencia de publicación y confirmar en CORPORATIVO que se asigna solo a «Admin TICDS» y que «Transferir a humano» tiene «Notificar» desmarcado (V3-PP-01). Si eso no se cumple, no se ejecuta ningún caso corporativo. b) Comprobar que un campo declarado se puede editar desde la bandeja y aplicar las alternativas si no se puede (V3-PP-02). c) Registrar CP-313, CP-334 y CP-306 con el alcance que corrige V3-PP-03",
+  "estado_hallazgos_segunda_evaluacion": [
+    {"id": "V2-PP-01", "estado": "resuelto en el procedimiento (depende de V3-PP-02)", "evidencia": "casos-prueba.json reglas_de_sesion (última frase), CP-302 entrada (prerrequisito bva_aviso_toca = 1) y orden_de_ejecucion.bloque_1 («MARCAR-CORPORATIVO → bva_aviso_toca = 1 … → CP-302»); propuesta.md 1.13 dice lo mismo. CP-303 sigue siendo válido: CP-302 inicia AVISO-6H (aviso_toca = 0), y CP-305, CP-336 y CP-337 salen por M-CORP-FUERA-CORTO sin cambiar el campo. CERRAR no toca aviso_toca (BVA-CERRAR paso 1). Si la espera se cancela (R-18), el campo sigue en 0 y el resultado de CP-303 es el mismo"},
+    {"id": "V2-PP-02", "estado": "resuelto", "evidencia": "reglas_de_sesion: «SALVO CP-339, que va antes de ese primer mensaje». El primer paso con mensaje de orden_de_ejecucion.bloque_1 es «PRIMERO, con la ventana aún cerrada y antes del mensaje de Henry: CP-339». propuesta.md 1.13: «CP-339 … antes de cualquier mensaje de Henry → mensaje de Henry para abrirla». Ningún otro caso ni preparación exige la ventana abierta antes de ese mensaje: los locales y las sondas no envían nada, y la sección «Antes» de 1.13 solo lee y desasigna. Queda un hueco menor si la ventana estuviera abierta al empezar (V3-PP-06 d)"},
+    {"id": "V2-PP-03", "estado": "resuelto para 1.13", "evidencia": "reglas_de_sesion: «Mensajes entrantes SOLO fuera del horario de chat … no hay opción «con aviso» en este paquete»; propuesta.md 1.13: «solo fuera del horario de chat»; 2.5 hereda las reglas. Quedan textos generales que todavía hablan de «dentro de horario con aviso» (R-04, flujos.json sin_cambios_y_por_que, E2E-42 del bloque 2): V3-PP-04"},
+    {"id": "V2-PP-05", "estado": "resuelto en el procedimiento (depende de V3-PP-02)", "evidencia": "CP-332 y CP-333 llevan el prerrequisito (etapa puesta a mano y comprobada; volver a pausar tras el CERRAR) y en el orden van después de todas las etapas, en los dos documentos. CERRAR conserva bva_etapa_pedido (BVA-CERRAR paso 1 de la v2.0), así que poner la etapa antes del CERRAR del caso funciona"},
+    {"id": "V2-PP-06", "estado": "resuelto en las reglas; quedan textos contradictorios", "evidencia": "reglas_de_sesion y 1.13 «Antes» piden anotar etiquetas, campos y asignación al empezar y restaurar a ese estado. CP-307 «esperado» y flujos.json (MARCAR paso 0, DESMARCAR paso 2) siguen remitiendo a lo anotado en MARCAR: V3-PP-04"},
+    {"id": "V2-PP-08", "estado": "resuelto", "evidencia": "cambios-agente-postventa.md:21: «la nota y la medición por motivo (bva_motivo_paso) los distinguen; el aviso al cliente es el mismo»"},
+    {"id": "V2-PP-10", "estado": "resuelto", "evidencia": "flujos.json:16 usa «3XX XXX XXXX». Búsqueda propia en el paquete, en construccion-bloque1.md y en la copia del prompt: no hay números con forma de teléfono. Solo aparecen ids de flujo de 13 cifras"},
+    {"id": "V2-PP-11", "estado": "resuelto", "evidencia": "El criterio de CP-339 contempla el tercer resultado («la bandeja no deja Enviar flujo … se registra como hallazgo de la plataforma y R-02 sigue abierto»), también en propuesta.md 1.13"},
+    {"id": "V2-PP-04", "estado": "persiste (no se tocó a propósito; bloque 2, no afecta a 1.13)", "evidencia": "flujos.json:16 sin «precio», «valor», «total», «hoy», « hora», «telefono»"},
+    {"id": "V2-PP-07", "estado": "persiste (no se tocó a propósito)", "evidencia": "propuesta.md:58 («ENTRADA: salvaguarda 3b y modo humano»), :90 («después de la salvaguarda de modo humano»); CP-301 esperado «ENTRADA → CORPORATIVO»"},
+    {"id": "V2-PP-09", "estado": "persiste (bloque 2)", "evidencia": "CP-350 sin cambios"},
+    {"id": "V2-PP-12", "estado": "corregido solo en propuesta.md 1.13 (≈22); casos-prueba.json y R-26 siguen con ≈20", "evidencia": "V3-PP-05"},
+    {"id": "V-PP-04", "estado": "persiste; no es de este paquete", "evidencia": "V3-PP-10"}
+  ],
+  "recursos": [
+    {"recurso": "lucidbot:1207246:carpeta:855269:PRUEBAS-BVA-2026-11", "operacion": "prueba_sandbox", "resultado": "PERMITIDO (cli.py permitir, 2026-11-24, tercera evaluación)"},
+    {"recurso": "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-POSTVENTA", "operacion": "prueba_sandbox", "resultado": "PERMITIDO"},
+    {"recurso": "lucidbot:1207246:campo:PRUEBA_BVA_{bva_aviso_toca, bva_etapa_pedido, bva_modo, decl_tipo_cliente, bva_respuesta_libre, bva_sede, bva_modalidad}", "operacion": "prueba_sandbox", "resultado": "PERMITIDO (7 de 7; son los campos que 1.13 edita a mano o que usa la rama inocua)"},
+    {"recurso": "lucidbot:1207246:etiqueta:PRUEBA_BVA_cliente_negocio", "operacion": "prueba_sandbox", "resultado": "PERMITIDO"},
+    {"recurso": "lucidbot:1207246", "operacion": "envio_mensaje", "resultado": "BLOQUEADO (nivel efectivo 2), como corresponde"}
+  ],
+  "verificaciones": [
+    {"punto": "1. Coherencia entre propuesta.md §6 1.13 y casos-prueba.json (orden y reglas)", "resultado": "cumple, salvo la estimación de IA", "evidencia": "Script en memoria. Los casos del bloque 1 que no están en orden_de_ejecucion son solo CP-304 (entrada_real) y CP-315 (local). No hay casos de otro bloque en el orden. La secuencia de 1.13 (CP-339 → mensaje → CP-335, CP-306, CP-308 → CP-310 a CP-313, CP-316 a CP-318, CP-320, CP-334 → CP-332, CP-333 → MARCAR, aviso_toca = 1, CP-302, CP-305, CP-336, CP-337, CP-303, CP-301, CP-309, CP-307 → CP-338) es la misma que la de orden_de_ejecucion.bloque_1. La única discrepancia es ≈22 frente a ≈20 (V3-PP-05). Las dependencias nuevas que deja el orden: V3-PP-06 a y b"},
+    {"punto": "1b. Contradicciones nuevas introducidas por las correcciones", "resultado": "ninguna que impida 1.13", "evidencia": "CP-332 y CP-333 van después de CP-320, cuyo ETAPA-FINALIZADO hace CERRAR. CERRAR conserva la etapa, pero la regla de volver a pausar y poner la etapa a mano ya lo cubre. aviso_toca = 1 antes de CP-302 no rompe CP-303 (ver V2-PP-01). Ningún caso exige la ventana abierta antes del primer mensaje de Henry. Lo que sí introducen: la dependencia de editar campos desde la bandeja (V3-PP-02), el texto de CP-307 contra la regla de restauración (V3-PP-04) y la estimación ≈22 frente a ≈20 (V3-PP-05)"},
+    {"punto": "2. Lo construido (construccion-bloque1.md) frente a flujos.json y mensajes.md del bloque 1", "resultado": "coincide en lo que se registró; no se puede comprobar lo que no se registró", "evidencia": "Coinciden con el diseño: ENTRADA E1 (Condición #5 con etiqueta Y decl_tipo_cliente Es corporativo → CORPORATIVO; por defecto, la #3; las dos acciones de modo apuntan a la #5), ETAPA-ALISTANDO A1 (nota, Continuación y Notificar solo a «Admin TICDS»), ETAPA-LISTO L1, PREFACTURA-OK (etapa y fecha → condición de 24 h → mensaje; nota en todo caso), ORDEN-DOMICILIO (rama no domicilio → N-ORDEN-NO-DOMI; domicilio → etapa, fecha, nota, Continuación y aviso a «Admin TICDS»; no envía a nadie) y AG-POSTVENTA (2352 → 2971 caracteres, unos 619 añadidos, compatibles con las líneas de §1 y §2 del cambio). La desviación declarada (N-ALISTAR sin la frase del bloque 2) es razonable. No se pueden comprobar: los pasos de CORPORATIVO, MARCAR, DESMARCAR, CARGAR, ALISTADO y PREFACTURA, la publicación de esos 6 flujos, el destinatario de la asignación de CORPORATIVO, «Notificar» desmarcado en «Transferir a humano» y los textos de los mensajes y las notas (V3-PP-01). Nada de lo registrado envía a terceros: ORDEN-DOMICILIO es una nota, y «Notificar» y la asignación van a «Admin TICDS» donde se dice"},
+    {"punto": "2b. Omisión del paso 1.6 y reversión", "resultado": "suficiente para el bloque 1, con precisiones (V3-PP-09)", "evidencia": "Los cambios en flujos construidos son pocos y están descritos con precisión: Condición #5 y repunte de las dos acciones de modo; tres acciones en Acciones #1 de ETAPA-ALISTANDO; una condición y un mensaje en ETAPA-LISTO. La vía manual se puede ejecutar sin la anotación de versión. El estado anterior de ENTRADA está descrito en construccion-2026-11-23.md:177 y :206. El prompt tiene copia previa: por su contenido (sin etapas nuevas, 2352 caracteres) es anterior al cambio, aunque la hora anotada no cuadra y tres signos se repusieron a mano"},
+    {"punto": "3. 1.13 ejecutable con lo construido", "resultado": "sí, con las comprobaciones de V3-PP-01 y V3-PP-02 al empezar", "evidencia": "Los 8 flujos nuevos tienen id (construccion-bloque1.md:11-18). Los flujos que usa 1.13 existen (ENTRADA, CLASIFICAR, RUTA, PASAR-ASESOR, NOTA, CERRAR, TOMAR, AVISO-6H 1795532074612, ETAPA-*: construccion-2026-11-23.md:77, :179). Los campos y etiquetas que nombra 1.13 están en recursos-creados.json (bva_productos_txt en construccion-2026-11-23.md:10) y la política los permite. Faltan en «Antes» el encendido de «Estado» y la comprobación del modo (V3-PP-07)"},
+    {"punto": "Aislamiento y secretos", "resultado": "cumple", "evidencia": "Todo está en clientes/mi-futuro/. No hay referencias a otros clientes, claves, correos ni teléfonos. La palabra «secreto» o «Key» solo aparece en propuesta.md:126 para describir hallazgos ya informados, sin el valor. Esta evaluación solo escribió este archivo"}
+  ],
+  "casos": 51,
+  "criticos": 33,
+  "casos_ejecutados_localmente": [
+    {"id": "Cobertura del orden (bloque 1)", "metodo": "script en memoria sobre casos-prueba.json y propuesta.md", "resultado": "cumple (ver verificación 1)"},
+    {"id": "Recorrido de 1.13 contra la Condición #4 de las 11:50, CERRAR (conserva etapa; no quita la marca) y AVISO-6H", "metodo": "revisión documental", "resultado": "sin bloqueos; dependencias en V3-PP-02 y V3-PP-06"}
+  ],
+  "no_evaluados": "Todos los casos sandbox del bloque 1 (no se ha ejecutado ninguno); CP-304 (entrada_real); los pasos, la publicación y los textos de los 6 flujos nuevos sin relectura registrada (V3-PP-01). Esta evaluación no usa el panel ni el navegador",
+  "fallidos": [],
+  "hallazgos": [
+    {
+      "id": "V3-PP-01",
+      "gravedad": "media",
+      "bloquea": "los casos corporativos y CP-339 de 1.13 hasta la lectura; no bloquea los casos sin marca",
+      "titulo": "El registro de construcción no permite comprobar 6 de los 8 flujos nuevos ni dos protecciones contra avisos a personas reales",
+      "detalle": "construccion-bloque1.md:43 solo da «Éxito» y relectura tras recargar para PREFACTURA-OK, ORDEN-DOMICILIO, ENTRADA, ETAPA-ALISTANDO y ETAPA-LISTO. No hay evidencia de publicación ni de relectura de CORPORATIVO, MARCAR-CORPORATIVO, DESMARCAR-CORPORATIVO, CARGAR-PEDIDO-SINTETICO, ALISTADO y PREFACTURA, aunque los pasos 1.3, 1.4 y 1.5 la piden. Sus filas (:11-16) son resúmenes, no pasos. No se puede comprobar: (a) que las dos ramas de CORPORATIVO asignen a «Admin TICDS» (:11 dice «pasa directo a asesor»); (b) que «Transferir conversación a humano» lleve «Notificar a Administradores» desmarcado (si no, avisaría a todos los administradores, incluidas las 4 asesoras: R-03); (c) que PREFACTURA evalúe la ventana ANTES de poner la etapa (:16 dice «Etapa prefactura_enviada + M-PREFACTURA (ventana de 24 h)»; si la etapa va antes, el criterio «etapa sin cambio» del caso crítico CP-339 falla aunque la rama No funcione); (d) N-ALISTADO y «Notificar» en ALISTADO, N-MARCAR-CORP en MARCAR, la variante de recoger en CARGAR; (e) ningún texto de mensaje ni de nota se transcribió, así que no se pueden cotejar con mensajes.md (M-CORP-*, M-PREFACTURA, M-PREFACTURA-OK, M-ETAPA-LISTO-RECOGER-SIN-SEDE, N-*). Además, flujos.json:6 y mensajes.md:3 siguen diciendo «nada construido / nada cargado».",
+      "que_haria_falta": "Antes del primer envío de 1.13, o ahora, solo leyendo: abrir los 6 flujos en el editor, comprobar que la versión publicada coincide con el borrador y anotar en construccion-bloque1.md, paso a paso, (a) a (e), con los textos copiados del panel. Si (a) o (b) no se cumplen, no se ejecuta ningún caso corporativo y se corrige antes en el sandbox. Si (c) no se cumple, CP-339 se registra solo por la rama y por los mensajes",
+      "apto_para_1_13": "sí, después de esa lectura"
+    },
+    {
+      "id": "V3-PP-02",
+      "gravedad": "media",
+      "bloquea": "la validez de CP-302, CP-301, CP-332, CP-333 y de la restauración final si la edición no funciona",
+      "titulo": "Las correcciones dependen de editar campos del contacto desde la bandeja, capacidad documentada y no vista en la cuenta",
+      "detalle": "bva_aviso_toca = 1 antes de CP-302 (V2-PP-01), bva_etapa_pedido a mano en CP-332 y CP-333 (V2-PP-05), bva_modo = dentro en CP-301, modalidad y sede en CP-317 y CP-318 (si CARGAR no tiene la variante de recoger) y la restauración del estado inicial (V2-PP-06) se hacen «desde la bandeja». La capacidad está documentada (artículo 9518907, video 1JHUf-EPP2c) y la propia propuesta.md §3.4 la da como «por comprobar en la cuenta». No hay ningún registro de uso en las evaluaciones de mi-futuro. La página «Campos Personalizados» tiene una columna «Bandeja de Entrada» (ficha 2026-10-25-2GXEkvGrmfY.md:93) que podría decidir si el campo se ve en la bandeja. No hay alternativa escrita.",
+      "que_haria_falta": "Añadir a «Antes» de 1.13: editar bva_aviso_toca desde la bandeja, recargar y leerlo. Si no se puede: la etapa de CP-332 se pone con PREFACTURA (ventana ya abierta; un mensaje más al número de prueba) y la de CP-333 con CARGAR + ORDEN-DOMICILIO. CP-302 se registra según el valor real de aviso_toca (con 0, se espera M-CORP-FUERA-CORTO) y la rama M-CORP-FUERA queda no concluyente. CP-301 queda no ejecutable fuera de horario y no concluyente. La restauración de campos se declara pendiente y la decide Henry",
+      "apto_para_1_13": "sí, con la comprobación y las alternativas"
+    },
+    {
+      "id": "V3-PP-03",
+      "gravedad": "media",
+      "bloquea": "que CP-313 y CP-306 (críticos) cuenten como evidencia",
+      "titulo": "Tres casos pasarían con el método de prueba sin demostrar lo que dicen",
+      "detalle": "CP-313 (crítico): su criterio es «ninguna acción entre la respuesta y el envío manual (evidencia para C-12)», y R-01 lo cita como evidencia. Con el bot pausado y los flujos de prueba sin conectar a la entrada (plan-pruebas-sandbox.md §10), ningún flujo de prueba puede ejecutarse con un mensaje entrante, así que el criterio se cumple siempre y no prueba C-12. Es el mismo motivo por el que CP-304 pasó a entrada_real. CP-334 (no crítico): tiene el mismo problema y además va justo después de CP-320, cuyo CERRAR deja la etapa en «entregado» y la conversación en modo bot; el caso no está «durante el alistamiento». CP-306 (crítico): da por hecho que «el bot le pone cliente_negocio y decl_tipo_cliente = negocio», pero en construccion-2026-11-23.md ningún flujo construido escribe esa etiqueta ni ese valor (PERFIL no se construyó, :125; el registro decl_ quedó pendiente, :73). Sin la etiqueta, el segundo mensaje sigue el mismo camino que CP-335 y no prueba que la Condición #5 exija las dos condiciones (Y).",
+      "que_haria_falta": "CP-313: dejar como criterio sandbox solo la parte de PREFACTURA-OK, pasar la parte C-12 a entrada_real y corregir la cita de R-01. CP-334: el mismo tratamiento, o registrarlo como procedimiento y no como prueba. CP-306: antes del segundo mensaje, leer la etiqueta y decl_tipo_cliente. Si el bot no los puso, ponerlos a mano (cliente_negocio + negocio; depende de V3-PP-02) y anotarlo; si no se puede, CP-306 queda cubierto solo por la parte local",
+      "apto_para_1_13": "sí, con esos alcances anotados en el registro"
+    },
+    {
+      "id": "V3-PP-04",
+      "gravedad": "baja",
+      "titulo": "Quedan textos que contradicen las correcciones",
+      "detalle": "CP-307 «esperado» dice «anotados en el paso 0 de MARCAR» y su «criterio», «anotados antes de la sesión»; flujos.json (MARCAR paso 0, DESMARCAR paso 2) también remite a MARCAR, frente a la regla nueva «no a lo anotado en MARCAR». propuesta.md §9 remite a «la versión anotada en 1.6», que no existe. R-04 (propuesta.md:178) y flujos.json:735 siguen admitiendo casos dentro de horario con aviso, y E2E-42 (bloque 2) es «dentro de horario», frente a «SOLO fuera del horario» de las reglas. Siguen los restos de V2-PP-07.",
+      "que_haria_falta": "Alinear esos textos con reglas_de_sesion y con construccion-bloque1.md §4",
+      "apto_para_1_13": "sí (las reglas de sesión prevalecen)"
+    },
+    {
+      "id": "V3-PP-05",
+      "gravedad": "baja",
+      "titulo": "La estimación de IA del bloque 1 no coincide entre documentos",
+      "detalle": "propuesta.md 1.13 dice ≈22 (con CP-307), pero casos-prueba.json estimacion_ia.bloque_1 y R-26 (propuesta.md:200) siguen con ≈20. Tampoco cuentan las llamadas de NOTA (P-RESUMEN) en las rutas «pendiente fuera» de CP-306 y CP-335; el margen las cubre.",
+      "que_haria_falta": "Usar ≈22 en los tres sitios; antes de empezar, sumar el acumulado real",
+      "apto_para_1_13": "sí"
+    },
+    {
+      "id": "V3-PP-06",
+      "gravedad": "baja",
+      "titulo": "Prerrequisitos que faltan en el orden",
+      "detalle": "(a) CP-301 exige «sin asignar» y su criterio es «asignación a «Admin TICDS» y a nadie más», pero llega justo después de CP-303, que deja el contacto asignado a «Admin TICDS». La regla de CERRAR + desasignar solo se pide entre casos que pasan por ENTRADA, y CP-301 no pasa, así que su asignación no se distinguiría de la anterior. Tampoco se dice de forma explícita entre CP-302 y CP-305. (b) CP-320 necesita modalidad domicilio y pago efectivo, pero CP-317 y CP-318 dejan modalidad recoger y sede vacía; falta volver a enviar CARGAR-PEDIDO-SINTETICO antes. (c) orden_de_ejecucion da CP-344 como «sonda registrada», pero construccion-bloque1.md solo registra H-30 (CP-343) y C-1 (CP-351). (d) Si al empezar la ventana estuviera abierta (Henry escribió en las últimas 24 h), no se dice qué hacer con CP-339.",
+      "que_haria_falta": "(a) CERRAR + desasignar + recargar + pausar antes de CP-301 y después de CP-302. (b) CARGAR antes de CP-320. (c) Hacer CP-344 en la sesión o marcarlo pendiente. (d) Registrar CP-339 como no ejecutado, no como aprobado",
+      "apto_para_1_13": "sí"
+    },
+    {
+      "id": "V3-PP-07",
+      "gravedad": "baja",
+      "titulo": "A «Antes» de 1.13 le faltan el encendido de «Estado» y la comprobación del modo",
+      "detalle": "Un flujo enviado a mano con «Estado» apagado no ejecuta ni su primer paso (ejecuciones.json de la v2.0, :201), y los 37 están apagados (construccion-bloque1.md:42). 1.13 no dice qué encender: «Estado» de los flujos de la cadena, incluidos AVISO-6H y los 8 nuevos, y «Bandeja» solo de los que se envían a mano (R-16). Además, ENTRADA considera «dentro» de lunes a sábado de 06:00 a 16:30 (construccion-2026-11-23.md:92). Cerca de las 16:30 conviene confirmar que bva_modo = fuera después del primer paso por ENTRADA (CP-335) y antes de seguir, porque «dentro» llevaría a PASO-ASESOR, que reparte a las asesoras reales.",
+      "que_haria_falta": "Añadir las dos cosas a «Antes» y empezar los mensajes por ENTRADA con margen después de las 16:30",
+      "apto_para_1_13": "sí"
+    },
+    {
+      "id": "V3-PP-08",
+      "gravedad": "baja",
+      "titulo": "Las esperas de AVISO-6H pueden cambiar el estado restaurado después de la sesión",
+      "detalle": "CP-302 (y, si salen por «pendiente fuera», CP-306, CP-308 y CP-335) inician AVISO-6H, que a las 6 h pone bva_aviso_toca = 1. Si la espera sobrevive (R-18) incluso con «Estado» apagado, el campo cambia después de la restauración final. El efecto es inocuo, en el contacto de prueba, pero el estado final comprobado dejaría de ser el registrado.",
+      "que_haria_falta": "Anotar la hora de cada AVISO-6H iniciado y leer bva_aviso_toca a la mañana siguiente. De paso se obtiene evidencia para R-18",
+      "apto_para_1_13": "sí"
+    },
+    {
+      "id": "V3-PP-09",
+      "gravedad": "baja",
+      "titulo": "La reversión sin el paso 1.6 es suficiente, pero conviene precisarla",
+      "detalle": "La vía manual descrita (construccion-bloque1.md:36) se puede ejecutar: los cambios son pocos y están descritos, y el estado anterior de ENTRADA está en construccion-2026-11-23.md:177 y :206. Puntos débiles: (1) «Versiones del Flujo» (FLU-02) sigue sin probarse en la cuenta, y la referencia «anterior a ~12:15» es aproximada, cuando ENTRADA tuvo varias versiones hoy (09:45-11:30 y 11:50); (2) la copia del prompt dice «~12:40, antes de aplicar», pero el registro que ya describe el cambio es de las 12:35-12:37 y el archivo de la copia es de las 12:34. Por su contenido, la copia es previa al cambio, pero no es literal: se repusieron «=» y «?» a mano; (3) N-ALISTAR quedó sin la frase del bloque 2, y el paso 2.3 no dice que haya que volver a ponerla; (4) 1.12 pedía registrar en evaluaciones/2026-11-20-bot-ventas-atencion-v2/ y se registró en esta carpeta.",
+      "que_haria_falta": "Anotar ahora, solo leyendo, la fecha y la hora de la última versión anterior al cambio de ENTRADA, ETAPA-ALISTANDO y ETAPA-LISTO; corregir la hora de la copia y, al revertir, comprobar 2352 caracteres; añadir N-ALISTAR al paso 2.3; enlazar el registro desde la carpeta de la v2.0",
+      "apto_para_1_13": "sí"
+    },
+    {
+      "id": "V3-PP-10",
+      "gravedad": "media",
+      "bloquea": "no es del paquete, pero el procedimiento exige la suite completa",
+      "titulo": "`python -m unittest discover -s pruebas`: 896 pruebas, 2 fallos, 1 omitida (los dos preexistentes conocidos)",
+      "detalle": "test_comprobar_h8_h5a.Comprobador.test_configuracion_actual (lista deny H8 de .claude/settings.json) y test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (cliente mi-futuro: 3 coincidencias con forma de teléfono en propuestas/2026-10-28-ecosistema-lucid.md; los valores no se reproducen). No hay otros fallos y ninguno toca este paquete.",
+      "que_haria_falta": "Lo resuelven la sesión principal o Henry (settings.json es solo de Henry)",
+      "apto_para_1_13": "sí"
+    }
+  ],
+  "comandos": [
+    "python -m unittest discover -s pruebas → Ran 896 tests in 72.964s, FAILED (failures=2, skipped=1): test_comprobar_h8_h5a.test_configuracion_actual y test_higiene_auditoria.test_puerta_por_cliente_auditado (mi-futuro, ecosistema-lucid.md)",
+    "python herramientas/botops/cli.py permitir mi-futuro prueba_sandbox --recurso lucidbot:1207246:{carpeta:855269:PRUEBAS-BVA-2026-11, agente-ia:PRUEBA-BVA-AG-POSTVENTA, 7 campos, etiqueta:PRUEBA_BVA_cliente_negocio} → PERMITIDO; envio_mensaje --recurso lucidbot:1207246 → BLOQUEADO",
+    "Scripts en memoria (sin archivos): validez de JSON de casos-prueba.json y flujos.json; recuento (51 casos, 33 críticos); cobertura del orden del bloque 1 y comparación con propuesta.md 1.13; búsqueda de números con forma de teléfono y de secretos en el paquete y en el registro de construcción; campos de 1.13 en recursos-creados.json"
+  ]
+}

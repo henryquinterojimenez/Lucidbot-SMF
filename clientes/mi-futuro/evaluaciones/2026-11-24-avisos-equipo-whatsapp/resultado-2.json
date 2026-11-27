@@ -1,0 +1,105 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-24",
+  "procedimiento": "PROC-EVALUACION-v2",
+  "evaluador": "evaluador-independiente (no participó en el diseño ni en las correcciones)",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/ versión 1.1 (propuesta.md §16), segunda evaluación tras resultado.json",
+  "aprobado": false,
+  "apto_para_construir": "parcial",
+  "apto_para_construir_detalle": "Con la opción 1 pegada por Henry (141 entradas), en nivel 2 y en la carpeta 855269 se puede construir sin riesgo para terceros: pasos 0 a 11 (sondas, bloque 2, recursos, 10 etapas, CRM-SYNC, CRM-COMENTARIO, EQ-*, PUENTE-*) y los cambios del paso 12, salvo dos: el de PRUEBA-BVA-CERRAR (cierre del CRM) y el de PRUEBA-BVA-CORPORATIVO (CRM-CORP). Esos dos esperan a que se corrijan V-AE-10 y V-AE-11, porque con el diseño actual el tablero de prueba registraría un ganado falso y un perdido falso. Ningún caso de sandbox se ha ejecutado.",
+  "recursos": [
+    "lucidbot:1207246:carpeta:855269:PRUEBAS-BVA-2026-11",
+    "lucidbot:1207246:pipeline:PRUEBA-BVA-PEDIDOS",
+    "19 recursos nuevos de intervencion-henry.md §2.1 y 12 de la línea A del bloque 2 (opción 1)"
+  ],
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas (desde la raíz)",
+    "resultado": "Ran 903 tests in 111.1 s — FAILED (failures=2, skipped=1)",
+    "fallos": [
+      "test_comprobar_h8_h5a.Comprobador.test_configuracion_actual (lista «H8 deny» de Gmail; cambio de Henry en .claude/settings.json). Ajeno",
+      "test_higiene_auditoria.HigieneRepositorio.test_puerta_por_cliente_auditado (mi-futuro): solo clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md. Ajeno; ningún archivo del paquete ni de esta evaluación aparece"
+    ]
+  },
+  "politica_verificada": {
+    "metodo": "Script propio que importa politica.permitir sobre copias en memoria de politica.json con los tres bloques JSON de intervencion-henry.md §2.2 y §2.3; politica.json no se editó. Además cli.py permitir sobre la vigente",
+    "opcion_1": "141 entradas, 0 duplicados; conserva las 110 actuales en su orden (incluido pipeline:PRUEBA-BVA-PEDIDOS); 31 nuevas = 12 de la línea A + 19 de §2.1, todas lucidbot:1207246:(campo|campo-bot|etiqueta); las 141 dan PERMITIDO en prueba_sandbox",
+    "opcion_1_telefono": "142, mismas comprobaciones, OK",
+    "opcion_2": "129 (110 + 19), OK",
+    "plantillas": "plantilla-wa:pedido_para_alistar y plantilla-wa:orden_de_domicilio → BLOQUEADO («no está declarado como sandbox») en las tres opciones. Con las dos entradas de §2.4 añadidas: PERMITIDO en prueba_sandbox y sin ninguna operación de nivel 3",
+    "nivel_3": "escritura_externa, envio_mensaje, publicacion, campana y monitoreo_programado: BLOQUEADO con recurso nulo, con la cuenta entera, con las 141/142/129 entradas y con las plantillas. Cuenta entera en prueba_sandbox: BLOQUEADO. recursos_hojas intacto",
+    "conclusion": "Cumple lo pedido: 141 PERMITIDO; las dos plantilla-wa y el nivel 3 BLOQUEADO"
+  },
+  "integridad_notas_crm": "diseno/notas-crm.md íntegro y coherente: 159 líneas, UTF-8, 0 caracteres de control y 0 caracteres de reemplazo; 11 secciones (§0-§5 con §4.1-§4.5); 5 tablas con el mismo número de columnas en todas sus filas; todas las plantillas R-* que usan flujos.json están definidas en §2; el contenido coincide con flujos.json v1.1 (CRM-SYNC, CRM-COMENTARIO, CRM-CORP, CERRAR). No se ve ningún efecto de la ejecución accidental",
+  "modelo_sintetico_v_ae_01": {
+    "metodo": "Modelo propio en Python (no el del arquitecto) de la lógica escrita en flujos.json v1.1 y notas-crm.md §4, con los hechos heredados: CERRAR conserva bva_etapa_pedido y bva_motivo_paso (v2, BVA-CERRAR paso 1), CORPORATIVO solo fija bva_motivo_paso (bloque 1) y CAM-03 dice que las acciones afectan a la última tarjeta. Cuenta tarjetas creadas, reabiertas, ganadas y perdidas",
+    "S1_pedido_entrega_cerrar_consulta_toma_baja_encuesta_pedido_nuevo": "Tras la entrega y CERRAR: 1 tarjeta, ganada. La consulta, TOMAR, la baja y la encuesta no crean ni comentan nada (0 cambios). El pedido nuevo crea una 2.ª tarjeta, abierta en «Pedido solicitado», con 0 reabiertas y 1 ganada. Al entregarlo: 2 tarjetas y 2 ganadas para 2 entregas. CORRECTO",
+    "S2_pedido_perdido": "1 tarjeta perdida en «Alistando», 0 ganadas; la consulta posterior no crea nada. CORRECTO",
+    "S5_corporativo_con_pedido": "La tarjeta Lead se reutiliza para el pedido: 1 tarjeta, 1 ganada. CORRECTO",
+    "S7_revisado_dos_veces": "1 tarjeta, 0 reabiertas, 2 comentarios. CORRECTO",
+    "S4_corporativo_tras_pedido_entregado_sin_pedido_nuevo": "FALLA: CRM-CORP crea el Lead y, al cerrar, CERRAR lee la etapa conservada «entregado», mueve el Lead a «Entregado» y lo pone ganado: 2 ganadas para 1 entrega (V-AE-10)",
+    "S3_corporativo_nuevo_cerrar_sin_pedido": "El Lead queda perdido («cerrada sin entrega») en cada CERRAR, mientras que notas-crm.md §3 lo da como abierto (V-AE-10)",
+    "S6_dia_siguiente_con_cierre_nocturno": "FALLA: 2 tarjetas para 1 pedido; la primera queda perdida en «Día siguiente» y la segunda se crea en la etapa siguiente y acaba ganada (V-AE-11)"
+  },
+  "casos": 46,
+  "casos_detalle": {
+    "criticos": 30,
+    "ejecutados": {
+      "CP-435": "Repetido por el evaluador sobre la v1.1 (2 cuerpos, 13 M-EQ-*, 25 R-*): 0 palabras prohibidas, 0 emojis, botones de 5 a 14 caracteres, nombres válidos, variables en secuencia. PASA"
+    },
+    "no_evaluados": "Casos de sandbox (nada construido; el evaluador no toca LucidBot), los de tras_aprobacion_meta y los de nivel 3. No se dan por buenos",
+    "orden_nuevo": "CP-425 va después de un CERRAR y ahora es crítico; CP-406 queda solo con el botón; CP-417 y CP-413 van con un aviso pendiente y el rol alistador; EQ-QUITAR-EQUIPO va antes de CP-444; CP-443 a CP-445 cubren el escenario de V-AE-01. Correcto en lo esencial, con detalles pendientes en V-AE-13"
+  },
+  "fallidos": [
+    "Por diseño (modelo sintético): un corporativo cuyo último pedido fue entregado y que cierra sin pedido nuevo queda ganado (S4). Ningún caso lo cubre: CP-422 corre con la etapa conservada «perdido»",
+    "Por diseño: un pedido para el día siguiente con la conversación cerrada por la noche deja una tarjeta perdida falsa y otra nueva (S6). Ningún caso lo cubre"
+  ],
+  "estado_hallazgos_anteriores": {
+    "V-AE-01": "Resuelto para el pedido, la consulta, TOMAR, la baja, la encuesta, el pedido nuevo y el pedido perdido (S1, S2, S7). CRM-COMENTARIO nunca crea. CRM-SYNC solo se llama desde flujos de etapa y fija el estado abierto. R-AV-15 y R-AV-16 pasan a «abierto». Queda un problema de la misma clase en CERRAR + CRM-CORP (V-AE-10)",
+    "V-AE-02": "Resuelto: las plantilla-wa quedan fuera de la línea (BLOQUEADO); §2.4 las añade tras la aprobación de Meta; crear y enviar plantillas queda reservado a una persona en §1, §5.5, la 0017 y R-AV-22",
+    "V-AE-03": "Resuelto: R-PUENTE-LANZADO; R-EQ-AVISO solo después del envío y en su rama; R-REVISADO dice «Precio: no lo registra el bot»",
+    "V-AE-04": "Resuelto en lo pedido (a-e). Quedan detalles bajos (V-AE-13)",
+    "V-AE-05": "Resuelto en lo posible: los CRM-* van antes de cualquier otro subflujo; equipo y PUENTE-* usan nota literal; el caso PEDIDO-LISTO → NOTA queda declarado y abierto (R-AV-21, H-AV-15)",
+    "V-AE-06": "Resuelto: PUENTE-* sin CRM, «entonces» explícito, CP-428, CP-430 y D-AV-3 («criterio comprobado; la guarda no se ha ejecutado»)",
+    "V-AE-07": "Resuelto: nombre de pila en PUENTE-ALISTAR y en la tabla de la plantilla; CP-446; proporción de variables dentro de H-AV-5",
+    "V-AE-08": "Resuelto: intervencion-henry.md §1, fila 2",
+    "V-AE-09": "Resuelto: paso 2b del plan y «dependencia» en casos-prueba.json"
+  },
+  "hallazgos": [
+    {
+      "id": "V-AE-10",
+      "gravedad": "alta",
+      "titulo": "CERRAR decide ganado o perdido con la etapa conservada: el Lead de un corporativo sin pedido queda «ganado» si su último pedido fue entregado",
+      "evidencia": "CRM-CORP (flujos.json) crea una tarjeta en «Lead» sin leer la etapa. CERRAR (cambios, paso 2) decide por bva_etapa_pedido: entregado → mover a «Entregado» y ganado; cualquier otra → perdido. La etapa es la conservada del pedido anterior: CERRAR la conserva y CORPORATIVO no la toca. En el modelo propio (S4), un corporativo cuyo último pedido fue entregado y que escribe una consulta termina con su Lead en «Entregado/ganado»: 2 ganadas para 1 entrega. Es el mismo daño que V-AE-01 (ganado contado dos veces) en un caso real y frecuente, porque los corporativos son clientes recurrentes. El modelo del arquitecto (notas-crm.md §4.3) se detuvo en «tarjeta en Lead» y no recorrió el CERRAR. Además (S3), cada corporativo que cierra sin pedido deja su Lead «perdido», y §3 dice «abierto». CP-422 no lo detecta: corre al final, con la etapa conservada «perdido»",
+      "que_haria_falta": "Que el cierre no dependa de un campo que sobrevive al pedido. Por ejemplo: ETAPA-FINALIZADO y ETAPA-PERDIDO (que acaban de fijar la etapa) ponen ellas mismas el estado ganado o perdido antes de CERRAR. O bien un marcador propio del pedido vivo que CERRAR lea y vacíe; si es un campo o una etiqueta nueva, hay que añadir una entrada a la línea de política. Además, decidir qué pasa con un Lead corporativo sin pedido al cerrar (dejarlo abierto o cerrarlo con otra regla) y alinear §3. Añadir un caso: corporativo con la etapa conservada «entregado» → CERRAR → 0 ganadas nuevas"
+    },
+    {
+      "id": "V-AE-11",
+      "gravedad": "media",
+      "titulo": "Un pedido para el día siguiente con la conversación cerrada por la noche termina en una tarjeta «perdida» falsa y otra nueva",
+      "evidencia": "ETAPA-DIA-SIGUIENTE no llama a CERRAR, pero el diseño v2 prevé la conversación cerrada con esa etapa: AG-POSTVENTA responde «(tras el cierre) ¿ya salió mi pedido? (etapa dia_siguiente, de ayer)» (propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/agentes.md:290). Con la v1.1, CERRAR marca perdido cualquier etapa distinta de entregado y quita crm_tarjeta. Al día siguiente, ETAPA-ALISTANDO llama a CRM-SYNC, que crea otra tarjeta. Modelo propio (S6): 2 tarjetas para 1 pedido, 1 perdida falsa. Ya estaba en la v1.0 y no lo señalé en la primera evaluación",
+      "que_haria_falta": "Que CERRAR no cierre ni quite la etiqueta crm_tarjeta cuando la etapa es dia_siguiente (pedido vivo), u otra regla equivalente. Añadir un caso: DIA-SIGUIENTE → CERRAR → ETAPA-ALISTANDO al día siguiente → una sola tarjeta, sin perdido"
+    },
+    {
+      "id": "V-AE-12",
+      "gravedad": "baja",
+      "titulo": "CRM-SYNC paso 3 dice lo contrario de lo que hace",
+      "evidencia": "«Cambiar estado: abierto (garantiza que nunca se reutiliza una tarjeta ganada o perdida si un CERRAR anterior falló)». Si un CERRAR falló después de poner ganado y antes de quitar crm_tarjeta, el paso 3 reabre esa tarjeta ganada y la reutiliza para el pedido nuevo, con lo que se pierde el ganado. Es improbable, pero el texto lo da como garantía",
+      "que_haria_falta": "Corregir el texto, o que CRM-SYNC no reabra una tarjeta ganada o perdida (por ejemplo, crear una nueva si la última no está abierta)"
+    },
+    {
+      "id": "V-AE-13",
+      "gravedad": "baja",
+      "titulo": "Detalles pendientes en los casos y en el plan",
+      "evidencia": "(a) CP-409 sigue diciendo «Nuevo aviso (ETAPA-ALISTANDO)», pero en el orden nuevo el aviso ya está pendiente: PUENTE-ALISTAR daría R-PUENTE-OCUPADO. (b) CP-423 espera que NOTA lance CRM-SYNC y cree la tarjeta con su descripción; en la v1.1 la crea PEDIDO-LISTO con R-PEDIDO y NOTA solo comenta. (c) La regla de sesión D-PP-8 («entre casos que pasan por ENTRADA: CERRAR…») aplicada después de CP-417, a mitad del bloque de pedido, cerraría el pedido y estropearía los casos críticos siguientes; hace falta una excepción para los casos del equipo. (d) La baja de CP-443 deja la etiqueta no_contactar antes de CP-445 y de los casos siguientes, y el orden no dice cuándo quitarla. (e) El paso 1 del plan §11 sigue listando «SO-1 a SO-5…» y «si SO-1 encuentra…», sin SO-1b, SO-2b ni SO-14 (el orden de casos sí los tiene)",
+      "que_haria_falta": "Ajustar los textos de CP-409 y CP-423, añadir la excepción a D-PP-8, quitar no_contactar después de CP-443 y actualizar el paso 1 del plan"
+    },
+    {
+      "id": "V-AE-14",
+      "gravedad": "baja",
+      "titulo": "Las plantillas existentes se citan «solo por nombre», aunque la sonda registra que son de Marketing",
+      "evidencia": "propuesta.md (O2, §5.5, SO-14), plantillas-whatsapp.md:6 e intervencion-henry.md §1 fila 3 sugieren valorar reutilizar alerta_cliente_nuevo y ruteo_sedes_compra, «vistas solo por nombre». En cambio, evaluaciones/2026-11-24-avisos-equipo-whatsapp/sondas-2026-11-24.md (tabla de Ajustes, ~13:35) las registra como MARKETING / APPROVED y concluye «Ninguna sirve para el aviso al equipo». Reutilizar una de Marketing para un aviso operativo contradice D-AV-5 (Utilidad)",
+      "que_haria_falta": "Recoger la categoría en el paquete: si se reutilizan, sería con coste de Marketing, o se descartan como dice la sonda. SO-14 queda solo para saber qué hacen hoy en producción"
+    }
+  ],
+  "resumen": "La v1.1 resuelve V-AE-01 a V-AE-09 en lo que pedían. La política propuesta, comprobada con politica.permitir en memoria, da 141 PERMITIDO y deja BLOQUEADO las dos plantilla-wa y el nivel 3. notas-crm.md está íntegro. Mi modelo propio confirma que un pedido, la consulta posterior, la encuesta, un pedido nuevo y un pedido perdido ya no duplican tarjetas. Queda un hallazgo alto (V-AE-10): CERRAR decide ganado con la etapa conservada, así que un corporativo cuyo último pedido fue entregado y que cierra sin pedido nuevo deja su Lead «ganado». Y uno medio (V-AE-11): un pedido para el día siguiente con la conversación cerrada por la noche deja una tarjeta perdida falsa y otra nueva. No se aprueba. En nivel 2 se puede construir todo salvo los cambios de CERRAR y CORPORATIVO. Unittest: 903 pruebas, solo los 2 fallos conocidos y ajenos."
+}

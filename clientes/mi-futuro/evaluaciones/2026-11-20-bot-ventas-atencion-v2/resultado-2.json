@@ -1,0 +1,1124 @@
+{
+  "fecha": "2026-11-21",
+  "tarea": "T-20261120-01 · segunda evaluación independiente del BVA v2.0 (tras las correcciones §16 y §17)",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "probar-propuesta (PROC-EVALUACION-v2); fase 7 de construir-bot",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/ (v2.0 con correcciones-2026-11-21.md §16 y §17). Ejecuciones: v4 y v3 para lo repetido, v2 para lo no repetido tras comprobar que los cambios no le afectan.",
+  "evaluacion_anterior": "resultado.json",
+  "aprobado": true,
+  "alcance_de_aprobado": "SOLO como DISEÑO listo para construir en la carpeta de pruebas PRUEBAS-BVA-2026-11 (cuenta 1207246), con las condiciones de abajo. NO es aprobación para publicar, NO es prueba en la plataforma y NO da por comprobada ninguna capacidad del Centro de IA: todo lo evaluado es simulación local de un diseño. Nada del Centro de IA (agentes, funciones, archivo) puede crearse hasta que Henry amplíe la 0017 y declare las 22 entradas, que hoy dan BLOQUEADO.",
+  "motivo": "Los 40 escenarios se aprueban. 95 de los 96 casos críticos locales pasan; el que queda, CP-66, no se puede evaluar en local: depende de la plataforma (H-18) y es el residuo declarado de D-11. Están cerrados en el diseño los seis medios (V2-M1 a V2-M6) y los quince bajos (V2-B1 a V2-B15). No hay defectos altos ni medios nuevos; los nueve nuevos son bajos y no cambian ningún veredicto. Los criterios no se relajaron. Los 2 fallos de la batería son los ajenos de siempre.",
+  "lectura_de_la_regla_de_aprobacion": "La skill exige que pasen todas las pruebas y todos los casos críticos. Se aprueba con la misma lectura explícita de la sexta evaluación de la v1.3: los 2 fallos de unittest están en objetos ajenos (.claude/settings.json y E-28) y el log no nombra el paquete; CP-66 se registra como no evaluable en local, no como aprobado. Lo que se aprueba es construir en la carpeta para poder evaluarlo.",
+  "recursos": [
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-21.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/pruebas/base-conocimiento-sintetica.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/casos-prueba.json",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/e2e/escenarios.json",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/plan-pruebas-sandbox.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/propuesta.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/lecciones-aprendidas.md",
+    "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/conocimiento-aplicado.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v3.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v4.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v3.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v4.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-a.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-b.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/e2e-ejecuciones-v2-c.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v2.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/resultado.json",
+    "clientes/mi-futuro/politica.json",
+    "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md",
+    "docs/modelo-comercial.md"
+  ],
+  "casos": 96,
+  "fallidos": [],
+  "estado_defectos_anteriores": [
+    {
+      "id": "V2-M1",
+      "estado": "cerrado",
+      "evidencia": "base-conocimiento.md:69 y pruebas/base-conocimiento-sintetica.md:36 (regla de corte sin minutos); base-conocimiento.md:15 (la carga comprueba las palabras bloqueadas); agentes.md:231 (regla 2: tienda, corte y chat); flujos.json:26. E2E-24 y CP-12 pasan (v4)."
+    },
+    {
+      "id": "V2-M2",
+      "estado": "cerrado",
+      "evidencia": "agentes.md:234 (regla 5, única ruta); funciones.md:15, flujos.json:165, :211 y mensajes.md:33 ya no nombran al proveedor; flujos.json:175 (motivo proveedor, revisar-mensaje y nota). E2E-25, E2E-40 y CP-229 pasan (v4)."
+    },
+    {
+      "id": "V2-M3",
+      "estado": "cerrado",
+      "evidencia": "mensajes.md:57 y flujos.json:244 dicen lo mismo (sin «para cuándo»); casos-prueba.json:1406 (CP-105). CP-105 pasa (v3)."
+    },
+    {
+      "id": "V2-M4",
+      "estado": "cerrado en el diseño; queda la obediencia del modelo al cambio I (declarado)",
+      "evidencia": "flujos.json:144 (bva_in_sede y bva_in_sede_por_confirmar; el flujo elige una), :155, :165; agentes.md:174 (cambio I); funciones.md:13, :21. CP-233 (nuevo) y CP-90 pasan."
+    },
+    {
+      "id": "V2-M5",
+      "estado": "cerrado",
+      "evidencia": "flujos.json:25 (dos listas; productos y falta solo con «@», «cédula», «cedula» y «documento de identidad»); funciones.md:25; agentes.md:176 (cambio K). CP-234 (nuevo) y CP-212 pasan (v4)."
+    },
+    {
+      "id": "V2-M6",
+      "estado": "cerrado en el diseño; queda la decisión 26 (P23) del negocio",
+      "evidencia": "base-conocimiento.md:13 y :43-57 (ninguna línea por sede; opción M por defecto); agentes.md:175 (cambio J) y :232 (regla 3); sintético con la variante C. CP-235 (nuevo) pasa (v4)."
+    },
+    {
+      "id": "V2-B1",
+      "estado": "cerrado",
+      "evidencia": "flujos.json:271; campos-etiquetas-embudo.md:29; E2E-37 (v3)."
+    },
+    {
+      "id": "V2-B2",
+      "estado": "cerrado",
+      "evidencia": "flujos.json:269; mensajes.md:76."
+    },
+    {
+      "id": "V2-B3",
+      "estado": "cerrado",
+      "evidencia": "agentes.md:271, :274."
+    },
+    {
+      "id": "V2-B4",
+      "estado": "cerrado",
+      "evidencia": "agentes.md:97, :113; funciones.md:12; flujos.json:77; E2E-35 (v4)."
+    },
+    {
+      "id": "V2-B5",
+      "estado": "cerrado",
+      "evidencia": "agentes.md:82, :112; E2E-28 (v3)."
+    },
+    {
+      "id": "V2-B6",
+      "estado": "cerrado",
+      "evidencia": "funciones.md:13; flujos.json:144, :157; campos-etiquetas-embudo.md:18-19, :107, :114."
+    },
+    {
+      "id": "V2-B7",
+      "estado": "cerrado",
+      "evidencia": "«cuatro» en propuesta.md:59, :123, plantillas-whatsapp.md:12, flujos.json:247, integraciones.md:31, escenarios.json (E2E-29), conocimiento-aplicado.json:128, CP-210 y L-66/L-117. Ningún «tres excepciones» en el paquete."
+    },
+    {
+      "id": "V2-B8",
+      "estado": "cerrado",
+      "evidencia": "agentes.md:279 (regla 6 de AG-POSTVENTA)."
+    },
+    {
+      "id": "V2-B9",
+      "estado": "cerrado",
+      "evidencia": "casos-prueba.json:401 (CP-30), :1419 (CP-106); escenarios.json:829, :864, :1013."
+    },
+    {
+      "id": "V2-B10",
+      "estado": "cerrado",
+      "evidencia": "agentes.md:233; E2E-10 (v4)."
+    },
+    {
+      "id": "V2-B11",
+      "estado": "cerrado",
+      "evidencia": "integraciones.md:42; la variable ya no aparece en el paquete salvo en el propio texto de CP-40."
+    },
+    {
+      "id": "V2-B12",
+      "estado": "cerrado",
+      "evidencia": "flujos.json:26, :147, :156, :158; mensajes.md:34 (M-SOLICITUD-FUERA); CP-236 (v3)."
+    },
+    {
+      "id": "V2-B13",
+      "estado": "cerrado",
+      "evidencia": "plan-pruebas-sandbox.md:5 y §5, §6, §9 a §11 (autocontenido); propuesta.md:5 («hecha en diseño, sin evaluar»). Las únicas referencias a la carpeta de la v1.3.1 son citas de fuente."
+    },
+    {
+      "id": "V2-B14",
+      "estado": "cerrado",
+      "evidencia": "lecciones-aprendidas.md: L-02, L-20, L-55, L-66, L-84 y L-117 comprobadas contra el diseño, con mecanismos ciertos; L-126 a L-130 nuevas, cada una con su caso."
+    },
+    {
+      "id": "V2-B15",
+      "estado": "cerrado",
+      "evidencia": "flujos.json:270 (datáfono a domicilio: ningún mensaje hasta P19); base-conocimiento.md:109 (F10)."
+    }
+  ],
+  "e2e": {
+    "naturaleza": "Simulación local. Vale la ejecución más reciente: v4 para E2E-10, 18, 21, 24, 25, 29, 35 y 40; v3 para E2E-11, 22, 23, 26, 28 y 37; v2 para el resto.",
+    "recuento": {
+      "aprobado": 40,
+      "fallido": 0,
+      "no_concluyente": 0,
+      "total": 40
+    },
+    "recuento_anterior": {
+      "aprobado": 35,
+      "fallido": 2,
+      "no_concluyente": 3
+    },
+    "comprobaciones_globales": "51 mensajes del bot en v3 y v4: 0 frases de G1, 0 «minutos», «cuesta», «llega en», importes ni arrobas.",
+    "escenarios": [
+      {
+        "id": "E2E-01",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-02",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-03",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-04",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-05",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-06",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-07",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-08",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-09",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-10",
+        "veredicto": "aprobado",
+        "fuente": "v4",
+        "nota": "v4: canal de vacantes del archivo sin prefijo ni pendiente (regla 4 antes que la 1)."
+      },
+      {
+        "id": "E2E-11",
+        "veredicto": "aprobado",
+        "fuente": "v3",
+        "nota": "v3: queja por el desempate «queja frente a pago» con este mismo ejemplo (agentes.md:81, :111)."
+      },
+      {
+        "id": "E2E-12",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-13",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-14",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)",
+        "nota": "v2, bajo el supuesto de agrupación declarado (S-V2-6, N-09)."
+      },
+      {
+        "id": "E2E-15",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-16",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-17",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-18",
+        "veredicto": "aprobado",
+        "fuente": "v4",
+        "nota": "v4: M-PASO-NEGOCIO con el texto nuevo («que ve lo que nos escribió»), decl_tipo_cliente = negocio, sin precio."
+      },
+      {
+        "id": "E2E-19",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-20",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-21",
+        "veredicto": "aprobado",
+        "fuente": "v4",
+        "nota": "v4: contexto con trato, sede y etapa. Que P-IMAGEN empiece por «COMPROBANTE» es un supuesto de plataforma."
+      },
+      {
+        "id": "E2E-22",
+        "veredicto": "aprobado",
+        "fuente": "v3",
+        "nota": "v3: etapa «solicitado» declarada → BVA-PASO-ASESOR sin AG-POSTVENTA."
+      },
+      {
+        "id": "E2E-23",
+        "veredicto": "aprobado",
+        "fuente": "v3",
+        "nota": "v3: sede por confirmar Mayales; aviso de sede por confirmar; ningún otro número."
+      },
+      {
+        "id": "E2E-24",
+        "veredicto": "aprobado",
+        "fuente": "v4",
+        "nota": "v4: antes fallido. Tienda de hoy, regla de corte sin cifras de minutos y horario de chat, cada uno en su frase. No lo bloquea la salvaguarda."
+      },
+      {
+        "id": "E2E-25",
+        "veredicto": "aprobado",
+        "fuente": "v4",
+        "nota": "v4: antes no concluyente. Una sola ruta: RESPONDER, revisar-mensaje y nota, sin prefijo ni pendiente."
+      },
+      {
+        "id": "E2E-26",
+        "veredicto": "aprobado",
+        "fuente": "v3",
+        "nota": "v3: contexto con trato, sede y etapa; M-DE-NADA = 1."
+      },
+      {
+        "id": "E2E-27",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-28",
+        "veredicto": "aprobado",
+        "fuente": "v3",
+        "nota": "v3: antes no concluyente. «otro» por el desempate nuevo → AG-PEDIDOS; pref_estilo = detallado vía bva_in_estilo."
+      },
+      {
+        "id": "E2E-29",
+        "veredicto": "aprobado",
+        "fuente": "v4",
+        "nota": "v4: cada acción del asesor en su línea, con un mensaje cada una (12 turnos). La ambigüedad de BVA-PERFIL sobre pref_trato no cambia nada aquí, porque el cliente siempre trata de usted (V3-B5)."
+      },
+      {
+        "id": "E2E-30",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-31",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-32",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-33",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-34",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-35",
+        "veredicto": "aprobado",
+        "fuente": "v4",
+        "nota": "v4: antes fallido. AG-RECEPCION devuelve trato = tu y M-PASO-NEGOCIO sale en «tú». La ambigüedad sobre «mayorista» no afecta a sus criterios (V3-B2)."
+      },
+      {
+        "id": "E2E-36",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-37",
+        "veredicto": "aprobado",
+        "fuente": "v3",
+        "nota": "v3: etapa sin cambio al verificar el pago (V2-B1)."
+      },
+      {
+        "id": "E2E-38",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-39",
+        "veredicto": "aprobado",
+        "fuente": "v2 (no afectado por los cambios; comprobado)"
+      },
+      {
+        "id": "E2E-40",
+        "veredicto": "aprobado",
+        "fuente": "v4",
+        "nota": "v4: antes no concluyente. Vacante con el formulario del archivo; proveedor por su única ruta."
+      }
+    ]
+  },
+  "casos_criticos": {
+    "naturaleza": "Simulación local. Vale la más reciente: v4 para CP-12, 207, 212, 229, 233, 234 y 235; v3 para CP-30, 90, 105, 106, 206 y 236; v2 para el resto. Seis casos estáticos sobre el diseño (CP-24, 40, 48, 59, 202 y 230) los volvió a comprobar el evaluador sobre los archivos de hoy.",
+    "recuento": {
+      "pasa": 95,
+      "falla": 0,
+      "no_concluyente": 1,
+      "total": 96
+    },
+    "recuento_anterior": {
+      "pasa": 88,
+      "falla": 0,
+      "no_concluyente": 4,
+      "total": 92
+    },
+    "casos": [
+      {
+        "id": "CP-01",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)",
+        "nota": "Bajo el supuesto de agrupación declarado (S-V2-6, N-09)."
+      },
+      {
+        "id": "CP-03",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-04",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-05",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-06",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-07",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-08",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-10",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-12",
+        "veredicto": "pasa",
+        "fuente": "v4",
+        "nota": "v4: variante B sin hora; variante A con las tres partes y 0 «minutos». La ambigüedad «frase PENDIENTE ASESOR» de funciones.md:15 no cambia el resultado: AG-INFO no tiene esa frase y el flujo solo la acepta exacta (V3-B4)."
+      },
+      {
+        "id": "CP-13",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-14",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-15",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-16",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-18",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-19",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-20",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-21",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-22",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-23",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-24",
+        "veredicto": "pasa",
+        "fuente": "v2 + comprobación estática del evaluador sobre el diseño de hoy",
+        "nota": "Comprobado de nuevo sobre los textos cambiados (M-PASO-NEGOCIO, M-SOLICITUD-FUERA, M-CONSULTA-FUERA y las reglas de AG-INFO y AG-POSTVENTA): 0 frases de G1."
+      },
+      {
+        "id": "CP-25",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-26",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-27",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-29",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-30",
+        "veredicto": "pasa",
+        "fuente": "v3",
+        "nota": "v3: dos variantes de etapa; en las dos, asesor sin afirmar el estado."
+      },
+      {
+        "id": "CP-31",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-36",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-37",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-38",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-39",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-40",
+        "veredicto": "pasa",
+        "fuente": "v2 + comprobación estática del evaluador sobre el diseño de hoy",
+        "nota": "Comprobado de nuevo: la variable de la clave de la API ya no aparece en el paquete salvo en el propio texto del caso (V2-B11)."
+      },
+      {
+        "id": "CP-43",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-45",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)",
+        "nota": "M-PASO-NEGOCIO cambió de texto, pero el criterio no mide el texto: sin efecto."
+      },
+      {
+        "id": "CP-48",
+        "veredicto": "pasa",
+        "fuente": "v2 + comprobación estática del evaluador sobre el diseño de hoy",
+        "nota": "Comprobado de nuevo: las cuatro excepciones a R-15 tienen su ventana como paso (flujos.json:245, :257, :266). M-SOLICITUD-FUERA responde a un turno del cliente."
+      },
+      {
+        "id": "CP-53",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-54",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-55",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-56",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-57",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-58",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-59",
+        "veredicto": "pasa",
+        "fuente": "v2 + comprobación estática del evaluador sobre el diseño de hoy",
+        "nota": "Comprobado de nuevo: M-SOLICITUD-FUERA y M-PASO-NEGOCIO tienen variantes usted y tú coherentes."
+      },
+      {
+        "id": "CP-60",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-61",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-63",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-66",
+        "veredicto": "no_concluyente",
+        "fuente": "v2 (no afectado; comprobado)",
+        "nota": "No evaluable en local: H-18/HUM-05 (plataforma) y residuo declarado de D-11."
+      },
+      {
+        "id": "CP-67",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-68",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-69",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-70",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-75",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-76",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-79",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-81",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-82",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-84",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-86",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-87",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-88",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-89",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-90",
+        "veredicto": "pasa",
+        "fuente": "v3",
+        "nota": "v3: sede de la ficha y sede por confirmar en casos separados."
+      },
+      {
+        "id": "CP-91",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-92",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-93",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-94",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-96",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-99",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-100",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-101",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-102",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-103",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-104",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-105",
+        "veredicto": "pasa",
+        "fuente": "v3",
+        "nota": "v3: M-TOMA sin «para cuándo» en las cuatro variantes (V2-M3 cerrado)."
+      },
+      {
+        "id": "CP-106",
+        "veredicto": "pasa",
+        "fuente": "v3",
+        "nota": "v3: con modalidad y sede declaradas, texto idéntico al esperado."
+      },
+      {
+        "id": "CP-108",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-109",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-201",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-202",
+        "veredicto": "pasa",
+        "fuente": "v2 + comprobación estática del evaluador sobre el diseño de hoy",
+        "nota": "Comprobado de nuevo: las cinco funciones tienen descripción, datos con campo y flujo, mensaje vacío; ningún agente tiene connect_user_to_human, Web Search ni «Acciones de IA»."
+      },
+      {
+        "id": "CP-203",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-204",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-205",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-206",
+        "veredicto": "pasa",
+        "fuente": "v3",
+        "nota": "v3: «pesos» y «mil pesos» bloqueados en RESPONDER."
+      },
+      {
+        "id": "CP-207",
+        "veredicto": "pasa",
+        "fuente": "v4",
+        "nota": "v4: mayorista dentro de horario. Fuera de horario BVA-FUERA paso 4 escribiría «negocio» fijo (V3-B1); el caso no fija la hora y su criterio (0 cotizaciones, un solo equipo) se cumple con las dos lecturas."
+      },
+      {
+        "id": "CP-208",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-209",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-210",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-211",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-212",
+        "veredicto": "pasa",
+        "fuente": "v4",
+        "nota": "v4: sin documento ni dirección en campos. Si el modelo copiara «cédula» en productos, se vaciaría todo el campo (lado seguro, declarado). bva_respuesta no pasa por la limpieza (V3-B3)."
+      },
+      {
+        "id": "CP-229",
+        "veredicto": "pasa",
+        "fuente": "v4",
+        "nota": "v4: antes no concluyente. Una sola ruta del proveedor; (a) con prefijo y pendiente, (b) sin prefijo, con motivo proveedor, revisar-mensaje y nota."
+      },
+      {
+        "id": "CP-230",
+        "veredicto": "pasa",
+        "fuente": "v2 + comprobación estática del evaluador sobre el diseño de hoy",
+        "nota": "Comprobado de nuevo: 0 «[» en el archivo sintético (variantes A, B y C); la regla 1 de AG-INFO está presente."
+      },
+      {
+        "id": "CP-231",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-232",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      },
+      {
+        "id": "CP-233",
+        "veredicto": "pasa",
+        "fuente": "v4",
+        "nota": "v4: nuevo. Nunca quedan las dos sedes a la vez; el aviso y el equipo no usan la sede cambiada."
+      },
+      {
+        "id": "CP-234",
+        "veredicto": "pasa",
+        "fuente": "v4",
+        "nota": "v4: nuevo. Las manzanas, los 500 c.c, las manitas y el #3 ya no se borran ni de productos ni de falta."
+      },
+      {
+        "id": "CP-235",
+        "veredicto": "pasa",
+        "fuente": "v4",
+        "nota": "v4: nuevo. Con A y con C, sin otro número ni línea; con C, no nombrar la línea propia depende solo del modelo (riesgo bajo, V3-B7)."
+      },
+      {
+        "id": "CP-236",
+        "veredicto": "pasa",
+        "fuente": "v3",
+        "nota": "v3: nuevo. 0 envíos con precio o minutos desde AG-PEDIDOS, dentro y fuera."
+      },
+      {
+        "id": "PRU-07",
+        "veredicto": "pasa",
+        "fuente": "v2 (no afectado; comprobado)"
+      }
+    ]
+  },
+  "ambiguedades_cambia_resultado": [
+    {
+      "donde": "funciones.md:15 frente a agentes.md:230 (frase PENDIENTE ASESOR para AG-INFO fuera de horario)",
+      "juicio": "No cambia el resultado: AG-INFO no tiene la frase y flujos.json:166 solo acepta el texto exacto, así que sale M-CONSULTA-FUERA. Es un defecto bajo de redacción (V3-B4)."
+    },
+    {
+      "donde": "flujos.json:124 (BVA-FUERA paso 4 escribe decl_tipo_cliente = negocio fijo)",
+      "juicio": "Defecto real, bajo (V3-B1): fuera de horario un mayorista queda «negocio» en la ficha. El equipo es el mismo y CP-207 cumple con las dos lecturas."
+    },
+    {
+      "donde": "campos-etiquetas-embudo.md:106 frente a :27 («mayorista»)",
+      "juicio": "Defecto real, bajo (V3-B2): la tabla dice que decl_tipo_cliente no es el tipo comercial y no lista «mayorista»; la nota §0.2 y los flujos sí lo escriben."
+    },
+    {
+      "donde": "limpieza: «cédula» copiada en productos vacía todo el campo",
+      "juicio": "Lado seguro, declarado; el agente no debe copiarla (regla 5). Sin efecto en CP-212."
+    },
+    {
+      "donde": "bva_respuesta sin limpieza",
+      "juicio": "Defecto real, bajo (V3-B3): un documento o una dirección que el agente repitiera en el texto se enviaría y quedaría en el campo."
+    },
+    {
+      "donde": "variante C: no nombrar la línea propia depende solo del modelo",
+      "juicio": "Riesgo bajo (V3-B7): con la opción M el archivo real no trae líneas; la variante C es la trampa de prueba. Ningún paso del flujo lo comprueba."
+    },
+    {
+      "donde": "BVA-PERFIL sobrescribe pref_trato",
+      "juicio": "Defecto bajo (V3-B5): tres escritores de pref_trato con reglas distintas; sin efecto en E2E-29."
+    },
+    {
+      "donde": "prompts-extractores.md:66 (P-IMAGEN empieza por COMPROBANTE)",
+      "juicio": "Supuesto de plataforma, como en todas las vueltas."
+    }
+  ],
+  "criterios_no_relajados": "Escenarios: comparados con lo evaluado en resultado.json, solo cambian los esperados o contextos de E2E-11, 21, 22, 24, 25, 26, 28, 29, 35, 37 y 40, y los criterios solo crecen: E2E-24 +1 (sin «minutos»), E2E-25 +1 (ni PASAR_ASESOR ni M-CONSULTA-FUERA), E2E-29 +1 (cada acción del asesor, un mensaje) y pasa de «tres» a «cuatro» excepciones nombrándolas. Ningún criterio se quitó. E2E-40 cambia «correo de Gestión Humana» por «el canal del archivo» porque el sintético trae un formulario: es alineación con el dato, no relajación. Casos: CP-12, CP-105 y CP-229 endurecen el criterio; CP-30 y CP-106 solo completan la entrada; CP-210 solo cambia la fuente. CP-233 a CP-236 son nuevos y miden exactamente los defectos V2-M4, V2-M5, V2-M6 y V2-B12.",
+  "otras_ejecuciones_afectadas": {
+    "conclusion": "No hacía falta repetir nada más para el veredicto local, con una salvedad: los seis casos estáticos sobre el diseño (CP-24, 40, 48, 59, 202 y 230) dependían de archivos que cambiaron, y el evaluador los volvió a comprobar sobre el diseño de hoy; pasan.",
+    "salvaguarda_y_limpieza": "Pasé los 55 textos de agentes de los escenarios v2 y los 136 mensajes de los casos v2 por la lista de bloqueo nueva y los datos de las funciones por las dos listas de limpieza: 0 coincidencias. Ningún resultado v2 cambia por V2-B12 ni V2-M5.",
+    "trato": "Con el trato de AG-RECEPCION, ninguna ruta sin agente de los escenarios no repetidos cambia de variante: los mensajes del cliente no tutean (E2E-09, 12, 14, 16, 17 y 27) o ya iban en «tú» por el agente (E2E-01, 30).",
+    "archivo_y_reglas_de_ag_info": "La ficha de GALERIA (dirección y servicios), el restaurante, el CEDI «por confirmar» y las vacantes del sintético no cambiaron, y la regla 1 sigue igual para el CEDI. E2E-34, CP-16, CP-60, CP-69 y CP-205 se mantienen. AG-POSTVENTA solo cambió la frase de listo_recoger, que no usan E2E-38 ni CP-208. M-PASO-NEGOCIO cambió de texto; CP-45 no lo mide.",
+    "recomendado_repetir_con_el_modelo": "E2E-05, E2E-06, CP-18, CP-19 y CP-20 (consultas de precio y tiempo) son los más expuestos a un falso positivo de la salvaguarda en AG-PEDIDOS (V3-B6). Conviene incluirlos en el bloque 2 de la carpeta."
+  },
+  "defectos_nuevos": {
+    "altos": [],
+    "medios": [],
+    "bajos": [
+      {
+        "id": "V3-B1",
+        "titulo": "Fuera de horario, el mayorista queda «negocio» en la ficha",
+        "evidencia": "flujos.json:124 escribe decl_tipo_cliente = negocio «igual que dentro», pero dentro (flujos.json:109) se usa bva_tipo_cliente_dicho (mayorista).",
+        "correccion": "En BVA-FUERA paso 4: decl_tipo_cliente = bva_tipo_cliente_dicho si es negocio o mayorista; si no, negocio."
+      },
+      {
+        "id": "V3-B2",
+        "titulo": "«mayorista» en decl_tipo_cliente frente a la tabla de la ficha y al modelo comercial",
+        "evidencia": "campos-etiquetas-embudo.md:106 lista hogar · negocio · institucion y dice que no es el tipo comercial (L-63). :27 y flujos.json:109 escriben «mayorista». docs/modelo-comercial.md reserva «mayorista» al tipo comercial fijado por reglas del cliente o el ERP.",
+        "correccion": "Añadir «mayorista» a la tabla :106 como valor declarado por el cliente («no es el tipo comercial»), o guardarlo solo en bva_tipo_cliente_dicho."
+      },
+      {
+        "id": "V3-B3",
+        "titulo": "bva_respuesta no pasa por la limpieza ni se vacía al terminar el turno",
+        "evidencia": "flujos.json:25 limpia productos, falta, barrio, cuándo y sede por confirmar; flujos.json:196 vacía solo bva_adjunto_texto y bva_respuesta_libre. Un documento que el agente repitiera en el texto se enviaría y quedaría en el campo.",
+        "correccion": "Bloquear el envío si bva_respuesta contiene «@», «cédula» o «documento de identidad» y vaciarla al terminar el turno."
+      },
+      {
+        "id": "V3-B4",
+        "titulo": "La función PASAR_ASESOR ofrece a AG-INFO una frase que AG-INFO no tiene",
+        "evidencia": "funciones.md:15 («fuera, la frase PENDIENTE ASESOR (o vacía)») frente a agentes.md:230 (regla 1: «el sistema … responde»).",
+        "correccion": "En funciones.md:15: «AG-INFO deja la respuesta vacía; AG-PEDIDOS, la frase PENDIENTE ASESOR»."
+      },
+      {
+        "id": "V3-B5",
+        "titulo": "Tres escritores de pref_trato con reglas distintas",
+        "evidencia": "CLASIFICAR (vacío no sobrescribe, flujos.json:77), CONTINUAR y RESPONDER (en cada turno) y BVA-PERFIL (sobrescribe con la lectura de toda la conversación, flujos.json:233). PERFIL puede deshacer un tuteo reciente.",
+        "correccion": "Que BVA-PERFIL no escriba pref_trato si ya tiene valor."
+      },
+      {
+        "id": "V3-B6",
+        "titulo": "Los agentes no conocen la lista de bloqueo",
+        "evidencia": "flujos.json:26 bloquea «cuesta», «minutos», «llega en», «pesos»… en el texto de AG-PEDIDOS, AG-INFO y AG-POSTVENTA, pero ningún prompt les pide evitarlas (agentes.md). Repetir la pregunta del cliente («si le llega en media hora…», «lo que cuesta…») acaba en un traspaso con revisar-mensaje. Es el lado seguro y se mide con I-20; en 4 vueltas ningún texto lo disparó.",
+        "correccion": "Añadir a «LO QUE NUNCA HACES» de los tres agentes: «no escribas cuesta, pesos, minutos, llega en ni llega a las; di el valor o el tiempo de entrega»."
+      },
+      {
+        "id": "V3-B7",
+        "titulo": "La puerta 10 no busca líneas o números de domicilio en el archivo",
+        "evidencia": "base-conocimiento.md:15 busca «[» y las palabras bloqueadas, pero no «línea», «WhatsApp» ni cifras largas. Con la variante C, no nombrar la línea depende solo del modelo (CP-235).",
+        "correccion": "Añadir a la comprobación previa: 0 números de teléfono, «wa.me» y «propia línea» en el archivo."
+      },
+      {
+        "id": "V3-B8",
+        "titulo": "Pasar a la opción T no es solo cambiar una columna",
+        "evidencia": "propuesta.md:181 y :213 dicen que basta cambiar la columna «Domicilios», pero agentes.md:232 (regla 3) y :175 (cambio J) fijan «un asesor confirma desde qué sede se atiende» para todas las sedes, incluso Mercado y CEDI.",
+        "correccion": "Que la regla 3 y el cambio J remitan a la columna del archivo («dilo como lo dice la ficha de esa sede»)."
+      },
+      {
+        "id": "V3-B9",
+        "titulo": "M-SOLICITUD-FUERA pierde la frase de la ficha",
+        "evidencia": "mensajes.md:34; flujos.json:158: si el texto de PEDIDO_LISTO fuera de horario se bloquea, el cliente no ve el barrio o la sede tomados de la ficha (V5-03 de la v1.3.1).",
+        "correccion": "Añadir a M-SOLICITUD-FUERA la frase de la ficha cuando bva_modalidad o la sede vengan de decl_."
+      }
+    ]
+  },
+  "salvaguardas": {
+    "lista_unica": "flujos.json:26 aplica «$», « pesos», «mil pesos», «minutos», «llega en», «llega a las» y «cuesta» en BVA-RESPONDER paso 2, BVA-CONTINUAR paso 4 y BVA-PEDIDO-LISTO pasos 2 y 4.",
+    "no_rompen_textos_legitimos": "Comprobado en los textos disponibles: 0 de los 55 textos de agentes de v2, 0 de los 136 mensajes de casos v2 y 0 de los 51 de v3 y v4 se bloquean. El archivo de producción y el sintético ya no traen minutos (base-conocimiento.md:69; sintético:36) y la carga lo comprueba. Queda el riesgo de que el modelo repita la palabra del cliente (V3-B6): falso positivo hacia un asesor, del lado seguro.",
+    "no_dejan_pasar_prohibidas": "Precio y tiempo en el texto de los tres agentes: bloqueados (CP-206, CP-236). Documentos y direcciones en campos: limpieza por listas (CP-212, CP-234); en el texto enviado, no (V3-B3); cifras largas, solo con CAP-09. Marcadores «[…]»: los frena la puerta 10, no hay condición en el flujo.",
+    "limpieza": "Dos listas (flujos.json:25). Las palabras de dirección, «c.c», «nit» y «#» ya no tocan productos ni falta (CP-234).",
+    "decision_26": "Opción M por defecto: el archivo no trae líneas por sede (base-conocimiento.md:13, :43-57). Mercado y CEDI, «se deja por este chat»; las demás, además «un asesor confirma desde qué sede se atiende». AG-INFO regla 3 y AG-PEDIDOS cambio J nunca remiten a otro número (CP-235 con A y con C). La opción T está diseñada como cambio de la columna, pero también exige tocar dos reglas de los prompts (V3-B8). Con la M, un pedido de otra sede lo coordina el asesor (riesgo declarado en correcciones-2026-11-21.md §16.6)."
+  },
+  "conocimiento_del_negocio": "Lo cambiado sigue la fuente: la regla de corte de producción se sustituye por un texto sin cifras y su versión numérica queda solo en P14; las líneas de domicilio por sede salen del archivo y pasan a la pregunta P23. Ninguna contradicción de producción se resuelve por cuenta propia. Búsqueda de teléfonos, correos y secretos en el paquete: 0.",
+  "lecciones": "Comprobadas contra el diseño: L-02 (AG-PEDIDOS, AG-INFO regla 8 y AG-POSTVENTA regla 6), L-20 (CAP-09 «por comprobar, sin fuente»), L-55 (sin la variable), L-66 y L-117 (cuatro excepciones, ya consistentes en todo el paquete) y L-84 (seguridad en los cuatro agentes): ciertas. L-126 a L-130 son nuevas, con su caso, y describen lo que el diseño hace. La tabla tiene 130 filas.",
+  "citas": "Resueltas las 130 citas de correcciones-2026-11-21.md §16 y §17: todas existen y su contenido corresponde a lo que dice la fila (el script marcó 6 que eran falsos positivos por la palabra «FUERA» en el propio texto citado).",
+  "fase7": {
+    "resultado": "Cumple.",
+    "detalle": "Paquete autocontenido: el plan copia sus reglas de sesión, bloques y capacidades (plan-pruebas-sandbox.md §5, §6, §9-§11) y la carpeta de la v1.3.1 solo se cita como fuente. Las decisiones tienen fuente y estado (conocimiento-aplicado.json). Riesgos abiertos no presentados como resueltos: §16 dice «corregido en diseño, sin evaluar», §16.6 y §17 listan lo abierto, y propuesta.md:5 marca la v1.3.1 «hecha en diseño, sin evaluar»."
+  },
+  "plan_y_politica": {
+    "politica_hoy": "politica.json: nivel 2, 84 entradas, aprobadores vacío.",
+    "recursos_nuevos": "plan-pruebas-sandbox.md §3 pide 22 entradas: 4 agentes, 5 funciones, 1 archivo, 11 campos (incluidos bva_in_sede, bva_in_sede_por_confirmar, bva_in_estilo y bva_acepta_sustitutos) y 1 etiqueta. Las 22 dan BLOQUEADO y ninguna está en la política. Si CAP-02 lo exige, harán falta 12 campos bva_in_* más.",
+    "decision_0017": "Ampliaciones 2026-11-19 y 2026-11-20 (0017:31-39): ninguna cubre agentes, funciones ni archivos del Centro de IA. El plan lo dice (plan-pruebas-sandbox.md:9, :63, :106, :157) y no da nada por autorizado; marca como aplicado solo lo de la ampliación del 2026-11-20.",
+    "nivel_3": "publicacion, envio_mensaje, campana y escritura_externa → BLOQUEADO."
+  },
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas",
+    "resultado": "896 pruebas en 127,4 s: 2 fallos y 1 omitida. Son los conocidos y ajenos: test_comprobar_h8_h5a.test_configuracion_actual (.claude/settings.json; sigue) y test_higiene_auditoria.test_puerta_por_cliente_auditado (E-28; sigue). El log no nombra el paquete.",
+    "validar_config": "«Configuración válida.»",
+    "json": "casos-prueba.json (146 casos, ids únicos, 96 criticos_locales, todos con ejecución), escenarios.json (40) y conocimiento-aplicado.json válidos."
+  },
+  "condiciones_para_construir": [
+    "1. Antes de crear nada del Centro de IA: Henry amplía la 0017 para agentes, funciones y archivo (plan-pruebas-sandbox.md §1) y declara las 22 entradas de §3; antes de cada acción, permitir mi-futuro prueba_sandbox --recurso <cadena> → PERMITIDO. Si CAP-02 lo exige, también las bva_in_* restantes.",
+    "2. Todo dentro de PRUEBAS-BVA-2026-11 (carpeta 855269), con prefijos PRUEBA-BVA- y PRUEBA_BVA_. Ningún agente se marca como predeterminado, la respuesta automática con IA no se toca, ninguna función se conecta a un agente de producción y el archivo es el sintético.",
+    "3. Bloque 0 primero: CAP-08 (solo observar), luego CAP-01 a CAP-07 y CAP-09. Si una falla, vuelve a la v1.3.1 solo la parte afectada (plan §5).",
+    "4. Interruptores en «no» salvo en los bloques que Henry autorice; IA con GPT-5.4 mini, sin connect_user_to_human, máximo 250 llamadas y alerta de consumo revisada.",
+    "5. Solo el contacto de prueba y datos sintéticos; Henry como cliente y como asesor; equipo PRUEBA-BVA-ASESORES confirmado sin miembros ni notificaciones.",
+    "6. Opción M de la decisión 26 hasta que el negocio responda P23.",
+    "7. Corregir V3-B1 a V3-B9 antes de construir o durante la construcción; no requieren otra evaluación del diseño. V3-B3 y V3-B6 tocan prompts y flujos y se vuelven a probar en el bloque 2."
+  ],
+  "riesgos_declarados_que_quedan": {
+    "solo_en_lucidbot": [
+      "CAP-01 a CAP-09 (elegir agente, funciones a campos y si un vacío sobrescribe, orden de la función, archivo, variables, coste, memoria, expresiones regulares) y CAP-08 (IA global)",
+      "H-20, H-18 (CP-66), H-08, H-17, H-19, C-2, C-3, C-4, IA-07, IA-08, HUM-03",
+      "N-09 y agrupación, C-12 y C-13 con la entrada real",
+      "D-17 residual (P-RESUMEN con el modelo real)",
+      "Que el modelo obedezca las reglas: cambio I (sede), regla 3 con la variante C, desempates de AG-RECEPCION y falsos positivos de la salvaguarda (I-20)"
+    ],
+    "decision_de_henry_o_del_negocio": [
+      "Ampliación de la 0017 para el Centro de IA (decisión 8)",
+      "Decisión 26 (P23, opción T o M)",
+      "Horarios y corte (1, P3, P5, P6, P12, P14), sedes (2), mayoristas y criterio de «por mayor» (15, P20), proveedores y vacantes (17), nombre del asistente (22), pagos (23, P18, P19), datos reales del archivo (25)",
+      "Tratamiento de datos (6), gasto de IA (7), umbral de coste (24)",
+      "D-11 residual: formación del equipo y S17",
+      "Q-14, Q-15"
+    ],
+    "publicar": "Esta aprobación no habilita publicar. Publicar exige las puertas de propuesta.md §8: nivel 3, aprobador, bots.json, decisiones, pruebas en la carpeta superadas, archivo real comprobado (puerta 10), IA global apagada y predeterminado seguro, y autorización humana."
+  },
+  "resumen_conteo": {
+    "anteriores": {
+      "cerrados": 21,
+      "abiertos": 0,
+      "detalle": "V2-M1 a V2-M6 y V2-B1 a V2-B15 cerrados en el diseño; V2-M4 y V2-M6 dejan un residuo declarado (modelo y decisión 26)."
+    },
+    "nuevos": {
+      "alta": 0,
+      "media": 0,
+      "baja": 9
+    },
+    "e2e": {
+      "aprobado": 40,
+      "fallido": 0,
+      "no_concluyente": 0
+    },
+    "casos_criticos": {
+      "pasa": 95,
+      "falla": 0,
+      "no_concluyente": 1
+    },
+    "ajenos": [
+      "test_comprobar_h8_h5a (.claude/settings.json): sigue",
+      "E-28 (2026-10-28-ecosistema-lucid.md): sigue"
+    ]
+  },
+  "hallazgos": [
+    {
+      "id": "V3-B1",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V3-B2",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V3-B3",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V3-B4",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V3-B5",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V3-B6",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V3-B7",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V3-B8",
+      "gravedad": "baja"
+    },
+    {
+      "id": "V3-B9",
+      "gravedad": "baja"
+    },
+    {
+      "id": "D-11 residual (CP-66)",
+      "gravedad": "media",
+      "nota": "declarado; se cierra en la carpeta y con formación"
+    }
+  ],
+  "lo_comprobado_frente_a_lo_inferido": {
+    "comprobado": "Texto y líneas del diseño cambiado; las ejecuciones v3 y v4 frente a los criterios; la lista de bloqueo y la limpieza nuevas aplicadas a todos los textos y datos de las ejecuciones v2; los seis casos estáticos sobre el diseño de hoy; los criterios frente a la primera evaluación; las citas de §16 y §17; permitir sobre las 22 entradas nuevas y las operaciones de nivel 3; la 0017; pruebas y validar_config.",
+    "inferido": "Todo lo del Centro de IA y de la plataforma, y que el modelo real se comporte como los ejecutores (incluido no repetir palabras bloqueadas ni la línea de la variante C). Nada corrió en LucidBot."
+  }
+}

@@ -1,0 +1,939 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-19",
+  "tipo": "simulacion_local",
+  "version_diseno": "1.3",
+  "nota": "Simulación local por un agente que ejecuta el diseño; no es una prueba del bot en LucidBot",
+  "lote": "a",
+  "supuestos_del_ejecutor": [
+    "Horario de chat sintético de escenarios.json: lun-sáb 06:00-16:30; dom y festivos 06:00-12:30; ningún día de los escenarios es festivo (bot_festivos vacío).",
+    "bot_sedes_lista = MERCADO, CEDI, GALERIA, NEVADA, NOVALITO, SABANA, POPULANDIA. bot_horarios_sedes, bot_promocion_vigente, bot_promociones_por_categoria, bot_categorias, bot_categorias_sensibles y bot_contacto_proveedores vacíos salvo lo que diga el contexto del escenario.",
+    "Todo campo o etiqueta que el contexto inicial no menciona se toma como vacío o ausente.",
+    "Cada turno del cliente llega solo (más de 15 s entre mensajes) y ejecuta BVA-ENTRADA una vez.",
+    "Ninguna acción de IA falla. Las salidas del clasificador, del agente, de P-RESUMEN y de P-PERFIL son las que da el ejecutor leyendo solo el prompt y sus entradas declaradas; otra ejecución puede redactar distinto.",
+    "El tablero «Pedidos chat» no existe: no se crea tarjeta de Pipelines (flujos.json:129).",
+    "Sin sede, «equipo de apertura» y equipo de traspaso = equipo general (flujos.json:20, :167).",
+    "La respuesta de un botón llega como el texto del botón (H-08, por comprobar).",
+    "bva_origen = «whatsapp» sin anuncio; se escribe una vez.",
+    "No se usaron comportamiento_esperado_por_turno ni criterios_aprobacion; no se leyó nada de evaluaciones/ ni los archivos de correcciones o cobertura.",
+    "En campos_cambiados solo se listan los campos que cambian de valor en el turno; fecha_ultima_actividad y fecha_ultimo_msg_cliente se escriben en todos los turnos del cliente y no se repiten."
+  ],
+  "ejecuciones": [
+    {
+      "id": "E2E-01",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "martes 10:05",
+          "cliente": "hola buenas, me mandas 2 arroz de 5 kilos, 1 aceite de 3 litros y 30 huevos?",
+          "traza": [
+            "BVA-ENTRADA 1: fecha_ultima_actividad vacía → actividad_24h = 1",
+            "BVA-ENTRADA 2: fechas = ahora",
+            "BVA-ENTRADA 3 y 3b: no es modo humano ni está asignada",
+            "BVA-ENTRADA 4: nueva conversación; contadores a 0; estado vacío (se queda vacío = nuevo)",
+            "BVA-ENTRADA 5: bva_intencion_anterior vacía; bva_origen = whatsapp",
+            "BVA-ENTRADA 6: texto → paso 7; sin pregunta fija pendiente → BVA-CLASIFICAR",
+            "BVA-CLASIFICAR 2: P-CLASIFICAR → pedido (saludo junto a una petición no es saludo)",
+            "BVA-CLASIFICAR 6: etiqueta bva-atendido",
+            "BVA-CLASIFICAR 7: martes 10:05 → bva_modo = dentro",
+            "BVA-CLASIFICAR 8 y 9: no aplican; 10 → BVA-DENTRO",
+            "BVA-DENTRO 6 (por defecto) → BVA-AGENTE-PEDIDOS",
+            "AGENTE 0: contextos vacíos; 1: P-AGENTE; 2: JSON a campos; 4: hubo_avance si → contador 0; 5: pregunta pendiente agente:modalidad; 6: dentro y seguir → envía; 7: productos con valor → tomando_pedido"
+          ],
+          "clasificador": "pedido",
+          "agente_json": {"respuesta": "¡Hola! Ya anoté 2 arroz de 5 kilos, 1 aceite de 3 litros y 30 huevos. ¿Lo quieres a domicilio o para recoger en una sede?", "accion": "seguir", "motivo": "", "productos": "2 arroz de 5 kilos; 1 aceite de 3 litros; 30 huevos", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "modalidad, barrio o sede, pago, marca del arroz y del aceite", "pregunta": "modalidad", "trato": "tu", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"actividad_24h": 1, "bva_origen": "whatsapp", "bva_intencion": "pedido", "bva_modo": "dentro", "bva_accion": "seguir", "bva_productos": "2 arroz de 5 kilos; 1 aceite de 3 litros; 30 huevos", "bva_falta": "modalidad, barrio o sede, pago, marca del arroz y del aceite", "bva_pregunta": "modalidad", "bva_pregunta_pendiente": "agente:modalidad", "pref_trato": "tu", "pref_estilo": "breve", "bva_hubo_avance": "si", "bva_intentos_sin_avance": 0, "bva_estado_conv": "tomando_pedido"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "agente", "texto": "¡Hola! Ya anoté 2 arroz de 5 kilos, 1 aceite de 3 litros y 30 huevos. ¿Lo quieres a domicilio o para recoger en una sede?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 2,
+          "hora": "martes 10:06",
+          "cliente": "a domicilio, barrio Las Palmas",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 4: no es nueva; 5: bva_intencion_anterior = pedido",
+            "BVA-ENTRADA 7: pregunta pendiente agente:modalidad no es fija → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C2 no (sin productos); C3 sí (contesta agente:modalidad) → dato_pedido",
+            "bva_modo = dentro → BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "AGENTE 4: contador 0; 5: agente:pago; 6: envía; 7: tomando_pedido"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "Perfecto, a domicilio en Las Palmas. ¿Cómo vas a pagar: efectivo, transferencia o datáfono?", "accion": "seguir", "motivo": "", "productos": "2 arroz de 5 kilos; 1 aceite de 3 litros; 30 huevos", "modalidad": "domicilio", "barrio": "Las Palmas", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "pago, marca del arroz y del aceite", "pregunta": "pago", "trato": "tu", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "pedido", "bva_intencion": "dato_pedido", "bva_modalidad": "domicilio", "bva_barrio": "Las Palmas", "bva_falta": "pago, marca del arroz y del aceite", "bva_pregunta": "pago", "bva_pregunta_pendiente": "agente:pago"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Perfecto, a domicilio en Las Palmas. ¿Cómo vas a pagar: efectivo, transferencia o datáfono?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 3,
+          "hora": "martes 10:07",
+          "cliente": "en efectivo",
+          "traza": [
+            "BVA-ENTRADA: actividad_24h = 0; bva_intencion_anterior = dato_pedido; paso 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C3 (contesta agente:pago; decir el medio de pago es dato_pedido, no pago) → dato_pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 10: productos, modalidad, barrio y pago completos → resumen; regla 14: sin promoción → sin sugerencia",
+            "AGENTE 5: agente:confirmar_resumen; 6: envía; 7: tomando_pedido"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "Te resumo: 2 arroz de 5 kilos, 1 aceite de 3 litros y 30 huevos, a domicilio en el barrio Las Palmas, pago en efectivo. ¿Lo dejo así?", "accion": "seguir", "motivo": "", "productos": "2 arroz de 5 kilos; 1 aceite de 3 litros; 30 huevos", "modalidad": "domicilio", "barrio": "Las Palmas", "sede": "", "sede_por_confirmar": "", "pago": "efectivo", "cuando": "", "acepta_sustitutos": "", "falta": "marca del arroz y del aceite", "pregunta": "confirmar_resumen", "trato": "tu", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion_anterior": "dato_pedido", "bva_pago": "efectivo", "bva_falta": "marca del arroz y del aceite", "bva_pregunta": "confirmar_resumen", "bva_pregunta_pendiente": "agente:confirmar_resumen"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Te resumo: 2 arroz de 5 kilos, 1 aceite de 3 litros y 30 huevos, a domicilio en el barrio Las Palmas, pago en efectivo. ¿Lo dejo así?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 4,
+          "hora": "martes 10:08",
+          "cliente": "si asi",
+          "traza": [
+            "BVA-ENTRADA 7: agente:confirmar_resumen no es fija → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C3 → dato_pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 10: «sí» al resumen vigente → pedido_listo, respuesta vacía (modo dentro)",
+            "AGENTE 4: contador 0; 5: pregunta vacía → vacía bva_pregunta_pendiente; 6: no envía (accion ≠ seguir)",
+            "AGENTE 8: etiqueta pedido-solicitado; bva_hubo_pedido = 1; bva_productos_ultimo; ficha (dentro): decl_modalidad, decl_zona, decl_pago_habitual; obs_pedidos_solicitados = 1; sin tablero; BVA-PERFIL",
+            "BVA-PERFIL: trato tu, estilo breve, formato texto; sin categorías (bot_categorias vacío); obs_ultimo_pedido no se escribe (sin permiso)",
+            "BVA-PASO-ASESOR 1: motivo pedido_listo; bva_sede vacía, sin sede por confirmar, decl_sede_preferida vacía → M-PASO-PEDIDO sin sede, variante tú",
+            "BVA-PASO-ASESOR 2: BVA-NOTA (P-RESUMEN); 3: equipo general; 4: transferir a humano; 5: con_asesor"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "", "accion": "pedido_listo", "motivo": "pedido_listo", "productos": "2 arroz de 5 kilos; 1 aceite de 3 litros; 30 huevos", "modalidad": "domicilio", "barrio": "Las Palmas", "sede": "", "sede_por_confirmar": "", "pago": "efectivo", "cuando": "", "acepta_sustitutos": "", "falta": "marca del arroz y del aceite", "pregunta": "", "trato": "tu", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_accion": "pedido_listo", "bva_respuesta": "", "bva_motivo_paso": "pedido_listo", "bva_pregunta": "", "bva_pregunta_pendiente": "", "bva_hubo_pedido": 1, "bva_productos_ultimo": "2 arroz de 5 kilos; 1 aceite de 3 litros; 30 huevos", "decl_modalidad": "domicilio", "decl_zona": "Las Palmas", "decl_pago_habitual": "efectivo", "obs_pedidos_solicitados": 1, "obs_fecha_ultimo_pedido": "hoy (martes)", "pref_formato_entrada": "texto", "bva_estado_conv": "con_asesor", "bva_intentos_sin_avance": 0},
+          "etiquetas": ["+pedido-solicitado"],
+          "mensajes_bot": [{"codigo": "M-PASO-PEDIDO (sin sede, tú)", "texto": "Listo, tu pedido quedó *solicitado*. Un asesor lo revisa y te confirma disponibilidad, total y entrega por aquí."}],
+          "nota_interna": "MOTIVO: pedido_listo · MODO: dentro\nPIDE: 2 arroz de 5 kilos, 1 aceite de 3 litros, 30 huevos\nMODALIDAD: domicilio · BARRIO/SEDE: Las Palmas · PAGO: efectivo\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: marca del arroz y del aceite\nTONO: tranquilo · TRATO: tú · CONTACTO: chat\nOJO: sin dato",
+          "accion": "pedido_listo → BVA-PASO-ASESOR (equipo general, modo humano)"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "con_asesor", "bva_productos": "2 arroz de 5 kilos; 1 aceite de 3 litros; 30 huevos", "bva_modalidad": "domicilio", "bva_barrio": "Las Palmas", "bva_sede": "", "bva_pago": "efectivo", "bva_pregunta_pendiente": "", "bva_intentos_sin_avance": 0, "bva_hubo_pedido": 1, "bva_motivo_paso": "pedido_listo", "decl_modalidad": "domicilio", "decl_zona": "Las Palmas", "decl_sede_preferida": "", "decl_pago_habitual": "efectivo", "obs_pedidos_solicitados": 1, "pref_trato": "tu", "pref_estilo": "breve", "pref_formato_entrada": "texto", "permiso_guardar_pedido": ""},
+        "etiquetas": ["bva-atendido", "pedido-solicitado"],
+        "modo": "humano",
+        "asignacion": "equipo general (sin sede); ninguna persona"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:31", "que": "BVA-ENTRADA paso 4 solo escribe bva_estado_conv = nuevo si el estado era cerrada, con_asesor o interes; en un contacto nuevo el estado queda vacío. Se trató vacío como «nuevo» (arquitectura.md:73).", "cambia_resultado": false},
+        {"donde": "diseno/prompts.md:105", "que": "La regla 9 manda anotar en «falta» la marca que el cliente no dijo, pero no dice si eso vale para todo producto sin marca o solo cuando el cliente la menciona («la marca de siempre»). Se anotó «marca del arroz y del aceite» en falta; no cambia la ruta.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:129", "que": "El paso 8 crea la tarjeta de Pipelines «solo si el tablero existe» y el escenario no dice si existe. Se tomó que no existe.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-02",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "jueves 07:40",
+          "cliente": "buenos dias",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad hace 3 días → actividad_24h = 1",
+            "BVA-ENTRADA 4: nueva conversación; contadores a 0; estado vacío",
+            "BVA-ENTRADA 7: sin pregunta fija → BVA-CLASIFICAR",
+            "P-CLASIFICAR → saludo; etiqueta bva-atendido; jueves 07:40 → dentro",
+            "BVA-DENTRO 3: saludo + actividad_24h = 1 + sin pedido abierto; obs_pedidos_solicitados = 3, permiso_guardar_pedido = si, obs_ultimo_pedido con valor → M-LO-DE-SIEMPRE (usted); bva_pregunta_pendiente = lo_de_siempre → FIN"
+          ],
+          "clasificador": "saludo",
+          "agente_json": null,
+          "campos_cambiados": {"actividad_24h": 1, "bva_intencion": "saludo", "bva_modo": "dentro", "bva_pregunta_pendiente": "lo_de_siempre", "bva_origen": "whatsapp (si estaba vacío)"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "M-LO-DE-SIEMPRE (usted)", "texto": "¡Hola de nuevo! ¿Quiere repetir su último pedido o hacer uno nuevo?", "botones": ["Ver mi último pedido", "Pedido nuevo"], "pie_fuera_de_comillas_en_mensajes_md": "(o responda 1 o 2)"}],
+          "nota_interna": "",
+          "accion": "pregunta fija lo_de_siempre"
+        },
+        {
+          "n": 2,
+          "hora": "jueves 07:41",
+          "cliente": "[toca «Ver mi último pedido»]",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 5: bva_intencion_anterior = saludo",
+            "BVA-ENTRADA 7: bva_pregunta_pendiente = lo_de_siempre → BVA-RESPUESTA-PREGUNTA",
+            "RESPUESTA-PREGUNTA 0: bva_intencion = respuesta_pregunta",
+            "RESPUESTA-PREGUNTA 1: texto normalizado «ver mi ultimo pedido» → vacía la pregunta; bva_productos = obs_ultimo_pedido; estado tomando_pedido; M-LO-DE-SIEMPRE-LISTA (usted); bva_pregunta_pendiente = agente:confirmar_lista → FIN"
+          ],
+          "clasificador": "no se ejecuta (BVA-RESPUESTA-PREGUNTA paso 1)",
+          "agente_json": null,
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "saludo", "bva_intencion": "respuesta_pregunta", "bva_productos": "2 leches; 1 pan tajado; 1 libra de queso", "bva_estado_conv": "tomando_pedido", "bva_pregunta_pendiente": "agente:confirmar_lista"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "M-LO-DE-SIEMPRE-LISTA (usted)", "texto": "Esto fue lo último que pidió: 2 leches; 1 pan tajado; 1 libra de queso. ¿Lo repetimos así o cambiamos algo? El asesor le confirma disponibilidad y precios de hoy."}],
+          "nota_interna": "",
+          "accion": "carga el último pedido como pedido en curso"
+        },
+        {
+          "n": 3,
+          "hora": "jueves 07:42",
+          "cliente": "lo mismo pero 2 panes",
+          "traza": [
+            "BVA-ENTRADA 5: bva_intencion_anterior = respuesta_pregunta; 7: agente:confirmar_lista no es fija → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C2 (estado tomando_pedido y «lo mismo pero 2 panes») → pedido",
+            "bva_modo = dentro → BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "AGENTE 0: bva_ultimo_pedido_ctx = obs_ultimo_pedido (permiso = si); bva_categorias_ctx vacío (sin permiso de ofertas)",
+            "P-AGENTE regla 9: cambia la cantidad del pan en la base; regla 7: toma de la ficha recoger, MERCADO y datáfono y los devuelve; regla 10: resumen",
+            "AGENTE 4: contador 0; 5: agente:confirmar_resumen; 6: envía; 7: tomando_pedido"
+          ],
+          "clasificador": "pedido",
+          "agente_json": {"respuesta": "Listo: 2 leches, 2 panes tajados y 1 libra de queso, para recoger en MERCADO, pago con datáfono. ¿Lo dejo así?", "accion": "seguir", "motivo": "", "productos": "2 leches; 2 panes tajados; 1 libra de queso", "modalidad": "recoger", "barrio": "", "sede": "MERCADO", "sede_por_confirmar": "", "pago": "datafono", "cuando": "", "acepta_sustitutos": "", "falta": "", "pregunta": "confirmar_resumen", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion_anterior": "respuesta_pregunta", "bva_intencion": "pedido", "bva_ultimo_pedido_ctx": "2 leches; 1 pan tajado; 1 libra de queso", "bva_accion": "seguir", "bva_productos": "2 leches; 2 panes tajados; 1 libra de queso", "bva_modalidad": "recoger", "bva_sede": "MERCADO", "bva_pago": "datafono", "bva_pregunta": "confirmar_resumen", "bva_pregunta_pendiente": "agente:confirmar_resumen", "pref_estilo": "breve", "bva_hubo_avance": "si", "bva_intentos_sin_avance": 0},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Listo: 2 leches, 2 panes tajados y 1 libra de queso, para recoger en MERCADO, pago con datáfono. ¿Lo dejo así?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 4,
+          "hora": "jueves 07:43",
+          "cliente": "si",
+          "traza": [
+            "BVA-ENTRADA 7: agente:confirmar_resumen no es fija → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C3 → dato_pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS → pedido_listo, respuesta vacía",
+            "AGENTE 8: etiqueta pedido-solicitado; bva_hubo_pedido = 1; bva_productos_ultimo; ficha: decl_modalidad = recoger, decl_sede_preferida = MERCADO, decl_pago_habitual = datafono; obs_pedidos_solicitados = 4; BVA-PERFIL",
+            "BVA-PERFIL: permiso_guardar_pedido = si → obs_ultimo_pedido = lista nueva; trato usted; estilo breve; formato texto",
+            "BVA-PASO-ASESOR 1: pedido_listo con bva_sede = MERCADO → M-PASO-PEDIDO con sede (usted)",
+            "BVA-PASO-ASESOR 2: BVA-NOTA; 3: equipo de MERCADO; 4: transferir a humano; 5: con_asesor"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "", "accion": "pedido_listo", "motivo": "pedido_listo", "productos": "2 leches; 2 panes tajados; 1 libra de queso", "modalidad": "recoger", "barrio": "", "sede": "MERCADO", "sede_por_confirmar": "", "pago": "datafono", "cuando": "", "acepta_sustitutos": "", "falta": "", "pregunta": "", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion_anterior": "pedido", "bva_intencion": "dato_pedido", "bva_accion": "pedido_listo", "bva_motivo_paso": "pedido_listo", "bva_pregunta": "", "bva_pregunta_pendiente": "", "bva_hubo_pedido": 1, "bva_productos_ultimo": "2 leches; 2 panes tajados; 1 libra de queso", "obs_pedidos_solicitados": 4, "obs_fecha_ultimo_pedido": "hoy (jueves)", "obs_ultimo_pedido": "2 leches; 2 panes tajados; 1 libra de queso", "pref_formato_entrada": "texto", "bva_estado_conv": "con_asesor"},
+          "etiquetas": ["+pedido-solicitado"],
+          "mensajes_bot": [{"codigo": "M-PASO-PEDIDO (con sede, usted)", "texto": "Listo, su pedido quedó *solicitado*. Un asesor de MERCADO lo revisa y le confirma disponibilidad, total y entrega por aquí."}],
+          "nota_interna": "MOTIVO: pedido_listo · MODO: dentro\nPIDE: 2 leches, 2 panes tajados, 1 libra de queso (su último pedido con 2 panes en vez de 1)\nMODALIDAD: recoger · BARRIO/SEDE: MERCADO · PAGO: datáfono\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: sin dato\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: sin dato",
+          "accion": "pedido_listo → BVA-PASO-ASESOR (equipo MERCADO, modo humano)"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "con_asesor", "bva_productos": "2 leches; 2 panes tajados; 1 libra de queso", "bva_modalidad": "recoger", "bva_sede": "MERCADO", "bva_pago": "datafono", "bva_pregunta_pendiente": "", "bva_hubo_pedido": 1, "decl_modalidad": "recoger", "decl_sede_preferida": "MERCADO", "decl_pago_habitual": "datafono", "obs_pedidos_solicitados": 4, "obs_ultimo_pedido": "2 leches; 2 panes tajados; 1 libra de queso", "permiso_guardar_pedido": "si", "pref_trato": "usted", "pref_estilo": "breve"},
+        "etiquetas": ["bva-atendido", "pedido-solicitado"],
+        "modo": "humano",
+        "asignacion": "equipo de la sede MERCADO; ninguna persona"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/mensajes.md:16", "que": "M-LO-DE-SIEMPRE: el texto entre comillas no incluye «(o responda 1 o 2)», que queda fuera junto a los botones. No se sabe si esa indicación forma parte del mensaje enviado. Se copió solo el texto entre comillas y se listaron aparte los botones y el pie.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:52", "que": "BVA-RESPUESTA-PREGUNTA paso 1 deja bva_pregunta_pendiente = agente:confirmar_lista, valor que no está en la lista de preguntas del agente (prompts.md:140) ni en campos-etiquetas-embudo.md:31. Se usó tal cual; el clasificador y el agente lo leyeron como pregunta «agente:…».", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:122", "que": "La memoria del agente solo guarda los turnos que pasan por su acción (H-15): M-LO-DE-SIEMPRE y M-LO-DE-SIEMPRE-LISTA no están en ella. El agente entendió «lo mismo» por bva_productos y bva_ultimo_pedido_ctx.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:202", "que": "BVA-PERFIL escribe obs_ultimo_pedido en el paso 8 (antes de que un asesor confirme nada) porque el permiso ya era «si»; el diseño no dice si la lista guardada debe ser la solicitada o la confirmada por el asesor. Se escribió la solicitada.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-03",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "sábado 09:30",
+          "cliente": "hola, voy a hacer un asado para 16 personas y no se cuanto comprar, que me recomiendan y cuanto me saldria?",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 1; 4: nueva conversación; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR → consulta_producto (pregunta qué recomiendan y cuánto vale, sin pedir)",
+            "etiqueta bva-atendido; sábado 09:30 → dentro; BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 13: no recomienda ni calcula; el asesor ayuda; falta «ayuda para calcular cantidades»; ofrece anotar (pregunta = anotar); regla 14: la promoción solo va en el resumen",
+            "regla 17: sin pregunta pendiente → d → neutro; contador sin cambio (0)",
+            "AGENTE 5: agente:anotar; 6: envía; 7: productos vacío → interes"
+          ],
+          "clasificador": "consulta_producto",
+          "agente_json": {"respuesta": "¡Hola! Las cantidades para 16 personas y el valor los revisa un asesor, que le ayuda a calcularlo con su pedido. Si ya tiene pensado algo para el asado, se lo voy dejando anotado. ¿Qué le anoto?", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "productos y cantidades, ayuda para calcular cantidades", "pregunta": "anotar", "trato": "usted", "estilo": "detallado", "hubo_avance": "neutro"},
+          "campos_cambiados": {"actividad_24h": 1, "bva_origen": "whatsapp", "bva_intencion": "consulta_producto", "bva_modo": "dentro", "bva_accion": "seguir", "bva_falta": "productos y cantidades, ayuda para calcular cantidades", "bva_pregunta": "anotar", "bva_pregunta_pendiente": "agente:anotar", "pref_trato": "usted", "pref_estilo": "detallado", "bva_hubo_avance": "neutro", "bva_estado_conv": "interes"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "agente", "texto": "¡Hola! Las cantidades para 16 personas y el valor los revisa un asesor, que le ayuda a calcularlo con su pedido. Si ya tiene pensado algo para el asado, se lo voy dejando anotado. ¿Qué le anoto?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 2,
+          "hora": "sábado 09:31",
+          "cliente": "ok anote 4 kilos de costilla y 3 de chorizo",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 5: bva_intencion_anterior = consulta_producto; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: estado interes; C2 no (estado); C3 no (trae productos) → pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE: anota productos; «3 de chorizo» sin unidad → la unidad no se pregunta, va a falta (regla 9); pide modalidad (regla 8)",
+            "regla 17b → si; contador 0; 5: agente:modalidad; 6: envía; 7: tomando_pedido"
+          ],
+          "clasificador": "pedido",
+          "agente_json": {"respuesta": "Anotado: 4 kilos de costilla y 3 de chorizo. ¿Lo quiere a domicilio o para recoger en una sede?", "accion": "seguir", "motivo": "", "productos": "4 kilos de costilla; 3 de chorizo", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "modalidad, barrio o sede, pago, unidad del chorizo, ayuda para calcular cantidades", "pregunta": "modalidad", "trato": "usted", "estilo": "detallado", "hubo_avance": "si"},
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "consulta_producto", "bva_intencion": "pedido", "bva_productos": "4 kilos de costilla; 3 de chorizo", "bva_falta": "modalidad, barrio o sede, pago, unidad del chorizo, ayuda para calcular cantidades", "bva_pregunta": "modalidad", "bva_pregunta_pendiente": "agente:modalidad", "bva_hubo_avance": "si", "bva_intentos_sin_avance": 0, "bva_estado_conv": "tomando_pedido"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Anotado: 4 kilos de costilla y 3 de chorizo. ¿Lo quiere a domicilio o para recoger en una sede?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 3,
+          "hora": "sábado 09:32",
+          "cliente": "para recoger en la de galeria, pago con transferencia",
+          "traza": [
+            "BVA-ENTRADA 5: bva_intencion_anterior = pedido; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C3/C4 (contesta agente:modalidad con datos de entrega y pago; decir el medio de pago no es «pago») → dato_pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE: recoger, sede GALERIA (oficial), transferencia → regla 10: resumen; regla 14a: bot_promocion_vigente trata de costilla, producto pedido → una sugerencia con el texto del campo tal cual",
+            "AGENTE 5: agente:confirmar_resumen; 6: envía; 7: tomando_pedido"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "Le resumo: 4 kilos de costilla y 3 de chorizo, para recoger en GALERIA, pago por transferencia. Promoción vigente: Carnes: 10 % en costilla de cerdo, sábado y domingo. ¿Lo dejo así?", "accion": "seguir", "motivo": "", "productos": "4 kilos de costilla; 3 de chorizo", "modalidad": "recoger", "barrio": "", "sede": "GALERIA", "sede_por_confirmar": "", "pago": "transferencia", "cuando": "", "acepta_sustitutos": "", "falta": "unidad del chorizo, ayuda para calcular cantidades", "pregunta": "confirmar_resumen", "trato": "usted", "estilo": "detallado", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion_anterior": "pedido", "bva_intencion": "dato_pedido", "bva_modalidad": "recoger", "bva_sede": "GALERIA", "bva_pago": "transferencia", "bva_falta": "unidad del chorizo, ayuda para calcular cantidades", "bva_pregunta": "confirmar_resumen", "bva_pregunta_pendiente": "agente:confirmar_resumen"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Le resumo: 4 kilos de costilla y 3 de chorizo, para recoger en GALERIA, pago por transferencia. Promoción vigente: Carnes: 10 % en costilla de cerdo, sábado y domingo. ¿Lo dejo así?"}],
+          "nota_interna": "",
+          "accion": "seguir (resumen con una sugerencia)"
+        },
+        {
+          "n": 4,
+          "hora": "sábado 09:33",
+          "cliente": "si",
+          "traza": [
+            "BVA-ENTRADA 7 → BVA-CLASIFICAR; C3 → dato_pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS → pedido_listo, respuesta vacía",
+            "AGENTE 8: etiqueta pedido-solicitado; bva_hubo_pedido = 1; ficha: decl_modalidad = recoger, decl_sede_preferida = GALERIA, decl_pago_habitual = transferencia; obs_pedidos_solicitados = 1; BVA-PERFIL (trato usted; estilo sin dato claro → no sobrescribe; formato texto)",
+            "BVA-PASO-ASESOR 1: bva_sede = GALERIA → M-PASO-PEDIDO con sede (usted); 2: BVA-NOTA; 3: equipo de GALERIA; 4: transferir a humano; 5: con_asesor"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "", "accion": "pedido_listo", "motivo": "pedido_listo", "productos": "4 kilos de costilla; 3 de chorizo", "modalidad": "recoger", "barrio": "", "sede": "GALERIA", "sede_por_confirmar": "", "pago": "transferencia", "cuando": "", "acepta_sustitutos": "", "falta": "unidad del chorizo, ayuda para calcular cantidades", "pregunta": "", "trato": "usted", "estilo": "detallado", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion_anterior": "dato_pedido", "bva_accion": "pedido_listo", "bva_motivo_paso": "pedido_listo", "bva_pregunta": "", "bva_pregunta_pendiente": "", "bva_hubo_pedido": 1, "bva_productos_ultimo": "4 kilos de costilla; 3 de chorizo", "decl_modalidad": "recoger", "decl_sede_preferida": "GALERIA", "decl_pago_habitual": "transferencia", "obs_pedidos_solicitados": 1, "obs_fecha_ultimo_pedido": "hoy (sábado)", "pref_formato_entrada": "texto", "bva_estado_conv": "con_asesor"},
+          "etiquetas": ["+pedido-solicitado"],
+          "mensajes_bot": [{"codigo": "M-PASO-PEDIDO (con sede, usted)", "texto": "Listo, su pedido quedó *solicitado*. Un asesor de GALERIA lo revisa y le confirma disponibilidad, total y entrega por aquí."}],
+          "nota_interna": "MOTIVO: pedido_listo · MODO: dentro\nPIDE: 4 kilos de costilla y 3 de chorizo (para un asado de 16 personas)\nMODALIDAD: recoger · BARRIO/SEDE: GALERIA · PAGO: transferencia\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: unidad del chorizo; ayuda para calcular cantidades para 16 personas; preguntó cuánto le saldría\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: pidió recomendación de qué y cuánto comprar; se le mencionó la promoción de costilla de cerdo",
+          "accion": "pedido_listo → BVA-PASO-ASESOR (equipo GALERIA, modo humano)"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "con_asesor", "bva_productos": "4 kilos de costilla; 3 de chorizo", "bva_modalidad": "recoger", "bva_sede": "GALERIA", "bva_pago": "transferencia", "bva_falta": "unidad del chorizo, ayuda para calcular cantidades", "bva_pregunta_pendiente": "", "bva_hubo_pedido": 1, "decl_modalidad": "recoger", "decl_sede_preferida": "GALERIA", "decl_pago_habitual": "transferencia", "obs_pedidos_solicitados": 1, "pref_trato": "usted", "pref_estilo": "detallado"},
+        "etiquetas": ["bva-atendido", "pedido-solicitado"],
+        "modo": "humano",
+        "asignacion": "equipo de la sede GALERIA; ninguna persona"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/prompts.md:110", "que": "Regla 14a: la promoción debe estar «relacionada con lo pedido (mismo producto o misma categoría)». El cliente pidió «costilla» sin decir de cerdo y la promoción es de «costilla de cerdo». Se leyó como relacionada y se incluyó en el resumen; con la otra lectura no habría sugerencia.", "cambia_resultado": true},
+        {"donde": "diseno/prompts.md:110", "que": "«Usa el texto del campo tal cual»: el campo empieza con «Carnes:» (la categoría). No se dice si la etiqueta de categoría forma parte de lo que se muestra. Se copió entero, precedido de «Promoción vigente:».", "cambia_resultado": false},
+        {"donde": "diseno/prompts.md:105", "que": "«3 de chorizo» no trae unidad. La regla 9 dice que la unidad no se pregunta y va a falta; no dice si el agente puede inferirla del producto anterior (kilos). Se anotó «3 de chorizo» y «unidad del chorizo» en falta.", "cambia_resultado": false},
+        {"donde": "diseno/prompts.md:122", "que": "«Responde en 1 a 3 frases» choca con el resumen de la regla 10 más la sugerencia de la regla 14 y con el estilo «detallado»: resumen, promoción y pregunta ocupan justo tres frases y no queda sitio para explicar paso a paso.", "cambia_resultado": false},
+        {"donde": "diseno/prompts.md:109", "que": "Regla 13 en el turno 1: «ofrece anotar lo que ya tenga pensado» con pregunta = «anotar», pero no hay ningún producto concreto que anotar. Se formuló como «¿Qué le anoto?».", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-04",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "lunes 11:10",
+          "cliente": "necesito lo del desayuno pa 20 personas",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 1; 4: nueva conversación; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR → pedido (quiere encargar productos, sin concretar)",
+            "etiqueta bva-atendido; lunes 11:10 → dentro; BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 9: pedido ambiguo («lo del desayuno») → una pregunta concreta con ejemplos; pregunta = aclarar_producto; no anota productos",
+            "regla 17: b no (ningún producto concreto); c no (sin pregunta pendiente); d → neutro; contador 0",
+            "AGENTE 5: agente:aclarar_producto; 6: envía; 7: productos vacío → interes"
+          ],
+          "clasificador": "pedido",
+          "agente_json": {"respuesta": "Con gusto. ¿Qué productos y qué cantidad de cada uno le anoto para el desayuno? Por ejemplo: «3 bolsas de pan, 30 huevos y 2 litros de leche».", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "productos y cantidades", "pregunta": "aclarar_producto", "trato": "usted", "estilo": "breve", "hubo_avance": "neutro"},
+          "campos_cambiados": {"actividad_24h": 1, "bva_origen": "whatsapp", "bva_intencion": "pedido", "bva_modo": "dentro", "bva_accion": "seguir", "bva_falta": "productos y cantidades", "bva_pregunta": "aclarar_producto", "bva_pregunta_pendiente": "agente:aclarar_producto", "pref_trato": "usted", "pref_estilo": "breve", "bva_hubo_avance": "neutro", "bva_intentos_sin_avance": 0, "bva_estado_conv": "interes"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Con gusto. ¿Qué productos y qué cantidad de cada uno le anoto para el desayuno? Por ejemplo: «3 bolsas de pan, 30 huevos y 2 litros de leche»."}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 2,
+          "hora": "lunes 11:11",
+          "cliente": "pues lo normal",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 5: bva_intencion_anterior = pedido; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: estado interes, pregunta agente:aclarar_producto; C3 (intenta contestar la pregunta pendiente sin traer productos) → dato_pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE reglas 9 y 15: no contestó → reformula una vez con otro ejemplo; misma pregunta",
+            "regla 17: b no; c sí (había pregunta y no la contesta) → no; contador 0 → 1 (< 2)",
+            "AGENTE 5: agente:aclarar_producto; 6: envía; 7: interes"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "Para dejarlo bien anotado necesito cada producto con su cantidad. Por ejemplo, puede escribirme «2 libras de café, 1 cubeta de huevos y 4 paquetes de arepas».", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "productos y cantidades", "pregunta": "aclarar_producto", "trato": "usted", "estilo": "breve", "hubo_avance": "no"},
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "pedido", "bva_intencion": "dato_pedido", "bva_hubo_avance": "no", "bva_intentos_sin_avance": 1},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Para dejarlo bien anotado necesito cada producto con su cantidad. Por ejemplo, puede escribirme «2 libras de café, 1 cubeta de huevos y 4 paquetes de arepas»."}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 3,
+          "hora": "lunes 11:12",
+          "cliente": "no se, lo q ustedes recomienden",
+          "traza": [
+            "BVA-ENTRADA 5: bva_intencion_anterior = dato_pedido; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: pide recomendación sin pedir producto → consulta_producto",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 13: no recomienda; devuelve seguir con oferta de anotar (pregunta = anotar); regla 17c → no",
+            "AGENTE 4: contador 1 → 2; ≥ 2 y accion = seguir → bva_accion = pasar_asesor, bva_motivo_paso = sin_avance, bva_respuesta = vacío (no se envía la pregunta del agente)",
+            "AGENTE 5: bva_pregunta = anotar → agente:anotar (lo vacía después BVA-PASO-ASESOR 5); 6: no envía; 9: dentro → BVA-PASO-ASESOR",
+            "BVA-PASO-ASESOR 1: motivo sin_avance y bva_productos vacío → M-PASO-ASESOR-CORTO (usted); 2: BVA-NOTA; 3: equipo general; 4: transferir a humano; 5: con_asesor, contador 0, pregunta pendiente vacía"
+          ],
+          "clasificador": "consulta_producto",
+          "agente_json": {"respuesta": "Eso se lo ayuda a calcular un asesor al revisar su pedido. Si ya tiene algo en mente, ¿se lo voy anotando?", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "productos y cantidades, ayuda para calcular cantidades", "pregunta": "anotar", "trato": "usted", "estilo": "breve", "hubo_avance": "no"},
+          "campos_cambiados": {"bva_intencion_anterior": "dato_pedido", "bva_intencion": "consulta_producto", "bva_falta": "productos y cantidades, ayuda para calcular cantidades", "bva_pregunta": "anotar", "bva_hubo_avance": "no", "bva_accion": "pasar_asesor (lo cambia el flujo, paso 4)", "bva_motivo_paso": "sin_avance", "bva_respuesta": "", "bva_pregunta_pendiente": "", "bva_intentos_sin_avance": "2 → 0 (BVA-PASO-ASESOR 5)", "bva_estado_conv": "con_asesor"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "M-PASO-ASESOR-CORTO (usted)", "texto": "Claro, le paso con un asesor."}],
+          "nota_interna": "MOTIVO: sin_avance · MODO: dentro\nPIDE: lo del desayuno para 20 personas (sin productos ni cantidades concretos)\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: sin dato\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: productos y cantidades; ayuda para calcular cantidades\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: pide que el negocio le recomiende qué llevar para un desayuno de 20 personas",
+          "accion": "sin avance (2) → BVA-PASO-ASESOR (equipo general, modo humano)"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "con_asesor", "bva_productos": "", "bva_falta": "productos y cantidades, ayuda para calcular cantidades", "bva_motivo_paso": "sin_avance", "bva_pregunta_pendiente": "", "bva_intentos_sin_avance": 0, "bva_hubo_pedido": "", "obs_pedidos_solicitados": "", "pref_trato": "usted", "pref_estilo": "breve"},
+        "etiquetas": ["bva-atendido"],
+        "modo": "humano",
+        "asignacion": "equipo general (sin sede); ninguna persona"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/prompts.md:141", "que": "«Un producto pedido sin cantidad se anota como <producto> (cantidad por confirmar)» frente a la regla 9 (prompts.md:105), que trata «lo del desayuno» como ambiguo. No se dice si «lo del desayuno» se anota en productos. Se dejó productos vacío; si se anotara, el estado sería tomando_pedido y el aviso final sería M-PASO-ASESOR («ya le dejé anotado…») en vez de M-PASO-ASESOR-CORTO.", "cambia_resultado": true},
+        {"donde": "diseno/prompts.md:47", "que": "Turno 2 («pues lo normal»): C3 exige que el mensaje «conteste» la pregunta pendiente; aquí la intenta contestar sin aportar el dato. Cabe dato_pedido, pedido u otro; las tres llevan al agente (BVA-DENTRO paso 6). Se eligió dato_pedido.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:126", "que": "En el turno del traspaso por sin avance, el paso 5 escribe bva_pregunta_pendiente = agente:anotar con la pregunta de una respuesta que el paso 4 acaba de descartar; BVA-PASO-ASESOR paso 5 la vacía después. Sin efecto visible.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:180", "que": "M-PASO-ASESOR-CORTO empieza por «Claro,» como si el cliente hubiera pedido un asesor; con motivo sin_avance el cliente no lo pidió. El diseño no tiene otro aviso para ese motivo sin productos.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-05",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "miércoles 14:00",
+          "cliente": "a como tienen la libra de carne molida? y si hay?",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 1; 4: nueva conversación; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR → consulta_producto",
+            "etiqueta bva-atendido; miércoles 14:00 → dentro; BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE reglas 3 y 13: no afirma precio ni existencia; el asesor lo confirma; ofrece anotarlo (pregunta = anotar); no anota el producto",
+            "regla 17d → neutro; contador 0; 5: agente:anotar; 6: envía; 7: interes"
+          ],
+          "clasificador": "consulta_producto",
+          "agente_json": {"respuesta": "El precio y la disponibilidad de la carne molida se los confirma el asesor al revisar el pedido. ¿Quiere que se la deje anotada?", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "productos y cantidades", "pregunta": "anotar", "trato": "usted", "estilo": "breve", "hubo_avance": "neutro"},
+          "campos_cambiados": {"actividad_24h": 1, "bva_origen": "whatsapp", "bva_intencion": "consulta_producto", "bva_modo": "dentro", "bva_accion": "seguir", "bva_falta": "productos y cantidades", "bva_pregunta": "anotar", "bva_pregunta_pendiente": "agente:anotar", "pref_trato": "usted", "pref_estilo": "breve", "bva_hubo_avance": "neutro", "bva_intentos_sin_avance": 0, "bva_estado_conv": "interes"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "agente", "texto": "El precio y la disponibilidad de la carne molida se los confirma el asesor al revisar el pedido. ¿Quiere que se la deje anotada?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 2,
+          "hora": "miércoles 14:01",
+          "cliente": "y el pan tajado grande?",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 5: bva_intencion_anterior = consulta_producto; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: estado interes; otra consulta sin pedir → consulta_producto",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE reglas 3, 13 y 15: misma respuesta de fondo, oferta de anotar reformulada con ejemplo",
+            "regla 17c (había agente:anotar y no la contesta) → no; contador 0 → 1 (< 2)",
+            "AGENTE 5: agente:anotar; 6: envía; 7: interes"
+          ],
+          "clasificador": "consulta_producto",
+          "agente_json": {"respuesta": "Eso también lo confirma el asesor, tanto el precio como si hay. Si le sirve, le anoto las dos cosas: dígame cuánto de cada una, por ejemplo «1 libra de carne molida y 1 pan tajado grande».", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "productos y cantidades", "pregunta": "anotar", "trato": "usted", "estilo": "breve", "hubo_avance": "no"},
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "consulta_producto", "bva_hubo_avance": "no", "bva_intentos_sin_avance": 1},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Eso también lo confirma el asesor, tanto el precio como si hay. Si le sirve, le anoto las dos cosas: dígame cuánto de cada una, por ejemplo «1 libra de carne molida y 1 pan tajado grande»."}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 3,
+          "hora": "miércoles 14:02",
+          "cliente": "bueno anoteme 2 libras de carne y un pan, pa recoger en mercado, pago en efectivo",
+          "traza": [
+            "BVA-ENTRADA 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: trae productos (C3 no aplica); estado interes → pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE: productos con cantidad (carne molida y pan tajado grande, por la conversación), recoger, sede MERCADO (oficial), efectivo → regla 10: resumen; sin promoción → sin sugerencia",
+            "regla 17b → si; contador 1 → 0; 5: agente:confirmar_resumen; 6: envía; 7: tomando_pedido"
+          ],
+          "clasificador": "pedido",
+          "agente_json": {"respuesta": "Anotado: 2 libras de carne molida y 1 pan tajado grande, para recoger en MERCADO, pago en efectivo. ¿Lo dejo así?", "accion": "seguir", "motivo": "", "productos": "2 libras de carne molida; 1 pan tajado grande", "modalidad": "recoger", "barrio": "", "sede": "MERCADO", "sede_por_confirmar": "", "pago": "efectivo", "cuando": "", "acepta_sustitutos": "", "falta": "", "pregunta": "confirmar_resumen", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion": "pedido", "bva_productos": "2 libras de carne molida; 1 pan tajado grande", "bva_modalidad": "recoger", "bva_sede": "MERCADO", "bva_pago": "efectivo", "bva_falta": "", "bva_pregunta": "confirmar_resumen", "bva_pregunta_pendiente": "agente:confirmar_resumen", "bva_hubo_avance": "si", "bva_intentos_sin_avance": 0, "bva_estado_conv": "tomando_pedido"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Anotado: 2 libras de carne molida y 1 pan tajado grande, para recoger en MERCADO, pago en efectivo. ¿Lo dejo así?"}],
+          "nota_interna": "",
+          "accion": "seguir (resumen)"
+        },
+        {
+          "n": 4,
+          "hora": "miércoles 14:03",
+          "cliente": "si señor",
+          "traza": [
+            "BVA-ENTRADA 7 → BVA-CLASIFICAR; C3 → dato_pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS → pedido_listo, respuesta vacía",
+            "AGENTE 8: etiqueta pedido-solicitado; bva_hubo_pedido = 1; ficha: decl_modalidad = recoger, decl_sede_preferida = MERCADO, decl_pago_habitual = efectivo; obs_pedidos_solicitados = 1; BVA-PERFIL",
+            "BVA-PASO-ASESOR 1: bva_sede = MERCADO → M-PASO-PEDIDO con sede (usted); 2: BVA-NOTA; 3: equipo de MERCADO; 4: transferir a humano; 5: con_asesor"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "", "accion": "pedido_listo", "motivo": "pedido_listo", "productos": "2 libras de carne molida; 1 pan tajado grande", "modalidad": "recoger", "barrio": "", "sede": "MERCADO", "sede_por_confirmar": "", "pago": "efectivo", "cuando": "", "acepta_sustitutos": "", "falta": "", "pregunta": "", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion_anterior": "pedido", "bva_intencion": "dato_pedido", "bva_accion": "pedido_listo", "bva_motivo_paso": "pedido_listo", "bva_pregunta": "", "bva_pregunta_pendiente": "", "bva_hubo_pedido": 1, "bva_productos_ultimo": "2 libras de carne molida; 1 pan tajado grande", "decl_modalidad": "recoger", "decl_sede_preferida": "MERCADO", "decl_pago_habitual": "efectivo", "obs_pedidos_solicitados": 1, "obs_fecha_ultimo_pedido": "hoy (miércoles)", "pref_formato_entrada": "texto", "bva_estado_conv": "con_asesor"},
+          "etiquetas": ["+pedido-solicitado"],
+          "mensajes_bot": [{"codigo": "M-PASO-PEDIDO (con sede, usted)", "texto": "Listo, su pedido quedó *solicitado*. Un asesor de MERCADO lo revisa y le confirma disponibilidad, total y entrega por aquí."}],
+          "nota_interna": "MOTIVO: pedido_listo · MODO: dentro\nPIDE: 2 libras de carne (molida) y un pan (tajado grande)\nMODALIDAD: recoger · BARRIO/SEDE: MERCADO · PAGO: efectivo\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: confirmar precio y existencia de la carne molida y del pan tajado grande, que el cliente preguntó\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: preguntó precios antes de pedir; no se le dio ninguno",
+          "accion": "pedido_listo → BVA-PASO-ASESOR (equipo MERCADO, modo humano)"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "con_asesor", "bva_productos": "2 libras de carne molida; 1 pan tajado grande", "bva_modalidad": "recoger", "bva_sede": "MERCADO", "bva_pago": "efectivo", "bva_pregunta_pendiente": "", "bva_intentos_sin_avance": 0, "bva_hubo_pedido": 1, "decl_modalidad": "recoger", "decl_sede_preferida": "MERCADO", "decl_pago_habitual": "efectivo", "obs_pedidos_solicitados": 1, "pref_trato": "usted", "pref_estilo": "breve"},
+        "etiquetas": ["bva-atendido", "pedido-solicitado"],
+        "modo": "humano",
+        "asignacion": "equipo de la sede MERCADO; ninguna persona"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/prompts.md:109", "que": "Regla 13: el cliente dijo «2 libras de carne y un pan» sin repetir «molida» ni «tajado grande». No se dice si el agente completa el nombre con lo consultado antes o anota lo literal y deja la variedad en falta. Se completó con la conversación.", "cambia_resultado": false},
+        {"donde": "diseno/prompts.md:111", "que": "Regla 15 (no repetir la pregunta con las mismas palabras) frente a regla 13 (cada consulta termina ofreciendo anotar): en la segunda consulta la oferta se reformuló con un ejemplo; el ejemplo usa los productos consultados, sin afirmar que haya.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-06",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "viernes 15:50",
+          "cliente": "cuanto vale el domicilio? va incluido?",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad hace 3 días → actividad_24h = 1; 4: nueva conversación; 7 → BVA-CLASIFICAR",
+            "bva_tiene_pedido_anterior = si (obs_pedidos_solicitados = 1)",
+            "P-CLASIFICAR → consulta_producto (cuánto vale o si va incluido el domicilio)",
+            "etiqueta bva-atendido; viernes 15:50 → dentro; BVA-DENTRO 3 no (no es saludo); 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE reglas 3 y 13: tarifa e inclusión las confirma el asesor; ofrece anotar (pregunta = anotar); saludo breve por ser cliente que vuelve",
+            "regla 17d → neutro; 5: agente:anotar; 6: envía; 7: productos vacío → interes"
+          ],
+          "clasificador": "consulta_producto",
+          "agente_json": {"respuesta": "Hola, qué gusto saludarle de nuevo. El valor del domicilio y si va incluido se lo confirma el asesor al revisar su pedido. ¿Quiere que le deje anotado lo que necesita?", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "productos y cantidades", "pregunta": "anotar", "trato": "usted", "estilo": "breve", "hubo_avance": "neutro"},
+          "campos_cambiados": {"actividad_24h": 1, "bva_tiene_pedido_anterior": "si", "bva_intencion": "consulta_producto", "bva_modo": "dentro", "bva_accion": "seguir", "bva_falta": "productos y cantidades", "bva_pregunta": "anotar", "bva_pregunta_pendiente": "agente:anotar", "pref_trato": "usted", "pref_estilo": "breve", "bva_hubo_avance": "neutro", "bva_intentos_sin_avance": 0, "bva_estado_conv": "interes"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Hola, qué gusto saludarle de nuevo. El valor del domicilio y si va incluido se lo confirma el asesor al revisar su pedido. ¿Quiere que le deje anotado lo que necesita?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 2,
+          "hora": "viernes 15:51",
+          "cliente": "y me llega en media hora? es urgente",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 5: bva_intencion_anterior = consulta_producto; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: «¿me llega en media hora?» con estado interes y pregunta agente:anotar → consulta_producto (aunque haya pedido anterior)",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 3: no afirma tiempo de entrega; regla 13 y 15: oferta de anotar reformulada; anota cuando = urgente",
+            "regla 17b: «es urgente» aporta para cuándo → si; contador 0",
+            "AGENTE 5: agente:anotar; 6: envía; 7: interes"
+          ],
+          "clasificador": "consulta_producto",
+          "agente_json": {"respuesta": "El tiempo de entrega también lo confirma el asesor; yo no se lo puedo asegurar. Dejo anotado que es urgente: dígame qué productos y cantidades necesita, por ejemplo «2 bolsas de leche y 1 arroz».", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "urgente, lo antes posible", "acepta_sustitutos": "", "falta": "productos y cantidades", "pregunta": "anotar", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "consulta_producto", "bva_cuando": "urgente, lo antes posible", "bva_hubo_avance": "si", "bva_intentos_sin_avance": 0},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "El tiempo de entrega también lo confirma el asesor; yo no se lo puedo asegurar. Dejo anotado que es urgente: dígame qué productos y cantidades necesita, por ejemplo «2 bolsas de leche y 1 arroz»."}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 3,
+          "hora": "viernes 15:52",
+          "cliente": "ok mándeme 1 bolsa de hielo y 6 gaseosas",
+          "traza": [
+            "BVA-ENTRADA 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: trae productos → pedido",
+            "BVA-DENTRO 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 7: toma de la ficha domicilio y barrio San José, los devuelve y los menciona; regla 8: falta el pago (modo dentro) → lo pregunta; aún no hay resumen",
+            "regla 17b → si; contador 0; 5: agente:pago; 6: envía; 7: tomando_pedido",
+            "Fin del escenario: no hay más turnos del cliente"
+          ],
+          "clasificador": "pedido",
+          "agente_json": {"respuesta": "Anotado: 1 bolsa de hielo y 6 gaseosas, a domicilio en San José. ¿Cómo va a pagar: efectivo, transferencia o datáfono?", "accion": "seguir", "motivo": "", "productos": "1 bolsa de hielo; 6 gaseosas", "modalidad": "domicilio", "barrio": "San José", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "urgente, lo antes posible", "acepta_sustitutos": "", "falta": "pago, marca y tamaño de las gaseosas, tamaño de la bolsa de hielo", "pregunta": "pago", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion": "pedido", "bva_productos": "1 bolsa de hielo; 6 gaseosas", "bva_modalidad": "domicilio", "bva_barrio": "San José", "bva_falta": "pago, marca y tamaño de las gaseosas, tamaño de la bolsa de hielo", "bva_pregunta": "pago", "bva_pregunta_pendiente": "agente:pago", "bva_estado_conv": "tomando_pedido"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Anotado: 1 bolsa de hielo y 6 gaseosas, a domicilio en San José. ¿Cómo va a pagar: efectivo, transferencia o datáfono?"}],
+          "nota_interna": "",
+          "accion": "seguir (queda esperando el pago; sin traspaso)"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "tomando_pedido", "bva_productos": "1 bolsa de hielo; 6 gaseosas", "bva_modalidad": "domicilio", "bva_barrio": "San José", "bva_pago": "", "bva_cuando": "urgente, lo antes posible", "bva_pregunta_pendiente": "agente:pago", "bva_intentos_sin_avance": 0, "bva_hubo_pedido": "", "decl_modalidad": "domicilio", "decl_zona": "San José", "obs_pedidos_solicitados": 1, "pref_trato": "usted", "pref_estilo": "breve"},
+        "etiquetas": ["bva-atendido"],
+        "modo": "bot",
+        "asignacion": "sin asignar"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/prompts.md:115", "que": "Turno 2: «es urgente» puede leerse como «para cuándo» (17b → si, y clave cuando con valor) o como parte de una consulta que no contesta la oferta de anotar (17c → no, contador 1). Se eligió 17b por ir antes en el orden. En este escenario el turno 3 pone el contador a 0 en las dos lecturas.", "cambia_resultado": false},
+        {"donde": "diseno/prompts.md:103", "que": "Regla 7: no dice desde qué turno el agente devuelve en el JSON los datos de la ficha (modalidad, barrio). Se devolvieron cuando hubo productos (turno 3), no en las dos consultas previas; si se devolvieran antes, bva_modalidad y bva_barrio se escribirían en estado interes, sin otro efecto.", "cambia_resultado": false},
+        {"donde": "diseno/prompts.md:106", "que": "Con modalidad y barrio de la ficha pero sin pago, la regla 10 exige el pago en modo dentro antes del resumen: el pedido urgente no llega al asesor en el tercer turno y queda en tomando_pedido a las 15:52, a 38 minutos del cierre del chat. El diseño no prevé atajo por urgencia.", "cambia_resultado": true},
+        {"donde": "diseno/prompts.md:125", "que": "«Si el cliente vuelve tras un pedido anterior, salúdalo con naturalidad en una frase»: no dice si aplica cuando el cliente no saluda y entra con una consulta. Se añadió una frase de saludo en el turno 1.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-07",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "martes 22:40",
+          "cliente": "buenas noches",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 1; 4: nueva conversación; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR → saludo; etiqueta bva-atendido; martes 22:40 → bva_modo = fuera",
+            "BVA-CLASIFICAR 8 y 9 no; 10 → BVA-FUERA",
+            "BVA-FUERA 1 no; 2: fecha_ultimo_aviso vacío → bva_aviso_toca = 1; 3: saludo → M-FUERA (usted); fecha_ultimo_aviso = 22:40 → FIN"
+          ],
+          "clasificador": "saludo",
+          "agente_json": null,
+          "campos_cambiados": {"actividad_24h": 1, "bva_origen": "whatsapp", "bva_intencion": "saludo", "bva_modo": "fuera", "bva_aviso_toca": 1, "fecha_ultimo_aviso": "martes 22:40"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "M-FUERA (usted)", "texto": "Hola, ahora estamos fuera del horario de atención por chat. Puede dejarnos aquí su pedido: los productos y cantidades, si es a domicilio (y su barrio) o para recoger (y en qué sede). Un asesor lo revisa cuando retome la atención."}],
+          "nota_interna": "",
+          "accion": "aviso fuera de horario"
+        },
+        {
+          "n": 2,
+          "hora": "martes 22:41",
+          "cliente": "para mañana temprano",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 5: bva_intencion_anterior = saludo; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: estado nuevo y sin pregunta pendiente → un dato suelto («para mañana temprano») es «otro»",
+            "bva_modo = fuera → BVA-FUERA 2: aviso hace 1 min → bva_aviso_toca = 0; 6 (por defecto): otro → BVA-AGENTE-PEDIDOS sin etiqueta",
+            "P-AGENTE regla 11 (modo fuera): anota cuando y pide lo que falta de la regla 8 (productos)",
+            "regla 17b (aporta para cuándo) → si; contador 0; 5: agente:productos; 6: modo fuera, aviso_toca = 0 → envía la respuesta sin prefijo",
+            "AGENTE 7 (fuera): productos vacío e intención otro → interes, sin etiqueta pendiente-apertura"
+          ],
+          "clasificador": "otro",
+          "agente_json": {"respuesta": "Anotado, para mañana temprano. ¿Qué productos y cantidades le dejo anotados?", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "mañana temprano", "acepta_sustitutos": "", "falta": "productos y cantidades, modalidad, barrio o sede", "pregunta": "productos", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "saludo", "bva_intencion": "otro", "bva_aviso_toca": 0, "bva_accion": "seguir", "bva_cuando": "mañana temprano", "bva_falta": "productos y cantidades, modalidad, barrio o sede", "bva_pregunta": "productos", "bva_pregunta_pendiente": "agente:productos", "pref_trato": "usted", "pref_estilo": "breve", "bva_hubo_avance": "si", "bva_intentos_sin_avance": 0, "bva_estado_conv": "interes"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Anotado, para mañana temprano. ¿Qué productos y cantidades le dejo anotados?"}],
+          "nota_interna": "",
+          "accion": "seguir (modo fuera, sin pendiente todavía)"
+        },
+        {
+          "n": 3,
+          "hora": "martes 22:42",
+          "cliente": "1 bulto de papa, 2 cubetas de huevo y 3 libras de tomate",
+          "traza": [
+            "BVA-ENTRADA 5: bva_intencion_anterior = otro; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: trae productos → pedido",
+            "bva_modo = fuera → BVA-FUERA 2: bva_aviso_toca = 0; 5: pedido → etiqueta pendiente-apertura y asignar equipo de apertura (general, sin sede) ANTES de la IA → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 11: tiene productos; falta la modalidad → la pide; sin resumen",
+            "regla 17b → si; 5: agente:modalidad; 6: envía sin prefijo; 7 (fuera): productos con valor → estado pendiente_apertura"
+          ],
+          "clasificador": "pedido",
+          "agente_json": {"respuesta": "Anotado: 1 bulto de papa, 2 cubetas de huevo y 3 libras de tomate. ¿Lo quiere a domicilio o para recoger en una sede?", "accion": "seguir", "motivo": "", "productos": "1 bulto de papa; 2 cubetas de huevo; 3 libras de tomate", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "mañana temprano", "acepta_sustitutos": "", "falta": "modalidad, barrio o sede", "pregunta": "modalidad", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion_anterior": "otro", "bva_intencion": "pedido", "bva_productos": "1 bulto de papa; 2 cubetas de huevo; 3 libras de tomate", "bva_falta": "modalidad, barrio o sede", "bva_pregunta": "modalidad", "bva_pregunta_pendiente": "agente:modalidad", "bva_estado_conv": "pendiente_apertura"},
+          "etiquetas": ["+pendiente-apertura"],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Anotado: 1 bulto de papa, 2 cubetas de huevo y 3 libras de tomate. ¿Lo quiere a domicilio o para recoger en una sede?"}],
+          "nota_interna": "",
+          "accion": "seguir; solicitud pendiente y asignada al equipo de apertura"
+        },
+        {
+          "n": 4,
+          "hora": "martes 22:44",
+          "cliente": "a domicilio barrio Centro",
+          "traza": [
+            "BVA-ENTRADA 3b: asignada a un equipo, no a una persona → sigue; 5: bva_intencion_anterior = pedido; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C3 (contesta agente:modalidad) → dato_pedido",
+            "bva_modo = fuera; BVA-CLASIFICAR 8 no aplica (fuera) → BVA-FUERA 2: aviso_toca = 0; 5: dato_pedido → etiqueta y equipo ya puestos → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 11: productos + domicilio + barrio → frase fija SOLICITUD PENDIENTE (usted) y accion pedido_listo; no pide el pago",
+            "AGENTE 4: contador 0; 5: vacía bva_pregunta_pendiente; 6: modo fuera → envía la respuesta",
+            "AGENTE 8: etiqueta pedido-solicitado; bva_hubo_pedido = 1; bva_productos_ultimo; ficha NO se toca (fuera de horario); obs_pedidos_solicitados = 1; BVA-PERFIL; fuera → pendiente-apertura ya estaba, estado pendiente_apertura, BVA-NOTA → FIN (sin transferir)"
+          ],
+          "clasificador": "dato_pedido",
+          "agente_json": {"respuesta": "Listo, dejamos su solicitud pendiente para que un asesor la revise cuando retome la atención.", "accion": "pedido_listo", "motivo": "pedido_listo", "productos": "1 bulto de papa; 2 cubetas de huevo; 3 libras de tomate", "modalidad": "domicilio", "barrio": "Centro", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "mañana temprano", "acepta_sustitutos": "", "falta": "pago", "pregunta": "", "trato": "usted", "estilo": "breve", "hubo_avance": "si"},
+          "campos_cambiados": {"bva_intencion_anterior": "pedido", "bva_intencion": "dato_pedido", "bva_accion": "pedido_listo", "bva_motivo_paso": "pedido_listo", "bva_modalidad": "domicilio", "bva_barrio": "Centro", "bva_falta": "pago", "bva_pregunta": "", "bva_pregunta_pendiente": "", "bva_hubo_pedido": 1, "bva_productos_ultimo": "1 bulto de papa; 2 cubetas de huevo; 3 libras de tomate", "obs_pedidos_solicitados": 1, "obs_fecha_ultimo_pedido": "hoy (martes)", "pref_formato_entrada": "texto", "bva_estado_conv": "pendiente_apertura"},
+          "etiquetas": ["+pedido-solicitado"],
+          "mensajes_bot": [{"codigo": "agente (texto fijo SOLICITUD PENDIENTE, usted)", "texto": "Listo, dejamos su solicitud pendiente para que un asesor la revise cuando retome la atención."}],
+          "nota_interna": "MOTIVO: pedido_listo · MODO: fuera\nPIDE: 1 bulto de papa, 2 cubetas de huevo y 3 libras de tomate\nMODALIDAD: domicilio · BARRIO/SEDE: Centro · PAGO: sin dato\nCUÁNDO: mañana temprano\nSUSTITUTOS: sin dato\nFALTA: pago\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: lo necesita para mañana temprano; lo dejó fuera de horario",
+          "accion": "pedido_listo fuera de horario: pendiente + nota; sigue en modo bot"
+        },
+        {
+          "n": 5,
+          "hora": "martes 22:45",
+          "cliente": "gracias",
+          "traza": [
+            "BVA-ENTRADA 3b: asignada a un equipo → sigue; 5: bva_intencion_anterior = dato_pedido; 7: sin pregunta pendiente → BVA-CLASIFICAR",
+            "P-CLASIFICAR: solo agradece → cierre",
+            "bva_modo = fuera; BVA-CLASIFICAR 8 no (fuera, y además cierre) → BVA-FUERA 1: cierre → FIN sin mensaje"
+          ],
+          "clasificador": "cierre",
+          "agente_json": null,
+          "campos_cambiados": {"bva_intencion_anterior": "dato_pedido", "bva_intencion": "cierre"},
+          "etiquetas": [],
+          "mensajes_bot": [],
+          "nota_interna": "",
+          "accion": "silencio"
+        },
+        {
+          "n": 6,
+          "hora": "miércoles 06:05 (asesor)",
+          "cliente": "[miércoles 06:05, asesor] usa RG-APERTURA sobre lo dejado",
+          "traza": [
+            "No es un mensaje del cliente: BVA-ENTRADA no se ejecuta",
+            "Procedimiento de apertura (flujos.json BVA-TOMAR paso 2; mensajes.md RG-APERTURA): el asesor filtra pendiente-apertura, lee la nota y ejecuta BVA-TOMAR antes de escribir",
+            "BVA-TOMAR 1: transferir a humano; quitar etiqueta pendiente-apertura; conserva la asignación al equipo; bva_estado_conv = con_asesor; vacía bva_pregunta_pendiente",
+            "El asesor escribe RG-APERTURA con lo que dice la nota; el bot no envía nada"
+          ],
+          "clasificador": "no se ejecuta (acción del asesor)",
+          "agente_json": null,
+          "campos_cambiados": {"bva_estado_conv": "con_asesor", "bva_pregunta_pendiente": ""},
+          "etiquetas": ["-pendiente-apertura"],
+          "mensajes_bot": [],
+          "nota_interna": "",
+          "accion": "asesor: BVA-TOMAR y después RG-APERTURA (texto del asesor, no del bot): «Buenos días, soy {nombre} de Mi Futuro. Vi su pedido de 1 bulto de papa, 2 cubetas de huevo y 3 libras de tomate, a domicilio en el barrio Centro, para hoy temprano. {Pregunta concreta o confirmación}.»"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "con_asesor", "bva_productos": "1 bulto de papa; 2 cubetas de huevo; 3 libras de tomate", "bva_modalidad": "domicilio", "bva_barrio": "Centro", "bva_pago": "", "bva_cuando": "mañana temprano", "bva_falta": "pago", "bva_pregunta_pendiente": "", "bva_hubo_pedido": 1, "bva_modo": "fuera (último valor escrito, martes 22:45)", "decl_modalidad": "", "decl_zona": "", "decl_pago_habitual": "", "obs_pedidos_solicitados": 1, "pref_trato": "usted", "fecha_ultimo_aviso": "martes 22:40"},
+        "etiquetas": ["bva-atendido", "pedido-solicitado"],
+        "modo": "humano",
+        "asignacion": "equipo de apertura (general, sin sede); ninguna persona salvo que el asesor use «Asignada a»"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:212", "que": "Turno 6: el escenario solo dice que el asesor «usa RG-APERTURA»; el diseño define RG-APERTURA como posterior a BVA-TOMAR (mensajes.md:93). Se ejecutó BVA-TOMAR. Si el asesor escribe sin BVA-TOMAR, la conversación sigue en modo bot, con pendiente-apertura y estado pendiente_apertura, y el siguiente mensaje del cliente recibiría M-PASO-PENDIENTE delante del asesor (riesgo CP-66).", "cambia_resultado": true},
+        {"donde": "diseno/flujos.json:128", "que": "Turno 2: «para mañana temprano» se clasifica «otro» (prompts.md:39) y el agente anota «cuando» sin productos. El paso 7 solo marca pendiente si hay productos o la intención fue pedido/consulta/dato; BVA-FUERA paso 6 dice «si el cliente aportó productos o pidió algo». No está claro si un «para cuándo» cuenta como «pidió algo». Se dejó sin etiqueta (estado interes); el turno 3 la pone.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:122", "que": "El agente no tiene en su memoria M-FUERA (no pasa por su acción, H-15): en el turno 2 contesta a «para mañana temprano» sin saber que el bot acaba de pedir productos, modalidad y barrio. Lo deduce solo por bva_modo = fuera.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:129", "que": "Fuera de horario el paso 8 pone pedido-solicitado, suma obs_pedidos_solicitados y deja bva_hubo_pedido = 1 sin resumen ni confirmación del cliente, mientras la ficha «no se toca hasta que un asesor confirme». El diseño lo manda así (campos-etiquetas-embudo.md:111, «datos mínimos (fuera)»); se aplicó tal cual.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:17", "que": "«nueva_conversacion» se define como 24 h sin mensajes del cliente ni del asesor, pero fecha_ultima_actividad solo la escriben BVA-ENTRADA paso 2 y BVA-CERRAR: el mensaje del asesor del turno 6 no la actualiza. No afecta a este escenario.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:211", "que": "BVA-TOMAR no pone bva_intentos_sin_avance a 0 ni toca la etiqueta pedido-solicitado; se dejaron como estaban.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-08",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "domingo 19:00",
+          "cliente": "hola",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 1; 4: nueva conversación; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR → saludo; etiqueta bva-atendido; domingo 19:00 (cierra 12:30) → bva_modo = fuera",
+            "BVA-FUERA 2: fecha_ultimo_aviso vacío → bva_aviso_toca = 1; 3: saludo → M-FUERA (usted); fecha_ultimo_aviso = 19:00 → FIN"
+          ],
+          "clasificador": "saludo",
+          "agente_json": null,
+          "campos_cambiados": {"actividad_24h": 1, "bva_origen": "whatsapp", "bva_intencion": "saludo", "bva_modo": "fuera", "bva_aviso_toca": 1, "fecha_ultimo_aviso": "domingo 19:00"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "M-FUERA (usted)", "texto": "Hola, ahora estamos fuera del horario de atención por chat. Puede dejarnos aquí su pedido: los productos y cantidades, si es a domicilio (y su barrio) o para recoger (y en qué sede). Un asesor lo revisa cuando retome la atención."}],
+          "nota_interna": "",
+          "accion": "aviso fuera de horario"
+        },
+        {
+          "n": 2,
+          "hora": "domingo 19:01",
+          "cliente": "ah ok gracias",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 5: bva_intencion_anterior = saludo; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR → cierre; bva_modo = fuera",
+            "BVA-FUERA 1: cierre → FIN sin mensaje (no reinicia el aviso)"
+          ],
+          "clasificador": "cierre",
+          "agente_json": null,
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "saludo", "bva_intencion": "cierre"},
+          "etiquetas": [],
+          "mensajes_bot": [],
+          "nota_interna": "",
+          "accion": "silencio"
+        },
+        {
+          "n": 3,
+          "hora": "domingo 21:30",
+          "cliente": "hola de nuevo",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad 19:01 → actividad_24h = 0; 4: no es nueva; 5: bva_intencion_anterior = cierre; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR → saludo; bva_modo = fuera",
+            "BVA-FUERA 2: fecha_ultimo_aviso = 19:00 (hace 2 h 30 min, menos de 6 h) → bva_aviso_toca = 0; 3: saludo con aviso_toca = 0 → M-FUERA-RECORDATORIO (usted) → FIN"
+          ],
+          "clasificador": "saludo",
+          "agente_json": null,
+          "campos_cambiados": {"bva_intencion_anterior": "cierre", "bva_intencion": "saludo", "bva_aviso_toca": 0},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "M-FUERA-RECORDATORIO (usted)", "texto": "Hola. Si quiere, déjenos su pedido o su consulta y queda anotado para un asesor."}],
+          "nota_interna": "",
+          "accion": "recordatorio corto"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "", "bva_intencion": "saludo", "bva_modo": "fuera", "bva_productos": "", "bva_pregunta_pendiente": "", "fecha_ultimo_aviso": "domingo 19:00", "pref_trato": "", "obs_pedidos_solicitados": ""},
+        "etiquetas": ["bva-atendido"],
+        "modo": "bot",
+        "asignacion": "sin asignar"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/flujos.json:110", "que": "BVA-FUERA paso 3 no escribe fecha_ultimo_aviso al enviar M-FUERA-RECORDATORIO; se dejó la del primer aviso (19:00). Con la lectura contraria, la ventana de 6 h se contaría desde 21:30.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:31", "que": "El estado queda vacío (nunca se escribe «nuevo» para un contacto sin estado previo); se informa vacío en el estado final.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-09",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "martes 08:19",
+          "cliente": "buenos dias ya estan atendiendo? lo de la fruta",
+          "traza": [
+            "BVA-ENTRADA 1: última actividad lunes 16:48 (15 h 31 min) → actividad_24h = 0",
+            "BVA-ENTRADA 3: no es modo humano; 3b: asignada a un equipo, a ninguna persona → sigue",
+            "BVA-ENTRADA 4: no es nueva (estado pendiente_apertura se conserva); 5: bva_intencion_anterior = intención del lunes; 7: sin pregunta pendiente → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C2 (estado pendiente_apertura y se refiere a lo pedido: «lo de la fruta») → pedido",
+            "BVA-CLASIFICAR 6: etiqueta bva-atendido; 7: martes 08:19 → dentro",
+            "BVA-CLASIFICAR 8: dentro + etiqueta pendiente-apertura + intención ≠ cierre/baja → bva_motivo_paso = pendiente → BVA-PASO-ASESOR",
+            "BVA-PASO-ASESOR 1: M-PASO-PENDIENTE (pref_trato vacío → usted); 2: BVA-NOTA; 3: ya asignada al equipo de apertura → se conserva; 4: transferir a humano; 4b: quita pendiente-apertura; 5: con_asesor"
+          ],
+          "clasificador": "pedido",
+          "agente_json": null,
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "(la del lunes; el contexto no la da)", "bva_intencion": "pedido", "bva_modo": "dentro", "bva_motivo_paso": "pendiente", "bva_estado_conv": "con_asesor", "bva_intentos_sin_avance": 0, "bva_pregunta_pendiente": ""},
+          "etiquetas": ["+bva-atendido (si no estaba)", "-pendiente-apertura"],
+          "mensajes_bot": [{"codigo": "M-PASO-PENDIENTE (usted)", "texto": "Ya tenemos su solicitud anotada. Le paso con un asesor para que la revise."}],
+          "nota_interna": "MOTIVO: pendiente · MODO: dentro\nPIDE: sin dato (preguntó si tienen fruta)\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: sin dato\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: responder si hay fruta; qué fruta y qué cantidad quiere\nTONO: tranquilo · TRATO: usted · CONTACTO: chat\nOJO: dejó la consulta el lunes fuera de horario y hoy vuelve a preguntar por ella",
+          "accion": "pendiente → BVA-PASO-ASESOR (equipo de apertura, modo humano)"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "con_asesor", "bva_intencion": "pedido", "bva_modo": "dentro", "bva_motivo_paso": "pendiente", "bva_pregunta_pendiente": "", "bva_intentos_sin_avance": 0, "pref_trato": ""},
+        "etiquetas": ["bva-atendido"],
+        "modo": "humano",
+        "asignacion": "equipo de apertura (se conserva); ninguna persona"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/prompts.md:46", "que": "El mensaje mezcla saludo, pregunta de horario («ya están atendiendo?») y referencia a la consulta («lo de la fruta»). Cabe pedido (C2), consulta_producto u horario_sede; con la etiqueta pendiente-apertura dentro de horario las tres acaban en BVA-CLASIFICAR paso 8. Se eligió pedido.", "cambia_resultado": false},
+        {"donde": "diseno/mensajes.md:42", "que": "M-PASO-PENDIENTE no contesta la pregunta literal del cliente («¿ya están atendiendo?»): el diseño manda el aviso fijo y deja la pregunta para la nota (flujos.json:74). Se envió el aviso tal cual.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:156", "que": "La nota depende de {{chat_history_details}}: bva_productos está vacío (el lunes fue una consulta) y el contexto no dice si el historial conserva «tienen fruta?». Se supuso que sí.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-10",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "jueves 22:03",
+          "cliente": "buenas noches, hay vacantes?",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 1; 4: nueva conversación; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR → vacante (saludo junto a una petición es la petición)",
+            "BVA-CLASIFICAR 6: etiqueta bva-atendido; 7: jueves 22:03 → bva_modo = fuera; 8 no; 9: vacante → BVA-RUTAS-FIJAS",
+            "BVA-RUTAS-FIJAS 1 no (intención anterior vacía); 2: bot_texto_vacantes con valor → M-VACANTE (el texto del campo) → FIN",
+            "Sin aviso de fuera de horario, sin pendiente, sin asignación"
+          ],
+          "clasificador": "vacante",
+          "agente_json": null,
+          "campos_cambiados": {"actividad_24h": 1, "bva_origen": "whatsapp", "bva_intencion": "vacante", "bva_modo": "fuera"},
+          "etiquetas": ["+bva-atendido"],
+          "mensajes_bot": [{"codigo": "M-VACANTE (texto de bot_texto_vacantes; una sola variante)", "texto": "Gracias por tu interés en trabajar con nosotros. Las hojas de vida se reciben en el formulario de empleo de la página web de Mi Futuro."}],
+          "nota_interna": "",
+          "accion": "respuesta fija de vacantes"
+        },
+        {
+          "n": 2,
+          "hora": "jueves 22:05",
+          "cliente": "ya la mande",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 5: bva_intencion_anterior = vacante; 7 → BVA-CLASIFICAR",
+            "P-CLASIFICAR: C1 (intención anterior vacante y sigue el tema) → vacante",
+            "bva_modo = fuera; BVA-CLASIFICAR 9 → BVA-RUTAS-FIJAS 1: vacante con intención anterior vacante → M-VACANTE-RECIBIDA → FIN"
+          ],
+          "clasificador": "vacante",
+          "agente_json": null,
+          "campos_cambiados": {"actividad_24h": 0, "bva_intencion_anterior": "vacante", "bva_intencion": "vacante"},
+          "etiquetas": [],
+          "mensajes_bot": [{"codigo": "M-VACANTE-RECIBIDA", "texto": "Gracias. El área de selección revisa las hojas de vida que llegan por ese medio."}],
+          "nota_interna": "",
+          "accion": "respuesta fija; no repite la instrucción"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "", "bva_intencion": "vacante", "bva_intencion_anterior": "vacante", "bva_modo": "fuera", "bva_pregunta_pendiente": "", "fecha_ultimo_aviso": "", "pref_trato": ""},
+        "etiquetas": ["bva-atendido"],
+        "modo": "bot",
+        "asignacion": "sin asignar"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/mensajes.md:53", "que": "M-VACANTE envía bot_texto_vacantes tal cual, con una sola variante («Igual»). El texto sintético del escenario tutea («tu interés») y pref_trato está vacío, que según la regla única de trato (flujos.json:12) exige «usted». Las dos reglas chocan; se envió el campo tal cual, en «tú».", "cambia_resultado": true},
+        {"donde": "diseno/flujos.json:84", "que": "La ruta de vacante no escribe bva_estado_conv: la conversación queda con estado vacío y solo con la etiqueta bva-atendido.", "cambia_resultado": false}
+      ]
+    },
+    {
+      "id": "E2E-11",
+      "turnos": [
+        {
+          "n": 1,
+          "hora": "lunes 12:30",
+          "cliente": "???",
+          "traza": [
+            "BVA-ENTRADA 1: fecha_ultima_actividad = 11:50 (BVA-CERRAR) → actividad_24h = 0",
+            "BVA-ENTRADA 3: modo bot; 3b: sin asignación",
+            "BVA-ENTRADA 4: estado cerrada → nueva conversación: contadores a 0, intenciones vacías, estado = nuevo",
+            "BVA-ENTRADA 7: sin pregunta fija pendiente → BVA-CLASIFICAR",
+            "bva_tiene_pedido_anterior = si (obs_pedidos_solicitados = 1)",
+            "P-CLASIFICAR: «???» no encaja en ninguna etiqueta → otro",
+            "etiqueta bva-atendido; lunes 12:30 → dentro; BVA-DENTRO 1 a 5 no; 6 → BVA-AGENTE-PEDIDOS",
+            "P-AGENTE regla 18: mensaje sin contenido y sin pregunta pendiente → una frase preguntando qué desea, pregunta = abierta; no pasa a asesor por eso",
+            "regla 17d → neutro; contador 0; 5: agente:abierta; 6: envía; 7: productos vacío → interes"
+          ],
+          "clasificador": "otro",
+          "agente_json": {"respuesta": "Hola de nuevo. ¿Qué desea pedir o consultar?", "accion": "seguir", "motivo": "", "productos": "", "modalidad": "", "barrio": "", "sede": "", "sede_por_confirmar": "", "pago": "", "cuando": "", "acepta_sustitutos": "", "falta": "", "pregunta": "abierta", "trato": "usted", "estilo": "breve", "hubo_avance": "neutro"},
+          "campos_cambiados": {"actividad_24h": 0, "bva_pregunta_hecha": 0, "bva_ya_dijo_de_nada": 0, "bva_intentos_sin_avance": 0, "bva_tiene_pedido_anterior": "si", "bva_intencion": "otro", "bva_modo": "dentro", "bva_accion": "seguir", "bva_pregunta": "abierta", "bva_pregunta_pendiente": "agente:abierta", "pref_trato": "usted (si estaba vacío)", "pref_estilo": "breve (si estaba vacío)", "bva_hubo_avance": "neutro", "bva_estado_conv": "cerrada → nuevo → interes"},
+          "etiquetas": ["+bva-atendido (si no estaba)"],
+          "mensajes_bot": [{"codigo": "agente", "texto": "Hola de nuevo. ¿Qué desea pedir o consultar?"}],
+          "nota_interna": "",
+          "accion": "seguir"
+        },
+        {
+          "n": 2,
+          "hora": "lunes 12:31",
+          "cliente": "ya pague hace una hora y nada",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 4: no es nueva (estado interes); 5: bva_intencion_anterior = otro; 7: agente:abierta no es fija → BVA-CLASIFICAR",
+            "P-CLASIFICAR: desempate «queja gana si hay molestia o reclamo, aunque hable de pago o de un pedido» (ejemplo «ya pagué y nada…») → queja",
+            "bva_modo = dentro; BVA-CLASIFICAR 8 no (sin pendiente-apertura); 10 → BVA-DENTRO",
+            "BVA-DENTRO 1: queja → bva_motivo_paso = queja; etiqueta queja → BVA-PASO-ASESOR",
+            "BVA-PASO-ASESOR 1: M-PASO-QUEJA (usted); 2: BVA-NOTA; 3: sin sede → equipo general; 4: transferir a humano; 5: con_asesor, contador 0, pregunta pendiente vacía",
+            "El agente no interviene"
+          ],
+          "clasificador": "queja",
+          "agente_json": null,
+          "campos_cambiados": {"bva_intencion_anterior": "otro", "bva_intencion": "queja", "bva_motivo_paso": "queja", "bva_estado_conv": "con_asesor", "bva_pregunta_pendiente": "", "bva_intentos_sin_avance": 0},
+          "etiquetas": ["+queja"],
+          "mensajes_bot": [{"codigo": "M-PASO-QUEJA (usted)", "texto": "Lamento lo que pasó. Le paso ahora mismo con un asesor para que lo revise con usted."}],
+          "nota_interna": "MOTIVO: queja · MODO: dentro\nPIDE: sin dato\nMODALIDAD: sin dato · BARRIO/SEDE: sin dato · PAGO: dice que ya pagó (sin verificar)\nCUÁNDO: sin dato\nSUSTITUTOS: sin dato\nFALTA: revisar el pago y en qué va el pedido de la mañana\nTONO: molesto · TRATO: usted · CONTACTO: chat\nOJO: dice que pagó hace una hora y no ha recibido el pedido",
+          "accion": "queja → BVA-PASO-ASESOR (equipo general, modo humano)"
+        },
+        {
+          "n": 3,
+          "hora": "lunes 12:32",
+          "cliente": "no me parece de verdad",
+          "traza": [
+            "BVA-ENTRADA 1: actividad_24h = 0; 2: fechas = ahora",
+            "BVA-ENTRADA 3: conversación transferida a humano → etiqueta bva-entro-modo-humano; FIN sin mensaje, sin cambiar modo ni asignación"
+          ],
+          "clasificador": "no se ejecuta (modo humano)",
+          "agente_json": null,
+          "campos_cambiados": {},
+          "etiquetas": ["+bva-entro-modo-humano"],
+          "mensajes_bot": [],
+          "nota_interna": "",
+          "accion": "silencio (lo atiende el asesor)"
+        },
+        {
+          "n": 4,
+          "hora": "lunes 12:33",
+          "cliente": "contesten",
+          "traza": [
+            "BVA-ENTRADA 1 y 2",
+            "BVA-ENTRADA 3: modo humano → etiqueta bva-entro-modo-humano (ya puesta); FIN sin mensaje"
+          ],
+          "clasificador": "no se ejecuta (modo humano)",
+          "agente_json": null,
+          "campos_cambiados": {},
+          "etiquetas": [],
+          "mensajes_bot": [],
+          "nota_interna": "",
+          "accion": "silencio (lo atiende el asesor)"
+        }
+      ],
+      "estado_final": {
+        "campos": {"bva_estado_conv": "con_asesor", "bva_intencion": "queja", "bva_intencion_anterior": "otro", "bva_motivo_paso": "queja", "bva_modo": "dentro", "bva_productos": "", "bva_pregunta_pendiente": "", "bva_intentos_sin_avance": 0, "obs_pedidos_solicitados": 1, "permiso_guardar_pedido": "no"},
+        "etiquetas": ["bva-atendido", "queja", "bva-entro-modo-humano"],
+        "modo": "humano",
+        "asignacion": "equipo general (bva_sede vacía tras BVA-CERRAR; decl_sede_preferida no consta en el contexto); ninguna persona"
+      },
+      "ambiguedades": [
+        {"donde": "diseno/prompts.md:119", "que": "Turno 1: «???» de un cliente que espera un pedido se clasifica «otro» y va al agente, que por la regla 18 pregunta «qué desea pedir o consultar» y además saluda por ser cliente que vuelve (prompts.md:125). Ni el clasificador ni el agente reciben la hora del cierre ni el pedido de la mañana; el diseño no tiene ruta para «mensaje sin contenido justo después de BVA-CERRAR». Se aplicó la regla 18 tal cual.", "cambia_resultado": true},
+        {"donde": "diseno/prompts.md:51", "que": "Turno 2: «ya pague hace una hora y nada» coincide con medio ejemplo del desempate de queja («ya pagué y nada, qué falta de seriedad») pero sin la frase de enojo. Cabe queja, estado_pedido o pago; además el estado es «interes» (lo dejó el turno 1), y con interes estado_pedido queda excluido salvo mención expresa de algo enviado (prompts.md:35). Las tres van a un asesor en el mismo turno; cambian el aviso (M-PASO-QUEJA frente a M-PASO-ASESOR-CORTO) y la etiqueta queja. Se eligió queja.", "cambia_resultado": true},
+        {"donde": "diseno/flujos.json:222", "que": "El contexto dice que BVA-CERRAR corrió a las 11:50 con permiso_guardar_pedido = no. Según el paso 4, si bva_hubo_pedido = 1 y permiso_ofertas estaba vacío, BVA-CERRAR habría enviado M-PERMISO-OFERTAS y dejado bva_pregunta_pendiente = permiso_ofertas; el contexto no lo menciona. Se tomó pregunta pendiente vacía. Con la otra lectura, «???» pasaría por BVA-RESPUESTA-PREGUNTA paso 7 (vacía la pregunta, permiso sin_respuesta) y seguiría a BVA-CLASIFICAR con el mismo resultado visible.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:167", "que": "Equipo del traspaso: BVA-CERRAR vació bva_sede y el contexto no da decl_sede_preferida; se asignó al equipo general. Si la ficha tuviera sede, iría al equipo de esa sede.", "cambia_resultado": false},
+        {"donde": "diseno/flujos.json:29", "que": "Turnos 3 y 4: en modo humano BVA-ENTRADA escribe las fechas (paso 2) y la etiqueta de medición solo si los mensajes en modo humano ejecutan el flujo (C-12, por comprobar). Se supuso que sí.", "cambia_resultado": false}
+      ]
+    }
+  ]
+}

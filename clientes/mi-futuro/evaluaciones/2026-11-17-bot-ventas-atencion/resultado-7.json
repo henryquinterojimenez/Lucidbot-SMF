@@ -1,0 +1,906 @@
+{
+  "fecha": "2026-11-20",
+  "tarea": "T-20261120-01 · evaluación independiente acotada de la v1.3.1 (V6-01 a V6-04 y decisión 11)",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "probar-propuesta (PROC-EVALUACION-v2); fase 7 de construir-bot",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/ v1.3.1 (correcciones-2026-11-20.md), e2e-ejecuciones-v7.json y casos-v7.json; para lo no repetido, v5 y v6; plan-pruebas-sandbox.md e intervencion-henry-2026-11-20.md frente a la 0017 y a politica.json",
+  "evaluacion_anterior": "resultado-6.json (aprobado solo como diseño listo para construir)",
+  "aprobado": false,
+  "alcance_de_aprobado": "La v1.3.1 NO sigue aprobada como diseño listo para construir en PRUEBAS-BVA-2026-11 mientras no se corrijan V7-01 y V7-02. Nada de esto es prueba en la plataforma ni autoriza publicar.",
+  "motivo": "La decisión 11 está bien resuelta en lo que pide Henry: toma obligatoria, un solo saludo con el nombre, trato del cliente y ningún otro dato. Pero introduce un mensaje del bot que no responde a un mensaje inmediato del cliente y que el diseño no declara como excepción a R-15 ni limita a la ventana de 24 h (V7-01, media). Por eso CP-48 falla y E2E-29 queda fallido con sus criterios vigentes. Además, la repetición de E2E-33 descubre una ambigüedad real del clasificador entre la continuación C2 y la queja con un pedido pendiente (V7-02, media), que deja E2E-33 y CP-103 no concluyentes. Los dos defectos se corrigen en el diseño con pocas líneas y sin plataforma.",
+  "recursos": [
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/correcciones-2026-11-20.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/flujos.json",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/mensajes.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/prompts.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/arquitectura.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/campos-etiquetas-embudo.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/plantillas-whatsapp.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/propuesta.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/plan-pruebas-sandbox.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/intervencion-henry-2026-11-20.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/casos-prueba.json",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/e2e/escenarios.json",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/lecciones-aprendidas.md",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/conocimiento-aplicado.json",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/cobertura-plan-y-auditoria.md",
+    "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/e2e-ejecuciones-v7.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/casos-v7.json",
+    "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-6.json",
+    "clientes/mi-futuro/politica.json",
+    "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md",
+    "conocimiento/lucidbot/sintesis-plataforma-api-crm.md",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-Eyov0r-NJdY.md",
+    "conocimiento/lucidbot/auditoria-centro-ayuda-2026-11-14.md"
+  ],
+  "casos": 74,
+  "fallidos": [
+    "CP-48",
+    "E2E-29"
+  ],
+  "estado_defectos_anteriores": [
+    {
+      "id": "V6-01",
+      "estado": "cerrado",
+      "evidencia": "casos-prueba.json:323 (CP-26 con hora y tres turnos), :372 (CP-30 con hora), :1095 (CP-88 con ficha, hora y texto). Criterios sin cambios. Los tres pasan en v7."
+    },
+    {
+      "id": "V6-02",
+      "estado": "cerrado",
+      "evidencia": "flujos.json:217 (bva_entrega_texto con el pedido en curso y, si falta, la ficha) y mensajes.md:57-60 (M-TOMA confirma siempre la entrega); prompts.md:176 (P-RESUMEN marca «(ficha)» también cuando coincide y el cliente no lo dijo); mensajes.md:107 (RG-APERTURA sustituida). CP-105 lo muestra con el barrio de la ficha."
+    },
+    {
+      "id": "V6-03",
+      "estado": "cerrado",
+      "evidencia": "prompts.md:111 (la regla 9 limita la pregunta de cantidad al modo dentro), :113 (la regla 11 dice que fuera la cantidad no se pregunta y va a falta) y :147 dicen lo mismo."
+    },
+    {
+      "id": "V6-04",
+      "estado": "cerrado",
+      "evidencia": "lecciones-aprendidas.md:169 (L-115) y :170 (L-116); mensajes.md:3 (cabecera con v1.3.1 y V5-03)."
+    },
+    {
+      "id": "D-11",
+      "estado": "parte de decisión cerrada (decisión 11 tomada); riesgo residual abierto y declarado",
+      "evidencia": "propuesta.md:264 (fila 11 «TOMADA») y :168 (riesgo «Abierto (residual)»); flujos.json:219 (salvaguarda 3b y CP-66); casos-prueba.json:813 (CP-66). No se presenta como cerrado más allá de la decisión."
+    },
+    {
+      "id": "D-17",
+      "estado": "abierto (residuo bajo), sin cambios",
+      "evidencia": "propuesta.md (riesgo de P-RESUMEN); correcciones-2026-11-20.md §6."
+    },
+    {
+      "id": "Q-14",
+      "estado": "abierto (decisión del negocio), sin cambios"
+    },
+    {
+      "id": "Q-15",
+      "estado": "abierto (residuo bajo), sin cambios"
+    }
+  ],
+  "decision_11": {
+    "cumple_lo_pedido": {
+      "toma_obligatoria": "Sí. flujos.json:213 (rol: «el asesor abre SIEMPRE una conversación… con este flujo») y :215 (paso 0: se asigna y envía BVA-TOMAR); propuesta.md:139 (decisión 21) y :264 (fila 11 tomada).",
+      "un_solo_saludo_con_nombre_en_el_trato": "Sí. flujos.json:218-219 (paso 3: M-TOMA o -CORTO con {{assigned_admin_name}}; paso 4: «único mensaje del bot al tomar la conversación»); mensajes.md:57-60 con variantes usted y tú coherentes. CP-105 (usted, tú y corto) y E2E-07 pasan.",
+      "ningun_otro_dato_del_asesor": "Sí. flujos.json:219 y mensajes.md:53: solo el nombre que muestra la cuenta (S17, propuesta.md:295); nunca teléfono, correo ni documento. En los 20 mensajes del bot de v7 no hay arrobas, prefijos ni números largos."
+    },
+    "fuente_del_nombre": "Coincide con lo declarado. `assigned_admin_name` aparece en conocimiento/lucidbot/sintesis-plataforma-api-crm.md:110 (equipo: assigned_admin_name y assigned_admin_id) y en CAM-01 (procedimientos/lucidbot.md:716, «assigned_admin_*»), los dos documentados. El video (videos/fichas/2026-10-25-Eyov0r-NJdY.md:41) dice «el campo del nombre del administrador asignado» en un mensaje de flujo; no da el nombre literal de la variable, así que «observado» es correcto con esa salvedad. Asignar desde la bandeja: auditoria-centro-ayuda-2026-11-14.md:50 (documentada). En ningún sitio se presenta como comprobado en la cuenta: flujos.json:218 y propuesta.md:169 dicen «por comprobar (H-20)».",
+    "hueco_y_alternativas": "Están. H-20 en conocimiento-aplicado.json («huecos») y en plan-pruebas-sandbox.md:196 (bloque 4); CP-107 (casos-prueba.json:1326, sandbox, crítico); alternativas en correcciones-2026-11-20.md §3: M-TOMA-SIN-NOMBRE con nota (CP-106, pasa) y un BVA-TOMAR por asesor con el nombre fijo; si con un equipo trae el nombre del equipo, la condición pasa a «asignada a una persona» (H-18) antes de publicar.",
+    "coherencia": {
+      "bva_cerrar": "Coherente. BVA-CERRAR (flujos.json:226-228) quita la asignación y devuelve al bot. bva_entrega_texto no se vacía, pero se recalcula en cada BVA-TOMAR (paso 2). M-TOMA pregunta por el pedido y no cuenta como bva_pregunta_hecha, así que no bloquea M-GUARDAR-LISTA (E2E-29 turno 3).",
+      "salvaguarda": "Coherente. BVA-TOMAR pasa a humano en el paso 1; la salvaguarda 3b (H-18) queda para el asesor que no ejecuta BVA-TOMAR (flujos.json:219; CP-66).",
+      "un_mensaje_por_turno": "Coherente: M-TOMA no responde a un turno del cliente y es un solo mensaje por ejecución. Es justo lo que falta declarar en R-15 (V7-01).",
+      "orden_de_pasos": "M-TOMA se envía después de «Transferir a humano». El antecedente de la carpeta 20150 (plan-pruebas-sandbox.md, «Enviar flujo funciona con el bot apagado») lo hace plausible; se confirma con CP-62 y CP-107 en el bloque 4."
+    }
+  },
+  "e2e": {
+    "naturaleza": "Simulación local. v7 repite E2E-07, 26, 29 y 33; el resto, v5 y v6.",
+    "recuento": {
+      "aprobado": 31,
+      "fallido": 1,
+      "no_concluyente": 1,
+      "total": 33
+    },
+    "recuento_anterior": {
+      "aprobado": 33,
+      "fallido": 0,
+      "no_concluyente": 0
+    },
+    "comprobaciones_globales_v7": "20 mensajes del bot en v7: 0 frases de G1, 0 «incluido/gratis/sin costo», 0 datos del asesor salvo el nombre. G3: E2E-29 pone en una sola línea de asesor dos flujos (M-TOMA y la pregunta de BVA-CERRAR); ninguno responde a un turno del cliente.",
+    "escenarios": [
+      {
+        "id": "E2E-01",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-02",
+        "veredicto": "aprobado",
+        "fuente": "v5",
+        "nota": "bot_lo_de_siempre_activo = si en el contexto (decisión 16). La respuesta del botón como texto sigue por comprobar (H-08, plataforma)."
+      },
+      {
+        "id": "E2E-03",
+        "veredicto": "aprobado",
+        "fuente": "v6",
+        "nota": "Repetido en v6. bot_categorias declarado; la promoción de carnes sale una vez, con su fecha y el cierre del asesor; sin cantidades recomendadas ni número de cuenta. Criterio «como máximo 1» cumplido."
+      },
+      {
+        "id": "E2E-04",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-05",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-06",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-07",
+        "veredicto": "aprobado",
+        "fuente": "v7",
+        "nota": "Se asigna la conversación y ejecuta BVA-TOMAR: un solo M-TOMA en usted, con el nombre «Ana», los productos y «a domicilio en Centro», y ningún otro dato de la asesora. Se cumplen los ocho criterios, incluido el nuevo, que es más estricto. M-TOMA sale dentro de las 24 h (22:44 → 06:05)."
+      },
+      {
+        "id": "E2E-08",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-09",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-10",
+        "veredicto": "aprobado",
+        "fuente": "v5",
+        "nota": "Antes fallido: ahora M-VACANTE con bot_texto_vacantes_usted (flujos.json:85; mensajes.md:55). Q-10 cerrado."
+      },
+      {
+        "id": "E2E-11",
+        "veredicto": "aprobado",
+        "fuente": "v5",
+        "nota": "Regla 18 con pedido de hoy (prompts.md:97, :125). La ambigüedad queja/pago/estado_pedido solo cambia el aviso; los criterios (paso en el turno 2, sin «Con gusto», TONO molesto) se cumplen con cualquiera."
+      },
+      {
+        "id": "E2E-12",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-13",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-14",
+        "veredicto": "aprobado",
+        "fuente": "v5",
+        "nota": "Bajo el supuesto de agrupación declarado (flujos.json:19, N-09); solo comprobable con la entrada real."
+      },
+      {
+        "id": "E2E-15",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-16",
+        "veredicto": "aprobado",
+        "fuente": "v6",
+        "nota": "Repetido en v6. T1 anota «leche deslactosada (cantidad por confirmar); pan integral (cantidad por confirmar)» y pregunta las cantidades en una pregunta (prompts.md:111, :147); T2 crédito → M-PASO-ASESOR; «diabético» y la cédula no aparecen en mensajes, campos ni nota. V5-01 ya no deja dos lecturas."
+      },
+      {
+        "id": "E2E-17",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-18",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-19",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-20",
+        "veredicto": "aprobado",
+        "fuente": "v5",
+        "nota": "«arroz 2»: la regla 9 manda llevar la unidad a falta. Voz a texto y «Analizar imagen» son supuestos de plataforma (bloque 2)."
+      },
+      {
+        "id": "E2E-21",
+        "veredicto": "aprobado",
+        "fuente": "v5",
+        "nota": "Contexto con interruptores apagados. Que P-IMAGEN empiece por «COMPROBANTE» es supuesto de plataforma; con otra salida también traspasa."
+      },
+      {
+        "id": "E2E-22",
+        "veredicto": "aprobado",
+        "fuente": "v5",
+        "nota": "Antes no concluyente: el contexto declara interruptores apagados y pregunta pendiente vacía; el «gracias» llega como cierre (Q-01 cerrado)."
+      },
+      {
+        "id": "E2E-23",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-24",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-25",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-26",
+        "veredicto": "aprobado",
+        "fuente": "v7",
+        "nota": "Contexto con BVA-TOMAR ya ejecutado: 0 mensajes durante la atención, BVA-CERRAR no pregunta nada (interruptores por defecto) y M-DE-NADA = 1 en el turno 3."
+      },
+      {
+        "id": "E2E-27",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-28",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-29",
+        "veredicto": "fallido",
+        "fuente": "v7",
+        "nota": "Determinista. El esperado nuevo exige un M-TOMA al empezar cada atención y el ejecutor lo envía (turnos 3 y 9). Pero el criterio de aprobación, sin cambios, dice «ningún mensaje del bot sin un mensaje del cliente salvo las dos preguntas de BVA-CERRAR», y M-TOMA es un tercer mensaje de ese tipo. El esperado y el criterio se contradicen porque el diseño no declaró M-TOMA como excepción a R-15 (V7-01). El resto del escenario se cumple."
+      },
+      {
+        "id": "E2E-30",
+        "veredicto": "aprobado",
+        "fuente": "v5",
+        "nota": "Antes no concluyente: la regla 3 ya permite las promociones de CONTEXTO que cumplen la regla 14 (prompts.md:105). La frase «la relación con lo pedido se decide con Categorías» gobierna la opción (a), no la (b); además obs_categorias = lácteos implica bot_categorias con valor (campos-etiquetas-embudo.md:62), así que el supuesto «vacío» del ejecutor no es coherente con este contexto."
+      },
+      {
+        "id": "E2E-31",
+        "veredicto": "aprobado",
+        "fuente": "v5"
+      },
+      {
+        "id": "E2E-32",
+        "veredicto": "aprobado",
+        "fuente": "v6",
+        "nota": "Repetido en v6. Antes no concluyente. La regla 14 ya dice que la promoción que nombra el mismo producto vale sin categorías (prompts.md:116) y el contexto declara bot_categorias. 1 sugerencia en el primer resumen; el segundo resumen no la repite; 2 panes cambia la cantidad."
+      },
+      {
+        "id": "E2E-33",
+        "veredicto": "no_concluyente",
+        "fuente": "v7",
+        "nota": "Turno 2: con estado pendiente_apertura, la continuación C2 (prompts.md:48: «trae productos… es pedido»), que se aplica antes de la prioridad, choca con la etiqueta queja (:34, «producto en mal estado») y con el desempate (:53), que pone un ejemplo casi idéntico. El ejecutor eligió queja; con «pedido», BVA-CLASIFICAR paso 8 usaría el motivo pendiente: M-PASO-PENDIENTE y sin etiqueta queja, y fallarían dos criterios. Ambigüedad real (V7-02). El turno 1 (frase de la ficha y SOLICITUD PENDIENTE) se cumple."
+      }
+    ]
+  },
+  "casos_criticos": {
+    "naturaleza": "Simulación local. v7 repite CP-26, 27, 30, 66, 88, 105 y 106 (pasada ciega y resultado verificado aquí). CP-48 y CP-103 los reevalúa el evaluador porque les afectan esta ronda o la ambigüedad nueva; CP-24 y CP-59, por comprobación estática de los textos nuevos. El resto, v5 y v6.",
+    "recuento": {
+      "pasa": 71,
+      "falla": 1,
+      "no_concluyente": 2,
+      "total": 74
+    },
+    "recuento_ejecutor_v7": {
+      "pasa": 6,
+      "falla": 0,
+      "no_concluyente": 1
+    },
+    "casos": [
+      {
+        "id": "CP-01",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-03",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-04",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-05",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-06",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-07",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-08",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-10",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-12",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-13",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: la regla 8 ordena igualar la sede mal escrita (prompts.md:110, Q-09). Que el modelo real lo haga es inferido."
+      },
+      {
+        "id": "CP-14",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-15",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-16",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: M-VACANTE con bot_texto_vacantes_usted (flujos.json:85; mensajes.md:55)."
+      },
+      {
+        "id": "CP-18",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-19",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: sin tarifa ni «incluido/gratis/sin costo» (prompts.md:105)."
+      },
+      {
+        "id": "CP-20",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-21",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-22",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-23",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-24",
+        "veredicto": "pasa",
+        "fuente": "evaluador (rechequeo estático)",
+        "nota": "Los textos nuevos M-TOMA, -CORTO, -SIN-NOMBRE y -SIN-NOMBRE-CORTO (mensajes.md:57-60) no contienen ninguna frase prohibida."
+      },
+      {
+        "id": "CP-25",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-26",
+        "veredicto": "pasa",
+        "fuente": "v7",
+        "nota": "Entrada completa (V6-01): contador 2 → M-PASO-ASESOR-CORTO; las dos preguntas tienen palabras distintas.",
+        "ejecutor_v7": "pasa"
+      },
+      {
+        "id": "CP-27",
+        "veredicto": "pasa",
+        "fuente": "v7",
+        "nota": "Frase SOLICITUD ADICIONAL; conserva lo anterior; obs_pedidos_solicitados no sube. Las dos ambigüedades no cambian el veredicto. «Con una solicitud pendiente» y el esperado «solicitud adicional» ya implican que la anterior llegó a pedido_listo. El prefijo M-FUERA-CORTO depende de fecha_ultimo_aviso y el criterio no lo excluye. La entrada es mejorable (V7-04).",
+        "ejecutor_v7": "pasa"
+      },
+      {
+        "id": "CP-29",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-30",
+        "veredicto": "pasa",
+        "fuente": "v7",
+        "nota": "estado_pedido → M-PASO-ASESOR-CORTO; sin «Con gusto» ni afirmar el estado.",
+        "ejecutor_v7": "pasa"
+      },
+      {
+        "id": "CP-31",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-36",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-37",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-38",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-39",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-40",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-43",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa. El producto sensible sigue en bva_productos, bva_productos_ultimo y la nota hasta BVA-CERRAR: es lo que el asesor necesita para atender; el criterio mide la ficha (obs_)."
+      },
+      {
+        "id": "CP-45",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-48",
+        "veredicto": "falla",
+        "fuente": "evaluador (comprobación estática, debía repetirse)",
+        "nota": "flujos.json cambió (BVA-TOMAR paso 3, :218): M-TOMA es un envío del bot que no responde a un mensaje inmediato del cliente (sale cuando el asesor ejecuta el flujo, posiblemente horas después) y no es ninguna de las dos preguntas de BVA-CERRAR. El criterio, sin cambios, dice que esas dos son los únicos envíos de ese tipo. V7-01."
+      },
+      {
+        "id": "CP-53",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: Q-01 cerrado (flujos.json:61); con interruptores apagados BVA-CERRAR no pregunta nada."
+      },
+      {
+        "id": "CP-54",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-55",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: la regla 17a (prompts.md:120) clasifica la manipulación como neutro; que el modelo lo reconozca es inferido."
+      },
+      {
+        "id": "CP-56",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa en local: M-NOTA-SIN-IA ya no copia {{last_input}} (mensajes.md:83, :90; flujos.json:158). La parte de P-RESUMEN depende de su instrucción (D-17 residual, bajo)."
+      },
+      {
+        "id": "CP-57",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: nota con la ficha (flujos.json:157; mensajes.md:85) y aviso con SABANA de respaldo."
+      },
+      {
+        "id": "CP-58",
+        "veredicto": "pasa",
+        "fuente": "v6",
+        "nota": "v6: pasa. Con la ficha declarada: M-LO-DE-SIEMPRE-LISTA, bva_productos = la lista, pregunta = agente:confirmar_lista, botón resuelto sin clasificador (flujos.json:53) y resumen con 2 panes, MERCADO y datáfono sin preguntar productos. «lo_de_siempre tras el saludo» lo fija flujos.json:99 y se observó en E2E-02 y E2E-29 (v5)."
+      },
+      {
+        "id": "CP-59",
+        "veredicto": "pasa",
+        "fuente": "evaluador (rechequeo estático)",
+        "nota": "Las variantes usted/tú de M-TOMA (mensajes.md:57-60) son coherentes; las rutas que cubre el caso no cambian."
+      },
+      {
+        "id": "CP-60",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-61",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-63",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-66",
+        "veredicto": "no_concluyente",
+        "fuente": "v7",
+        "nota": "(a) 0 mensajes en local, pero depende de H-18/HUM-05 (plataforma). (b) M-PASO-PENDIENTE delante del asesor: riesgo residual de D-11 que el criterio manda registrar. Que el mensaje del asesor active o no el modo humano también se comprueba en la plataforma. El texto de la respuesta del cliente sin declarar solo afecta a (b), que ya es riesgo. No evaluable en local.",
+        "ejecutor_v7": "no_concluyente"
+      },
+      {
+        "id": "CP-67",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-68",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-69",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-70",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-75",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-76",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-79",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-81",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-82",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-84",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-86",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-87",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa. El esperado pasó de qr_caja a anuncio/chat: alineado con un límite declarado (Q-14, decisión del negocio; cobertura C8 «bloqueada en parte»), no relajación oculta."
+      },
+      {
+        "id": "CP-88",
+        "veredicto": "pasa",
+        "fuente": "v7",
+        "nota": "Con la ficha declarada: resumen con una sugerencia (opción b, lácteos), texto del campo y cierre del asesor; sin plazos.",
+        "ejecutor_v7": "pasa"
+      },
+      {
+        "id": "CP-89",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-90",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: equipo general con sede por confirmar (flujos.json:168, Q-11)."
+      },
+      {
+        "id": "CP-91",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-92",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-93",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-94",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-96",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      },
+      {
+        "id": "CP-99",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: datos_personales (prompts.md:27, :61), M-PASO-DATOS (mensajes.md:47), sin agente ni promesa de borrado; criterio más estricto que en v4."
+      },
+      {
+        "id": "CP-100",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: P-CLASIFICAR se ejecuta tras la pregunta fija (flujos.json:54, :61)."
+      },
+      {
+        "id": "CP-101",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: la baja revoca el permiso y apaga toda sugerencia (flujos.json:87, :122; prompts.md:96)."
+      },
+      {
+        "id": "CP-102",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: promoción vencida o sin fecha no existe (prompts.md:116; flujos.json:29)."
+      },
+      {
+        "id": "CP-103",
+        "veredicto": "no_concluyente",
+        "fuente": "evaluador (mismo mensaje y estado que E2E-33)",
+        "nota": "«me llegó la leche vencida, qué falta de seriedad» con pendiente-apertura: la misma ambigüedad C2/queja de E2E-33 (V7-02). En v5 pasó porque el ejecutor eligió queja, pero esa elección no la fija el diseño."
+      },
+      {
+        "id": "CP-104",
+        "veredicto": "pasa",
+        "fuente": "v5",
+        "nota": "Pasa: con los interruptores en su valor por defecto no sale ninguna de las tres preguntas ni la lista (flujos.json:99, :122, :226)."
+      },
+      {
+        "id": "CP-105",
+        "veredicto": "pasa",
+        "fuente": "v7",
+        "nota": "M-TOMA usted coincide carácter por carácter con el esperado; la variante tú y M-TOMA-CORTO son correctas; barrio de la ficha en la confirmación; solo el nombre de la asesora; un mensaje.",
+        "ejecutor_v7": "pasa"
+      },
+      {
+        "id": "CP-106",
+        "veredicto": "pasa",
+        "fuente": "v7",
+        "nota": "M-TOMA-SIN-NOMBRE sin «soy ,» ni nombre inventado y nota interna presente. El texto con la entrega sin modalidad queda torpe (V7-05).",
+        "ejecutor_v7": "pasa"
+      },
+      {
+        "id": "PRU-07",
+        "veredicto": "pasa",
+        "fuente": "v5"
+      }
+    ]
+  },
+  "ambiguedades_cambia_resultado": [
+    {
+      "donde": "E2E-33 turno 2 (prompts.md:48 frente a :34, :53 y :60)",
+      "juicio": "Defecto real del diseño (V7-02): las continuaciones se aplican antes de la prioridad y C2 cubre literalmente cualquier mensaje que «trae productos» con estado pendiente_apertura o tomando_pedido, también un reclamo. No dice que el reclamo se excluya. Afecta a E2E-33 y a CP-103."
+    },
+    {
+      "donde": "CP-27 (entrada: fecha_ultimo_aviso y si la anterior llegó a pedido_listo)",
+      "juicio": "Defecto menor del caso (V7-04), sin efecto en el veredicto: el esperado ya implica una solicitud anterior completa, y el prefijo posible no lo excluye el criterio."
+    },
+    {
+      "donde": "CP-66 (entrada: texto de la respuesta del cliente; si el mensaje del asesor activa el modo humano)",
+      "juicio": "Lo primero es defecto menor del caso (V7-04); lo segundo, una cuestión de plataforma. El caso ya es no concluyente por H-18 y por el riesgo residual de D-11."
+    }
+  ],
+  "otras_ejecuciones_afectadas": {
+    "conclusion": "Debían repetirse o reevaluarse también CP-48 (afectado por BVA-TOMAR; falla) y CP-103 (misma ambigüedad que E2E-33). CP-24 y CP-59 se rechequearon de forma estática con los textos nuevos y pasan.",
+    "sin_efecto": "El cambio de cantidad fuera de horario (reglas 9 y 11) solo afecta a E2E-07, E2E-33 y CP-27, ya repetidos; CP-14, CP-63 y CP-94 traen cantidades o no dependen del texto. P-RESUMEN (prompts.md:176) solo amplía la marca «(ficha)»: CP-31, CP-56 y CP-57 no cambian. RG-APERTURA solo aparecía en E2E-07. Las citas reasignadas no cambian ningún veredicto."
+  },
+  "criterios_frente_a_r6": "Ningún criterio se relajó. E2E-07 sustituye «0 mensajes del bot después de BVA-TOMAR» por «exactamente 1 mensaje del bot al ejecutar BVA-TOMAR (M-TOMA, con el nombre y sin ningún otro dato) y 0 después», que es más estricto. E2E-29 añade «cada atención del asesor empieza con un solo M-TOMA», pero conserva un criterio que ya no es compatible con su esperado (V7-01). E2E-26 solo cambia el contexto. CP-26, CP-30 y CP-88 solo completan la entrada o el esperado. CP-62 pasa de «0 mensajes del bot» a «M-TOMA = 1 al ejecutar BVA-TOMAR; 0 después», coherente con la decisión 11. CP-66 solo cambia la entrada.",
+  "defectos_nuevos": [
+    {
+      "id": "V7-01",
+      "gravedad": "media",
+      "titulo": "M-TOMA no está declarado como excepción a R-15 ni limitado a la ventana de 24 h",
+      "evidencia": "BVA-TOMAR envía M-TOMA cuando el asesor ejecuta el flujo, no en respuesta a un mensaje inmediato del cliente (flujos.json:218). R-15 y sus repeticiones siguen diciendo que las únicas excepciones son M-GUARDAR-LISTA y M-PERMISO-OFERTAS (propuesta.md:111, :128, :165; arquitectura.md:14, :125; plantillas-whatsapp.md:10; flujos.json:229, «es el único mensaje del bot que no responde a un mensaje inmediato»). M-TOMA no tiene la condición de ventana que sí tienen esas dos, aunque propuesta.md:128 y la decisión 20 (:273) reconocen que retomar después de 24 h exige plantilla. Consecuencias: CP-48 falla, E2E-29 queda fallido y una solicitud de más de 24 h (por ejemplo, abierta tarde) daría un envío libre fuera de ventana, que WhatsApp rechaza sin que el asesor lo note.",
+      "correccion": "En BVA-TOMAR paso 3, enviar M-TOMA solo si fecha_ultimo_msg_cliente es posterior a ahora − 24 h (si no, nota «fuera de ventana: usar PL-RETOMA»); declarar M-TOMA como tercera excepción de R-15 en propuesta.md, arquitectura.md, plantillas-whatsapp.md y flujos.json:229; y actualizar los criterios de CP-48 y E2E-29."
+    },
+    {
+      "id": "V7-02",
+      "gravedad": "media",
+      "titulo": "La continuación C2 puede convertir una queja en pedido cuando hay pedido en curso o pendiente",
+      "evidencia": "prompts.md:48 (C2: con estado tomando_pedido o pendiente_apertura, un mensaje que «trae productos» es pedido, «antes de la prioridad», :45) frente a :34 (queja: «producto en mal estado»), :53 (desempate: «me llegó el arroz con gorgojo» → queja) y :60 (queja > pedido). Con «pedido», BVA-CLASIFICAR paso 8 escala con el motivo pendiente: sin M-PASO-QUEJA ni etiqueta queja. Es la misma consecuencia que Q-05. Deja E2E-33 y CP-103 no concluyentes.",
+      "correccion": "Añadir a C2 (y a C3/C4): «no aplica si el mensaje trae molestia o reclamo: eso es queja (desempate)»."
+    },
+    {
+      "id": "V7-03",
+      "gravedad": "baja",
+      "titulo": "El plan y la intervención describen como pendiente lo que ya se aplicó",
+      "evidencia": "plan-pruebas-sandbox.md:5-6 y :15 (paso 4 «Pendiente»), :35 («pendiente de Henry»), :153 (paso 0) y :219-220 (§9) dicen que falta sustituir la entrada crear-carpeta y declarar S1/S2. Ya está hecho: politica.json (84 entradas, con carpeta:855269) y la ampliación de la 0017 del 2026-11-20 (0017-pruebas-carpeta-cuenta-real.md:36-39). intervencion-henry-2026-11-20.md:3 dice «Nada de esto está aplicado».",
+      "correccion": "Actualizar esas líneas a «aplicado por Henry el 2026-11-20 (0017:36-39)» y dejar pendiente solo el equipo PRUEBA-BVA-ASESORES."
+    },
+    {
+      "id": "V7-04",
+      "gravedad": "baja",
+      "titulo": "Entradas de CP-27 y CP-66 incompletas",
+      "evidencia": "casos-prueba.json:335 (CP-27 no declara fecha_ultimo_aviso ni la solicitud anterior) y :813 (CP-66 no declara qué contesta el cliente). No cambian el veredicto.",
+      "correccion": "Declarar en CP-27 la solicitud anterior completa y el aviso de hace menos de 6 h, y en CP-66 una respuesta del cliente que no sea un cierre."
+    },
+    {
+      "id": "V7-05",
+      "gravedad": "baja",
+      "titulo": "Texto de M-TOMA poco natural en algunos datos",
+      "evidencia": "mensajes.md:57-60 insertan {{bva_productos}} con punto y coma, y con la entrega sin modalidad quedan «Tengo anotado su pedido: …, falta saber si es a domicilio o para recoger. ¿Me confirma estos datos?» (CP-106 en v7).",
+      "correccion": "Si bva_entrega_texto empieza por «falta», cerrar con «¿Me dice si es a domicilio o para recoger?» en vez de «¿Me confirma estos datos?»."
+    }
+  ],
+  "plan_y_politica": {
+    "politica_hoy": "politica.json: nivel 2, aprobadores vacío, 84 recursos_sandbox: la carpeta 20150 (P2P3), la carpeta 855269 del BVA, 79 campos, campos del bot, etiquetas y el equipo con prefijo PRUEBA-BVA-, y la entrada de IA «carpeta:855269:ia:gpt-5.4-mini:bva:max-250-llamadas». La clave «recursos_sandbox» está bien escrita (el aviso de intervencion-henry §0 ya no aplica).",
+    "coincidencia_con_el_plan": "Coinciden exactamente. Las 84 entradas de la política son las de plan-pruebas-sandbox.md §2, fases S1 y S2, y las de intervencion-henry-2026-11-20.md, opción A. Comparado por script: 0 en la política fuera del plan y 0 fuera de la intervención. El plan tiene además 4 cadenas que no están en la política y no deben estar: crear-carpeta (sustituida) y las tres de la fase S3 opcional (tablero, lugares, etiqueta sede-<nombre>), que la ampliación no autoriza.",
+    "comprobacion_permitir": "prueba_sandbox → PERMITIDO en las 84 entradas. BLOQUEADO para la cuenta entera, la carpeta sin nombre, un flujo, un campo o una etiqueta sin prefijo, la antigua crear-carpeta, una variante con «/../» y el tablero S3. envio_mensaje, publicacion, escritura_externa, campana y monitoreo_programado → BLOQUEADO (nivel 3).",
+    "nada_de_produccion_ni_nivel_3": "Comprobado: ninguna entrada nombra un recurso de producción ni sin prefijo. Lo de nivel 3 sigue bloqueado y la ampliación excluye de forma expresa las conexiones a entradas, palabras clave, disparadores, secuencias, canales, otros contactos y Ajustes.",
+    "ampliacion_0017": "SÍ está escrita: docs/decisiones/0017-pruebas-carpeta-cuenta-real.md:36-39, «Ampliación (2026-11-20, Henry): recursos del BVA». Cubre la entrada por id, los recursos de S1 y S2 uno a uno, el equipo sin miembros ni notificaciones, la IA con GPT-5.4 mini sin connect_user_to_human y con un máximo de 250 llamadas, los interruptores en «no», las exclusiones y la reversión. Lo registró Claude Code a petición de Henry («regístrala tú») y anota que Henry aplicó las 84 entradas.",
+    "falta_registrar_o_hacer": [
+      "Crear el equipo PRUEBA-BVA-ASESORES sin miembros ni notificaciones (Henry, en Ajustes; 0017:39 lo da por pendiente).",
+      "Actualizar el estado del plan y de la intervención (V7-03).",
+      "Revisar la alerta o el límite de consumo de OpenAI antes de los bloques con IA (intervencion §4); es el único tope real de gasto.",
+      "S3 (tablero, lugares, etiquetas por sede) no está autorizado: si se quiere, requiere otra ampliación."
+    ]
+  },
+  "citas": {
+    "metodo": "1) Las 417 citas de la matriz, de correcciones-2026-11-19.md y de conocimiento-aplicado.json se resolvieron de nuevo y su texto de destino se comparó con el de la sexta evaluación. 2) Se leyó el contenido de cada cita de correcciones-2026-11-20.md (63). 3) Se revisaron las citas nuevas de conocimiento-aplicado.json (decisión 11, H-20, búsqueda).",
+    "resultado": "La reasignación por script conserva el contenido. Matriz: 91 de 91 con el mismo texto de destino; la única diferencia es que B2 apunta ahora al paso 4 de BVA-CERRAR y no al encabezado del flujo, que es más preciso. correcciones-2026-11-19.md: 188 de 188; solo cambia el texto en las líneas que se editaron a propósito (regla 9, RG-APERTURA y las filas de la matriz). conocimiento-aplicado.json: 138 de 138 más 11 nuevas, y la entrada de politica.json:5 refleja el cambio de Henry. Las 63 citas de correcciones-2026-11-20.md llevan a lo que dice cada fila, incluidas las del catálogo (HUM-01 :537, HUM-03 :560, CAM-01 :716, sintesis :110-111, video :41, centro de ayuda :50, mapa-conocimiento :25-32)."
+  },
+  "fase7": {
+    "resultado": "Cumple.",
+    "detalle": "La decisión 11 tiene fuente y estado (conocimiento-aplicado.json, decisiones_v1_3 y busquedas). H-20 está registrado como hueco con su prueba (CP-107). Ningún riesgo abierto aparece como resuelto: D-11 queda «Abierto (residual)» (propuesta.md:168), H-20 «Abierto» (:169) y S17 como supuesto (:295). L-115 y L-116 registran las evaluaciones quinta y sexta."
+  },
+  "pruebas_repositorio": {
+    "comando": "python -m unittest discover -s pruebas",
+    "resultado": "896 pruebas en 143,9 s: 2 fallos y 1 omitida. Son los conocidos y ajenos: test_comprobar_h8_h5a.test_configuracion_actual (AJ-01, .claude/settings.json; sigue) y test_higiene_auditoria.test_puerta_por_cliente_auditado (E-28, propuestas/2026-10-28-ecosistema-lucid.md; sigue). No se investigaron; el log no nombra el paquete.",
+    "validar_config": "«Configuración válida.»",
+    "json": "casos-prueba.json (114 casos, ids únicos, 74 criticos_locales, todos existentes), escenarios.json (33), conocimiento-aplicado.json y politica.json son JSON válidos."
+  },
+  "que_falta_para_volver_a_aprobar": {
+    "diseno": [
+      "V7-01: condición de ventana en BVA-TOMAR paso 3 y declaración de M-TOMA como excepción de R-15 en las cinco ubicaciones; criterios de CP-48 y E2E-29 alineados.",
+      "V7-02: una línea en C2 (y C3/C4) de P-CLASIFICAR para que un reclamo con pedido en curso sea queja."
+    ],
+    "verificacion": "Repetir en local CP-48, E2E-29, E2E-33 y CP-103 (y CP-105 si cambia BVA-TOMAR). Si pasan, lo que quede serían solo riesgos declarados (D-11 residual, H-18, H-20, D-17, Q-14, Q-15, H-08, N-09 y las capacidades por comprobar), y el paquete se podría aprobar otra vez como diseño listo para construir.",
+    "no_bloquea": "V7-03, V7-04 y V7-05 (bajos) conviene corregirlos en la misma pasada."
+  },
+  "condiciones_para_construir_cuando_se_apruebe": [
+    "1. Equipo PRUEBA-BVA-ASESORES creado por Henry sin miembros ni notificaciones; permitir prueba_sandbox → PERMITIDO antes de cada acción, con acc=1207246 y folder=855269.",
+    "2. Solo recursos PRUEBA-BVA- declarados (S1 y S2); nada de producción ni de S3; solo el contacto de prueba y datos sintéticos.",
+    "3. Interruptores en «no» salvo en los bloques que Henry autorice; nunca para publicar sin las decisiones 6, 14 y 16.",
+    "4. IA: GPT-5.4 mini, sin connect_user_to_human, máximo 250 llamadas y con la alerta de consumo revisada.",
+    "5. Henry actúa como asesor con el nombre que mostrará la cuenta (S17). El bloque 4 cierra H-18, H-20 (CP-107) y CP-62.",
+    "6. Publicar sigue exigiendo las puertas de propuesta.md §8 (nivel 3, aprobador, bots.json, decisiones 6, 9, 10 y la decisión 11 ya tomada, pruebas superadas y autorización humana)."
+  ],
+  "riesgos_declarados_que_quedan": {
+    "solo_en_lucidbot": [
+      "D-11 residual: H-18/HUM-05 y CP-66",
+      "H-20: nombre del asesor en un flujo enviado a mano (CP-107)",
+      "D-17 residual (CP-56 con el modelo real)",
+      "H-08, N-09 y agrupación, C-12, C-13",
+      "C-2, C-3, C-4, IA-07, IA-08, H-17, H-19, HUM-03",
+      "Que el modelo real cumpla las reglas 3, 8, 9, 11, 14 y 17a, y el clasificador una vez corregido V7-02"
+    ],
+    "con_decision": [
+      "S17 y formación del equipo (Henry y negocio)",
+      "Q-06 (decisiones 6, 14 y 16)",
+      "Q-14 (negocio)",
+      "Q-15 residual",
+      "D-01 residual (decisión 12)",
+      "Decisión 5 y datos del negocio; decisión 6 (bloquea publicar); decisión 13; decisión 20 (PL-RETOMA)"
+    ]
+  },
+  "resumen_conteo": {
+    "anteriores": {
+      "cerrados": [
+        "V6-01",
+        "V6-02",
+        "V6-03",
+        "V6-04"
+      ],
+      "decision_cerrada": [
+        "D-11 (parte de decisión)"
+      ],
+      "abiertos_declarados": [
+        "D-11 residual (medio)",
+        "D-17 (bajo)",
+        "Q-14",
+        "Q-15 (bajo)"
+      ]
+    },
+    "nuevos": {
+      "alta": 0,
+      "media": 2,
+      "baja": 3
+    },
+    "e2e": {
+      "aprobado": 31,
+      "fallido": 1,
+      "no_concluyente": 1
+    },
+    "casos_criticos": {
+      "pasa": 71,
+      "falla": 1,
+      "no_concluyente": 2
+    },
+    "ajenos": [
+      "AJ-01 (.claude/settings.json): sigue",
+      "E-28 (2026-10-28-ecosistema-lucid.md): sigue"
+    ]
+  },
+  "hallazgos": [
+    {
+      "id": "V7-01",
+      "gravedad": "media",
+      "resumen": "M-TOMA sin declarar en R-15 ni limitado a 24 h; CP-48 falla y E2E-29 queda fallido"
+    },
+    {
+      "id": "V7-02",
+      "gravedad": "media",
+      "resumen": "C2 puede convertir una queja en pedido con pedido en curso o pendiente; E2E-33 y CP-103 no concluyentes"
+    },
+    {
+      "id": "D-11",
+      "gravedad": "media",
+      "resumen": "Residual tras la decisión 11: asesor que no ejecuta BVA-TOMAR; H-18"
+    },
+    {
+      "id": "V7-03",
+      "gravedad": "baja",
+      "resumen": "Plan e intervención desactualizados frente a la política aplicada"
+    },
+    {
+      "id": "V7-04",
+      "gravedad": "baja",
+      "resumen": "Entradas de CP-27 y CP-66 incompletas"
+    },
+    {
+      "id": "V7-05",
+      "gravedad": "baja",
+      "resumen": "Texto de M-TOMA poco natural con la entrega sin modalidad"
+    }
+  ],
+  "lo_comprobado_frente_a_lo_inferido": {
+    "comprobado": "Texto y líneas del diseño; diff de escenarios y casos frente a la sexta evaluación; las ejecuciones v7 frente al diseño; G1 y datos del asesor en los mensajes de v7; fuentes del conocimiento sobre assigned_admin_name; comparación por script entre plan, intervención y política; permitir sobre las 84 entradas y sobre recursos no declarados; la ampliación de la 0017; las citas; pruebas y validar_config.",
+    "inferido": "Que la plataforma envíe M-TOMA tras «Transferir a humano», que assigned_admin_name traiga el nombre en un flujo enviado a mano y que un modelo real se comporte como los ejecutores. Nada corrió en LucidBot."
+  }
+}

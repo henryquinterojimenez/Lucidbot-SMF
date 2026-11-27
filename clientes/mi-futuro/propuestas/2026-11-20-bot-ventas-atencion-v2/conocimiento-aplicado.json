@@ -1,0 +1,452 @@
+{
+ "cliente": "mi-futuro",
+ "fecha": "2026-11-20",
+ "version": "v2.0; corrección del 2026-11-21 tras la primera simulación local (correcciones-2026-11-21.md); segunda corrección del 2026-11-21 tras la primera evaluación independiente (correcciones-2026-11-21.md §16); ajuste final del 2026-11-21 (correcciones-2026-11-21.md §18): GPT-6 Luna y «por ahora solo Mercado» (decisiones de Henry); ajuste del 2026-11-21 por la normalización de nombres del panel (correcciones-2026-11-21.md §19); ajuste del 2026-11-22 con lo comprobado en la cuenta (correcciones-2026-11-22.md)",
+ "procedimiento": "PROC-CONSTRUIR-BOT-v1, fase 2: mapa .claude/skills/construir-bot/mapa-conocimiento.md recorrido entero (17 filas)",
+ "busquedas": [
+  "consultar_conocimiento.py (2026-11-20): «agente de IA predeterminado», «base de conocimiento archivos», «funciones de IA datos recopilar campo», «acción generar texto agentes», «esfuerzo de razonamiento modelo»"
+ ],
+ "areas": [
+  {
+   "area": 1,
+   "nombre": "Producto",
+   "decision": "Solo LucidBot (con su Centro de IA). LucidSales no aplica: sus agentes de plantilla son de tienda en línea con transportadora",
+   "fuentes": [
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:30",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md:33-44"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 2,
+   "nombre": "Canales y conexión",
+   "decision": "WhatsApp de producción; Instagram y Messenger por la misma entrada (sin probar); sin cambios de canal",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:55",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:128"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "CAN-06: calidad del número si se envía de más"
+   ]
+  },
+  {
+   "area": 3,
+   "nombre": "Estructura de flujos",
+   "decision": "Flujos deterministas para lo exacto (entrada, horario, modo humano, 24 h, interruptores, traspaso, etapas) y un flujo por función de IA; sin esperas abiertas",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:268",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/diseno/flujos.json"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "un flujo de función que no existe deja la función sin efecto (como hoy en producción)"
+   ]
+  },
+  {
+   "area": 4,
+   "nombre": "IA",
+   "decision": "Cuatro agentes del Centro de IA (recepción, pedidos, información, postventa) invocados desde flujos con «Generar texto - Agentes»; cinco funciones con descripción y datos a campos; archivo de conocimiento; sin connect_user_to_human; respuesta automática con IA apagada",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:351-362",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:364-378",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:394-406",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:408-416",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md:5-16",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md:103-119",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-9MhYFoERYWc.md:102",
+    "conocimiento/lucidbot/procedimientos/lucidsales.md:69"
+   ],
+   "estado": "observada en el panel, sin probar (agentes, funciones en agentes, archivos); documentada (acción de IA, funciones)",
+   "riesgos": [
+    "contradicción 4: prioridad IA frente a flujo",
+    "contradicción 5: connect_user_to_human",
+    "salida libre del agente",
+    "coste sin tope"
+   ]
+  },
+  {
+   "area": 5,
+   "nombre": "Disparadores y acciones",
+   "decision": "Ninguna regla; las 10 de la cuenta están inactivas y no se tocan",
+   "fuentes": [
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/recursos.md:37",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:484"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 6,
+   "nombre": "Paso a humano",
+   "decision": "Traspaso por flujo con un aviso, nota y equipo por sede o CEDI; toma del asesor con M-TOMA (decisión 11) dentro de 24 h; vuelta con BVA-CERRAR",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:537-548",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:560-568",
+    "clientes/mi-futuro/propuestas/2026-11-17-bot-ventas-atencion/correcciones-2026-11-20.md"
+   ],
+   "estado": "documentada; equipo desde flujo solo en el artículo",
+   "riesgos": [
+    "D-11 residual",
+    "H-18",
+    "H-20"
+   ]
+  },
+  {
+   "area": 7,
+   "nombre": "Horario y respaldo",
+   "decision": "El horario de atención por chat lo decide el flujo con bot_horario_chat; los horarios de tienda los dice AG-INFO desde el archivo con vigencia; regla de corte solo como texto",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:674",
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-mi-futuro-v3.md:82-99",
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-horarios-inicial.md:17-31"
+   ],
+   "estado": "observado en la configuración; pendiente de confirmar con el negocio",
+   "riesgos": [
+    "cinco horarios distintos en producción",
+    "corte frente a cierre del chat"
+   ]
+  },
+  {
+   "area": 8,
+   "nombre": "Campos, etiquetas, CRM y embudo",
+   "decision": "Campos de la v1.3.1 más ocho nuevos; etapa del pedido en un campo que escriben los flujos de etapa del asesor; el bot solo llega a pedido solicitado",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:712",
+    "docs/modelo-comercial.md:30-35",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/recursos.md:162-166"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "producción marca ganada al alistar"
+   ]
+  },
+  {
+   "area": 9,
+   "nombre": "WhatsApp: 24 h, plantillas, masivos",
+   "decision": "Cuatro excepciones a R-15 (M-GUARDAR-LISTA, M-PERMISO-OFERTAS, M-TOMA y mensajes de etapa) dentro de la ventana; PL-RETOMA fuera; sin masivos",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:770"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 10,
+   "nombre": "Integraciones",
+   "decision": "Ninguna en la v2.0: ni hoja de Google «Clientes», ni servicio externo de domicilios, ni MCP, ni SIESA",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:883",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:921",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/recursos.md:168-174"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "secreto escrito en un nodo de producción (hallazgo, sin valor)"
+   ]
+  },
+  {
+   "area": 11,
+   "nombre": "API y lo comprobado",
+   "decision": "No se usa la API",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:959"
+   ],
+   "estado": "no aplica",
+   "riesgos": []
+  },
+  {
+   "area": 12,
+   "nombre": "Reportes y línea base",
+   "decision": "Indicadores I-01 a I-17 de la v1.3.1 y I-18 a I-24 de agentes",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1023"
+   ],
+   "estado": "documentada",
+   "riesgos": [
+    "sin línea base aún"
+   ]
+  },
+  {
+   "area": 13,
+   "nombre": "Pruebas",
+   "decision": "PRU-01 a PRU-07 como en la v1.3.1; capacidades del Centro de IA primero (CAP-01 a CAP-08)",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1097-1173"
+   ],
+   "estado": "documentada",
+   "riesgos": []
+  },
+  {
+   "area": 14,
+   "nombre": "Riesgos y contradicciones",
+   "decision": "Contradicciones 4, 5, 13 y 17 del catálogo afectan a los agentes; quedan abiertas con su prueba",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1182",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1183",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1191",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:1195"
+   ],
+   "estado": "abiertas",
+   "riesgos": []
+  },
+  {
+   "area": 15,
+   "nombre": "LucidSales, LucidCalls, LucidVoice",
+   "decision": "No aplican",
+   "fuentes": [
+    "conocimiento/lucidbot/ecosistema/criterios-seleccion.md:31-32"
+   ],
+   "estado": "no aplica",
+   "riesgos": []
+  },
+  {
+   "area": 16,
+   "nombre": "Casos del canal de video",
+   "decision": "Agente predeterminado con respuesta automática deja el flujo sin efecto; modelos con razonamiento más caros",
+   "fuentes": [
+    "conocimiento/lucidbot/videos/fichas/2026-11-10-a4ya3UbN9-A.md:28",
+    "conocimiento/lucidbot/videos/fichas/2026-10-25-xzBXKSGKGK4.md:20"
+   ],
+   "estado": "observada",
+   "riesgos": []
+  },
+  {
+   "area": 17,
+   "nombre": "Material de cursos",
+   "decision": "No se usó",
+   "fuentes": [],
+   "estado": "no aplica",
+   "riesgos": []
+  }
+ ],
+ "huecos": [
+  "H-21 Cómo se elige un agente concreto en la acción «Generar texto - Agentes» (CAP-01). CERRADO el 2026-11-22: comprobado (evaluaciones/2026-11-20-bot-ventas-atencion-v2/ejecuciones.json, EJE-2026-11-22-31)",
+  "H-22 Si una función invocada por un agente escribe un dato vacío encima de un campo con valor, y el orden entre su flujo y el resto (CAP-02, CAP-03). En parte cerrado el 2026-11-22: la función escribe sus datos solo en campos «Texto» y el flujo que invocó al agente no sigue (EJE-2026-11-22-30, -31); «vacío no sobrescribe» sigue abierto",
+  "H-23 Cómo busca un agente en un archivo del Centro de IA y si se limita a su contenido (CAP-04); sin evidencia local (conocimiento/lucidbot/sintesis-flujos-integraciones-ia.md:212). En parte cerrado el 2026-11-22: el agente respondió con el contenido del archivo en dos preguntas (EJE-2026-11-22-31, -32)",
+  "H-24 Si las variables {{campo}} se resuelven en el prompt de un agente del Centro de IA (CAP-05)",
+  "H-25 Memoria de un agente invocado desde un flujo (CAP-07)",
+  "H-26 Qué ofrecen las «Acciones de IA» de un agente (formulario no abierto; clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md:107)",
+  "H-27 Si una condición de flujo admite expresiones regulares (o equivalente) para detectar secuencias largas de cifras en un campo (CAP-09)",
+  "H-28 Normalización de nombres en el panel: campos y etiquetas cambian «-» por «_» (observado en la cuenta el 2026-11-21, clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/recursos-creados.json); campos del bot, archivo de conocimiento y flujos sin comprobar; agentes conservan guiones (observado en la lista del Centro de IA). Candidato a actualizar-conocimiento (CAM-01, CAM-02) como capacidad observada, anonimizada. 2026-11-22: el archivo conserva los guiones y añade la extensión (PRUEBA-BVA-BASE-CONOCIMIENTO.txt)",
+  "H-29 Longitud máxima de un campo «Texto»: hasta 6.000 caracteres según un video (conocimiento/lucidbot/procedimientos/lucidbot.md:716), por comprobar",
+  "Los de la v1.3.1 (H-01 a H-20) siguen abiertos"
+ ],
+ "propuesta_de_investigacion": "H-21 a H-28 se cierran en el bloque 0 del plan de sandbox; H-23 y H-26 merecen además la skill actualizar-conocimiento (centro de ayuda y videos sobre el Centro de IA)",
+ "decisiones_v2": [
+  {
+   "decision": "Agentes invocados por flujo; respuesta automática con IA apagada",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:351-362",
+    "conocimiento/lucidbot/procedimientos/lucidsales.md:69"
+   ],
+   "estado": "documentada (IA-02); observada (video)",
+   "donde": "diseno/arquitectura.md §3",
+   "casos": [
+    "CP-221",
+    "CP-228"
+   ]
+  },
+  {
+   "decision": "Funciones con descripción y datos que disparan flujos; contrato de una función por turno",
+   "fuentes": [
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:394-406",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md:12",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/recursos.md:25-28"
+   ],
+   "estado": "documentada; en agentes del Centro de IA, observada",
+   "donde": "diseno/funciones.md",
+   "casos": [
+    "CP-202",
+    "CP-203",
+    "CP-222",
+    "CP-223"
+   ]
+  },
+  {
+   "decision": "Archivo único de conocimiento como fuente de verdad de lo que el bot dice",
+   "fuentes": [
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md:11",
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-mi-futuro-v3.md:73",
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-mi-futuro-v3.md:82-99"
+   ],
+   "estado": "observada en el panel, sin probar",
+   "donde": "diseno/base-conocimiento.md",
+   "casos": [
+    "CP-205",
+    "CP-224",
+    "E2E-34"
+   ]
+  },
+  {
+   "decision": "Etapas del pedido en un campo escrito por flujos que lanza el asesor; AG-POSTVENTA las lee",
+   "fuentes": [
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/inventario.md:78-89",
+    "conocimiento/lucidbot/procedimientos/lucidbot.md:712"
+   ],
+   "estado": "documentada (campos y flujos); observado en producción (flujos manuales)",
+   "donde": "diseno/flujos.json BVA-ETAPAS",
+   "casos": [
+    "CP-208",
+    "CP-209",
+    "E2E-36",
+    "E2E-38"
+   ]
+  },
+  {
+   "decision": "Mayorista al CEDI",
+   "fuentes": [
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/prompts/flujo-informacion-openai-don-campo.md:212-226"
+   ],
+   "estado": "observado en la configuración; pendiente del negocio (P20)",
+   "donde": "diseno/base-conocimiento.md §6",
+   "casos": [
+    "CP-207",
+    "E2E-35"
+   ]
+  },
+  {
+   "decision": "El mensaje del cliente no se guarda en un campo propio; limpieza de campos con condiciones «contiene» y vaciado entero",
+   "fuentes": [
+    "FLU-05 conocimiento/lucidbot/procedimientos/lucidbot.md:268"
+   ],
+   "estado": "documentada («contiene»); expresión regular por comprobar (CAP-09)",
+   "donde": "diseno/flujos.json convenciones «limpieza_de_datos»",
+   "casos": [
+    "CP-38",
+    "CP-212"
+   ]
+  },
+  {
+   "decision": "Cuarta excepción de R-15: mensajes de etapa que lanza el asesor, solo dentro de la ventana",
+   "fuentes": [
+    "WA-01 conocimiento/lucidbot/procedimientos/lucidbot.md:770"
+   ],
+   "estado": "documentada",
+   "donde": "diseno/flujos.json BVA-ETAPAS paso 0",
+   "casos": [
+    "CP-48",
+    "CP-210"
+   ]
+  },
+  {
+   "decision": "Archivo sintético para las pruebas; marcadores sustituidos por una persona con comprobación previa en producción",
+   "fuentes": [
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md:11"
+   ],
+   "estado": "observada en el panel, sin probar (CAP-04)",
+   "donde": "diseno/base-conocimiento.md §0; pruebas/base-conocimiento-sintetica.md",
+   "casos": [
+    "CP-230",
+    "CP-224"
+   ]
+  },
+  {
+   "decision": "Salvaguarda de texto única para todo texto de agente (precio y minutos); el archivo de conocimiento no contiene palabras bloqueadas y la carga lo comprueba",
+   "fuentes": [
+    "FLU-05 conocimiento/lucidbot/procedimientos/lucidbot.md:268"
+   ],
+   "estado": "documentada («contiene»)",
+   "donde": "diseno/flujos.json convenciones «salvaguarda_de_texto»; diseno/base-conocimiento.md §0 y §3",
+   "casos": [
+    "CP-12",
+    "CP-206",
+    "CP-236"
+   ]
+  },
+  {
+   "decision": "Sede, sede por confirmar y estilo a campos de entrada bva_in_*; el flujo decide cuál vale; sustitutos como dato del pedido",
+   "fuentes": [
+    "IA-05 conocimiento/lucidbot/procedimientos/lucidbot.md:394-406"
+   ],
+   "estado": "funciones a campos: observada en el panel, sin probar (CAP-02)",
+   "donde": "diseno/flujos.json BVA-CONTINUAR paso 1; diseno/funciones.md",
+   "casos": [
+    "CP-233"
+   ]
+  },
+  {
+   "decision": "El archivo no trae las líneas de domicilio de cada sede; ningún agente remite a otro número; qué sedes atienden el chat lo dice el archivo (hoy, por ahora, solo Mercado: decisión 26 tomada por Henry el 2026-11-21)",
+   "fuentes": [
+    "clientes/mi-futuro/auditorias/2026-11-20-lectura-mi-futuro-v3.md:73",
+    "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md:48"
+   ],
+   "estado": "decisión de Henry «por ahora»; ampliación pendiente del negocio (P23)",
+   "donde": "diseno/base-conocimiento.md §2 y §10; diseno/agentes.md (AG-INFO regla 3, AG-PEDIDOS cambio J)",
+   "casos": [
+    "CP-235",
+    "CP-237",
+    "CP-238",
+    "E2E-23"
+   ]
+  },
+  {
+   "decision": "Modelo GPT-6 Luna en los cuatro agentes y en las acciones de IA, razonamiento y verbosidad «Baja»; coste sin estimar, medido por CAP-06",
+   "fuentes": [
+    "docs/decisiones/0017-pruebas-carpeta-cuenta-real.md:47",
+    "clientes/mi-futuro/versiones/2026-11-20-mi-futuro-v3/centro-ia.md:24",
+    "clientes/mi-futuro/propuestas/2026-11-08-construccion-p2p3-carpeta.md:9"
+   ],
+   "estado": "decisión de Henry; modelo observado en el panel; coste sin estimar",
+   "donde": "diseno/agentes.md §0; diseno/flujos.json convenciones «acciones_ia»",
+   "casos": [
+    "CP-226"
+   ]
+  },
+  {
+   "decision": "Campos, campos del bot y etiquetas de prueba con prefijo PRUEBA_BVA_ y guiones convertidos en guiones bajos; variables {{PRUEBA_BVA_campo}} en pruebas; etiquetas de producción creadas ya con «_»",
+   "fuentes": [
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/recursos-creados.json",
+    "CAM-01 conocimiento/lucidbot/procedimientos/lucidbot.md:712-720"
+   ],
+   "estado": "observada en la cuenta (campos y etiquetas); campos del bot, archivo y flujos sin comprobar",
+   "donde": "diseno/campos-etiquetas-embudo.md §0.7; diseno/flujos.json convenciones «nombres»; plan-pruebas-sandbox.md §2b y §3",
+   "casos": []
+  },
+  {
+   "decision": "Campos de destino de funciones y campos con condiciones «contiene» o «empieza por», siempre de tipo «Texto»; tres sustitutos «Texto» en la cuenta de prueba (bva_respuesta_txt, bva_productos_txt, bva_adjunto_txt)",
+   "fuentes": [
+    "evaluaciones/2026-11-20-bot-ventas-atencion-v2/ejecuciones.json (EJE-2026-11-22-30, -31)",
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/recursos-creados.json"
+   ],
+   "estado": "comprobada en la cuenta",
+   "donde": "diseno/campos-etiquetas-embudo.md §0.8; diseno/funciones.md",
+   "casos": [
+    "CP-242"
+   ]
+  },
+  {
+   "decision": "El flujo que invoca al agente termina cuando el agente llama a una función; las salidas «Éxito»/«Fallo» solo sin función van a la ruta de fallo; BVA-CLASIFICAR continúa en BVA-RUTA",
+   "fuentes": [
+    "evaluaciones/2026-11-20-bot-ventas-atencion-v2/ejecuciones.json (EJE-2026-11-22-13, -31)"
+   ],
+   "estado": "comprobada en la cuenta",
+   "donde": "diseno/flujos.json convenciones «funcion_ok», BVA-AGENTE paso 3, BVA-RUTA",
+   "casos": [
+    "CP-203",
+    "CP-223"
+   ]
+  },
+  {
+   "decision": "El Mensaje de Usuario del agente es siempre {{ai.queued.messages}}; el adjunto llega como variable del prompt",
+   "fuentes": [
+    "evaluaciones/2026-11-20-bot-ventas-atencion-v2/ejecuciones.json (EJE-2026-11-22-02, -10, -31)"
+   ],
+   "estado": "comprobada en la cuenta",
+   "donde": "diseno/flujos.json convenciones «entrada_de_los_agentes»; diseno/agentes.md",
+   "casos": [
+    "CP-225"
+   ]
+  },
+  {
+   "decision": "Flujos de prueba con «Estado» encendido durante la sesión; pruebas con mensajes entrantes fuera del horario de chat",
+   "fuentes": [
+    "evaluaciones/2026-11-20-bot-ventas-atencion-v2/ejecuciones.json (EJE-2026-11-22-11, -12, -13, -33)"
+   ],
+   "estado": "comprobada en la cuenta",
+   "donde": "plan-pruebas-sandbox.md §4 y §9",
+   "casos": []
+  }
+ ]
+}

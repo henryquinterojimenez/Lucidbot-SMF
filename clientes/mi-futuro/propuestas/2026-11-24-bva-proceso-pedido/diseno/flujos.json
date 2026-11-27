@@ -1,0 +1,746 @@
+{
+  "cliente": "mi-futuro",
+  "fecha": "2026-11-24",
+  "version": "ampliación «proceso de pedido y corporativos» del BVA v2.0 (T-20261120-01). Parte de lo construido en la carpeta 855269 hasta la tercera sesión (evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md) y del diseño vigente (propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/flujos.json), que NO se modifica: aquí solo están los flujos nuevos y los cambios a flujos ya construidos. Corregido el 2026-11-24 tras la evaluación independiente (evaluaciones/2026-11-24-bva-proceso-pedido/resultado.json, V-PP-01 a V-PP-13; propuesta.md §13)",
+  "bot": "BVA v2.0 (bot de ventas y atención con agentes), carpeta PRUEBAS-BVA-2026-11 (id 855269), cuenta 1207246",
+  "estado": "propuesto; nada construido. Bloque 1 construible ya con recursos declarados; bloque 2 necesita la línea de Henry (intervencion-henry-2026-11-24.md); bloque 3 exige nivel 3, publicación o decisiones del negocio",
+  "reparto": "El flujo hace todo lo nuevo; ningún paso nuevo usa IA. Los flujos de rol (alistador, caja, asesor) los lanza una persona desde la bandeja con «Enviar flujo», como las ETAPA-* (construccion-2026-11-23.md, segunda sesión). Las respuestas del cliente en modo humano las lee una persona (C-12)",
+  "convenciones": {
+    "heredadas": "Todas las convenciones de propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/flujos.json siguen vigentes (nombres con «_», interruptores, un mensaje por turno, salvaguarda de texto, ventana de 24 h). No se repiten aquí (AGENTS.md §2.9)",
+    "nombres_en_pruebas": "Flujos PRUEBA-BVA-* (cubiertos por la 0017 dentro de la carpeta 855269). Campos y etiquetas con su nombre real PRUEBA_BVA_*; en producción, sin el prefijo",
+    "textos": "Mensajes de una sola variante, sin «usted» ni «tú», en el estilo de propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/mensajes.md §9; textos en mensajes.md de este paquete",
+    "asignacion_y_avisos_en_pruebas": "Toda asignación de los flujos NUEVOS va al administrador de prueba «Admin TICDS». «Notificar a Administradores» solo se usa en pruebas si al abrir la acción se puede elegir únicamente a «Admin TICDS» (H-30); si no, se omite y queda la nota interna. «Transferir conversación a humano» con «Notificar a Administradores» desmarcado (L-144). En producción, destinatarios y reparto los decide el negocio",
+    "ventana_24h": "Los mensajes que lanza una persona (PREFACTURA, PREFACTURA-OK, NOVEDAD y el de ETAPA-FINALIZADO con encuesta) van detrás de la condición «Interactuado en las últimas 24h» = Sí. La condición EXISTE en la cuenta (comprobada: sonda PRUEBA-CONDICIONES-01 del 2026-11-08, evaluaciones/2026-11-04-alternativa-sencilla/ejecuciones.json, condiciones_nativas: dio Sí con un mensaje del mismo día). Sin observar: la rama No (ventana cerrada) y qué actividad cuenta (entrante, saliente o del asesor; si cuenta la saliente, la rama No casi nunca saldría). Por eso, además, la persona mira en la bandeja la hora del último mensaje del cliente antes de lanzar el flujo (C-2 sigue sin vía con campos de fecha)",
+    "ramas_conectadas": "La plataforma no publica una condición con una rama sin salida («Add at least reply if this condition is YES OR NO», construccion-2026-11-23.md:38). En este archivo, «si no → paso N» indica a qué se conecta cada rama; donde el diseño dice «nada», la rama va a una acción inocua «Limpiar PRUEBA_BVA_bva_respuesta_libre» (mismo arreglo que RUTA para sospechoso y cierre)",
+    "respuestas_en_modo_humano": "Mientras la conversación está con una persona (modo humano), un mensaje del cliente no ejecuta ningún flujo (C-12; antecedente en contra en la sonda del 2026-11-08). Por eso la aceptación de la prefactura y la respuesta a una novedad las lee una persona y ella lanza el flujo siguiente. Botones solo cuando H-31 se compruebe. Desde la corrección de las 11:50 del 2026-11-24, ENTRADA ya no tiene la rama «Conversación transferida a humano Es Sí» en su Condición #4: en producción el silencio en modo humano depende de C-12 (ENTRADA no corre), no de una condición; la Condición #4 solo conserva «asignada + con_asesor» y «asignada + pendiente_apertura» (construccion-2026-11-23.md, «Corrección de las 11:50»)",
+    "salvaguarda_texto_humano": "Lista de NOVEDAD = la lista CONSTRUIDA en CONTINUAR y RESPONDER, idéntica («$», «pesos», «cuesta», «minutos», «llega en», «llega a las», «dula», «documento»; construccion-2026-11-23.md:104; L-126), MÁS una ampliación solo para texto escrito por una persona: «@», « mil», «vale», «horas», «a las », «mañana», «confirmad», «pagad», «listo», «teléfono», «celular», «whatsapp». Límite conocido: sin expresiones regulares (CAP-09) no detecta precios ni teléfonos escritos solo con cifras («hay de 3.500 más», «3XX XXX XXXX»): R-08 queda parcialmente mitigado y abierto, con la regla de procedimiento de que el alistador no escribe cifras de dinero, tiempos ni datos de personas",
+    "excepcion_existencias": "EX-NOVEDAD: M-NOVEDAD informa al cliente de una falta de existencia o de una alternativa (otra marca, tamaño, color) porque así lo pidió Henry (pedido B.3: «el alistador la escribe y el bot la manda al cliente a nombre del supermercado») y porque el texto lo escribe una persona del negocio en el momento, sobre el pedido ya alistándose. El bot sigue sin afirmar existencias por su cuenta (agentes y mensajes fijos). Excepción declarada aquí y en propuesta.md §1; Henry la confirma por escrito al aprobar el bloque 2",
+    "etapas_nuevas": "bva_etapa_pedido (campo «Texto», ya declarado) admite estos valores nuevos, sin recursos nuevos: alistado, prefactura_enviada, prefactura_aceptada, listo_despacho. Orden del pedido: solicitado → revisado → alistando → alistado → prefactura_enviada → prefactura_aceptada → (listo_despacho → con_domiciliario | listo_recoger) → entregado. dia_siguiente y perdido siguen igual"
+  },
+  "flujos": [
+    {
+      "id": "PRUEBA-BVA-ENTRADA",
+      "cambio": "cambia (construido, id 1795412176129)",
+      "bloque": 1,
+      "rol": "Entrada. Se añade la ruta directa de corporativos antes de la multimedia y de la IA; en el bloque 2, la lectura de la encuesta.",
+      "pasos": [
+        {
+          "n": "E1",
+          "bloque": 1,
+          "tipo": "condicion",
+          "donde": "Nueva «Condición #5», entre las dos acciones que fijan bva_modo (dentro y fuera) y la «Condición #3» (multimedia). Las dos acciones de modo pasan a apuntar a la Condición #5",
+          "si": "rama 1 (modo «Todas»): etiqueta PRUEBA_BVA_cliente_negocio presente Y PRUEBA_BVA_decl_tipo_cliente Es «corporativo»",
+          "entonces": "Iniciar flujo PRUEBA-BVA-CORPORATIVO → FIN",
+          "si_no": "por defecto → Condición #3 (multimedia), como hoy",
+          "proc": [
+            "FLU-05",
+            "CAM-02"
+          ],
+          "estado": "condición por etiqueta: documentada (FLU-05, fotograma), no vista en la cuenta: se busca en la sonda 1.2; si no existe, la rama queda solo con «decl_tipo_cliente Es corporativo», que basta porque el bot nunca escribe ese valor. Por campo «Es»: comprobada en la cuenta (ENTRADA, RUTA)",
+          "motivo": "Marca provisional sin recursos nuevos: el bot escribe decl_tipo_cliente = negocio u hogar, nunca «corporativo»; ese valor solo lo pone una persona (o la carga de la lista, bloque 3). Va antes de la multimedia para que un audio o una foto de un corporativo tampoco pase por el bot"
+        },
+        {
+          "n": "E1b",
+          "bloque": 2,
+          "tipo": "condicion",
+          "donde": "la misma Condición #5",
+          "si": "rama 1 sustituida por: etiqueta PRUEBA_BVA_cliente_corporativo presente",
+          "entonces": "Iniciar PRUEBA-BVA-CORPORATIVO → FIN",
+          "proc": [
+            "FLU-05",
+            "CAM-02"
+          ],
+          "estado": "documentada",
+          "motivo": "Etiqueta propia: filtros de bandeja e informes limpios, sin mezclar con quien dijo «por mayor»"
+        },
+        {
+          "n": "E2",
+          "bloque": 2,
+          "tipo": "condicion",
+          "donde": "Nueva «Condición #6», ANTES de la Condición #5 (las acciones de modo apuntan a la #6, cuyo defecto va a la #5)",
+          "si": "PRUEBA_BVA_bva_pregunta_pendiente Es «encuesta» Y «Tipo de último mensaje» Es Texto",
+          "entonces": "Iniciar PRUEBA-BVA-ENCUESTA → FIN",
+          "si_no": "Condición #5",
+          "proc": [
+            "FLU-05"
+          ],
+          "estado": "comprobada en la cuenta («Tipo de último mensaje», campo «Es»; L-145)",
+          "motivo": "La respuesta a la encuesta de un corporativo debe registrarse y no abrir otra atención con asesor"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-CORPORATIVO",
+      "cambio": "nuevo",
+      "bloque": 1,
+      "rol": "Cliente corporativo o frecuente de la lista del negocio: directo a una persona, sin IA, con aviso y seguimiento. Corre dentro y fuera de horario.",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "accion",
+          "accion": "PRUEBA_BVA_bva_motivo_paso = corporativo",
+          "proc": [
+            "DES-03"
+          ],
+          "estado": "comprobada (Establecer campo)"
+        },
+        {
+          "n": 2,
+          "tipo": "condicion",
+          "si": "PRUEBA_BVA_bva_modo Es dentro",
+          "entonces": "paso 3",
+          "si_no": "paso 4",
+          "proc": [
+            "FLU-05",
+            "HOR-03"
+          ],
+          "estado": "comprobada en la cuenta"
+        },
+        {
+          "n": 3,
+          "tipo": "rama_dentro",
+          "acciones": [
+            "Enviar mensaje M-CORP-DENTRO",
+            "Añadir Notas: N-CORP",
+            "Asignar conversación a un administrador: «Admin TICDS» (pruebas). Si la sonda 1.2 no encuentra esa acción: «Round Robin» con «Admin TICDS» como único destinatario (acción vista en la cuenta, L-144). Producción: «Round Robin (Secuencial)» entre las asesoras del chat, sin reasignación automática, como PASO-ASESOR; variante asesor fijo en el paso 6",
+            "Transferir conversación a humano, «Notificar a Administradores» desmarcado",
+            "Marcar Conversación como Continuación (seguimiento), solo si la sonda 1.2 la encuentra; si no, se omite y el seguimiento lo dan la asignación y la nota",
+            "Notificar a Administradores: solo «Admin TICDS» si la acción lo permite (H-30); si no, se omite",
+            "Quitar etiqueta PRUEBA_BVA_pendiente_apertura; PRUEBA_BVA_bva_estado_conv = con_asesor → FIN"
+          ],
+          "proc": [
+            "HUM-01",
+            "HUM-03",
+            "HUM-04",
+            "HUM-06",
+            "HUM-09",
+            "CAM-02"
+          ],
+          "estado": "vistas en la cuenta: mensaje, nota, Transferir a humano, Round Robin, etiqueta y campo (construccion-2026-11-23.md:107-110; L-144). «Asignar conversación a un administrador» (HUM-03) y «Marcar Conversación como Continuación» (HUM-09; contradicción 6): documentadas, NO vistas en la cuenta, por comprobar en la sonda 1.2. Destinatarios de «Notificar»: por comprobar (H-30)"
+        },
+        {
+          "n": 4,
+          "tipo": "rama_fuera",
+          "acciones": [
+            "Condición PRUEBA_BVA_bva_aviso_toca Es 0 → M-CORP-FUERA-CORTO; si no → M-CORP-FUERA → Iniciar PRUEBA-BVA-AVISO-6H (mismo patrón que RUTA y PASAR-ASESOR). Las dos ramas (y la salida «Continuar» de Iniciar Flujo) se conectan a la acción siguiente (nota)",
+            "Añadir Notas: N-CORP",
+            "Añadir etiqueta PRUEBA_BVA_pendiente_apertura; PRUEBA_BVA_bva_estado_conv = pendiente_apertura",
+            "Asignar a «Admin TICDS» (pruebas) / reparto de producción",
+            "Transferir conversación a humano (sin notificar): el bot no contesta los mensajes siguientes de la noche",
+            "Marcar Conversación como Continuación (solo si la sonda 1.2 la encuentra) → FIN"
+          ],
+          "proc": [
+            "HUM-01",
+            "HUM-03",
+            "HUM-09",
+            "CAM-02",
+            "FLU-05"
+          ],
+          "estado": "como el paso 3 (asignar a un administrador y Continuación por comprobar en la sonda 1.2); AVISO-6H: espera pendiente al cambiar de flujo por comprobar (construccion-2026-11-23.md, tercera sesión)",
+          "motivo": "Diferencia deliberada con el resto de clientes (que fuera de horario siguen en modo bot): el corporativo pidió no pasar por el bot. La asesora lo encuentra asignado y en seguimiento al abrir"
+        },
+        {
+          "n": 5,
+          "tipo": "regla",
+          "texto": "Ninguna llamada de IA. Ningún dato de la lista se escribe en mensajes al cliente. El asesor puede presentarse con PRUEBA-BVA-TOMAR (M-TOMA-CORTO) y sigue el proceso de pedido normal (etapas). Al terminar, PRUEBA-BVA-CERRAR devuelve la conversación al bot y el siguiente mensaje vuelve a entrar por aquí"
+        },
+        {
+          "n": 6,
+          "bloque": 2,
+          "tipo": "variante",
+          "texto": "Opción B (asesor fijo): condición PRUEBA_BVA_corp_asesor Es «<nombre exacto de la asesora>» → «Asignar conversación a un administrador» a esa persona; una rama por asesora; vacío o sin coincidencia → reparto por defecto. En pruebas, una sola rama con «Admin TICDS»",
+          "proc": [
+            "HUM-03",
+            "FLU-05"
+          ],
+          "estado": "documentada; requiere el campo de la línea B"
+        },
+        {
+          "n": 7,
+          "bloque": 2,
+          "tipo": "cambio",
+          "texto": "N-CORP añade «Negocio: {{PRUEBA_BVA_corp_negocio}} · Tercero: {{PRUEBA_BVA_corp_tercero}}»"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-MARCAR-CORPORATIVO",
+      "cambio": "nuevo (solo pruebas)",
+      "bloque": 1,
+      "rol": "Marca el contacto de prueba como corporativo con datos sintéticos. En producción lo sustituye la carga de la lista (bloque 3).",
+      "pasos": [
+        {
+          "n": 0,
+          "tipo": "procedimiento",
+          "texto": "Antes de enviarlo, anotar en el registro de la sesión el valor actual de PRUEBA_BVA_decl_tipo_cliente y si el contacto ya tenía PRUEBA_BVA_cliente_negocio, para restaurarlos"
+        },
+        {
+          "n": 1,
+          "tipo": "accion",
+          "accion": "Añadir etiqueta PRUEBA_BVA_cliente_negocio; PRUEBA_BVA_decl_tipo_cliente = corporativo; Añadir Notas N-MARCAR-CORP",
+          "proc": [
+            "CAM-02",
+            "DES-03",
+            "HUM-09"
+          ],
+          "estado": "comprobada (acciones usadas en la carpeta)"
+        },
+        {
+          "n": 2,
+          "bloque": 2,
+          "tipo": "accion",
+          "accion": "Además: etiqueta PRUEBA_BVA_cliente_corporativo; PRUEBA_BVA_corp_negocio = «Negocio Sintético S.A.S.»; PRUEBA_BVA_corp_tercero = «Tercero Sintético»; (opción B) PRUEBA_BVA_corp_asesor = «Admin TICDS»"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-DESMARCAR-CORPORATIVO",
+      "cambio": "nuevo (solo pruebas)",
+      "bloque": 1,
+      "rol": "Reversión de la marca del contacto de prueba.",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "accion",
+          "accion": "Acciones FIJAS: Quitar etiqueta PRUEBA_BVA_cliente_negocio; Limpiar PRUEBA_BVA_decl_tipo_cliente; en el bloque 2, quitar PRUEBA_BVA_cliente_corporativo y limpiar corp_negocio, corp_tercero y corp_asesor",
+          "proc": [
+            "CAM-02",
+            "DES-03"
+          ],
+          "estado": "comprobada (Quitar etiqueta, Limpiar campo)"
+        },
+        {
+          "n": 2,
+          "tipo": "procedimiento",
+          "texto": "Un flujo de acciones fijas no sabe qué había antes de MARCAR. Por eso la restauración del valor previo es MANUAL desde la bandeja (editar el campo y la etiqueta del contacto; artículo 9518907): si en el paso 0 de MARCAR se anotó que el contacto ya tenía cliente_negocio o un valor en decl_tipo_cliente, la persona los vuelve a poner después de DESMARCAR y lo comprueba tras recargar. El flujo no se edita en cada sesión"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-CARGAR-PEDIDO-SINTETICO",
+      "cambio": "nuevo (solo pruebas)",
+      "bloque": 1,
+      "rol": "Deja en el contacto de prueba un pedido sintético para probar las etapas sin pasar por la IA (también simula un pedido que tomó el asesor a mano, p. ej. de un corporativo). En producción el asesor escribe estos datos en los campos del contacto desde la bandeja (artículo 9518907).",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "accion",
+          "accion": "PRUEBA_BVA_bva_productos_txt = «2 kilos de arroz; 1 aceite de litro; 1 panela»; PRUEBA_BVA_bva_modalidad = domicilio; PRUEBA_BVA_bva_barrio = «Barrio Prueba»; PRUEBA_BVA_bva_pago = efectivo; PRUEBA_BVA_bva_acepta_sustitutos = si; PRUEBA_BVA_bva_etapa_pedido = revisado; PRUEBA_BVA_bva_etapa_fecha = fecha de la acción; Añadir Notas «PRUEBA: pedido sintético cargado»",
+          "proc": [
+            "DES-03",
+            "FLU-10"
+          ],
+          "estado": "comprobada (Establecer campo; «Asignar la fecha/hora de la acción», L-143)",
+          "variante_recoger": "Para los casos de recoger: un segundo paso alternativo con modalidad = recoger, sede = MERCADO, barrio vacío (o se cambia a mano el campo antes del caso)"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-ETAPA-ALISTANDO",
+      "cambio": "cambia (construido, id 1795412549772)",
+      "bloque": 1,
+      "rol": "Lo lanza el asesor cuando pasa el pedido al alistador. Ahora además deja la orden de alistamiento en una nota y el aviso.",
+      "pasos": [
+        {
+          "n": "A1",
+          "tipo": "accion",
+          "donde": "antes del mensaje actual",
+          "accion": "Añadir Notas: N-ALISTAR; Marcar Conversación como Continuación (solo si la sonda 1.2 la encuentra); Notificar a Administradores solo a «Admin TICDS» en pruebas (H-30) — en producción, a los alistadores",
+          "proc": [
+            "HUM-09",
+            "HUM-06"
+          ],
+          "estado": "nota: vista en la cuenta (NOTA); Continuación: documentada, por comprobar en la sonda 1.2; destinatarios de «Notificar»: por comprobar"
+        },
+        {
+          "n": "A2",
+          "tipo": "sin_cambio",
+          "texto": "bva_etapa_pedido = alistando, fecha y M-ETAPA-ALISTANDO, como hoy"
+        },
+        {
+          "n": "A3",
+          "bloque": 2,
+          "tipo": "accion",
+          "accion": "Añadir etiqueta PRUEBA_BVA_por_alistar (filtro de bandeja del alistador)",
+          "proc": [
+            "CAM-02",
+            "HUM-09"
+          ],
+          "estado": "documentada"
+        },
+        {
+          "n": "A4",
+          "tipo": "regla",
+          "texto": "La conversación sigue asignada al asesor (dueño del pedido; HUM-04: mantener el mismo asesor). El alistador la encuentra por el filtro de bandeja (bloque 1: campo bva_etapa_pedido = alistando, si los filtros avanzados admiten campos personalizados, H-32; bloque 2: etiqueta por_alistar) o por la notificación. No se reasigna al alistador: devolverla al mismo asesor exigiría saber quién era, y un flujo no lo sabe (HUM-03)"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-NOVEDAD",
+      "cambio": "nuevo",
+      "bloque": 2,
+      "rol": "El alistador escribe la novedad (no hay producto, otra marca, tamaño, color…) en el campo del contacto PRUEBA_BVA_bva_novedad_txt desde la bandeja (artículo 9518907) y lanza este flujo; el bot la envía a nombre del supermercado.",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "condicion",
+          "si": "PRUEBA_BVA_bva_novedad_txt no tiene valor",
+          "entonces": "Añadir Notas N-NOVEDAD-VACIA → FIN (sin mensaje)",
+          "si_no": "paso 2",
+          "proc": [
+            "FLU-05",
+            "HUM-09"
+          ],
+          "estado": "comprobada («tiene algún valor»)"
+        },
+        {
+          "n": 2,
+          "tipo": "condicion",
+          "si": "PRUEBA_BVA_bva_novedad_txt contiene alguna palabra de convenciones.salvaguarda_texto_humano (lista construida + ampliación)",
+          "entonces": "Añadir Notas N-NOVEDAD-BLOQUEADA; etiqueta PRUEBA_BVA_revisar_mensaje; Limpiar PRUEBA_BVA_bva_novedad_txt → FIN (sin mensaje)",
+          "si_no": "paso 3",
+          "proc": [
+            "FLU-05"
+          ],
+          "estado": "comprobada («Contiene» sobre campo «Texto», L-134). Cifras sueltas sin palabra clave NO se detectan (CAP-09): R-08 parcialmente mitigado"
+        },
+        {
+          "n": 3,
+          "tipo": "condicion",
+          "si": "«Interactuado en las últimas 24h» = No",
+          "entonces": "Añadir Notas N-FUERA-VENTANA (con el texto de la novedad) → FIN",
+          "si_no": "paso 4",
+          "proc": [
+            "WA-01",
+            "FLU-05"
+          ],
+          "estado": "condición comprobada en la cuenta (2026-11-08); rama No sin observar"
+        },
+        {
+          "n": 4,
+          "tipo": "mensaje",
+          "texto": "M-NOVEDAD",
+          "proc": [
+            "FLU-03"
+          ],
+          "estado": "variables {{campo}} en mensajes: comprobadas (M-TOMA, respuesta_txt)"
+        },
+        {
+          "n": 5,
+          "tipo": "accion",
+          "accion": "Añadir Notas N-NOVEDAD (guarda el texto en el historial interno); etiqueta PRUEBA_BVA_novedad_pendiente; Limpiar PRUEBA_BVA_bva_novedad_txt → FIN",
+          "proc": [
+            "HUM-09",
+            "CAM-02",
+            "DES-03"
+          ],
+          "estado": "observadas"
+        },
+        {
+          "n": 6,
+          "tipo": "regla",
+          "texto": "La respuesta del cliente llega en modo humano y no ejecuta flujos (C-12): la lee el alistador o el asesor, que ajusta el pedido. Puede haber varias novedades; cada una vacía el campo al enviarse. BLOQUE 1 (sin el campo): el alistador escribe la novedad directamente en el chat, sin firmar, con la guía RG-NOVEDAD-MANUAL; en WhatsApp todos los mensajes salen del número del supermercado (que la bandeja no añada el nombre del administrador: por comprobar, H-37)"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-ALISTADO",
+      "cambio": "nuevo",
+      "bloque": 1,
+      "rol": "Lo lanza el alistador al terminar. Interno: no envía mensaje al cliente.",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "accion",
+          "accion": "PRUEBA_BVA_bva_etapa_pedido = alistado; PRUEBA_BVA_bva_etapa_fecha = fecha de la acción; Añadir Notas N-ALISTADO; Notificar a Administradores solo a «Admin TICDS» en pruebas (H-30) — en producción, a caja o al asesor",
+          "proc": [
+            "DES-03",
+            "HUM-09",
+            "HUM-06"
+          ],
+          "estado": "observadas; «Notificar»: por comprobar"
+        },
+        {
+          "n": 2,
+          "bloque": 2,
+          "tipo": "accion",
+          "accion": "Quitar etiquetas PRUEBA_BVA_por_alistar y PRUEBA_BVA_novedad_pendiente"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-PREFACTURA",
+      "cambio": "nuevo",
+      "bloque": 1,
+      "rol": "Lo lanza quien está en caja (o el asesor) DESPUÉS de adjuntar la prefactura (foto o PDF) en el chat desde la bandeja (artículo 9518749). Pide al cliente que la revise.",
+      "pasos": [
+        {
+          "n": 0,
+          "bloque": 2,
+          "tipo": "condicion",
+          "si": "PRUEBA_BVA_bva_etapa_pedido Es prefactura_enviada (es un reenvío tras cambios)",
+          "entonces": "Añadir etiqueta PRUEBA_BVA_prefactura_cambios → paso 1",
+          "si_no": "paso 1",
+          "proc": [
+            "FLU-05",
+            "CAM-02"
+          ],
+          "estado": "documentada"
+        },
+        {
+          "n": 1,
+          "tipo": "condicion",
+          "si": "«Interactuado en las últimas 24h» = No",
+          "entonces": "Añadir Notas N-FUERA-VENTANA → FIN (la etapa no cambia)",
+          "si_no": "paso 2",
+          "proc": [
+            "WA-01",
+            "FLU-05"
+          ],
+          "estado": "condición comprobada en la cuenta (2026-11-08); rama No sin observar"
+        },
+        {
+          "n": 2,
+          "tipo": "accion",
+          "accion": "PRUEBA_BVA_bva_etapa_pedido = prefactura_enviada; PRUEBA_BVA_bva_etapa_fecha = fecha de la acción",
+          "proc": [
+            "DES-03"
+          ],
+          "estado": "comprobada"
+        },
+        {
+          "n": 3,
+          "tipo": "mensaje",
+          "texto": "M-PREFACTURA (sin botones: la respuesta la lee una persona; con botones solo si H-31 se comprueba)",
+          "proc": [
+            "FLU-03"
+          ],
+          "estado": "comprobada (mensaje de texto)"
+        },
+        {
+          "n": 4,
+          "tipo": "accion",
+          "accion": "Añadir Notas N-PREFACTURA; Marcar Conversación como Continuación (solo si la sonda 1.2 la encuentra) → FIN",
+          "proc": [
+            "HUM-09"
+          ],
+          "estado": "nota vista en la cuenta; Continuación por comprobar"
+        },
+        {
+          "n": 5,
+          "tipo": "regla",
+          "texto": "El flujo no puede comprobar que se adjuntó la prefactura: es un paso del procedimiento (diseno/procedimiento-roles.md). El bot nunca envía precios: los lleva la imagen o el PDF que adjunta una persona. Tamaño máximo del archivo: sin resolver entre fuentes (contradicción 1 del catálogo); una foto o un PDF de una página no se acercan a ninguno de los límites citados"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-PREFACTURA-OK",
+      "cambio": "nuevo",
+      "bloque": 1,
+      "rol": "Lo lanza la persona que leyó la aceptación del cliente («sí», «todo bien»).",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "accion",
+          "accion": "PRUEBA_BVA_bva_etapa_pedido = prefactura_aceptada; PRUEBA_BVA_bva_etapa_fecha = fecha de la acción",
+          "proc": [
+            "DES-03"
+          ],
+          "estado": "comprobada"
+        },
+        {
+          "n": 2,
+          "tipo": "condicion",
+          "si": "«Interactuado en las últimas 24h» = Sí",
+          "entonces": "M-PREFACTURA-OK → paso 3",
+          "si_no": "paso 3 directamente, sin mensaje (la aceptación acaba de llegar, así que este caso es raro)",
+          "proc": [
+            "WA-01",
+            "FLU-05"
+          ],
+          "estado": "condición comprobada en la cuenta (2026-11-08); rama No sin observar"
+        },
+        {
+          "n": 3,
+          "tipo": "accion",
+          "accion": "Añadir Notas N-PREFACTURA-OK (indica el siguiente flujo según la modalidad) → FIN",
+          "proc": [
+            "HUM-09"
+          ],
+          "estado": "observada"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-ORDEN-DOMICILIO",
+      "cambio": "nuevo",
+      "bloque": 1,
+      "rol": "Prepara la orden para el domiciliario. En el bloque 1 y 2 es una nota interna lista para copiar al grupo o enviar por el medio actual; el bot NO la envía a nadie (aviso a terceros = nivel 3).",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "condicion",
+          "si": "PRUEBA_BVA_bva_modalidad No Es domicilio",
+          "entonces": "Añadir Notas N-ORDEN-NO-DOMI → FIN",
+          "si_no": "paso 2",
+          "proc": [
+            "FLU-05"
+          ],
+          "estado": "comprobada"
+        },
+        {
+          "n": 2,
+          "tipo": "accion",
+          "accion": "PRUEBA_BVA_bva_etapa_pedido = listo_despacho; PRUEBA_BVA_bva_etapa_fecha = fecha de la acción; Añadir Notas N-ORDEN-DOMICILIO; Marcar Conversación como Continuación (solo si la sonda 1.2 la encuentra); Notificar a Administradores solo a «Admin TICDS» en pruebas (H-30) → FIN",
+          "proc": [
+            "DES-03",
+            "HUM-09",
+            "HUM-06",
+            "CAM-01"
+          ],
+          "estado": "acciones observadas; variables del sistema {{full_name}} y {{phone}} en una nota: documentadas (R1-11), por comprobar (H-35)"
+        },
+        {
+          "n": 3,
+          "bloque": 2,
+          "tipo": "cambio",
+          "texto": "N-ORDEN-DOMICILIO usa «Valor a cobrar: {{PRUEBA_BVA_bva_valor_cobrar}}», campo que escribe el asesor desde la bandeja con el total de la factura. El valor nunca va en un mensaje del bot al cliente"
+        },
+        {
+          "n": 4,
+          "bloque": 3,
+          "tipo": "variante_automatica",
+          "texto": "Envío automático de la orden (nivel 3; no se construye): ver propuesta.md §3.6 (opciones A, B y C) e integraciones en el bloque 3"
+        },
+        {
+          "n": 5,
+          "tipo": "regla",
+          "texto": "Cuando el domiciliario recoge el pedido, el asesor lanza PRUEBA-BVA-ETAPA-LISTO (rama domicilio: con_domiciliario y M-ETAPA-CON-DOMICILIARIO), como hoy"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-ETAPA-LISTO",
+      "cambio": "cambia (construido, id 1795412606338)",
+      "bloque": 1,
+      "rol": "Rama «recoger»: que nunca salga «en la sede » con el campo vacío (pedido tomado a mano sin sede).",
+      "pasos": [
+        {
+          "n": "L1",
+          "tipo": "condicion",
+          "donde": "dentro de la rama recoger, antes del mensaje",
+          "si": "PRUEBA_BVA_bva_sede tiene algún valor",
+          "entonces": "M-ETAPA-LISTO-RECOGER (como hoy)",
+          "si_no": "M-ETAPA-LISTO-RECOGER-SIN-SEDE",
+          "proc": [
+            "FLU-05"
+          ],
+          "estado": "comprobada"
+        },
+        {
+          "n": "L2",
+          "bloque": 2,
+          "tipo": "condicion",
+          "si": "PRUEBA_BVA_bot_info_recoger tiene algún valor (campo del bot)",
+          "entonces": "M-ETAPA-LISTO-RECOGER-INFO (con sede) o M-ETAPA-LISTO-RECOGER-SIN-SEDE-INFO",
+          "si_no": "los mensajes del bloque 1",
+          "proc": [
+            "CAM-01",
+            "FLU-05"
+          ],
+          "estado": "campos del bot en mensajes: documentada (CAM-01); por comprobar en un mensaje de flujo"
+        },
+        {
+          "n": "L3",
+          "tipo": "sin_cambio",
+          "texto": "Rama domicilio igual que hoy"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-ETAPA-FINALIZADO",
+      "cambio": "cambia (construido, id 1795412620522)",
+      "bloque": 2,
+      "rol": "Entrega + encuesta rápida en el MISMO mensaje (sigue siendo un mensaje de etapa: no añade una excepción nueva a R-15) + cierre.",
+      "pasos": [
+        {
+          "n": "F1",
+          "tipo": "accion",
+          "accion": "PRUEBA_BVA_bva_etapa_pedido = entregado; fecha (como hoy)"
+        },
+        {
+          "n": "F2",
+          "tipo": "condicion",
+          "si": "rama 1: «Interactuado en las últimas 24h» = No",
+          "entonces": "nota N-FUERA-VENTANA; encuesta_estado = no_enviada → F3",
+          "si_no": "rama 2: etiqueta PRUEBA_BVA_no_contactar presente → RG-ENTREGADO como hoy; encuesta_estado = no_enviada → F3. Por defecto → RG-ENTREGADO-ENCUESTA; encuesta_estado = enviada; Iniciar PRUEBA-BVA-ENCUESTA-CADUCA → F3",
+          "proc": [
+            "FLU-05",
+            "WA-01",
+            "CAM-02"
+          ],
+          "estado": "documentada; «Interactuado…» comprobada en la cuenta, rama No sin observar",
+          "motivo": "Quien pidió no recibir publicidad no recibe la encuesta, aunque sea de servicio (criterio prudente). Las tres ramas terminan en F3"
+        },
+        {
+          "n": "F3",
+          "tipo": "accion",
+          "accion": "Iniciar PRUEBA-BVA-CERRAR (como hoy)"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-CERRAR",
+      "cambio": "cambia (construido, id 1795412491941)",
+      "bloque": 2,
+      "rol": "Deja la encuesta pendiente DESPUÉS de vaciar los campos, para no depender del orden entre «Iniciar Flujo» y su salida «Continuar».",
+      "pasos": [
+        {
+          "n": "C0",
+          "tipo": "accion",
+          "donde": "junto a los «Quitar etiqueta» actuales",
+          "accion": "Quitar etiquetas PRUEBA_BVA_por_alistar, PRUEBA_BVA_novedad_pendiente y PRUEBA_BVA_prefactura_cambios (no pasan al pedido siguiente; la medición de novedades y reenvíos sale de las analíticas de flujo, REP-02). PRUEBA_BVA_encuesta_baja NO se quita: la quita el supervisor al revisar",
+          "proc": [
+            "CAM-02",
+            "REP-02"
+          ],
+          "estado": "documentada"
+        },
+        {
+          "n": "C1",
+          "tipo": "condicion",
+          "donde": "al final, después de «Transferir a bot» y de «Eliminar historial de mensajes»",
+          "si": "PRUEBA_BVA_bva_encuesta_estado Es enviada Y PRUEBA_BVA_bva_etapa_pedido Es entregado",
+          "entonces": "PRUEBA_BVA_bva_pregunta_pendiente = encuesta",
+          "si_no": "acción inocua «Limpiar PRUEBA_BVA_bva_respuesta_libre» (convenciones.ramas_conectadas)",
+          "proc": [
+            "FLU-05",
+            "DES-03"
+          ],
+          "estado": "comprobada (condición y campo)",
+          "motivo": "ETAPA-PERDIDO también inicia CERRAR: con etapa perdido no se deja encuesta"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-ENCUESTA",
+      "cambio": "nuevo",
+      "bloque": 2,
+      "rol": "Lee la respuesta a la encuesta, sin IA. Solo la inicia ENTRADA (Condición #6), con la conversación en modo bot (después de CERRAR).",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "accion",
+          "accion": "PRUEBA_BVA_bva_encuesta_nota = {{last_input}}; Limpiar PRUEBA_BVA_bva_pregunta_pendiente",
+          "proc": [
+            "DES-03"
+          ],
+          "estado": "{{last_input}} en Establecer campo: comprobada (MULTIMEDIA, rama imagen)"
+        },
+        {
+          "n": 2,
+          "tipo": "condicion",
+          "si": "rama 1 (modo «Cualquiera»): encuesta_nota Es 1, Es 2 o Es 3",
+          "entonces": "etiqueta PRUEBA_BVA_encuesta_baja; encuesta_estado = respondida; M-ENCUESTA-GRACIAS-BAJA; Añadir Notas N-ENCUESTA-BAJA; Marcar Conversación como Continuación (si existe); Notificar a Administradores solo a «Admin TICDS» en pruebas → FIN",
+          "proc": [
+            "FLU-05",
+            "CAM-02",
+            "HUM-09",
+            "HUM-06"
+          ],
+          "estado": "documentada; «Notificar» por comprobar"
+        },
+        {
+          "n": 3,
+          "tipo": "condicion",
+          "si": "rama 2: encuesta_nota Es 4 o Es 5",
+          "entonces": "encuesta_estado = respondida; M-ENCUESTA-GRACIAS → FIN",
+          "proc": [
+            "FLU-05"
+          ],
+          "estado": "documentada"
+        },
+        {
+          "n": 4,
+          "tipo": "por_defecto",
+          "entonces": "Limpiar encuesta_nota (no se guarda texto libre del cliente); encuesta_estado = sin_respuesta → Iniciar PRUEBA-BVA-ENTRADA (re-entrada: ya sin pregunta pendiente, el mensaje sigue la ruta normal: corporativo, multimedia o CLASIFICAR)",
+          "proc": [
+            "FLU-05",
+            "DES-03"
+          ],
+          "estado": "re-entrada a ENTRADA desde otro flujo: por comprobar (H-33). Alternativa: duplicar aquí la condición de corporativo y si no, Iniciar CLASIFICAR",
+          "motivo": "Comparación EXACTA («Es»), nunca «Empieza por»: «1 kilo de arroz» o «2 panelas» no son una nota"
+        },
+        {
+          "n": 5,
+          "tipo": "regla",
+          "texto": "Una sola encuesta por pedido; no se vuelve a preguntar. Ningún mensaje si el cliente no contesta (no hay recordatorio: R-15). Caducidad: la pendiente se vacía a las 24 h con PRUEBA-BVA-ENCUESTA-CADUCA (V-PP-12)"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-BVA-ENCUESTA-CADUCA",
+      "cambio": "nuevo",
+      "bloque": 2,
+      "rol": "Que un «1» o un «2» de otra conversación días después no se guarde como nota de la encuesta. Lo inicia ETAPA-FINALIZADO cuando envía la encuesta. Mismo patrón de temporizador que PRUEBA-BVA-AVISO-6H.",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "esperar",
+          "accion": "Esperar 24 horas",
+          "proc": [
+            "FLU-06"
+          ],
+          "estado": "acción vista en la cuenta (AVISO-6H); que la espera sobreviva cuando el contacto entra en otros flujos: por comprobar (igual que AVISO-6H, R-18)"
+        },
+        {
+          "n": 2,
+          "tipo": "condicion",
+          "si": "PRUEBA_BVA_bva_pregunta_pendiente Es encuesta",
+          "entonces": "Limpiar bva_pregunta_pendiente; PRUEBA_BVA_bva_encuesta_estado = sin_respuesta → FIN",
+          "si_no": "acción inocua «Limpiar PRUEBA_BVA_bva_respuesta_libre» → FIN",
+          "proc": [
+            "FLU-05",
+            "DES-03"
+          ],
+          "estado": "comprobada (condición y campo)"
+        },
+        {
+          "n": 3,
+          "tipo": "regla",
+          "texto": "No envía mensajes. Si la espera no sobrevive (por comprobar), queda el riesgo residual aceptado: una respuesta «1» a «5» llegada días después se guarda como nota (R-24)"
+        }
+      ]
+    },
+    {
+      "id": "PRUEBA-AG-POSTVENTA (prompt de PRUEBA-BVA-AG-POSTVENTA, agente 894346)",
+      "cambio": "cambia (prompt del agente; no es un flujo)",
+      "bloque": 1,
+      "rol": "Que el agente conozca las etapas nuevas si el cliente pregunta con el bot activo (raro: durante el proceso la conversación está en modo humano). Texto en diseno/cambios-agente-postventa.md",
+      "pasos": [
+        {
+          "n": 1,
+          "tipo": "accion",
+          "accion": "Copiar el prompt vigente al registro de la sesión (reversión) → añadir las etapas nuevas a CONTEXTO y a la regla 1 → guardar → releer tras recargar",
+          "proc": [
+            "IA-04",
+            "IA-09"
+          ],
+          "estado": "edición de prompt de agente: comprobada (construccion-2026-11-23.md); IA-09 no aplica (AG-POSTVENTA sin memoria)"
+        }
+      ]
+    }
+  ],
+  "sin_cambios_y_por_que": [
+    "PRUEBA-BVA-PASO-ASESOR: sigue con «Round Robin (Secuencial)» entre las 4 asesoras (decisión de Henry del 2026-11-23). Los flujos nuevos asignan en pruebas a «Admin TICDS»; los casos que pasen por PASO-ASESOR dentro de horario siguen exigiendo aviso previo al equipo (plan-pruebas-sandbox.md §9, regla 8)",
+    "PRUEBA-BVA-TOMAR, -ETAPA-REVISADO (el asesor da el precio promedio en el chat; el bot no), -ETAPA-ENTREGA, -ETAPA-PAGO, -ETAPA-PAGO-VERIFICADO, -ETAPA-DIA-SIGUIENTE, -ETAPA-PERDIDO: valen tal como están para el proceso nuevo",
+    "Domicilio o recoger se pregunta desde el principio: ya lo hace AG-PEDIDOS (bva_modalidad)"
+  ],
+  "no_se_construye": [
+    "Aviso automático al domiciliario por WhatsApp, grupo, llamada, LucidCalls o n8n (nivel 3: envio_mensaje y escritura_externa BLOQUEADO). WhatsApp API no puede pertenecer a grupos (videos/fichas/2026-11-10-X09zm4AF2Qg.md:18)",
+    "Carga de la lista real de corporativos (datos reales; U20 y decisión de Henry; CAM-04 en la cuenta de producción)",
+    "Usuarios de LucidBot para alistadores y domiciliarios, permisos y notificaciones a personas reales (Ajustes; HUM-08)",
+    "Botones en la prefactura y en la novedad hasta comprobar H-31",
+    "Pipelines del CRM (el de producción marca «ganada» al alistar: hallazgo ya informado; compra verificada solo con SIESA)"
+  ]
+}

@@ -1,0 +1,837 @@
+{
+ "cliente": "mi-futuro",
+ "fecha": "2026-11-24",
+ "version": "avisos-equipo-1.3",
+ "estado": "propuesto, corregido tras la tercera evaluación independiente (resultado-3.json); nada construido",
+ "convenciones": {
+  "nombres": "Flujos PRUEBA-BVA-<NOMBRE> en la carpeta 855269, apagados y sin conectar a entradas; recursos PRUEBA_BVA_<nombre>; en producción, sin el prefijo",
+  "campos_equipo": "Los flujos del equipo leen solo campos eq_*; el puente los llena. Así son idénticos en prueba (mismo contacto) y en producción (otro contacto, n8n)",
+  "puente": "Cada paso «vuelta al cliente» o «iniciar» tiene dos variantes: «prueba» (se construye ahora: Iniciar Flujo en el mismo contacto) y «produccion» (nivel 3, no se construye)",
+  "ramas_conectadas": "Toda rama de toda condición tiene salida; donde no hay nada que hacer: Limpiar PRUEBA_BVA_bva_respuesta_libre (acción inocua: ninguna rama queda sin salida)",
+  "notas": "Flujos del cliente: texto en bva_resumen_crm y nota con ese campo; flujos del equipo y PUENTE-*: nota con texto literal, sin tocar bva_resumen_crm (diseno/notas-crm.md §0)",
+  "crm": "Solo los flujos de etapa crean tarjeta (CRM-SYNC); el resto solo comenta (CRM-COMENTARIO); corporativos con CRM-CORP; ganado y perdido del pedido vivo con CRM-CIERRE como último paso de FINALIZADO (con guarda contra repetición) y PERDIDO, y CRM-CIERRE lanza CERRAR; CERRAR solo pone perdido a un pedido intermedio y deja abiertos el Lead sin pedido y los pedidos en espera (día siguiente, listos, con domiciliario); PEDIDO-LISTO cierra como perdida una tarjeta en espera no retomada (V-AE-01, V-AE-10, V-AE-11, V-AE-15, V-AE-16, V-AE-17)",
+  "mensajes": "Textos M-EQ-* en diseno/plantillas-whatsapp.md §4"
+ },
+ "flujos": [
+  {
+   "id": "PRUEBA-BVA-EQ-MARCAR-EQUIPO",
+   "corre_en": "contacto de prueba",
+   "tipo": "herramienta de prueba",
+   "rol": "Pone al contacto de prueba en el papel de equipo para una sesión",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "acciones",
+     "contenido": "Añadir etiqueta PRUEBA_BVA_equipo; Establecer eq_rol = alistador (para la parte de domicilio se cambia a mano a «domiciliario» desde la bandeja); eq_sede = «Sede Prueba» (sintético)",
+     "proc": [
+      "CAM-01",
+      "CAM-02"
+     ],
+     "estado": "comprobada en la cuenta (etiquetas y campos desde flujos)"
+    },
+    {
+     "n": 2,
+     "tipo": "acciones",
+     "contenido": "Nota SO-9: «PRUEBA SO-9 · user_id: {{user_id}} · inbox: {{inbox_link}} · asesor: {{assigned_admin_name}} · nombre: {{first_name}}». En el registro solo se anota «resuelto» o «vacío» por variable; el id y el enlace no se copian",
+     "proc": [
+      "HUM-09",
+      "CAM-01"
+     ],
+     "estado": "por comprobar (SO-9, H-35)"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-QUITAR-EQUIPO",
+   "corre_en": "contacto de prueba",
+   "tipo": "herramienta de prueba",
+   "rol": "Devuelve el contacto de prueba al papel de cliente",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "acciones",
+     "contenido": "Quitar etiqueta PRUEBA_BVA_equipo; Limpiar eq_rol, eq_en_turno, eq_turno_fecha, eq_cliente_id, eq_cliente_nombre, eq_sede, eq_productos, eq_entrega, eq_sustitutos, eq_barrio, eq_direccion, eq_pago, eq_valor, eq_novedad_txt; «cancelar entrada de usuario pendiente» si existe (FLU-04)",
+     "proc": [
+      "CAM-01",
+      "CAM-02",
+      "FLU-04"
+     ],
+     "estado": "limpiar campo y quitar etiqueta: comprobada; cancelar entrada pendiente: por comprobar (SO-7)"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-ENTRADA",
+   "corre_en": "equipo",
+   "tipo": "menú sin IA",
+   "rol": "Lo inicia la Condición #0 de ENTRADA cuando el contacto tiene la etiqueta equipo",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "rama 1: last_input contiene «terminar» o «salgo» o «fin de turno» → EQ-FIN-TURNO; rama 2: contiene «turno» → EQ-EN-TURNO; rama 3: contiene «listo» → EQ-LISTO; rama 4: contiene «falta» → EQ-FALTA; rama 5: contiene «recogido» → EQ-RECOGIDO; rama 6: contiene «entregado» → EQ-ENTREGADO",
+     "si_no": "M-EQ-MENU (botones Estoy en turno / Terminar turno)",
+     "proc": [
+      "FLU-05"
+     ],
+     "estado": "condición por texto del último mensaje: por comprobar el criterio exacto (`last_input` es variable del sistema documentada, `sintesis-plataforma-api-crm.md:108`); si no hay criterio sobre last_input, el menú queda solo con botones",
+     "motivo": "Si los botones no llegan o se pierden, la persona puede escribir la palabra. La rama «terminar» va antes que «turno»"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-EN-TURNO",
+   "corre_en": "equipo",
+   "tipo": "turno",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "acciones",
+     "contenido": "eq_en_turno = si; eq_turno_fecha = {{PRUEBA_BVA_bva_fecha_hoy}}; nota R-EQ-TURNO con texto literal (los flujos del equipo no usan bva_resumen_crm: V-AE-05)",
+     "proc": [
+      "CAM-01",
+      "HUM-09"
+     ]
+    },
+    {
+     "n": 2,
+     "tipo": "mensaje",
+     "contenido": "M-EQ-TURNO-ABIERTO con botón Terminar turno → EQ-FIN-TURNO",
+     "proc": [
+      "FLU-03"
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "produccion",
+     "contenido": "Solicitud de API externa al webhook «turno» de n8n (nivel 3; no se construye)",
+     "proc": [
+      "DES-04"
+     ],
+     "estado": "por comprobar"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-FIN-TURNO",
+   "corre_en": "equipo",
+   "tipo": "turno",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "acciones",
+     "contenido": "eq_en_turno = no; nota R-EQ-TURNO (texto literal)",
+     "proc": [
+      "CAM-01",
+      "HUM-09"
+     ]
+    },
+    {
+     "n": 2,
+     "tipo": "mensaje",
+     "contenido": "M-EQ-TURNO-CERRADO con botón Estoy en turno",
+     "proc": [
+      "FLU-03"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-AVISO-ALISTAR",
+   "corre_en": "equipo",
+   "tipo": "aviso",
+   "rol": "Lo lanza el puente (prueba: PUENTE-ALISTAR en el mismo contacto; producción: n8n por API send/{flow_id})",
+   "pasos": [
+    {
+     "n": 2,
+     "tipo": "condicion",
+     "si": "«Interactuado en las últimas 24h» = Sí",
+     "entonces": "paso 3",
+     "si_no": "paso 4",
+     "proc": [
+      "WA-01",
+      "FLU-05"
+     ],
+     "estado": "condición comprobada en la cuenta (2026-11-08, rama Sí); rama No no observada (R-AV-12)"
+    },
+    {
+     "n": 3,
+     "tipo": "mensaje",
+     "contenido": "M-EQ-ALISTAR con botones Listo → EQ-LISTO y Falta algo → EQ-FALTA; **después** del mensaje, nota R-EQ-AVISO «AVISO ENVIADO (mensaje libre)» (texto literal; V-AE-03)",
+     "proc": [
+      "FLU-03",
+      "HUM-09"
+     ],
+     "estado": "botones: «Botón» y «Lista de opciones» existen en el menú de contenido (sondas-2026-11-24.md); funcionamiento con el bot pausado por comprobar (SO-6)"
+    },
+    {
+     "n": 4,
+     "tipo": "rama sin ventana",
+     "contenido": "Hasta que Meta apruebe: nota N-EQ-SIN-VENTANA «AVISO NO ENVIADO: la persona no escribió en 24 h; pedirle que escriba «Estoy en turno»» y fin. Después de aprobar: relleno de vacíos (por cada eq_productos, eq_entrega, eq_sustitutos, eq_cliente_nombre, eq_sede: condición «tiene algún valor»; si no → «sin dato») y «Plantilla de Mensaje Pro» pedido_para_alistar con {{1}} first_name, {{2}} eq_sede, {{3}} eq_cliente_nombre, {{4}} eq_productos, {{5}} eq_entrega, {{6}} eq_sustitutos; botones a EQ-LISTO y EQ-FALTA; después, nota R-EQ-AVISO «AVISO ENVIADO (plantilla)»",
+     "proc": [
+      "WA-03",
+      "WA-02"
+     ],
+     "estado": "documentada; por comprobar (SO-8)"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-LISTO",
+   "corre_en": "equipo",
+   "tipo": "vuelta",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "eq_cliente_id NO tiene valor",
+     "entonces": "M-EQ-SIN-PEDIDO → fin",
+     "si_no": "paso 2",
+     "proc": [
+      "FLU-05"
+     ],
+     "motivo": "Toque repetido o aviso ya atendido (R-AV-9)"
+    },
+    {
+     "n": 2,
+     "tipo": "condicion",
+     "si": "eq_rol Es «domiciliario»",
+     "entonces": "M-EQ-ROL-NO → fin",
+     "si_no": "paso 3",
+     "proc": [
+      "FLU-05"
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "acciones",
+     "contenido": "Nota R-EQ-LISTO (literal); M-EQ-LISTO-OK",
+     "proc": [
+      "HUM-09",
+      "FLU-03"
+     ]
+    },
+    {
+     "n": 4,
+     "tipo": "vuelta al cliente",
+     "prueba": "Iniciar Flujo PRUEBA-BVA-ALISTADO (mismo contacto)",
+     "produccion": "Solicitud de API externa al webhook «vuelta» de n8n con {{user_id}}, evento = listo, cliente = {{PRUEBA_BVA_eq_cliente_id}}; ramificar por http_status_code (200 → paso 5; otro → mensaje «No se pudo registrar; avisar al asesor» y nota)",
+     "proc": [
+      "DES-03",
+      "DES-04"
+     ],
+     "estado": "prueba: «Iniciar Flujo» comprobado en la cuenta; producción: por comprobar (nivel 3)"
+    },
+    {
+     "n": 5,
+     "tipo": "acciones",
+     "contenido": "Limpiar eq_cliente_id, eq_cliente_nombre, eq_productos, eq_entrega, eq_sustitutos (en prueba, después de que ALISTADO termine: Iniciar Flujo con salida «Continuar», o como primer paso si no la hay)",
+     "proc": [
+      "CAM-01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-FALTA",
+   "corre_en": "equipo",
+   "tipo": "vuelta",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "eq_cliente_id NO tiene valor → M-EQ-SIN-PEDIDO; eq_rol Es domiciliario → M-EQ-ROL-NO",
+     "si_no": "paso 2",
+     "proc": [
+      "FLU-05"
+     ]
+    },
+    {
+     "n": 2,
+     "tipo": "obtener informacion",
+     "contenido": "M-EQ-FALTA-PREGUNTA, tipo Texto, guarda en eq_novedad_txt; botón «saltar» = Cancelar → M-EQ-FALTA-CANCELADA",
+     "proc": [
+      "FLU-04"
+     ],
+     "estado": "documentada; captura con el bot pausado por comprobar (SO-6, SO-7)"
+    },
+    {
+     "n": 3,
+     "tipo": "iniciar",
+     "contenido": "Iniciar Flujo PRUEBA-BVA-EQ-NOVEDAD-ENVIAR",
+     "proc": [
+      "DES-03"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-NOVEDAD-ENVIAR",
+   "corre_en": "equipo",
+   "tipo": "vuelta",
+   "rol": "Separado de EQ-FALTA para poder lanzarlo desde la bandeja si la captura no funciona con el bot pausado (respaldo de prueba)",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "eq_novedad_txt NO tiene valor",
+     "entonces": "M-EQ-FALTA-CANCELADA → fin",
+     "si_no": "paso 2",
+     "proc": [
+      "FLU-05"
+     ]
+    },
+    {
+     "n": 2,
+     "tipo": "acciones",
+     "contenido": "Nota R-EQ-NOVEDAD (literal)",
+     "proc": [
+      "HUM-09"
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "vuelta al cliente",
+     "prueba": "Establecer bva_novedad_txt = {{PRUEBA_BVA_eq_novedad_txt}} (mismo contacto) → Iniciar Flujo PRUEBA-BVA-NOVEDAD (bloque 2: salvaguarda de palabras, ventana del cliente, mensaje M-NOVEDAD sin firma)",
+     "produccion": "n8n «vuelta» con evento = novedad, cliente y texto; n8n escribe bva_novedad_txt en el cliente (POST /contacts/{id}/custom_fields/{cf}) y envía NOVEDAD (send/{flow_id})",
+     "proc": [
+      "DES-03",
+      "DES-04"
+     ],
+     "estado": "prueba: depende del bloque 2 (bva_novedad_txt y NOVEDAD); sin él, el caso llega hasta la nota"
+    },
+    {
+     "n": 4,
+     "tipo": "acciones",
+     "contenido": "Limpiar eq_novedad_txt; M-EQ-FALTA-OK con botón Listo",
+     "proc": [
+      "CAM-01",
+      "FLU-03"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-AVISO-DOMICILIO",
+   "corre_en": "equipo",
+   "tipo": "aviso",
+   "pasos": [
+    {
+     "n": 2,
+     "tipo": "condicion",
+     "si": "«Interactuado en las últimas 24h» = Sí",
+     "entonces": "paso 3",
+     "si_no": "paso 4",
+     "proc": [
+      "WA-01",
+      "FLU-05"
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "mensaje",
+     "contenido": "M-EQ-DOMICILIO con botones Recogido → EQ-RECOGIDO y Entregado → EQ-ENTREGADO; después, nota R-EQ-AVISO «AVISO ENVIADO (mensaje libre)»",
+     "proc": [
+      "FLU-03",
+      "HUM-09"
+     ]
+    },
+    {
+     "n": 4,
+     "tipo": "rama sin ventana",
+     "contenido": "Igual que EQ-AVISO-ALISTAR paso 4, con orden_de_domicilio y variables {{1}} first_name, {{2}} eq_sede, {{3}} eq_cliente_nombre, {{4}} eq_barrio, {{5}} eq_direccion, {{6}} eq_pago, {{7}} eq_valor (relleno «sin dato» si vacías); después, nota R-EQ-AVISO «AVISO ENVIADO (plantilla)»",
+     "proc": [
+      "WA-03"
+     ],
+     "estado": "por comprobar (SO-8)"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-RECOGIDO",
+   "corre_en": "equipo",
+   "tipo": "vuelta",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "eq_cliente_id NO tiene valor → M-EQ-SIN-PEDIDO; eq_rol Es alistador → M-EQ-ROL-NO",
+     "si_no": "paso 2",
+     "proc": [
+      "FLU-05"
+     ]
+    },
+    {
+     "n": 2,
+     "tipo": "acciones",
+     "contenido": "Nota R-EQ-RECOGIDO (literal); M-EQ-RECOGIDO-OK con botón Entregado",
+     "proc": [
+      "HUM-09",
+      "FLU-03"
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "vuelta al cliente",
+     "prueba": "Iniciar Flujo PRUEBA-BVA-ETAPA-LISTO (rama domicilio: etapa con_domiciliario y mensaje «ya está con el domiciliario»; requiere bva_modalidad = domicilio)",
+     "produccion": "n8n «vuelta», evento = recogido → send/{ETAPA-LISTO}",
+     "proc": [
+      "DES-03",
+      "DES-04"
+     ],
+     "nota": "No vacía eq_cliente_id: falta «Entregado»"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-EQ-ENTREGADO",
+   "corre_en": "equipo",
+   "tipo": "vuelta",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "eq_cliente_id NO tiene valor → M-EQ-SIN-PEDIDO; eq_rol Es alistador → M-EQ-ROL-NO",
+     "si_no": "paso 2",
+     "proc": [
+      "FLU-05"
+     ]
+    },
+    {
+     "n": 2,
+     "tipo": "acciones",
+     "contenido": "Nota R-EQ-ENTREGADO (literal); M-EQ-ENTREGADO-OK",
+     "proc": [
+      "HUM-09"
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "vuelta al cliente",
+     "prueba": "Iniciar Flujo PRUEBA-BVA-ETAPA-FINALIZADO (entrega + encuesta del bloque 2 → CERRAR)",
+     "produccion": "n8n «vuelta», evento = entregado → send/{ETAPA-FINALIZADO}",
+     "proc": [
+      "DES-03",
+      "DES-04"
+     ]
+    },
+    {
+     "n": 4,
+     "tipo": "acciones",
+     "contenido": "Limpiar todos los eq_* del pedido (no eq_rol, eq_sede ni eq_en_turno)",
+     "proc": [
+      "CAM-01"
+     ],
+     "nota": "En prueba (mismo contacto) va como primer paso antes de la vuelta si «Iniciar Flujo» no tiene salida «Continuar», porque CERRAR vuelve el contacto al bot"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-PUENTE-ALISTAR",
+   "corre_en": "cliente",
+   "tipo": "puente (variante de prueba)",
+   "rol": "Lo inicia ETAPA-ALISTANDO al final",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "eq_cliente_id tiene algún valor",
+     "entonces": "nota R-PUENTE-OCUPADO (literal) → fin",
+     "si_no": "paso 2",
+     "proc": [
+      "FLU-05"
+     ],
+     "motivo": "Simula en prueba la comprobación de «ocupado» que en producción hace n8n (SUP-AV-3, R-AV-8)"
+    },
+    {
+     "n": 2,
+     "tipo": "acciones",
+     "contenido": "eq_cliente_id = {{user_id}}; eq_cliente_nombre = {{first_name}} (solo nombre de pila: el alistador no necesita el barrio, V-AE-07); eq_sede = {{PRUEBA_BVA_bva_sede}} (si vacía, «sin dato»); eq_productos = {{PRUEBA_BVA_bva_productos_txt}}; eq_entrega = {{PRUEBA_BVA_bva_modalidad}}; eq_sustitutos = {{PRUEBA_BVA_bva_acepta_sustitutos}}",
+     "proc": [
+      "CAM-01"
+     ],
+     "estado": "{{user_id}} en campo: por comprobar (SO-9)"
+    },
+    {
+     "n": 3,
+     "tipo": "acciones",
+     "contenido": "Nota R-PUENTE-LANZADO (literal; no usa bva_resumen_crm ni comenta en el CRM: V-AE-05); Esperar 1 s",
+     "proc": [
+      "HUM-09",
+      "FLU-06",
+      "DES-03"
+     ]
+    },
+    {
+     "n": 4,
+     "tipo": "iniciar",
+     "prueba": "Iniciar Flujo PRUEBA-BVA-EQ-AVISO-ALISTAR (mismo contacto)",
+     "produccion": "Solicitud de API externa al webhook «aviso-equipo» de n8n con {{user_id}}, rol = alistador y los datos del paso 2 (sin el paso 2 en el contacto del cliente); por http_status_code: 200 → nota «AVISO AL EQUIPO ACEPTADO POR N8N»; otro → R-PUENTE-FALLA",
+     "proc": [
+      "DES-03",
+      "DES-04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-PUENTE-DOMICILIO",
+   "corre_en": "cliente",
+   "tipo": "puente (variante de prueba)",
+   "rol": "Lo inicia ORDEN-DOMICILIO al final de la rama domicilio",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "eq_cliente_id tiene algún valor (en prueba lo vació EQ-LISTO; si sigue lleno, el alistador no ha terminado)",
+     "entonces": "nota R-PUENTE-OCUPADO (literal) → fin",
+     "si_no": "paso 2",
+     "proc": [
+      "FLU-05"
+     ]
+    },
+    {
+     "n": 2,
+     "tipo": "acciones",
+     "contenido": "eq_cliente_id = {{user_id}}; eq_cliente_nombre = {{first_name}}; eq_sede = {{PRUEBA_BVA_bva_sede}}; eq_barrio = {{PRUEBA_BVA_bva_barrio}}; eq_direccion = {{PRUEBA_BVA_bva_direccion}}; eq_pago = {{PRUEBA_BVA_bva_pago}}; eq_valor = {{PRUEBA_BVA_bva_valor_cobrar}} (bloque 2; sin él, «sin dato»); [opcional D-H3] eq_cliente_tel = {{phone}}",
+     "proc": [
+      "CAM-01"
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "acciones",
+     "contenido": "En prueba: Establecer eq_rol = domiciliario (el mismo contacto cambia de papel). Nota R-PUENTE-LANZADO (literal); Esperar 1 s",
+     "proc": [
+      "CAM-01",
+      "HUM-09",
+      "FLU-06"
+     ]
+    },
+    {
+     "n": 4,
+     "tipo": "iniciar",
+     "prueba": "Iniciar Flujo PRUEBA-BVA-EQ-AVISO-DOMICILIO",
+     "produccion": "n8n «aviso-equipo», rol = domiciliario",
+     "proc": [
+      "DES-03",
+      "DES-04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-CRM-SYNC",
+   "corre_en": "cliente",
+   "tipo": "CRM (alta y movimiento)",
+   "rol": "Solo lo inician flujos de ETAPA de un pedido vivo, inmediatamente después de fijar bva_etapa_pedido y bva_resumen_crm: PEDIDO-LISTO, ETAPA-REVISADO, ETAPA-DIA-SIGUIENTE, ETAPA-ALISTANDO, ALISTADO, PREFACTURA, PREFACTURA-OK, ORDEN-DOMICILIO, ETAPA-LISTO. Nunca NOTA, TOMAR, ENCUESTA, RUTAS-FIJAS, NOVEDAD, PUENTE-* ni flujos del equipo (usan CRM-COMENTARIO, que nunca crea). ETAPA-FINALIZADO y ETAPA-PERDIDO usan CRM-CIERRE (V-AE-01, V-AE-10). Invariante (v1.2): mientras el contacto tiene crm_tarjeta, bva_etapa_pedido pertenece al ciclo de esa tarjeta (la fija un flujo de etapa antes de llamar, o CRM-CORP la vacía al crear un Lead); solo se lee la etapa con la etiqueta puesta",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "etiqueta PRUEBA_BVA_crm_tarjeta ausente",
+     "entonces": "paso 2",
+     "si_no": "paso 4 (sin reabrir: con la etiqueta puesta la tarjeta está abierta por construcción)",
+     "proc": [
+      "FLU-05",
+      "CAM-02"
+     ],
+     "estado": "criterio Etiquetas comprobado en la cuenta",
+     "motivo": "La etapa la acaba de fijar el flujo que llama (pedido vivo), así que no hay riesgo de crear con una etapa conservada de un pedido cerrado (V-AE-01)"
+    },
+    {
+     "n": 2,
+     "tipo": "acciones",
+     "contenido": "Pipelines > Agregar contacto al pipeline: prueba_bva_pedidos; nombre «Pedido {{first_name}} · {{PRUEBA_BVA_bva_fecha_hoy}}»; valor 0; descripción {{PRUEBA_BVA_bva_resumen_crm}}; sin administradores; prioridad media; **estado abierto**; etapa inicial «Pedido solicitado» si SO-10 muestra el campo. Añadir etiqueta PRUEBA_BVA_crm_tarjeta; Esperar 1 s; → paso 4",
+     "proc": [
+      "CAM-03",
+      "CAM-02",
+      "FLU-06"
+     ],
+     "estado": "observada en video (CAM-03); por comprobar en la cuenta (SO-10)"
+    },
+    {
+     "n": 3,
+     "tipo": "nota de diseño",
+     "contenido": "v1.2: ya no hay paso «Cambiar estado: abierto» (V-AE-12). Con crm_tarjeta puesta la tarjeta está abierta porque quien la gana o la pierde (CRM-CIERRE, CERRAR) quita la etiqueta en el mismo flujo, justo después. Residual: si una ejecución se cortara entre «Cambiar estado» y «Quitar etiqueta», el pedido siguiente se movería sobre una tarjeta cerrada; se vería en el tablero (R-AV-16) y se corrige a mano",
+     "proc": [
+      "CAM-03"
+     ]
+    },
+    {
+     "n": 4,
+     "tipo": "condicion",
+     "si": "bva_etapa_pedido Es: solicitado → «Pedido solicitado»; revisado → «Revisado por asesor»; dia_siguiente → «Día siguiente»; alistando → «Alistando»; alistado → «Alistado (caja)»; prefactura_enviada o prefactura_aceptada → «Prefactura»; listo_despacho → «Listo para despacho»; listo_recoger → «Listo para recoger»; con_domiciliario → «Con domiciliario»",
+     "si_no": "paso 5 sin mover",
+     "proc": [
+      "CAM-03",
+      "FLU-05"
+     ],
+     "estado": "mover: observada en video (CAM-03; `videos/fichas/2026-11-10-EJWjxo93f3w.md:83`); por comprobar (SO-11). «entregado» y «perdido» no están aquí: los trata CRM-CIERRE"
+    },
+    {
+     "n": 5,
+     "tipo": "acciones",
+     "contenido": "Pipelines > Agregar comentario: {{PRUEBA_BVA_bva_resumen_crm}}. Si no existe: cambiar descripción si existe; si tampoco, Limpiar PRUEBA_BVA_bva_respuesta_libre (acción inocua: ninguna rama queda sin salida)",
+     "proc": [
+      "CAM-03"
+     ],
+     "estado": "observada en video (solo audio); por comprobar (SO-11)"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-CRM-COMENTARIO",
+   "corre_en": "cliente",
+   "tipo": "CRM (solo comentario; nunca crea)",
+   "rol": "Lo inician NOTA, TOMAR, RUTAS-FIJAS, ETAPA-ENTREGA, ETAPA-PAGO, ETAPA-PAGO-VERIFICADO, NOVEDAD y ENCUESTA",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "etiqueta PRUEBA_BVA_crm_tarjeta presente",
+     "entonces": "Agregar comentario {{PRUEBA_BVA_bva_resumen_crm}} (o el respaldo de CRM-SYNC paso 5)",
+     "si_no": "fin (Limpiar PRUEBA_BVA_bva_respuesta_libre (acción inocua: ninguna rama queda sin salida)): sin tarjeta abierta no se crea ninguna (consulta tras pedido cerrado, respuesta a la encuesta, etc.)",
+     "proc": [
+      "CAM-03",
+      "FLU-05"
+     ],
+     "estado": "por comprobar (SO-11)"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-CRM-CORP",
+   "corre_en": "cliente",
+   "tipo": "CRM (alta de corporativo)",
+   "rol": "Lo inicia CORPORATIVO. No lee bva_etapa_pedido; al crear un Lead la vacía, porque sin crm_tarjeta la etapa es de un ciclo ya cerrado (V-AE-10). El valor anterior queda en la nota R-CIERRE de aquel cierre",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "etiqueta crm_tarjeta ausente",
+     "entonces": "Limpiar bva_etapa_pedido; Agregar contacto al pipeline en «Lead» (primera etapa), nombre «Corporativo {{first_name}} · {{PRUEBA_BVA_bva_fecha_hoy}}», valor 0, descripción {{PRUEBA_BVA_bva_resumen_crm}}, sin administradores, prioridad alta, estado abierto; añadir crm_tarjeta",
+     "si_no": "Agregar comentario {{PRUEBA_BVA_bva_resumen_crm}} (Lead o pedido en curso: no se toca la etapa)",
+     "proc": [
+      "CAM-03",
+      "FLU-05",
+      "CAM-01"
+     ],
+     "estado": "por comprobar (SO-10, SO-11)",
+     "riesgo": "Vaciar la etapa de un corporativo sin tarjeta no afecta a AG-POSTVENTA: los corporativos van directo a asesor por ENTRADA (Condición #5) y no pasan por la IA"
+    }
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-CRM-CIERRE",
+   "corre_en": "cliente",
+   "tipo": "CRM (ganado o perdido del pedido vivo) y cierre en serie",
+   "rol": "Lo inician ETAPA-FINALIZADO y ETAPA-PERDIDO como su ÚLTIMO paso, después de fijar la etapa (entregado o perdido) y bva_resumen_crm. Decide con la etapa recién fijada, nunca con una heredada (V-AE-10). Lanza CERRAR como su propio último paso, para que CERRAR no pueda adelantarse al ganado aunque «Iniciar Flujo» no espere (V-AE-16). Ya no crea tarjetas (v1.3, V-AE-15): un pedido entregado que nunca tuvo tarjeta queda sin tarjeta",
+   "pasos": [
+    {
+     "n": 1,
+     "tipo": "condicion",
+     "si": "etiqueta crm_tarjeta presente Y bva_etapa_pedido Es entregado",
+     "entonces": "Mover de etapa a «Entregado» + Cambiar estado ganado + Agregar comentario {{PRUEBA_BVA_bva_resumen_crm}} + Quitar etiqueta crm_tarjeta → paso 3",
+     "si_no": "paso 2",
+     "proc": [
+      "CAM-03",
+      "CAM-02",
+      "FLU-05"
+     ],
+     "estado": "por comprobar (SO-11)"
+    },
+    {
+     "n": 2,
+     "tipo": "condicion",
+     "si": "etiqueta crm_tarjeta presente Y bva_etapa_pedido Es perdido",
+     "entonces": "Cambiar estado perdido + Agregar comentario + Quitar etiqueta crm_tarjeta → paso 3",
+     "si_no": "paso 3 (sin tarjeta abierta: nada en el CRM)",
+     "proc": [
+      "CAM-03",
+      "CAM-02"
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "iniciar",
+     "contenido": "Iniciar Flujo PRUEBA-BVA-CERRAR (último paso). Si SO-15 muestra que «Iniciar Flujo» no espera, da igual: CERRAR ya es lo último de la cadena",
+     "proc": [
+      "DES-03"
+     ],
+     "estado": "«Iniciar Flujo» comprobado en la cuenta; si espera o no: por comprobar (SO-15)"
+    }
+   ]
+  }
+ ],
+ "cambios": [
+  {
+   "id": "PRUEBA-BVA-ENTRADA",
+   "estado_actual": "construido (1795412176129)",
+   "cambio": "Condición #0 justo después del Paso Inicial (antes de horario, Condición #4, #5 e IA): etiqueta PRUEBA_BVA_equipo → Iniciar Flujo PRUEBA-BVA-EQ-ENTRADA → fin; si no → como hoy. Recargar el editor antes (L-149)",
+   "proc": [
+    "FLU-05",
+    "CAM-02"
+   ],
+   "estado": "criterio Etiquetas comprobado en la cuenta; la guarda no se ha ejecutado (CP-403)"
+  },
+  {
+   "id": "PRUEBA-BVA-PEDIDO-LISTO",
+   "estado_actual": "construido",
+   "cambio": "Paso previo nuevo (V-AE-17), antes de fijar la etapa: si crm_tarjeta presente Y bva_etapa_pedido Es dia_siguiente, listo_recoger, listo_despacho o con_domiciliario (pedido anterior en espera que nadie cerró) → bva_resumen_crm = R-SUSTITUIDA; nota; Pipelines: Cambiar estado perdido + Agregar comentario; Quitar etiqueta crm_tarjeta (acciones en el mismo paso, sin subflujo). Después: fijar etapa = solicitado; bva_resumen_crm = R-PEDIDO; Iniciar CRM-SYNC (alta en «Pedido solicitado»); después, como hoy (PASO-ASESOR o rama fuera con NOTA, que añade R-CHAT como comentario)",
+   "proc": [
+    "CAM-03",
+    "HUM-09"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-ETAPA-ALISTANDO",
+   "estado_actual": "construido (1795412549772)",
+   "cambio": "Tras N-ALISTAR: bva_resumen_crm = mismo texto; Iniciar CRM-SYNC; después Iniciar PUENTE-ALISTAR (el puente no toca bva_resumen_crm). «Notificar a Administradores» a Admin TICDS se conserva (respaldo O1) con texto «Pedido para alistar: {{first_name}}, barrio {{PRUEBA_BVA_bva_barrio}}. Abrir: {{inbox_link}}»",
+   "proc": [
+    "HUM-09",
+    "CAM-03",
+    "HUM-06",
+    "DES-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-ORDEN-DOMICILIO",
+   "estado_actual": "construido (1795539113298)",
+   "cambio": "Rama domicilio, tras N-ORDEN-DOMICILIO: bva_resumen_crm; CRM-SYNC; Cambiar valor (bloque 2); Iniciar PUENTE-DOMICILIO. La nota sustituye «dirección: ver el chat» por {{PRUEBA_BVA_bva_direccion}} cuando exista el campo",
+   "proc": [
+    "HUM-09",
+    "CAM-03",
+    "DES-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-ALISTADO",
+   "estado_actual": "construido (1795539068172)",
+   "cambio": "bva_resumen_crm = N-ALISTADO; CRM-SYNC",
+   "proc": [
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-PREFACTURA / -PREFACTURA-OK",
+   "estado_actual": "construidos",
+   "cambio": "bva_resumen_crm = su nota; CRM-SYNC",
+   "proc": [
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-ETAPA-LISTO",
+   "estado_actual": "construido (1795412606338)",
+   "cambio": "R-LISTO-RECOGER o R-CON-DOMICILIARIO; CRM-SYNC",
+   "proc": [
+    "HUM-09",
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-ETAPA-REVISADO / -DIA-SIGUIENTE",
+   "estado_actual": "construidos",
+   "cambio": "Su nota R-* en bva_resumen_crm y nota; CRM-SYNC (REVISADO crea la tarjeta si el pedido llegó directo al asesor)",
+   "proc": [
+    "HUM-09",
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-ETAPA-ENTREGA / -PAGO / -PAGO-VERIFICADO",
+   "estado_actual": "construidos",
+   "cambio": "Su nota R-*; CRM-COMENTARIO (nunca crea ni mueve; el pago nunca cambia el estado)",
+   "proc": [
+    "HUM-09",
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-ETAPA-FINALIZADO",
+   "estado_actual": "construido (+ encuesta del bloque 2)",
+   "cambio": "Paso 0 nuevo (guarda, V-AE-15): si bva_etapa_pedido Es entregado → nota R-FINALIZADO-REPETIDO y fin (sin etapa, sin mensaje, sin encuesta, sin CRM, sin CERRAR). Si no: fijar etapa = entregado, R-ENTREGADO en bva_resumen_crm y nota, mensaje de entrega (y encuesta e ENCUESTA-CADUCA del bloque 2) y, como **último** paso, Iniciar CRM-CIERRE, que lanza CERRAR (V-AE-16). Ya no inicia CERRAR directamente",
+   "proc": [
+    "HUM-09",
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-ETAPA-PERDIDO",
+   "estado_actual": "construido",
+   "cambio": "R-PERDIDO antes de fijar la etapa; tras fijarla, como último paso, Iniciar CRM-CIERRE (perdido + quitar crm_tarjeta), que lanza CERRAR. Ya no inicia CERRAR directamente",
+   "proc": [
+    "HUM-09",
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-CERRAR",
+   "estado_actual": "construido",
+   "cambio": "Primeros pasos, antes de lo de hoy: (1) R-CIERRE en bva_resumen_crm y nota; (2) **solo si crm_tarjeta sigue puesta** (FINALIZADO y PERDIDO ya la quitaron), condición por bva_etapa_pedido, que con la etiqueta puesta es del ciclo actual (invariante de CRM-SYNC): **vacía** (Lead de corporativo sin pedido) → comentario «conversación cerrada sin pedido; el Lead sigue abierto», **no** cambia estado ni quita la etiqueta; **en espera** (dia_siguiente, listo_recoger, listo_despacho, con_domiciliario) → comentario «conversación cerrada; el pedido sigue pendiente (etapa …)», **no** cambia estado ni quita la etiqueta (V-AE-11, V-AE-15; la retoma un flujo de etapa o se cierra con ETAPA-FINALIZADO o ETAPA-PERDIDO); **entregado** (solo si CRM-CIERRE falló a medias) → comentario y quitar la etiqueta, **sin** poner ganado (nunca dos ganados); **cualquier otra** (solicitado, revisado, alistando, alistado, prefactura_*) → Cambiar estado perdido + comentario «cerrada sin entrega (etapa …)» + quitar crm_tarjeta. CERRAR nunca pone ganado. Después, como hoy (vaciar campos, transferir a bot…)",
+   "proc": [
+    "HUM-09",
+    "CAM-03",
+    "CAM-02"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-TOMAR",
+   "estado_actual": "construido",
+   "cambio": "R-TOMA; CRM-COMENTARIO",
+   "proc": [
+    "HUM-09"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-NOTA",
+   "estado_actual": "construido",
+   "cambio": "En sus dos ramas (IA y sin IA): bva_resumen_crm = R-CHAT; al final, Iniciar CRM-COMENTARIO (nunca crea: una consulta tras un pedido cerrado no abre tarjeta)",
+   "proc": [
+    "HUM-07",
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-RUTA (ramas finales del bot) y PRUEBA-BVA-RUTAS-FIJAS",
+   "estado_actual": "construidos",
+   "cambio": "R-BOT con guarda bva_resumen_dia (SO-13); R-BAJA, R-OTRO-CLIENTE con CRM-COMENTARIO",
+   "proc": [
+    "HUM-09",
+    "FLU-05"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-CORPORATIVO",
+   "estado_actual": "construido (1795538970045)",
+   "cambio": "bva_resumen_crm = N-CORP; Iniciar CRM-CORP (sin tarjeta: vacía la etapa heredada y crea un Lead abierto; con tarjeta: solo comentario)",
+   "proc": [
+    "CAM-03"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-CARGAR-PEDIDO-SINTETICO",
+   "estado_actual": "construido (1795539057160)",
+   "cambio": "Añade bva_direccion = «Calle 10 # 20-30, casa 4» y, en el bloque 2, bva_valor_cobrar = «45800» (sintéticos); productos en una sola línea con « · »",
+   "proc": [
+    "CAM-01"
+   ]
+  },
+  {
+   "id": "PRUEBA-BVA-NOVEDAD / -ENCUESTA (bloque 2)",
+   "estado_actual": "diseñados, no construidos (se construyen en el paso 2b del plan)",
+   "cambio": "Notas en bva_resumen_crm y CRM-COMENTARIO; R-ENCUESTA para 4 y 5. La encuesta llega después de CERRAR: sin tarjeta abierta, solo nota",
+   "proc": [
+    "CAM-03"
+   ]
+  }
+ ],
+ "no_se_construye": [
+  "Solicitudes a n8n o a la API de LucidBot (nivel 3)",
+  "Instalación de la plantilla de la tienda «notificación WhatsApp» (D-H6)",
+  "Guarda de equipo en el flujo de entrada de producción (publicación)",
+  "Contactos reales del equipo",
+  "Rama «sin ventana» con plantilla hasta que Meta la apruebe"
+ ]
+}
