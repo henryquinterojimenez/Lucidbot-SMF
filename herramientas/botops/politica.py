@@ -12,7 +12,7 @@ from dataclasses import dataclass
 # Etapa global del proyecto: ningún cliente puede operar por encima de este
 # nivel, aunque su politica.json diga otra cosa. Subirlo exige decisión en
 # docs/decisiones/ y cambio manual aquí.
-ETAPA_NIVEL_MAXIMO = 2
+ETAPA_NIVEL_MAXIMO = 3
 
 NIVEL_MINIMO = {
     "lectura_documentacion": 1,

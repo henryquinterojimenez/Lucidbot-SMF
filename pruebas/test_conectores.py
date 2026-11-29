@@ -106,7 +106,7 @@ class TestBroadcasts(unittest.TestCase):
         self.assertEqual(self.transporte.llamadas, [])
 
     def test_resend_y_cancel_rechazados_aun_con_autorizacion_y_nivel_3(self):
-        # La etapa global (nivel <= 2) prevalece sobre el nivel del cliente y la autorización.
+        # Bloqueo fijo del conector (ADR 0030): prevalece sobre la etapa, el nivel y la autorización.
         aut = {"cliente": "cliente-alfa", "aprobador": "aprobador@sintetico",
                "operaciones": ["envio_mensaje", "escritura_externa"],
                "recursos": [self.RESEND[1], self.CANCEL[1]]}

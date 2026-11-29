@@ -20,9 +20,10 @@ class TestNiveles(unittest.TestCase):
             self.assertFalse(permitir(p, op), op)
 
     def test_etapa_global_limita_nivel3(self):
+        # ADR 0030: la etapa global pasó a 3; el mecanismo de tope se sigue probando con etapa 2.
         aut = {"cliente": "cliente-alfa", "aprobador": "aprobador@sintetico",
                "operaciones": ["envio_mensaje"], "recursos": ["bot-1"]}
-        d = permitir(politica(nivel=3), "envio_mensaje", "bot-1", aut)
+        d = permitir(politica(nivel=3), "envio_mensaje", "bot-1", aut, etapa_maxima=2)
         self.assertFalse(d)
         self.assertIn("etapa 2", d.motivo)
 

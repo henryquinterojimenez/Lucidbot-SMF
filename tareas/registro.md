@@ -5,6 +5,7 @@ Formato de cada tarea: `docs/contrato-tareas.md`. Plantilla: `tareas/plantilla-t
 ## Hechas
 | id | cliente | tarea | fecha |
 |---|---|---|---|
+| T-20261129-01 | mi-futuro | Acceso completo en nivel 3 (ADR 0030). Henry aplicó `politica.json` (821 recursos, aprobador henry), la autorización `2026-11-29-acceso-completo.json` y `ETAPA_NIVEL_MAXIMO = 3`. Claude preparó la propuesta (recuperó 109 recursos de pruebas que se perdían) y añadió el bloqueo fijo de `/broadcasts` en el conector. `permitir()` con la autorización: 5 operaciones PERMITIDAS y prohibidas BLOQUEADAS. Suite: 903 pruebas, 3 fallos ajenos al cambio (higiene ×2, H8). **Pendiente**: inventario por GET en `auditorias/2026-11-29-inventario-recursos.md`; texto nuevo de AGENTS.md §2.3 (lo aplica Henry) | 2026-11-29 |
 | T-20261112-01 | comun | Guía para replicar en otro proyecto las skills, el subagente y las herramientas de n8n (`docs/guia-replicar-n8n-en-otro-proyecto.md`). Solo documento: nada instalado ni conectado; verificador de huellas probado aquí (52 archivos, 0 problemas); la copia en un proyecto de destino no se ha ejecutado | 2026-11-12 |
 | T-20261023-01 | comun | Estructura base, reglas, Git | 2026-10-23 |
 | T-20261023-02 | comun | Investigación pública LucidBot (96 fuentes) y matriz de capacidades | 2026-10-23 |

@@ -85,6 +85,10 @@ class ConectorLucidBot:
         clave = (metodo.upper(), plantilla)
         if clave not in self.operaciones:
             return Decision(False, f"{metodo} {plantilla} no existe en la especificación")
+        # Difusión masiva prohibida en cualquier nivel (ADR 0030): no depende de la etapa global
+        # ni de la autorización. Solo se leen las difusiones.
+        if clave[0] != "GET" and plantilla.startswith("/broadcasts"):
+            return Decision(False, f"{metodo} {plantilla}: difusión masiva prohibida en cualquier nivel")
         return permitir(self.politica, self.operaciones[clave], plantilla, autorizacion)
 
     def llamar(self, metodo: str, plantilla: str, parametros_ruta: dict | None = None,

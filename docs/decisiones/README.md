@@ -21,5 +21,6 @@ Formato: `NNNN-titulo.md` con Contexto · Decisión · Consecuencias · Estado (
 | 0015 | Supervisor de ejecución por rondas: cola persistente, límites en código, decisiones humanas agrupadas, aviso por ronda; entrevista suspendida | aceptada e implementada (correo sin mecanismo) | 2026-10-24 |
 | 0016 | Aprobación humana verificable: firma ssh-keygen de Henry sobre cliente, acción y hash; vencimiento y nonce de un solo uso; el agente verifica pero no firma | propuesta, implementada en local sin integrar | 2026-10-28 |
 | 0017 | Pruebas de P-2/P-3 en una carpeta de la cuenta real de Mi Futuro: recurso por carpeta en dos pasos, nunca la cuenta; autorización registrada, no barrera técnica | aceptada | 2026-11-04 |
+| 0030 | Mi Futuro en nivel 3 con acceso completo a la cuenta 1207246; etapa global 3; difusión masiva bloqueada en el conector en cualquier nivel | aceptada y aplicada | 2026-11-29 |
 
 Detalle en `0001-0006-fundacionales.md`.

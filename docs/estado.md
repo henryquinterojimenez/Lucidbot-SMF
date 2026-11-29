@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Fecha**: 2026-10-27 (estado maestro conciliado: `docs/estado-maestro.md`) · **Etapa**: 1 — Preparar el cerebro · **Nivel máximo vigente**: 2 (sin escrituras externas)
+**Fecha**: 2026-10-27 (estado maestro conciliado: `docs/estado-maestro.md`) · **Etapa**: 1 — Preparar el cerebro · **Nivel máximo vigente**: 3 desde el 2026-11-29 (ADR 0030). Solo mi-futuro está en nivel 3, con acceso completo a la cuenta 1207246 y una autorización vigente. neumocesar sigue en nivel 1. La difusión masiva está bloqueada en el conector en cualquier nivel
 
 ## Qué está operativo (con evidencia)
 | Componente | Evidencia |
