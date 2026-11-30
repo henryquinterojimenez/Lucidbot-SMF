@@ -1,9 +1,0 @@
-{
-  "cliente": "neumocesar",
-  "nivel": 1,
-  "prefijo_entorno": "NEUMOCESAR_",
-  "recursos_sandbox": [],
-  "operaciones_deshabilitadas": ["prueba_sandbox", "escritura_externa", "envio_mensaje", "publicacion", "campana", "monitoreo_programado"],
-  "aprobadores": [],
-  "notas": "Nivel 1, solo lectura (Henry, 2026-11-10): cuenta LucidBot 1638151; configuracion, reportes, metricas y exportaciones operativas. Sin modificar el bot, sin mensajes, sin marcar leidos, sin datos clinicos, sin Ajustes. Editar solo por una persona."
-}
