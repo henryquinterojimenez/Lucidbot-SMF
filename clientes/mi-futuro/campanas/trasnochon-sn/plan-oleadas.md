@@ -12,6 +12,7 @@ En «Mensajes masivos → WhatsApp → Plantilla de Mensaje», mensaje = flujo `
 2. «Etiquetas» **No Es** `no_promociones`. Hay que crearla antes de la O1.
 3. «Etiquetas» **No Es** `Cliente no interesado`.
 4. «Blocked» **Es** «No».
+4b. «Etiquetas» **No Es** `trasnochon_sn_enviado` (la pone el flujo Envío y ya la tiene Jaime, [TEL…2501]).
 5. Desde la O2: «Retransmisiones enviada» **No Es** → todas las oleadas anteriores del Trasnochón. Esto evita repetir contactos.
 
 **No usar «En el Intervalo»** (en el contador no filtra). Los tramos se arman con dos condiciones:

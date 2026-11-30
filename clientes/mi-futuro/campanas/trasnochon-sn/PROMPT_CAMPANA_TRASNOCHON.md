@@ -25,19 +25,21 @@ Carpeta de trabajo: `clientes/mi-futuro/campanas/trasnochon-sn/`
 
 - **Sede:** nueva sede **Sierra Nevada**. Es distinta de la sede NEVADA, que ya existe en el bot (8:00 a 20:00). El horario de NEVADA no se toca.
 - **Fecha:** lunes 30 de noviembre de 2026.
-- **Horario:** 5:00 p. m. a 10:00 p. m. (America/Bogota).
-  ⚠️ Pendiente de confirmar con Mi Futuro: la última página del PDF dice 6:00 p. m. Si la hora real es 6:00 p. m., la plantilla se rehace antes de enviar.
+- **Horario:** 5:00 p. m. a 10:00 p. m. (America/Bogota). **Confirmado por Henry** (la hora del flyer).
 - **Beneficio:** 20 % de descuento en toda la tienda.
 - **Compra mínima:** superior a $50.000.
 - **Topes por referencia:**
   - Víveres, aseo y panadería: máximo 4 unidades. La quinta se cobra a precio normal.
   - Carnes, frutas y verduras: máximo 2 kg. Lo que pase de 2 kg se cobra a precio normal.
 - **Exclusiones:** no acumulable con otras ofertas; no aplica para domicilios; no aplica para licores.
-- **Dirección de la sede:** [PENDIENTE]
+- **Dirección de la sede (referencia):** Avenida Sierra Nevada (Calle 1), entre carreras 38 y 40, frente al Colegio Comfacesar Rodolfo Campo Soto.
+- **Enlace «Cómo llegar»:** https://www.google.com/maps/search/?api=1&query=Mifuturo%20Sierra%20Nevada&query_place_id=ChIJKfQFXgC3io4RaVWoDfDC9og
 - **PDF de condiciones:** https://mifuturo.com.co/politicas/Propuesta_Trasnchon_MiFuturo%20Sierra%20Nevada.pdf
   ⛔ NO USAR todavía: dice 6:00 p. m. en la página 5 y «MADRUGÓN DE APERTURA» en la página 2. Cuando llegue la versión corregida (idealmente llamada `Condiciones_Trasnochon_Sierra_Nevada.pdf` y con la dirección), verifica esas dos cosas antes de ponerla en el flujo B.
-- **Destinatarios de informes:** h.quintero@ticds.com, [correo Mayra — PENDIENTE], [correo Jaime — PENDIENTE].
-- **Números de prueba:** [PENDIENTE]
+- **Destinatarios de informes:** h.quintero@ticds.com, compras@mifuturo.com.co (Mayra) y jaimeflorez95@gmail.com (Jaime).
+- **Número de prueba:** [TEL…0193].
+- **Autorización de Mi Futuro:** concedida (según Henry, 2026-11-29). El correo de autorización ya no hace falta. Conviene guardar en esta carpeta la respuesta escrita de Mi Futuro.
+- **Plantilla:** `trasnochon_sierra_nevada_30nov`, creada por Henry, **APPROVED** en Marketing (comprobado con «Sincronizar», 2026-11-29 ~02:30).
 - **Límite y calidad del número:** [PENDIENTE — Henry los revisa en WhatsApp Manager]
 
 ---
@@ -156,7 +158,20 @@ Es una sola noche. ¿Nos acompañas?
 
 ## 6. Flujos de LucidBot
 
-Etiquetas: `trasnochon_sn_confirma`, `trasnochon_sn_condiciones`, `no_promociones`, `optin_promociones`.
+Etiquetas: `trasnochon_sn_confirma`, `trasnochon_sn_condiciones`, `no_promociones`, `optin_promociones`, `trasnochon_sn_enviado`.
+
+**En producción (2026-11-29, construido por Claude con nivel 3; ADR 0030):**
+
+| Recurso | Id |
+|---|---|
+| `[CAMPAÑA] Trasnochón SN · Envío` (plantilla con imagen; botones → A, B, C) | 1795937491058 |
+| `[CAMPAÑA] Trasnochón SN · A Ahí estaré` | 1795937456664 |
+| `[CAMPAÑA] Trasnochón SN · B Ver condiciones` (sin PDF) | 1795937475693 |
+| `[CAMPAÑA] Trasnochón SN · C No recibir promos` | 1795937433677 |
+| Etiquetas: confirma 582654 · condiciones 1030797 · no_promociones 854813 · optin_promociones 829854 · enviado 344492 | — |
+| Campos: trasnochon_interes 1006316 · trasnochon_respuesta_at 179651 · optin_promociones_at 554707 | — |
+
+Los cuatro flujos están en la carpeta `PRUEBAS-BVA-2026-11` (la única carpeta cubierta por la autorización), con Estado encendido y Bandeja apagada.
 Campos: `trasnochon_interes`, `trasnochon_respuesta_at`, `optin_promociones_at`.
 
 ### Flujo A — «Ahí estaré»
@@ -226,6 +241,53 @@ Listo. No te enviaremos más promociones. ✅
 
 Si necesitas algo, escríbenos cuando quieras.
 ```
+
+### Regla de archivado (Henry, 2026-11-29; reemplaza la instrucción anterior)
+
+1. **ENVÍO:** después de enviar la plantilla, poner `trasnochon_sn_enviado` y **archivar**, salvo que el cliente esté en **conversación activa con un asesor**:
+   - en modo humano o con el bot pausado; **o**
+   - asignada a una persona (asesor) **y** con mensaje del cliente en las últimas 24 h.
+
+   Estar asignado a un equipo fijo («2. MERCADO», «3. FINALIZADAS…», etc.) sin actividad reciente **no** cuenta como conversación activa.
+2. **Respuestas por botón** (los tres de la plantilla y los internos de A, B y C): la conversación queda archivada. Si LucidBot la desarchiva al recibir el toque, A, B y C la vuelven a archivar al terminar.
+3. **Solo se desarchiva** si el cliente escribe texto, manda una nota de voz o un archivo. Si LucidBot no lo hace solo, se agrega «Desarchivar» en el flujo de respaldo o en el disparador de IA para los contactos con `trasnochon_sn_enviado`.
+4. Las oleadas excluyen también `trasnochon_sn_enviado`, para no repetir envíos. Jaime ([TEL…2501]) ya la tiene: recibió la plantilla de prueba desde la bandeja.
+
+**Ajuste de Henry (2026-11-29, ~02:55), construido:**
+- **ENVÍO evalúa una sola vez, antes de la plantilla.** Si está en modo humano, o asignado (a persona o equipo) **y** con mensaje en las últimas 24 h, **no** se archiva y se le pone `trasnochon_sn_no_archivar` (id 1091106). Si no, se archiva después del envío.
+- **A, B y C re-archivan siempre al terminar**, salvo que el contacto tenga `trasnochon_sn_no_archivar` o esté en modo humano. No miran las 24 h ni la asignación.
+- **Texto, audio o archivo:** «Inicial» desarchiva sola (comprobado en la O0). No se agregó nada.
+- Conteos sobre la audiencia (2.468): 1.394 asignados (1.250 a equipos, 144 a personas), 20 con mensaje en 24 h, 2 asignados y con mensaje en 24 h, 0 en modo humano.
+- **ENVÍO debe tener la Bandeja de Entrada encendida** para aparecer en «Mensaje a enviar» de Mensajes masivos.
+
+Resultado de la O0 (2026-11-29, 03:00-03:08, contacto [TEL…0193]):
+- a) archivada tras el envío ✅
+- b) sigue archivada tras «No recibir promos», «Ver condiciones», el «Ahí estaré» interno, el interés y «No, gracias» ✅
+- c) texto → desarchivada ✅
+- d) audio (archivo MP3 desde WhatsApp Web; no es una nota de voz grabada) → desarchivada ✅
+- e) archivo .txt → desarchivada ✅
+- f) en modo humano no se archiva y queda con `no_archivar` ✅
+
+**Hallazgo:** al tocar un botón, el contacto pasa de modo humano a bot.
+
+**Decisiones de Henry (2026-11-29, ~03:15), aplicadas antes de las 10:00:**
+1. **Modo humano.** Envío pone `trasnochon_sn_era_humano` (id 1076740) solo a quien estaba en modo humano al enviar. A, B, C y Recordatorio lo devuelven a modo humano (sin notificar a administradores) si tiene esa etiqueta. Probado con [TEL…0193]: vuelve a modo humano y no se archiva.
+2. **Bandeja de Envío encendida hasta el lunes 30 a las 9:30** (las oleadas se programan hasta esa hora). Después se apaga. Lo hace Henry o, si lo pide, Claude.
+3. **Congelamiento:** desde el domingo 29 a las 10:00 hasta el lunes 30 a las 9:30 **no se editan** Envío, A, B, C ni Recordatorio, salvo una emergencia que pida Henry.
+4. **Recordatorio:** `[CAMPAÑA] Trasnochón SN · Recordatorio` (id 1795940319695), con Bandeja encendida. Mensaje de sesión (no plantilla) → misma regla de A, B y C. **No se envía**: Henry lo programa el lunes a las 3:30 p. m. para quienes tengan `trasnochon_sn_confirma` y la ventana de 24 h abierta (Mensajes masivos → WhatsApp → «Contactos activos en 24 horas» + Etiquetas Es `trasnochon_sn_confirma`).
+
+**Ojo con las pruebas fuera de horario:** el flujo de fuera de horario de producción asigna la conversación al equipo «4. FUERA DE HORARIO». Así le pasó al contacto de prueba en c-e; ya se le quitó la asignación.
+
+Condiciones disponibles en el editor (leídas el 2026-11-29):
+
+| Para | Condición del editor |
+|---|---|
+| Modo humano / bot pausado | «Conversación transferida a humano» (`live_chat`) |
+| Asignación | «Conversación asignada» (`assigned_to`): valores = cada equipo, cada persona o «i.unassigned» |
+| Seguimiento | «Seguimiento» (`followup`) |
+| Actividad reciente | «Interactuado en las últimas 24h» (`24h`) y «Última interacción (hace unos minutos)» |
+
+Acciones: «Archivar» y «Desarchivar» (Acciones → Bandeja de Entrada). «Inicial» (v3) ya contiene una acción «Desarchivar».
 
 ### Recordatorio (opcional, solo si Henry lo aprueba)
 - Lunes a las 3:30 p. m.

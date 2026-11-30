@@ -1,0 +1,839 @@
+{
+ "cliente": "mi-futuro",
+ "fecha": "2026-11-29",
+ "motivo": "Trasnochón: cambios en producción (ADR 0030); línea base antes de tocar",
+ "flujos_protegidos": [
+  {
+   "id": "1752338689921",
+   "nombre": "-- PEDIDO LISTO --"
+  },
+  {
+   "id": "1752339002612",
+   "nombre": "-- SOLICITUD DOCUMENTO --"
+  },
+  {
+   "id": "1758038664382",
+   "nombre": "--- PEDIDO PARA DIA SIGUIENTE ---"
+  },
+  {
+   "id": "1778580679020",
+   "nombre": "#0. SOY TU ASESOR"
+  },
+  {
+   "id": "1778197264633",
+   "nombre": "#1. CONFIRMAR PEDIDO"
+  },
+  {
+   "id": "1778197279610",
+   "nombre": "#2. PEDIDO ALISTANDO"
+  },
+  {
+   "id": "1778201922345",
+   "nombre": "#3. DOMI O RECOGER"
+  },
+  {
+   "id": "1778197587724",
+   "nombre": "#4. METODO DE PAGO"
+  },
+  {
+   "id": "1778197560292",
+   "nombre": "#5. TRANSFERENCIA CONFIRMADA -- SOLO DOMI"
+  },
+  {
+   "id": "1778197660550",
+   "nombre": "#6. PEDIDO LISTO PARA ENTREGA"
+  },
+  {
+   "id": "1778197678556",
+   "nombre": "#7. PEDIDO FINALIZADO"
+  },
+  {
+   "id": "1752538518379",
+   "nombre": "0001---SOY TU ASESOR HUMANO---"
+  },
+  {
+   "id": "1759264302732",
+   "nombre": "0001B ---CARRITO EN PROCESO---"
+  },
+  {
+   "id": "1752539847243",
+   "nombre": "0002 --- PEDIDO TOMADO VENDEDOR ---"
+  },
+  {
+   "id": "1752540563116",
+   "nombre": "0003 --- ALISTAR PEDIDO ---"
+  },
+  {
+   "id": "1752338651611",
+   "nombre": "0004 --- DOMI O RECOGER ---"
+  },
+  {
+   "id": "1752338616347",
+   "nombre": "0005 --- METODOS DE PAGOS ---"
+  },
+  {
+   "id": "1752644372087",
+   "nombre": "0006 --- DATOS DEL CLIENTE"
+  },
+  {
+   "id": "1752542111927",
+   "nombre": "0007 --- PAGO VERIFICADO TRANSFERENCIA ---"
+  },
+  {
+   "id": "1752541639491",
+   "nombre": "0008 ---PEDIDO ALISTADO COMPLETO ---"
+  },
+  {
+   "id": "1752544758371",
+   "nombre": "0009 --- ENTREGADO ---"
+  },
+  {
+   "id": "1752544885547",
+   "nombre": "000X --- PERDIDO O ANULADO ---"
+  },
+  {
+   "id": "1728576602212",
+   "nombre": "001_Mensaje Inicial"
+  },
+  {
+   "id": "1729548708809",
+   "nombre": "0010 --- Finalizacion ---"
+  },
+  {
+   "id": "1732909589911",
+   "nombre": "002_Bienvenido"
+  },
+  {
+   "id": "1729495808634",
+   "nombre": "011_Suscripcion Lista"
+  },
+  {
+   "id": "1724102086252",
+   "nombre": "0X2_Bienvenido [Version antigua]"
+  },
+  {
+   "id": "1755737760942",
+   "nombre": "Act WP - LucidSales"
+  },
+  {
+   "id": "1755835759446",
+   "nombre": "Actualizar pedido Google Sheet - LucidSales"
+  },
+  {
+   "id": "1753815621481",
+   "nombre": "AD-GPT - LucidSales"
+  },
+  {
+   "id": "1760231683460",
+   "nombre": "AD-Grok - LucidSales"
+  },
+  {
+   "id": "1759811661114",
+   "nombre": "Agentes CO - LucidSales"
+  },
+  {
+   "id": "1731904169806",
+   "nombre": "Alistador - Empacado domicilio"
+  },
+  {
+   "id": "1730579569039",
+   "nombre": "Alistador - Empacado mi futuro"
+  },
+  {
+   "id": "1771515371187",
+   "nombre": "ARCHIVAR CONVERSACION"
+  },
+  {
+   "id": "1749910397999",
+   "nombre": "Bienvenido"
+  },
+  {
+   "id": "1757978152437",
+   "nombre": "Calificacion lead Beta - LucidSales"
+  },
+  {
+   "id": "1775261287473",
+   "nombre": "Calls CA - LucidSales"
+  },
+  {
+   "id": "1775079294901",
+   "nombre": "Calls CP - LucidSales"
+  },
+  {
+   "id": "1775270737052",
+   "nombre": "Calls DE - LucidSales"
+  },
+  {
+   "id": "1775279071032",
+   "nombre": "Calls OF - LucidSales"
+  },
+  {
+   "id": "1775283496315",
+   "nombre": "Calls RP - LucidSales"
+  },
+  {
+   "id": "1755751504341",
+   "nombre": "Cancelar GPT - LucidSales"
+  },
+  {
+   "id": "1760341219871",
+   "nombre": "Cancelar Grok - LucidSales"
+  },
+  {
+   "id": "1755844550889",
+   "nombre": "Carrito landing - LucidSales/Shopify/LandingPage"
+  },
+  {
+   "id": "1753286919841",
+   "nombre": "CB-GPT - LucidSales"
+  },
+  {
+   "id": "1760230935532",
+   "nombre": "CB-Grok - LucidSales"
+  },
+  {
+   "id": "1778199416107",
+   "nombre": "Cerrar"
+  },
+  {
+   "id": "1753911581381",
+   "nombre": "CHD-GPT - LucidSales"
+  },
+  {
+   "id": "1760231075723",
+   "nombre": "CHD-Grok - LucidSales"
+  },
+  {
+   "id": "1752545447382",
+   "nombre": "CIERRE DE CONVERSACION"
+  },
+  {
+   "id": "1778197699797",
+   "nombre": "Cierre EXITOSO"
+  },
+  {
+   "id": "1778197710721",
+   "nombre": "Cierre PERDIDO"
+  },
+  {
+   "id": "1752586584654",
+   "nombre": "CIERRE SILENCIOSO"
+  },
+  {
+   "id": "1753316260402",
+   "nombre": "CIU COGPT - LucidSales"
+  },
+  {
+   "id": "1759986901343",
+   "nombre": "CIU COGROK - LucidSales"
+  },
+  {
+   "id": "1755721664488",
+   "nombre": "CJLS-GPT - LucidSales"
+  },
+  {
+   "id": "1760231900859",
+   "nombre": "CJLS-Grok - LucidSales"
+  },
+  {
+   "id": "1759000249223",
+   "nombre": "CL - LucidSales"
+  },
+  {
+   "id": "1755738126733",
+   "nombre": "Comprobante de pago - LucidSales"
+  },
+  {
+   "id": "1753286870048",
+   "nombre": "Confirmacion de reprogramacion - LucidSales"
+  },
+  {
+   "id": "1755844547647",
+   "nombre": "Confirmacion landing - LucidSales/Shopify/LandingPage"
+  },
+  {
+   "id": "1769623140510",
+   "nombre": "CP CIU GPT - LucidSales"
+  },
+  {
+   "id": "1769623050293",
+   "nombre": "CP CIU GROK - LucidSales"
+  },
+  {
+   "id": "1771360104605",
+   "nombre": "Creación de llamada - LucidSales"
+  },
+  {
+   "id": "1770280816312",
+   "nombre": "CreateUserA"
+  },
+  {
+   "id": "1770282177241",
+   "nombre": "CreateUserB"
+  },
+  {
+   "id": "1778202949350",
+   "nombre": "Datafono"
+  },
+  {
+   "id": "1778880222650",
+   "nombre": "Desarchivar"
+  },
+  {
+   "id": "1724891358345",
+   "nombre": "Disparador cuando falla la confirmacion"
+  },
+  {
+   "id": "1778200043494",
+   "nombre": "Division"
+  },
+  {
+   "id": "1752338505297",
+   "nombre": "DivisionV2"
+  },
+  {
+   "id": "1732045870843",
+   "nombre": "Divisor Sedes"
+  },
+  {
+   "id": "1731766208350",
+   "nombre": "Domicilio - Seleccion Alistador"
+  },
+  {
+   "id": "1752543063092",
+   "nombre": "Domicilio - Seleccion Alistador - Manual"
+  },
+  {
+   "id": "1778202959705",
+   "nombre": "Efectivo"
+  },
+  {
+   "id": "1755741111216",
+   "nombre": "ElevenLabs - LucidSales"
+  },
+  {
+   "id": "1752546079631",
+   "nombre": "Encuesta"
+  },
+  {
+   "id": "1778871958804",
+   "nombre": "Encuesta_Universitaria"
+  },
+  {
+   "id": "1755835360434",
+   "nombre": "EP - LucidSales"
+  },
+  {
+   "id": "1770339481166",
+   "nombre": "ESP - LucidSales"
+  },
+  {
+   "id": "1778579967931",
+   "nombre": "Espera"
+  },
+  {
+   "id": "1778199790537",
+   "nombre": "Espera Asesor"
+  },
+  {
+   "id": "1752338560100",
+   "nombre": "Espera AsesorV2"
+  },
+  {
+   "id": "1750826118649",
+   "nombre": "Fin Silencioso"
+  },
+  {
+   "id": "1778200476008",
+   "nombre": "FLUJO ASESOR"
+  },
+  {
+   "id": "1778200468055",
+   "nombre": "FLUJO COTIZAR"
+  },
+  {
+   "id": "1786314177338",
+   "nombre": "FLUJO FUERA DE HORARIO"
+  },
+  {
+   "id": "1779250951088",
+   "nombre": "FLUJO INFORMACION"
+  },
+  {
+   "id": "1732560436594",
+   "nombre": "Flujo Post Venta"
+  },
+  {
+   "id": "1755735819495",
+   "nombre": "Flujo Principal - LucidSales"
+  },
+  {
+   "id": "1778200487658",
+   "nombre": "FLUJO VACANTES"
+  },
+  {
+   "id": "1778200461069",
+   "nombre": "FLUJO VENTAS"
+  },
+  {
+   "id": "1755751516839",
+   "nombre": "Garantias - LucidSales"
+  },
+  {
+   "id": "1761928296952",
+   "nombre": "gran_50tazo_fruver"
+  },
+  {
+   "id": "1755041054541",
+   "nombre": "Guardar Datos - LucidSales"
+  },
+  {
+   "id": "1753720967410",
+   "nombre": "Imagenes GPT - LucidSales"
+  },
+  {
+   "id": "1760340128817",
+   "nombre": "Imagenes Grok - LucidSales"
+  },
+  {
+   "id": "1749909683324",
+   "nombre": "Inicial"
+  },
+  {
+   "id": "1778196538813",
+   "nombre": "Inicial"
+  },
+  {
+   "id": "1752343184637",
+   "nombre": "InicialV2"
+  },
+  {
+   "id": "1778084100283",
+   "nombre": "Llamada Carrito abandonado - LucidSales"
+  },
+  {
+   "id": "1778084090550",
+   "nombre": "Llamada Confimación de pedido - LucidSales"
+  },
+  {
+   "id": "1778084187297",
+   "nombre": "Llamada Dirección errónea - LucidSales"
+  },
+  {
+   "id": "1778084264942",
+   "nombre": "Llamada Oficina día 1 - LucidSales"
+  },
+  {
+   "id": "1778084285694",
+   "nombre": "Llamada Oficina día 2 - LucidSales"
+  },
+  {
+   "id": "1778084510665",
+   "nombre": "Llamada Oficina día 3 - LucidSales"
+  },
+  {
+   "id": "1778084521775",
+   "nombre": "Llamada Oficina día 4 - LucidSales"
+  },
+  {
+   "id": "1778084535546",
+   "nombre": "Llamada Oficina día 5 - LucidSales"
+  },
+  {
+   "id": "1778084240320",
+   "nombre": "Llamada Reparto - LucidSales"
+  },
+  {
+   "id": "1770280639554",
+   "nombre": "LoadUser"
+  },
+  {
+   "id": "1755737901581",
+   "nombre": "Lucid Voice-GPT - LucidSales"
+  },
+  {
+   "id": "1760231480043",
+   "nombre": "Lucid Voice-Grok - LucidSales"
+  },
+  {
+   "id": "1770279923989",
+   "nombre": "Main"
+  },
+  {
+   "id": "1753286864407",
+   "nombre": "Mensaje administrador - LucidSales"
+  },
+  {
+   "id": "1757403784593",
+   "nombre": "Mensaje Aviso de compra"
+  },
+  {
+   "id": "1753286899231",
+   "nombre": "Mensaje de inactividad 1 - LucidSales"
+  },
+  {
+   "id": "1755812613770",
+   "nombre": "Mensaje de inactividad 2 - LucidSales"
+  },
+  {
+   "id": "1755812656077",
+   "nombre": "Mensaje de inactividad 3 - LucidSales"
+  },
+  {
+   "id": "1755838951106",
+   "nombre": "Mensaje devuelto - LucidSales"
+  },
+  {
+   "id": "1768519866020",
+   "nombre": "Mensaje dirección errornea - LucidSales"
+  },
+  {
+   "id": "1755838103427",
+   "nombre": "Mensaje entregado - LucidSales"
+  },
+  {
+   "id": "1748047727325",
+   "nombre": "Mensaje guia generada - LucidSales"
+  },
+  {
+   "id": "1748047763514",
+   "nombre": "Mensaje novedad - LucidSales"
+  },
+  {
+   "id": "1748047773115",
+   "nombre": "Mensaje oficina 1 - LucidSales"
+  },
+  {
+   "id": "1765308900221",
+   "nombre": "Mensaje oficina 2 - LucidSales"
+  },
+  {
+   "id": "1765308925425",
+   "nombre": "Mensaje oficina 3 - LucidSales"
+  },
+  {
+   "id": "1777933860065",
+   "nombre": "Mensaje oficina 4 - LucidSales"
+  },
+  {
+   "id": "1777933875838",
+   "nombre": "Mensaje oficina 5 - LucidSales"
+  },
+  {
+   "id": "1757382657117",
+   "nombre": "Mensaje otros estados - LucidSales"
+  },
+  {
+   "id": "1748047781379",
+   "nombre": "Mensaje reparto - LucidSales"
+  },
+  {
+   "id": "1753286882198",
+   "nombre": "Mensaje reprogramacion - LucidSales"
+  },
+  {
+   "id": "1732230175306",
+   "nombre": "Mensajes de pago"
+  },
+  {
+   "id": "1753721030681",
+   "nombre": "Mensajes Iniciales-GPT - LucidSales"
+  },
+  {
+   "id": "1760231775855",
+   "nombre": "Mensajes Iniciales-Grok - LucidSales"
+  },
+  {
+   "id": "1752338309265",
+   "nombre": "Mi Futuro V2"
+  },
+  {
+   "id": "1778196517526",
+   "nombre": "Mi Futuro V3"
+  },
+  {
+   "id": "1755738143596",
+   "nombre": "Modificar pedido-GPT - LucidSales"
+  },
+  {
+   "id": "1760231311859",
+   "nombre": "Modificar pedido-Grok - LucidSales"
+  },
+  {
+   "id": "1765336776226",
+   "nombre": "MPL - LucidSales"
+  },
+  {
+   "id": "1749826270315",
+   "nombre": "No_USAR_EliminarCliente_Conversacion"
+  },
+  {
+   "id": "1725489368342",
+   "nombre": "Obtener Datos Pedido JSON"
+  },
+  {
+   "id": "1755738134436",
+   "nombre": "Otra compra-GPT - LucidSales"
+  },
+  {
+   "id": "1760232826437",
+   "nombre": "Otra compra-Grok - LucidSales"
+  },
+  {
+   "id": "1779400899077",
+   "nombre": "PEDIDO DIA SIGUIENTE"
+  },
+  {
+   "id": "1763769027310",
+   "nombre": "Pendientes por confirmar - LucidSales"
+  },
+  {
+   "id": "1765251428975",
+   "nombre": "Plantilla 1 Landing - LucidSales"
+  },
+  {
+   "id": "1770345564739",
+   "nombre": "Plantilla 2 Landing - LucidSales"
+  },
+  {
+   "id": "1765323919586",
+   "nombre": "Plantilla 3 Landing - LucidSales"
+  },
+  {
+   "id": "1752338457672",
+   "nombre": "PoliticasV2"
+  },
+  {
+   "id": "1772481155932",
+   "nombre": "PP - LucidSales"
+  },
+  {
+   "id": "1755708982510",
+   "nombre": "PR - LucidSales"
+  },
+  {
+   "id": "1760232410216",
+   "nombre": "PR-Grok - LucidSales"
+  },
+  {
+   "id": "1750812514429",
+   "nombre": "Prueba Lista dinamica"
+  },
+  {
+   "id": "1741780880324",
+   "nombre": "QR_CEDI_SMF"
+  },
+  {
+   "id": "1762794655981",
+   "nombre": "Realizar llamada - LucidSales"
+  },
+  {
+   "id": "1732055317554",
+   "nombre": "Recoger"
+  },
+  {
+   "id": "1752543212237",
+   "nombre": "Recoger - Manual"
+  },
+  {
+   "id": "1778202303120",
+   "nombre": "Recoger Pedido"
+  },
+  {
+   "id": "1741810631242",
+   "nombre": "Recordatorio"
+  },
+  {
+   "id": "1757083014789",
+   "nombre": "Redes Sociales"
+  },
+  {
+   "id": "1732295527203",
+   "nombre": "Registro"
+  },
+  {
+   "id": "1755737956506",
+   "nombre": "Reprogramacion-GPT - LucidSales"
+  },
+  {
+   "id": "1760231225667",
+   "nombre": "Reprogramacion-Grok - LucidSales"
+  },
+  {
+   "id": "1753286908153",
+   "nombre": "Respuesta comentarios - LucidSales"
+  },
+  {
+   "id": "1765325395918",
+   "nombre": "Respuesta DM Comentario - LucidSales"
+  },
+  {
+   "id": "1768156737654",
+   "nombre": "Respuesta masiva -LucidSales"
+  },
+  {
+   "id": "1724694467118",
+   "nombre": "ROBOT - 005_Confirmacion Pedido"
+  },
+  {
+   "id": "1731387304845",
+   "nombre": "ROBOT - 008_PEDIDO LISTO"
+  },
+  {
+   "id": "1762272186276",
+   "nombre": "ruteo_sedes_compra"
+  },
+  {
+   "id": "1760155518959",
+   "nombre": "Saludo en audio personalizado - LucidSales"
+  },
+  {
+   "id": "1778199622624",
+   "nombre": "Sedes"
+  },
+  {
+   "id": "1778199663089",
+   "nombre": "Sedes"
+  },
+  {
+   "id": "1752338514958",
+   "nombre": "SedesV2"
+  },
+  {
+   "id": "1755738162561",
+   "nombre": "Sin interes - LucidSales"
+  },
+  {
+   "id": "1770251370357",
+   "nombre": "SU - LucidSales"
+  },
+  {
+   "id": "1764122779973",
+   "nombre": "Subida landing - LucidSales"
+  },
+  {
+   "id": "1756835473943",
+   "nombre": "Subir manual - LucidSales"
+  },
+  {
+   "id": "1773882547097",
+   "nombre": "Subir nuevamente - LucidSales"
+  },
+  {
+   "id": "1755835693544",
+   "nombre": "Subir pedido Google Sheet - LucidSales"
+  },
+  {
+   "id": "15",
+   "nombre": "SYSTEM - List of frequently asked questions "
+  },
+  {
+   "id": "1795719128014",
+   "nombre": "Tempo · aprobado mercaderista"
+  },
+  {
+   "id": "1795718713566",
+   "nombre": "Tempo · listo para aprobar"
+  },
+  {
+   "id": "1795719321550",
+   "nombre": "Tempo · mercancia en camino"
+  },
+  {
+   "id": "1795718816187",
+   "nombre": "Tempo · pedido aprobado"
+  },
+  {
+   "id": "1795718904882",
+   "nombre": "Tempo · pedido devuelto"
+  },
+  {
+   "id": "1795712781568",
+   "nombre": "Tempo · pedido para revisar"
+  },
+  {
+   "id": "1795718993004",
+   "nombre": "Tempo · plazo vencido"
+  },
+  {
+   "id": "1795054907603",
+   "nombre": "Tempo · prueba aviso"
+  },
+  {
+   "id": "1795719231822",
+   "nombre": "Tempo · recibido con faltantes"
+  },
+  {
+   "id": "1753720983976",
+   "nombre": "Testimonios GPT - LucidSales"
+  },
+  {
+   "id": "1760340568547",
+   "nombre": "Testimonios Grok - LucidSales"
+  },
+  {
+   "id": "1778202942594",
+   "nombre": "Transferencia"
+  },
+  {
+   "id": "1770251460327",
+   "nombre": "UC - LucidSales"
+  },
+  {
+   "id": "1763758162991",
+   "nombre": "UpSell - LucidSales"
+  },
+  {
+   "id": "1763571020859",
+   "nombre": "VD - LucidSales"
+  },
+  {
+   "id": "1732049659486",
+   "nombre": "Vendedor Fundadores"
+  },
+  {
+   "id": "1732049245462",
+   "nombre": "Vendedor Galeria"
+  },
+  {
+   "id": "1732049559792",
+   "nombre": "Vendedor Nevada"
+  },
+  {
+   "id": "1732049589687",
+   "nombre": "Vendedor Novalito"
+  },
+  {
+   "id": "1732049692756",
+   "nombre": "Vendedor Sabanas"
+  },
+  {
+   "id": "1776461042175",
+   "nombre": "Verificación de reintento - LucidSales"
+  },
+  {
+   "id": "1769033438648",
+   "nombre": "Versión Bot V3-26.05.11"
+  },
+  {
+   "id": "1776990481770",
+   "nombre": "Versión Calls V3-26.05.08"
+  },
+  {
+   "id": "1753721012069",
+   "nombre": "Videos GPT - LucidSales"
+  },
+  {
+   "id": "1760340254402",
+   "nombre": "Videos Grok - LucidSales"
+  },
+  {
+   "id": "1757105775854",
+   "nombre": "Voz OpenAI - Lucid Sales"
+  },
+  {
+   "id": "1768318753962",
+   "nombre": "WooCommerce - LucidSales"
+  }
+ ]
+}
