@@ -47,7 +47,6 @@ EXCEPCIONES = {
 # borra la entrada; no se añaden rutas aquí sin una tarea registrada.
 PENDIENTES_OTROS_CLIENTES = {
     "clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md",
-    "clientes/tortas-negle/propuestas/2026-10-28-ecosistema-lucid.md",
 }
 
 
