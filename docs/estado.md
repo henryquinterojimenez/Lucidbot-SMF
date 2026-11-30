@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Fecha**: 2026-10-27 (estado maestro conciliado: `docs/estado-maestro.md`) · **Etapa**: 1 — Preparar el cerebro · **Nivel máximo vigente**: 3 desde el 2026-11-29 (ADR 0030). Solo mi-futuro está en nivel 3, con acceso completo a la cuenta 1207246 y una autorización vigente. neumocesar sigue en nivel 1. La difusión masiva está bloqueada en el conector en cualquier nivel
+**Fecha**: 2026-10-27 (estado maestro conciliado: `docs/estado-maestro.md`) · **Etapa**: 1 — Preparar el cerebro · **Nivel máximo vigente**: 3 desde el 2026-11-29 (ADR 0030). Solo mi-futuro está en nivel 3, con acceso completo a la cuenta 1207246 y una autorización vigente. neumocesar sigue en nivel 1. La difusión masiva está bloqueada en el conector en cualquier nivel. **2026-11-30**: inventarios por GET hechos y ampliación aplicada por Henry (17 recursos de la campaña Trasnochón; 838 en la autorización; T-20261130-01). Remoto Git `origin` = `henryquinterojimenez/Lucidbot-SMF`; el anterior queda como `anterior`
 
 ## Qué está operativo (con evidencia)
 | Componente | Evidencia |

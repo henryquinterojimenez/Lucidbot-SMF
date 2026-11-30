@@ -14,7 +14,7 @@ Qué se tocó: solo lecturas GET (API de LucidBot y API REST de n8n), `tools/lis
 | Correo | `BOTOPS_MAIL_NOMBRE`, `_ENVIO`, `_FROM`, `_TO`, `_SMTP_HOST`, `_SMTP_PUERTO`, `_USUARIO`, `_CLAVE` | SMTP de BotOps. No hay variables con los correos de Mayra ni de Jaime |
 | Otro cliente | `NEUMOCESAR_*` | No se usa (aislamiento) |
 
-Panel (Ajustes > Canales > WhatsApp): número +57 312 466 0101, WABA ID 496265906899791, Phone ID 487141444482128.
+Panel (Ajustes > Canales > WhatsApp): número [TEL…0101], WABA ID 496265906899791, Phone ID 487141444482128.
 
 ## 2. Capacidades
 

@@ -30,6 +30,13 @@ SINTETICOS = {"3001234567", "1020345678"}
 EXCEPCIONES = {
     # Índices de registro de Rekor (transparencia de firmas), no teléfonos. Revisado 2026-11-11.
     "docs/propuestas/n8n-mcp-runtime.md": {"*"},
+    # Cédula de ejemplo hecha solo de ceros en casos sintéticos y su evaluación. Revisado 2026-11-30.
+    "clientes/mi-futuro/evaluaciones/2026-11-17-bot-ventas-atencion/resultado-6.json": {"7e071fd9b023"},
+    "clientes/mi-futuro/evaluaciones/2026-11-20-bot-ventas-atencion-v2/casos-v3.json": {"7e071fd9b023"},
+    # Ejemplo de la variable de teléfono de una plantilla (3 seguido de nueve ceros). Revisado 2026-11-30.
+    "clientes/mi-futuro/propuestas/2026-11-24-avisos-equipo-whatsapp/diseno/plantillas-whatsapp.md": {"d59718945ff6"},
+    # Teléfonos ficticios de los datos inventados de prueba (+57 300 000 …). Revisado 2026-11-30.
+    "clientes/mi-futuro/propuestas/2026-10-28-ecosistema-lucid.md": {"fe3feafc603e", "5b057224d44f"},
 }
 # EXCLUSIÓN TEMPORAL. Tarea abierta: HANDOFF.md de la raíz, sección «Pendientes humanos»,
 # entrada «Higiene: coincidencias de teléfono en archivos de otros clientes (2026-11-12)».
