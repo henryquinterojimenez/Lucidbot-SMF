@@ -70,6 +70,9 @@ Leyenda: **Falta** · **Parcial** · **Cubierto**. Respuestas de la entrevista: 
 ## Requiere al usuario o al cliente (bloqueantes)
 | # | Qué | Para qué | Tipo |
 |---|---|---|---|
+| U-REST | **Mi Futuro, pedidos del restaurante (2026-11-30, Henry responde después)**: ¿el restaurante recibe pedidos por este mismo chat o por otro número?; horarios de desayuno y almuerzo en Mercado y Galería; ¿el menú cambia a diario y quién lo escribe cada mañana?; ¿domicilio de comida, con los mismos domiciliarios?; ¿quién recibe el pedido (cocina, caja o asesor del chat)? | Diseñar la ruta «restaurante» del BVA (intención nueva en AG-RECEPCION, menú del día en un campo, pedido corto, horas de corte, aviso a cocina). Hoy el BVA no toma pedidos de comida | Información |
+| U-FUERA | **Mi Futuro, queja por atención fuera de horario (2026-11-30)**: ¿se diseñan la cola de la mañana, el mensaje automático al abrir y el pedido para el día siguiente, y se sacan las cifras de Reportes (mensajes fuera de horario y tiempo hasta la primera respuesta)? ¿Se evalúa un turno humano corto en la noche o los domingos? | Mejora de la queja más común | Decisión |
+| U-NOTA | **Mi Futuro, NOTA del BVA (2026-11-30)**: campo nuevo `bva_fecha_cierre` (ampliación de la autorización) o nota armada solo con los datos del pedido | Corrección V4-03 | Decisión |
 | U1 | ~~Token de API de LucidBot de Mi Futuro~~ **Configurado por Henry; autenticó correctamente en `GET /accounts/me` (2026-10-25).** No demuestra que sea de solo lectura (sin comprobar). No se vuelve a pedir ni se sustituye | `/inspeccionar-capacidades` | ✅ (permisos sin comprobar) |
 | U2 | Autorización para lecturas GET en la cuenta de Mi Futuro. La anterior cubrió solo la consulta concreta `GET /accounts/me`, no cualquier lectura posterior: cada lectura nueva necesita su autorización | Pasar capacidades a «comprobadas» | Decisión |
 | U3 | Lista de bots, canales y números de Mi Futuro | `/registrar-bot` | Información |

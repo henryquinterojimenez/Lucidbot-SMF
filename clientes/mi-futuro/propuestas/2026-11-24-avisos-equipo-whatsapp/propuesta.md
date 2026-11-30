@@ -368,3 +368,32 @@ La línea de política **no cambia** (opción 1, 141 entradas): la v1.3 no añad
 
 Validación local de la lógica v1.3 con un modelo sintético (11 escenarios, `diseno/notas-crm.md` §4.3): una ganada por entrega, también con FINALIZADO repetido; el pedido de recoger cerrado antes de entregar no deja perdido falso; el día siguiente no retomado pasa a perdido al llegar un pedido nuevo. No sustituye a los casos en la cuenta. Estimación de IA de la sesión actualizada a ≈22 llamadas (`casos-prueba.json`).
 
+## 19. Requisito nuevo: foto del pedido grande para que el domiciliario cotice (Henry, 2026-11-30)
+
+**Pedido de Henry (textual)**: «los domiciliario siempre debemos mandarles fotos para que ellos vean lo que van a llevar y así nos dan precios, ocurre mucho con los pedidos grandes».
+
+**Respuestas de Henry (2026-11-30)**:
+- Domiciliarios: **hay propios y externos**. Corrige SUP-AV-1, que suponía que el aviso por WhatsApp era solo para los propios.
+- Foto: **solo en los pedidos grandes**. Qué pedido es grande **lo decide el alistador**: no hay un umbral fijo ni lo calcula el bot.
+
+- P-COT-1 (respondida): «generalmente a uno, pero si ven que es muy caro buscan otro que lo haga más barato». Se cotiza **en serie, uno a uno**. Lo caro lo juzga el asesor: no hay umbral ni lo decide el bot. Consecuencia en el esbozo: la nota del precio trae dos botones para el asesor, «**Aceptar**» (lanza la orden de domicilio a ese domiciliario) y «**Pedir a otro**» (vuelve al paso 3 con el siguiente). Cada cotización queda en la nota para comparar.
+
+- P-COT-2 (respondida): los externos **siguen con el servicio de domicilios de producción** (la solicitud externa de `versiones/2026-11-20-mi-futuro-v3/flujos/manuales-6-pedido-listo-para-entrega.md:10`). La cotización con foto y los avisos por WhatsApp son **solo para los domiciliarios propios**. Para los externos el BVA no cambia nada: el asesor elige «externo» y se usa la vía actual. Ese nodo de producción lleva la autorización escrita (hallazgo ya registrado, `manuales-6-pedido-listo-para-entrega.md:23`); el BVA no lo copia.
+
+Sin preguntas pendientes para este requisito. Siguiente paso: diseño detallado (flujos, plantilla `cotizacion_domicilio`, casos de prueba) con la skill `construir-bot`, y las dos comprobaciones de abajo.
+
+**Esbozo (propuesto, sin diseñar en detalle ni construir)**:
+1. El alistador termina de empacar. En su aviso, además de «Listo» y «Falta algo», tiene un tercer botón: «**Pedido grande: cotizar**».
+2. Con ese botón el bot le pide la foto del pedido empacado, en su propia conversación. La foto queda en un campo del pedido (como hace hoy MULTIMEDIA con `bva_adjunto_txt`), sin mostrársela al cliente.
+3. COTIZAR-DOMICILIO envía la foto y el barrio a **un** domiciliario propio (lo elige el asesor; los externos van por el servicio de producción, P-COT-2) y le pide que responda con su precio.
+   - Mensaje libre si el domiciliario escribió en las últimas 24 h.
+   - Si no, plantilla de **Utilidad con imagen en el encabezado**. Es una tercera plantilla a aprobar en Meta (`cotizacion_domicilio`).
+4. La respuesta del domiciliario (precio) queda como nota para el asesor con «Aceptar» o «Pedir a otro». Con «Aceptar» se lanza la orden de domicilio (§5) a ese domiciliario; con «Pedir a otro» se repite el paso 3 con otro, y las cotizaciones anteriores siguen en la nota. **El bot nunca le dice ese precio al cliente**: lo confirma el asesor con el total, igual que hoy.
+5. Un pedido que no es grande sigue el camino de §5, sin foto.
+
+**Lo que hay que comprobar**:
+- Que una plantilla con imagen pueda tomar la imagen de un campo del contacto (variable de URL). No consta en la base de conocimiento.
+- Que la foto que envía el alistador quede con una URL utilizable para reenviarla.
+
+**Dependencias**: las mismas de §3 y §4 (puente n8n en producción, nivel 3, Key solo en n8n). Con el contacto de prueba se puede probar el recorrido completo en una sola conversación (puente de prueba).
+

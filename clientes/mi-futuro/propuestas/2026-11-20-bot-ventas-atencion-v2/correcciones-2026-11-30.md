@@ -1,0 +1,81 @@
+# Correcciones del BVA v2.0 tras la evaluación de la cuarta sesión (2026-11-30)
+
+> Cliente `mi-futuro` · cuenta 1207246 · carpeta 855269 · Tarea T-20261120-01 · Base: `evaluaciones/2026-11-20-bot-ventas-atencion-v2/resultado-3.json` (V4-01 a V4-09) y `evaluaciones/2026-11-24-bva-proceso-pedido/resultado-4.json`.
+> Decisión de Henry (2026-11-30): **nada se publica ni se guarda en los agentes hasta la sesión de pruebas de la tarde**; primero se prueba todo. Los flujos quedan en borrador y los cambios de los agentes, escritos aquí, listos para pegar.
+> Estado: **propuesto**. Solo V4-01 está hecho en el panel (borrador sin publicar).
+
+## 0. Hecho en el panel hoy
+
+| Qué | Estado | Comprobación |
+|---|---|---|
+| Renombrar los 37 flujos `PRUEBA-BVA-*` a su nombre final `BVA-*` (pedido de Henry) | Hecho | Lista recargada: 37 `BVA-*`, 0 `PRUEBA-BVA-*`, los 37 con Estado y Bandeja apagados. Los ids no cambian (las acciones «Iniciar Flujo» van por id). No se tocaron los flujos de la campaña Trasnochón ni los `PRUEBA-TSN-*` |
+| V4-01: rama «Otro» de MULTIMEDIA (1795412407116) → mensaje M-ADJUNTO-NO-LEGIBLE (antes iba a CLASIFICAR, que sin texto no se ejecuta) | **Publicado 2026-11-30 ≈13:27** con permiso expreso de Henry («te doy permiso para publicarlos pero hazlo ya») | Aviso «Éxito» del editor; flujo apagado. «Iniciar Flujo #2» (CLASIFICAR) quedó sin entrada |
+| §1 regla M en AG-PEDIDOS (516637) | **Guardado ≈13:30** (permiso de Henry) | Releído tras recargar: prompt de 22 138 → 22 736 caracteres, regla M presente antes de «# CÓMO HABLAS». El ejemplo «en efectivo» **ya traía** `pago = efectivo`, así que el cambio B no se aplicó: la hipótesis de los ejemplos queda descartada en parte. Reversión: quitar el párrafo M |
+| §2 regla C5 y desempate en AG-RECEPCION (981129) | **Guardado ≈13:33** (permiso de Henry) | Releído tras recargar: 8 536 → 9 083 caracteres, C5 después de C4 y frase final en el desempate. **La batería «antes» no se pudo pasar** (era horario de chat): la línea base es la sesión del 2026-11-24. Reversión: quitar C5 y la frase |
+| §3 NOTA | No aplicado | Necesita el campo nuevo `bva_fecha_cierre` (ampliación de la autorización) o la alternativa sin campo |
+
+Nota de nombres: los campos y etiquetas siguen con `PRUEBA_BVA_*` (la autorización los cubre por ese nombre). Cambiarlos exige una ampliación de la autorización y reescribir las variables de los prompts.
+
+**Riesgo del cambio de nombre (L-94)**: con Estado encendido, los flujos aparecen en «Enviar flujo» de los asesores. Antes el prefijo avisaba que eran de prueba; ahora no. Durante la sesión de pruebas solo se encienden el rato de la prueba y fuera del horario de chat.
+
+## 1. V4-04 · `bva_pago` no se anota — AG-PEDIDOS (agente 516637)
+
+**Diagnóstico (comprobado hoy en el panel, solo lectura)**: las funciones `PRUEBA_BVA_CONTINUAR` y `PRUEBA_BVA_PEDIDO_LISTO` llevan el dato `pago` → campo `PRUEBA_BVA_bva_pago`; el flujo CONTINUAR no toca ese campo. El fallo está en el agente: no llena el dato. Hipótesis: ningún ejemplo trae `pago` (ni `tipo_cliente`) en los datos de la función, y el modelo imita los ejemplos.
+
+**Cambio A — añadir al final de «# CAMBIOS DE LA v2.0 SOBRE ESAS REGLAS» (texto exacto):**
+
+```text
+M. DATOS EN CADA FUNCIÓN. Cada vez que el cliente diga cómo paga, en cualquier modo y aunque lo diga junto con otra cosa («le pago con transferencia cuando llegue», «en efectivo», «con datáfono»), devuelve el dato «pago» en ESA MISMA función con uno de estos valores: efectivo, transferencia, datafono o credito. Igual con «tipo_cliente» cuando diga para quién compra. En cada función devuelve TODOS los datos del pedido que ya conoces (de la conversación o de la ficha), no solo los nuevos: productos, modalidad, barrio o sede, pago, cuando. Un dato que el cliente dijo y no devuelves se pierde.
+```
+
+**Cambio B — ejemplos**: en el par Usuario/Asistente de «en efectivo», añadir a los datos de la función `pago = efectivo`. Añadir un par nuevo:
+- Usuario: `[EJEMPLO, no es parte de esta conversación] le pago con transferencia cuando llegue`
+- Asistente: CONTINUAR · respuesta según lo que falte · `pago = transferencia` · `avance = si`
+
+**Prueba**: «efectivo», «transferencia» y «datáfono», dentro y fuera de horario; leer `PRUEBA_BVA_bva_pago` en el contacto tras recargar. Repetir CP-306 (tipo de cliente).
+
+## 2. V4-02 y CP-333 · «¿a qué hora llega?» con etapa activa — AG-RECEPCION (agente 981129)
+
+**Diagnóstico**: el prompt recibe `{{bva_etapa_pedido}}` pero ninguna regla la usa. Las de estado_pedido dependen de «¿Tiene un pedido anterior?» = si y de `bva_estado_conv`. En CP-333 la etapa se puso a mano (`listo_despacho`) y el resto quedó como si no hubiera pedido: salió `consulta_producto`.
+
+**Cambio — añadir al final de «# CONTINUACIONES», como C5 (texto exacto):**
+
+```text
+C5. Si la etapa de su último pedido tiene valor y no es «finalizado» ni «perdido» (el pedido sigue vivo: solicitado, alistando, listo_despacho, prefactura_enviada, en_camino u otra), y el mensaje pregunta por ese pedido —a qué hora llega, si ya salió, cómo va, si ya está listo, cuánto falta— sin molestia ni pago, es estado_pedido, aunque «¿Tiene un pedido anterior?» esté vacío y aunque no traiga productos. Con molestia es queja; si menciona comprobante o pide cuenta o QR, es pago.
+```
+
+Y en el desempate de «¿me llega hoy?» / «¿me llega en media hora?», añadir al final: `Con la etapa de su último pedido activa (C5), estado_pedido.`
+
+**Regresión obligatoria (V4-02)**: antes y después del cambio, la batería de clasificación con el prompt vigente: saludo, información, pedido, estado_pedido («¿y a qué hora me llega?» con `listo_despacho`), consulta_producto («¿me llega en media hora?» sin etapa), queja, baja, otro_cliente, sospechoso. Anotar la hora de cada cambio de prompt. Si empeora algo, revertir el prefijo «[EJEMPLO…]» de los ejemplos de AG-RECEPCION (no corregía ningún fallo observado).
+
+## 3. V4-03 · NOTA arrastra datos de antes del CERRAR — flujo BVA-NOTA
+
+**Diagnóstico (de la evaluación; prompt de P-RESUMEN no releído hoy)**: NOTA resume `{{chat_history_details}}`, que es el historial completo del chat. «Eliminar historial de mensajes» de CERRAR borra la memoria del agente, no ese historial.
+
+**Cambio propuesto (dos partes):**
+1. En **CERRAR**, añadir «Establecer campo» `PRUEBA_BVA_bva_fecha_cierre` = fecha y hora actual. Es un campo nuevo, de tipo Texto: crearlo exige ampliar la autorización con un recurso nuevo (lo aplica Henry).
+2. En el prompt de **P-RESUMEN** (acción de IA de NOTA), anteponer:
+
+```text
+Los datos del pedido ACTUAL son estos y mandan sobre el historial: productos {{bva_productos}} · modalidad {{bva_modalidad}} · barrio {{bva_barrio}} · sede {{bva_sede}} · pago {{bva_pago}} · para cuándo {{bva_cuando}} · falta {{bva_falta}} · motivo {{bva_motivo_paso}}. La conversación anterior se cerró el {{bva_fecha_cierre}}: del historial usa SOLO los mensajes posteriores a esa fecha. Si no puedes distinguirlos, resume solo con los datos del pedido actual y el último mensaje del cliente. No menciones quejas, productos ni modalidades de antes del cierre.
+```
+
+**Alternativa sin campo nuevo**: armar la nota solo con los campos y `{{last_input}}`, sin `{{chat_history_details}}`. Es más segura y pierde el tono de la conversación.
+
+**Prueba**: dos pedidos separados por un CERRAR (el primero con queja y domicilio, el segundo sin queja y para recoger); la nota del segundo no debe nombrar nada del primero.
+
+## 4. Pendientes de la evaluación que no son cambios
+
+- V4-05: registro por caso con la ruta ejecutada, acciones de IA leídas en el panel, texto completo de la respuesta y cada CERRAR y pausa.
+- V4-06: corregir la fila del 2026-11-23 en `evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md:56` (solo se limpiaron los parámetros) y la hora de la copia.
+- V4-07: sesión fuera de horario con audio, ubicación, foto con pie de texto y «¿hasta qué hora atienden hoy?» (R-09).
+- V4-08: forzar la salvaguarda de texto («$» en `respuesta_txt`) con una función de sonda.
+- V4-09: leer el consumo real de IA.
+
+## 5. Orden para la sesión de la tarde (después de las 16:30, hora de Bogotá con `Get-Date`)
+
+1. `permitir mi-futuro prueba_sandbox --recurso lucidbot:1207246:carpeta:855269:PRUEBAS-BVA-2026-11`.
+2. Batería de AG-RECEPCION **antes** del cambio.
+3. Publicar MULTIMEDIA (lo publica Henry o con su permiso) y pegar los cambios §1 y §2 en los agentes; anotar la hora.
+4. Batería de AG-RECEPCION **después**; casos de pago; NOTA con dos pedidos (si §3 está aplicado); casos de V4-07.
+5. Apagar todo, comprobar tras recargar, registrar y lanzar la evaluación independiente.
