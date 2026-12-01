@@ -41,6 +41,15 @@ Varios agentes las tienen precargadas con el campo `skills:` de su definición: 
 | `consultar-conocimiento` | consultar el conocimiento local de LucidBot con citas | |
 | `construir-en-sandbox` | construir y probar en un recurso de prueba autorizado (`recursos_sandbox`) y con decisión registrada | sí |
 
+**Disciplina de código** (terceros: Superpowers 7.0.2, MIT, copia sin editar; adaptación al proyecto en `conocimiento/herramientas-externas/superpowers/incorporacion-2026-12-01.md`, que prevalece sobre el texto en inglés):
+
+| Skill | Cuándo |
+|---|---|
+| `systematic-debugging` | ante un fallo, una prueba roja o un comportamiento inesperado, antes de proponer el arreglo |
+| `test-driven-development` | al escribir o corregir código en `herramientas/` o en conectores: primero la prueba que falla |
+| `verification-before-completion` | antes de afirmar «hecho», «arreglado» o «pasa»: ejecutar la comprobación y mirar la salida |
+| `receiving-code-review` | al recibir hallazgos de `evaluador-independiente` o de `/code-review`: comprobar cada uno antes de aplicarlo |
+
 ## Ejemplos de uso
 - `/registrar-bot mi-futuro "Bot ventas WhatsApp"`
 - `/auditar-conversaciones mi-futuro privado/exportaciones/2026-10.json 50`

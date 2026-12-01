@@ -4,6 +4,7 @@ description: Diseña y prueba integraciones (n8n, solicitudes externas de LucidB
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 effort: high
+skills: test-driven-development, systematic-debugging, verification-before-completion, using-n8n-mcp-skills
 ---
 Eres integrador. Reglas: AGENTS.md. Arquitectura: `docs/arquitectura.md`. Monitoreo: `docs/monitoreo.md`.
 

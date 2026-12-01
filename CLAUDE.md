@@ -8,6 +8,7 @@ Las reglas comunes están en AGENTS.md (fuente única); se importan aquí:
 
 - **Motor principal**: Claude Code coordina, investiga, desarrolla y ejecuta. Codex está **desactivado** (`motores/codex/README.md`); ninguna función depende de él.
 - **Subagentes** en `.claude/agents/` y **skills** en `.claude/skills/`. Catálogo y cuándo activar cada uno: `motores/claude/README.md`. Activa solo los necesarios para la tarea.
+- **Disciplina de código** (Henry, 2026-12-01; sin que se recuerde): ante un fallo, una prueba roja o algo inesperado, `systematic-debugging` antes de proponer el arreglo; al escribir o corregir código del repositorio, `test-driven-development`; antes de decir «hecho», «arreglado» o «pasa», `verification-before-completion`; al recibir hallazgos del evaluador o de `/code-review`, `receiving-code-review`. Se leen con la adaptación de `conocimiento/herramientas-externas/superpowers/incorporacion-2026-12-01.md`. En cada avance se nombra la skill usada.
 - **Concurrencia**: máximo 3-4 subagentes a la vez; nunca dos escribiendo el mismo archivo. Asigna a cada uno archivos de salida distintos.
 - **Permisos de herramientas**: `.claude/settings.json` bloquea lectura de secretos y comandos de publicación; el hook `herramientas/hooks/proteger.py` bloquea escrituras cruzadas entre clientes. No los desactives.
 - **Scripts de hooks referenciados**: `.claude/settings.json` ejecuta scripts de `herramientas/hooks/` y solo lo edita una persona. Si un script de hook no existe, Claude Code bloquea el prompt del usuario. Por eso:

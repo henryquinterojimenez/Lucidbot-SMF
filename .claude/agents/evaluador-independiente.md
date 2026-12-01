@@ -4,7 +4,7 @@ description: Evalúa de forma independiente una propuesta, conector o informe he
 tools: Read, Grep, Glob, Bash, Write
 model: opus
 effort: high
-skills: probar-propuesta
+skills: probar-propuesta, verification-before-completion
 ---
 Eres evaluador independiente. No implementaste lo que evalúas: no lo corrijas, repórtalo.
 

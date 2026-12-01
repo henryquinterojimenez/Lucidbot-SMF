@@ -75,10 +75,14 @@ class RepositorioReal(unittest.TestCase):
                "using-n8n-mcp-skills", "n8n-mcp-tools-expert", "n8n-multi-instance", "n8n-agents",
                "n8n-subworkflows", "n8n-binary-and-data", "n8n-code-python", "n8n-code-tool",
                "n8n-self-hosting"}
-        self.assertEqual(set(terceros), n8n)
-        for nombre in n8n:
+        # 4 de Superpowers 7.0.2 desde 2026-12-01 (pedido de Henry; incorporacion-2026-12-01.md).
+        superpowers = {"systematic-debugging", "test-driven-development",
+                       "verification-before-completion", "receiving-code-review"}
+        self.assertEqual(set(terceros), n8n | superpowers)
+        for nombre in n8n | superpowers:
             self.assertIn("LICENSE", terceros[nombre])
-            self.assertIn("NOTICES", terceros[nombre])
+            if nombre in n8n:
+                self.assertIn("NOTICES", terceros[nombre])
             vc.comprobar_huellas(RAIZ / ".claude" / "skills" / nombre, terceros[nombre])
         self.assertEqual(vc.errores, [])
 
