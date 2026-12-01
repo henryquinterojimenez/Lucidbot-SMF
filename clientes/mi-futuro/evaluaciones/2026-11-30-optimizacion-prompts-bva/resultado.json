@@ -1,0 +1,151 @@
+{
+  "aprobado": false,
+  "fecha": "2026-11-30",
+  "cliente": "mi-futuro",
+  "evaluador": "evaluador-independiente",
+  "procedimiento": "PROC-EVALUACION-v2",
+  "objeto": "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/ (propuesta.md, prompts/*.txt, prompts/ejemplos-agentes.md)",
+  "fuentes_comparadas": [
+    "propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/agentes.md",
+    "propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/prompts-extractores.md",
+    "propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-30.md (regla M; C5 de 13:33 y C5 corregida de 14:35, 9 168 caracteres)",
+    "propuestas/2026-11-24-bva-proceso-pedido/diseno/cambios-agente-postventa.md",
+    "propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/campos-etiquetas-embudo.md §0.8",
+    "propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/flujos.json (BVA-NOTA)",
+    "evaluaciones/2026-11-20-bot-ventas-atencion-v2/construccion-2026-11-23.md:108",
+    "auditorias/2026-11-30-autoauditoria-bva/diseno.md (C-01, C-02, C-04, C-05, C-07, C-12, O-01)",
+    "propuestas/2026-11-20-bot-ventas-atencion-v2/lecciones-aprendidas.md (L-138, L-139, L-140, L-152)"
+  ],
+  "recursos": [
+    "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-RECEPCION (981129)",
+    "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-PEDIDOS (516637)",
+    "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-INFO (576570)",
+    "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-POSTVENTA (894346)",
+    "Acción «Generar texto» P-RESUMEN de BVA-NOTA (flujo 1795412332110)"
+  ],
+  "casos": 0,
+  "fallidos": [],
+  "no_evaluado": [
+    "Comportamiento de los prompts: no se ejecutó ningún caso de §6 (RC, PD, IN, PV, NT). No hay casos-prueba.json de esta propuesta y en esta sesión no hay modelo GPT-6 Luna ni sandbox con el que simular; no se tocó LucidBot. Una prueba documental no aprueba un comportamiento.",
+    "Texto real del panel: no releído; la comparación es contra el diseño más las correcciones registradas.",
+    "Consumo de tokens: las cifras de ahorro son estimaciones (CAP-06 sin medir)."
+  ],
+  "comandos": [
+    {
+      "comando": "python -m unittest discover -s pruebas",
+      "resultado": "903 pruebas; FAILED (failures=1, skipped=1). Falla test_comprobar_h8_h5a.Comprobador.test_configuracion_actual (lista deny H8 de la configuración de Claude Code). No la causa esta propuesta, que solo añade archivos de texto en su carpeta."
+    },
+    {
+      "comando": "python -I <scratchpad>/eval_prompts_bva_20261130.py <raíz del repositorio>  (extrae los bloques ```text de agentes.md y prompts-extractores.md, añade la regla M de correcciones-2026-11-30.md, aplica el prefijo PRUEBA_BVA_ y las sustituciones _txt de §0.8 y compara con prompts/*.txt)",
+      "resultado": {
+        "variables": "AG-RECEPCION 6=6, AG-PEDIDOS 30=30, AG-INFO 10=10, AG-POSTVENTA 4=4: sin variables perdidas, nuevas ni sin prefijo. P-RESUMEN 17 a 18: solo añade {{last_input}} (variable del sistema) y quita {{bva_fecha_cierre}} de la variante recomendada. bva_productos→bva_productos_txt y bva_adjunto_texto→bva_adjunto_txt coinciden con campos-etiquetas-embudo.md §0.8.",
+        "longitudes": "AG-PEDIDOS diseño+M 22 735 → 15 779 (-30,6 %, cuadra con §0); AG-RECEPCION diseño 8 536 → 8 221 (frente a 9 168 del panel tras la C5 corregida: -10,3 %, no -9,5 % frente a 9 083); AG-INFO 5 793 → 5 258 (-9,2 %); AG-POSTVENTA 2 352 (sin bloque 1) → 2 801; P-RESUMEN 2 140 → 2 192.",
+        "textos_fijos_ag_pedidos": "Las 4 frases fijas en usted están literales; las variantes con «tú» se derivan exactamente con su→tu (comprobado contra el diseño).",
+        "palabras_prohibidas": "Ninguna palabra de las listas («confirmado», «pagado», «recibimos tu pago», «va en camino», «ya salió», «está listo», «gracias por su compra», «compra exitosa», «$», «pesos», «cuesta», «minutos», «llega en», «llega a las», «cédula», «documento», «@», «incluido», «gratis», «sin costo», «Cuéntanos qué necesitas») se pierde en AG-PEDIDOS, AG-INFO ni AG-POSTVENTA.",
+        "frases_perdidas_ag_pedidos": "«o sistema» (regla 1), «despachado o entregado» (LO QUE NUNCA HACES), «no digas que un asesor confirma la sede» (cambio J, R-11), «(en el trato del cliente)» (regla 14). Eliminadas a propósito: «hubo_avance», «JSON», «2026-11-18».",
+        "c5": "La C5 del texto propuesto NO contiene la lista cerrada de la versión vigente (solicitado, revisado, alistando, …, dia_siguiente): usa «distinta de entregado y perdido».",
+        "ag_info": "Se quitan «16:30», «12:30» y «Mercado sí» (CH-6, intencional); se conservan Fundadores, «(responda sí o no)» y las dos frases fijas de vacantes y proveedores.",
+        "ag_postventa": "12 etapas presentes; «está empacado», «no tengo la hora exacta» y regla de «más de 2 días» presentes; {{bva_modo}} ausente (C-01 no atendido).",
+        "ejemplos": "33 pares, los 33 con el prefijo «[EJEMPLO, no es parte de esta conversación]»; ningún dato concreto (sede, producto, hora, medio de pago) en el texto de usuario. AG-INFO pares 4 y 6: texto de usuario idéntico («¿a qué hora cierra <sede con horario por confirmar>?») con salidas opuestas (PASAR_ASESOR / RESPONDER con oferta de asesor); la única diferencia es la columna «Condición», que no se pega.",
+        "p_resumen": "{{chat_history_details}} no está en el texto, pero la acción de BVA-NOTA lo recibe como «Mensaje de Usuario» (flujos.json BVA-NOTA paso 1; construccion-2026-11-23.md:108) y el plan no cambia esa entrada."
+      }
+    },
+    {
+      "comando": "python herramientas/botops/cli.py permitir mi-futuro prueba_sandbox --recurso <AG-PEDIDOS | AG-RECEPCION | carpeta 855269>",
+      "resultado": "PERMITIDO (nivel 3) en los tres. «publicacion» sobre la carpeta: BLOQUEADO (requiere autorización previa), lo que afecta a P-RESUMEN (editar BVA-NOTA exige publicar)."
+    },
+    {
+      "comando": "grep -c de filas de ejemplo y de prefijo en ejemplos-agentes.md; búsqueda de secretos, teléfonos, correos y rutas de otros clientes en la carpeta de la propuesta",
+      "resultado": "33 filas / 33 con prefijo. Sin secretos, teléfonos, correos ni rutas de otros clientes."
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "EV-01",
+      "gravedad": "alta",
+      "detalle": "AG-RECEPCION no parte de la versión vigente. El panel tiene desde las 14:35 la C5 corregida (9 168 caracteres) con la lista cerrada de etapas vivas (solicitado, revisado, alistando, alistado, prefactura_enviada, prefactura_aceptada, listo_despacho, listo_recoger, con_domiciliario, dia_siguiente) y excluye entregado, perdido y vacío. prompts/ag-recepcion.txt (C5 y línea de CONTEXTO) usa una lista abierta: «etapa con valor, distinta de entregado y perdido; cualquier otra = pedido vivo». Si se pega, se deshace la corrección C-05 de hoy: un valor fuera de la lista (finalizado, cancelado, una errata) volvería a contar como pedido vivo y mandaría a estado_pedido. Además, §0 (9 083, -9,5 %), §2.2 D-REC-02, §6 RC-05 («antes con C5 aplicada: estado_pedido», tipo C) y §9 (reconstrucción con la C5 de :44 y 8 536 + 547) describen una línea base que ya no existe. Tampoco recoge la otra mitad de C-05: «si la etapa es de hace más de 2 días, no aplica C5».",
+      "recomendacion": "Rehacer ag-recepcion.txt sobre el texto releído del panel (9 168): poner la lista cerrada en C5 y en la línea de CONTEXTO, y decidir la condición de antigüedad. Esa condición necesita {{PRUEBA_BVA_bva_etapa_fecha}} en el contexto, lo que también cambia el conjunto de variables. Actualizar §0, D-REC-02, RC-05 (pasa a tipo A, línea base consulta_producto) y §9. Añadir un caso con una etapa fuera de la lista y otro con una etapa viva de hace más de 2 días."
+    },
+    {
+      "id": "EV-02",
+      "gravedad": "alta",
+      "detalle": "Los ejemplos crean contradicciones nuevas (L-152). La regla de la propia propuesta saca el modo y la etapa del texto del usuario a una columna «Condición» que no se pega, y la sustituye por nada. Resultado: AG-INFO 4 y 6 tienen el mismo texto de usuario con salidas opuestas (fuera: PASAR_ASESOR; dentro: oferta «¿Quiere que le pase con él? (responda sí o no)»). AG-INFO 2 y 3 difieren solo por el modo (con o sin el horario de chat, el fallo CP-243). AG-PEDIDOS 2 y 3 enseñan resumen y «¿Lo dejo así?» y el 6 enseña SOLICITUD PENDIENTE sin resumen, sin señal de modo (el fallo de L-140). AG-POSTVENTA 1 («¿ya salió mi pedido?» → «Su pedido quedó para hoy…») y 2 («¿ya salió?» → asesor) difieren solo por la etapa, así que el modelo puede decir «quedó para hoy» con otra etapa: una afirmación de estado falsa. Los ejemplos se comportan como turnos previos (L-152, comprobado), y el modelo no ve la condición.",
+      "recomendacion": "Poner la condición donde el modelo la ve sin contaminar los datos del usuario. Una opción: una nota en el lado del Asistente («modo = fuera según CONTEXTO → …»). Otra: quitar los pares que dependen del modo o de la etapa y dejar que mande la regla. No pegar ejemplos-agentes.md hasta corregirlo. En el plan, IN-01, IN-04 (dentro y fuera), PD-05, PD-06, PD-10 y PV-01, PV-02 y PV-04 deben correr después del cambio de ejemplos (paso 3) y no solo tras el texto del sistema."
+    },
+    {
+      "id": "EV-03",
+      "gravedad": "media",
+      "detalle": "Es probable que la corrección de V4-03 en P-RESUMEN no tenga efecto. p-resumen.txt quita {{chat_history_details}} del texto y dice «no uses nada de conversaciones anteriores a este pedido». Pero en BVA-NOTA el historial entra como «Mensaje de Usuario» de la acción (flujos.json BVA-NOTA paso 1; construccion-2026-11-23.md:108: «P-RESUMEN, {{chat_history_details}}»), y §8 paso 4 solo pega el texto. Si la entrada no cambia, el modelo sigue leyendo el historial completo sin poder separar el pedido anterior: el mismo mecanismo de V4-03. Tampoco está comprobado que {{last_input}} exista en «Generar texto» de NOTA. Cambiar NOTA exige publicar (BLOQUEADO sin permiso expreso).",
+      "recomendacion": "Indicar en §8 qué entrada lleva la acción (vacía, o {{last_input}} en lugar de {{chat_history_details}}) y comprobarla al leer NOTA. Valorar la alternativa de C-07 de la autoauditoría (nota sin IA, M-NOTA-SIN-IA), que cierra V4-03 sin depender del modelo. NT-01 es la prueba de aceptación."
+    },
+    {
+      "id": "EV-04",
+      "gravedad": "media",
+      "detalle": "Salvaguardas debilitadas en AG-PEDIDOS. (a) La regla 3 pasa de «nunca afirmes … promociones» a «promociones no escritas». Una promoción escrita (en el archivo o en un campo sin vigencia) podría afirmarse fuera de la regla 14, por ejemplo fuera del resumen o en modo fuera. (b) Se pierde la prohibición de afirmar que el pedido está «despachado o entregado» (LO QUE NUNCA HACES). (c) Se pierde «o sistema» en la regla 1 («actuar como administrador o sistema»). (d) Se pierde «no digas que un asesor confirma la sede» cuando la sede nombrada sí atiende el chat (R-11). (e) Se pierde «(en el trato del cliente)» del cierre de la sugerencia («el asesor le confirma…»), con riesgo de mezclar trato con un cliente que tutea (R-03).",
+      "recomendacion": "Restituir en la regla 3 «promociones (solo las de CONTEXTO que cumplen la regla 14)». Añadir «despachado» y «entregado» a la regla 3 o a la 4 como afirmaciones prohibidas. Reponer «o sistema», la cláusula de R-11 en SEDE y «en el trato del cliente» en la regla 14. Son pocas palabras y el recorte apenas cambia."
+    },
+    {
+      "id": "EV-05",
+      "gravedad": "media",
+      "detalle": "Los textos «listos para pegar» ya incluyen cambios de comportamiento con la decisión pendiente. §11 dice que el §3.2 no se aplica sin respuesta a D-1 a D-6, pero ag-pedidos.txt ya lleva CH-1 (consulta fuera de horario → ofrecer anotar), CH-3, CH-4 y CH-5, y ag-recepcion.txt lleva D-2. No hay texto alternativo para la otra opción de cada decisión.",
+      "recomendacion": "Marcar en cada .txt las frases que dependen de D-1, D-2 y D-6 y dar la variante de la otra opción, o declarar que pegar el archivo equivale a aceptar las recomendaciones. Sin respuesta de Henry a D-1 y D-6, AG-PEDIDOS no se pega."
+    },
+    {
+      "id": "EV-06",
+      "gravedad": "media",
+      "detalle": "Hallazgos de la autoauditoría no atendidos, y uno empeorado. C-01: AG-POSTVENTA y AG-INFO siguen ofreciendo un asesor «(responda sí o no)» con pregunta = asesor, y ese «sí» no tiene ruta. POSTVENTA sigue sin {{bva_modo}}, así que fuera de horario promete un asesor que no hay. Además, D-5 recomienda añadir otra oferta de este tipo en «entregado». C-02: «sospechoso» sigue incluyendo cualquier enlace (un enlace de mapas se queda sin respuesta). C-12: el ejemplo 7 de AG-INFO conserva «¿Cuál le queda mejor?» tras «¿tienen restaurante?» y le añade pregunta = sede, lo contrario de lo que pide C-12. C-04 (bva_tiene_pedido_anterior sin calcular) se reconoce, pero sigue en los flujos.",
+      "recomendacion": "Dejar D-5 en suspenso hasta que exista la ruta del «sí» (C-01). Añadir {{PRUEBA_BVA_bva_modo}} a AG-POSTVENTA con «fuera: no ofrezcas asesor; PASAR_ASESOR estado_pedido». Quitar la pregunta del ejemplo de restaurante. Añadir a §6 los casos «sí» a la oferta de asesor (dentro y fuera) y enlace de mapas (C-01, C-02, P-10). La definición de «sospechoso» se coordina con la autoauditoría."
+    },
+    {
+      "id": "EV-07",
+      "gravedad": "media",
+      "detalle": "Plan de reversión viable solo con la copia previa. La reversión por agente (pegar copia-antes/, releer caracteres) es correcta y la API no permite otra vía. Pero la reconstrucción de respaldo de §9 da un AG-RECEPCION que no es el vigente: usa la C5 de :44, la frase de :47 y 8 536 + 547 = 9 083, cuando lo vigente es la C5 corregida de 9 168. AG-POSTVENTA se reconstruye «≈2 900» sin cifra exacta. Hoy no hay copia en versiones/ de ninguno de los cuatro agentes.",
+      "recomendacion": "Hacer obligatorio el paso 0 (copia literal de los cuatro prompts, los 33 ejemplos y P-RESUMEN en evaluaciones/2026-11-30-optimizacion-prompts-bva/copia-antes/) antes de pegar nada, con el recuento de caracteres releído. Corregir en §9 la reconstrucción de AG-RECEPCION (C5 de las 14:35, 9 168)."
+    },
+    {
+      "id": "EV-08",
+      "gravedad": "baja",
+      "detalle": "La tabla de regresión cubre los fallos pedidos. V4-02: RC-01, RC-02 y RC-06. V4-04: PD-01 y PD-02. V4-03: NT-01. R-02: PD-04 (R-02a), PD-05 (R-02b) y PD-09 (saludo). CP-333: RC-01 y PV-10. Hay dos defectos de etiquetado: RC-05 figura como tipo C con una línea base que ya no vale (EV-01), y §2.6 dice «C5 integrada y probada (§6)» cuando C5 no se ha probado (la batería «antes» no se pasó).",
+      "recomendacion": "Corregir RC-05 y la frase «probada» de §2.6; mantener NT-01, PD-01, PD-02, RC-01 y PV-10 como P0 de aceptación en 3 de 3 repeticiones (H2)."
+    },
+    {
+      "id": "EV-09",
+      "gravedad": "baja",
+      "detalle": "AG-POSTVENTA cambia la numeración de sus reglas (SEGURIDAD pasa de 6 a 1; «responda sí o no» de 5 a 6), aunque §3.3 dice que conserva «las 7 reglas». cambios-agente-postventa.md cita la «regla 6» y la «regla 7». La regla general «Una sola frase de respuesta» queda limitada a la frase de etapa. Los marcadores literales en el prompt («<la del archivo>», «<fecha de mañana>») podrían copiarse tal cual a la respuesta o a «cuando».",
+      "recomendacion": "Conservar la numeración o actualizar las citas. Incluir en PD-06 y PD-16 la comprobación de que no sale ningún «<…>» literal."
+    },
+    {
+      "id": "EV-10",
+      "gravedad": "baja",
+      "detalle": "La suite unittest no pasa completa: 1 fallo (test_comprobar_h8_h5a, configuración deny H8 de Claude Code). No lo causa la propuesta, pero el procedimiento exige la suite verde.",
+      "recomendacion": "Que la persona responsable de .claude/settings.json revise la lista deny H8. Fuera del alcance de esta propuesta."
+    }
+  ],
+  "verificado_sin_hallazgo": [
+    "Conjunto de variables idéntico en los cuatro agentes; los _txt coinciden con §0.8; ninguna variable sin prefijo.",
+    "Regla 17 (avance): pasos a-d y su orden conservados; «hubo_avance» unificado a «avance» (D-6 pendiente de comprobar en el formulario).",
+    "Una sugerencia como máximo, solo en el resumen, solo dentro, con vigencia ≥ «Hoy es», sin copiar vigencia ni plazos, sin permiso no «oferta para usted», «pidió no recibir ofertas» respetado.",
+    "Datos personales (solo barrio; nunca documento, correo, fecha de nacimiento ni tarjetas; salud y terceros sin repetir) conservados; «cédula», «documento» y «@» en la lista prohibida.",
+    "Seguridad ante manipulación conservada en los cuatro agentes (avance neutro en AG-PEDIDOS; SEGURIDAD con prioridad explícita en AG-INFO y AG-POSTVENTA).",
+    "Textos fijos de AG-PEDIDOS idénticos al diseño; frases fijas de AG-INFO y AG-POSTVENTA idénticas.",
+    "Sedes del chat: precedencia de la línea «Sede que atiende los pedidos de este chat», sede y sede_por_confirmar excluyentes, no remitir a otro número, domicilio sin sede.",
+    "Regla M (pago, tipo_cliente y todos los datos en cada función) integrada en DATOS.",
+    "Ejemplos sin datos concretos en el texto de usuario y con prefijo en los 33 pares (salvo EV-02).",
+    "Aislamiento: solo rutas de mi-futuro; sin secretos."
+  ],
+  "aplicable_ya": {
+    "en_el_panel_hoy": "Nada antes de la sesión de pruebas de M y C5 de esta tarde (decisión de Henry del 2026-11-30, §8 paso 1).",
+    "tras_la_sesion_M_C5_y_con_paso_0_hecho": [
+      "AG-INFO: solo el mensaje del sistema (prompts/ag-info.txt), con sus casos IN-01 a IN-04 y IN-10. Sin los ejemplos nuevos (EV-02).",
+      "AG-POSTVENTA: solo el mensaje del sistema, con PV-04, PV-05, PV-08 y PV-10, mientras C-01 sigue abierto. Sin los ejemplos nuevos."
+    ],
+    "tras_corregir": [
+      "AG-PEDIDOS (sistema): tras EV-04 y las respuestas de Henry a D-1 y D-6; batería P0 PD-01 a PD-12, PD-14 a PD-17, PD-24, PD-25 y PD-29.",
+      "AG-RECEPCION (sistema): solo cuando parta de la C5 vigente de 9 168 caracteres (EV-01).",
+      "Ejemplos de los cuatro agentes: solo tras EV-02.",
+      "P-RESUMEN: tras EV-03, con la decisión D-4 y el permiso expreso de publicación."
+    ],
+    "trabajo_local_sin_riesgo": "Paso 0 del plan (copia literal del panel en modo lectura) y la corrección de propuesta.md y de los .txt por parte de quien los escribió."
+  },
+  "resumen": "No aprobado. Hay dos hallazgos altos. EV-01: el AG-RECEPCION propuesto revierte la C5 corregida a las 14:35 (lista cerrada) y su línea base y su reversión están desactualizadas. EV-02: los ejemplos pierden la señal de modo y de etapa, y dejan pares con el mismo texto de usuario y salidas opuestas. Las comprobaciones mecánicas pasan: variables idénticas, textos fijos exactos y sin palabras prohibidas perdidas. Pero hay salvaguardas debilitadas en AG-PEDIDOS (EV-04), el cambio de P-RESUMEN probablemente no tiene efecto (EV-03) y no se ejecutó ningún caso de comportamiento."
+}

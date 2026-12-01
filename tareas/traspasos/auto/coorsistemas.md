@@ -1,120 +1,129 @@
-# Traspaso automático · T-20261129-01 · mi-futuro
+# Traspaso automático · T-20261130-01 · mi-futuro
 
-**Fecha**: 2026-11-29T04:18:02-05:00 · **Equipo**: coorsistemas · **Origen**: auto:pre_compact · **Estado**: hecha
+**Fecha**: 2026-11-30T15:17:25-05:00 · **Equipo**: coorsistemas · **Origen**: auto:pre_compact · **Estado**: hecha
 
-**Objetivo**: Mi Futuro: acceso completo en nivel 3 sobre la cuenta LucidBot [TEL…46] (ADR 0030)
+**Objetivo**: Mi Futuro: inventario por GET de la cuenta y ampliación de la autorización de nivel 3 con los recursos de la campaña Trasnochón
 
-> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-11-29T020823-coorsistemas-T-20261129-01.md) y actualiza el estado de Git.
+> Guardado automático: hereda el último traspaso manual (tareas/traspasos/2026-11-30T125024-coorsistemas-T-20261130-01.md) y actualiza el estado de Git.
 
 ## Terminado
-- Henry aplicó clientes/mi-futuro/politica.json (nivel 3, aprobador henry, 821 recursos); contenido idéntico a la propuesta, comprobado
-- Henry copió la autorización 2026-11-29-acceso-completo.json; hash idéntico a la propuesta
-- Henry cambió ETAPA_NIVEL_MAXIMO de 2 a 3 en politica.py (única línea en el diff)
-- La propuesta recuperó los 109 recursos de pruebas (carpeta 855269, PRUEBA_BVA_*) y recursos_hojas, que se iban a perder; la reversión exacta está en politica-anterior.json
-- El conector bloquea toda escritura en /broadcasts en cualquier nivel (difusión masiva)
-- ADR 0030 escrito y añadido al índice; estado.md y registro.md actualizados; commit local 55cb6b4 sin push
+- Inventarios por GET del 2026-[TEL…84] recursos cubiertos) y del 2026-[TEL…17] recursos nuevos de Trasnochón: 6 flujos, 3 campos, 8 etiquetas)
+- Henry aplicó la ampliación: politica.json y autorización idénticas a la propuesta (comprobado por huella)
+- permitir() con la autorización: 17/17 escritura_externa y prueba_sandbox permitidas; recurso no listado y cuenta [TEL…99] fuera de alcance; difusion_masiva bloqueada; 838 recursos
+- Prueba de higiene corregida con excepciones revisadas para cédulas y teléfonos sintéticos de Mi Futuro
+- docs/estado.md y tareas/registro.md actualizados; commit 41ce948
+- Remoto Git: origin apunta a henryquinterojimenez/Lucidbot-SMF; el remoto anterior se conserva como 'anterior'
 
 ## Propuesto
-- Texto nuevo de AGENTS.md §2.3 (hoy dice «Nivel 1-2 para todos los clientes»): debe reflejar el ADR 0030
+- (ninguno)
 
 ## Pendiente
-- Claude: inventario por GET en clientes/mi-futuro/auditorias/2026-11-29-inventario-recursos.md (citado por politica.json; aún no existe)
-- Henry: aplicar el cambio de AGENTS.md §2.3
-- Revisar los 3 fallos de la suite ajenos al cambio: higiene x2 (3 archivos de mi-futuro) y H8 (deny de settings)
-- Retomar T-20261120-01 (correcciones del BVA v2)
+- Claude: push de main a origin (Lucidbot-SMF) y enlazar main a origin/main
+- Claude: retomar las correcciones del BVA v2 (T-20261120-01) y T-20261101-05
+- Henry: entradas deny de H8 en .claude/settings.json (prueba test_comprobar_h8_h5a falla)
+- Henry: cambio de AGENTS.md §2.3 (ADR 0030)
+- Henry: decisión H16 (voz en la lección de prueba de Skool)
+- Henry: crear politica.json de neumocesar
+- Claude con Henry: revisión semanal de Skool (última 2026-11-14)
+- Henry: decidir si se traen los 57 commits que solo están en el remoto 'anterior'
 
 ## Decisiones
-- Henry eligió acceso a todos los recursos de la cuenta [TEL…46], incluida producción (se le recomendó solo pruebas)
-- ADR numerado 0030 para coincidir con politica.json; entre 0018 y 0030 no hay ADR
+- Henry 2026-11-30: cambiar el remoto de GitHub a henryquinterojimenez/Lucidbot-SMF; el anterior queda como 'anterior' sin borrar
 
 ## Evidencias
-- `docs/decisiones/0030-nivel-3-mi-futuro.md`
+- `clientes/mi-futuro/auditorias/2026-11-29-inventario-recursos.md`
+- `clientes/mi-futuro/auditorias/2026-11-30-inventario-recursos.md`
+- `clientes/mi-futuro/propuestas/2026-11-30-ampliacion-inventario/LEEME.md`
 - `clientes/mi-futuro/politica.json`
 - `clientes/mi-futuro/autorizaciones/2026-11-29-acceso-completo.json`
-- `clientes/mi-futuro/propuestas/2026-11-29-acceso-completo/politica-anterior.json`
-- `herramientas/botops/conector_lucidbot.py`
 
 ## Pruebas
-- politica.permitir() con la autorización: PERMITIDO en escritura_externa, envio_mensaje, publicacion, campana y monitoreo_programado (flujo [TEL…20], campo PRUEBA_BVA_bva_pago, /contacts/{contact_id}/send/text); BLOQUEADO en otra cuenta, difusion_masiva, cruce_clientes, cambiar_politica y con autorización de otro cliente
-- cli.py permitir sin autorización: BLOQUEADO «requiere autorización previa» (el CLI no carga autorizaciones)
-- python -m unittest discover -s pruebas: 903 pruebas, 3 fallos ajenos (test_configuracion_actual, test_puerta_por_cliente_auditado[mi-futuro], test_sin_telefonos_ni_documentos_en_archivos_versionados), 1 omitida
-- python herramientas/validar_config.py: Configuración válida (4 avisos de longitud en skills de terceros)
+- python -m unittest discover -s pruebas: 903 pruebas, 2 fallos (higiene mi-futuro y H8) antes del arreglo
+- python -m unittest test_higiene_auditoria (en pruebas/): 6 pruebas OK tras el arreglo
+- script de comprobación de permitir(): escritura_externa 17/17 permitidos; difusion_masiva bloqueada
 
 ## Bloqueos
 - (ninguno)
 
 ## Siguiente acción
-Generar el inventario por GET de la cuenta [TEL…46] y luego retomar las correcciones del BVA (T-20261120-01)
+Push de main a origin (Lucidbot-SMF) y luego retomar las correcciones del BVA (T-20261120-01)
 
 ## Estado de Git (local)
-- Rama: main · HEAD: 3ac3a6c
-- Sincronización: 10 commit(s) sin subir, 57 sin bajar (según el último fetch); 8 archivo(s) con cambios sin commit
-- Cambios sin commit: `clientes/mi-futuro/campanas/trasnochon-sn/plan-oleadas.md`, `clientes/mi-futuro/versiones/2026-11-29-trasnochon/cambios-produccion.md`, `clientes/mi-futuro/versiones/2026-11-29-trasnochon/linea-base.json`, `lientes/mi-futuro/campanas/trasnochon-sn/PROMPT_CAMPANA_TRASNOCHON.md`, `motores/claude/prompts/acceso-completo-cliente.md`, `pruebas/datos-sinteticos/bva-multimedia/audio-sintetico.mp3`, `tareas/traspasos/2026-11-29T020823-coorsistemas-T-20261129-01.md`, `tareas/traspasos/auto/coorsistemas.md`
+- Rama: main · HEAD: f37e692
+- Sincronización: 2 commit(s) sin subir, 0 sin bajar (según el último fetch); 15 archivo(s) con cambios sin commit
+- Cambios sin commit: `clientes/mi-futuro/auditorias/2026-11-30-autoauditoria-bva/diseno.md`, `clientes/mi-futuro/auditorias/2026-11-30-autoauditoria-bva/panel.md`, `clientes/mi-futuro/evaluaciones/2026-11-30-optimizacion-prompts-bva/resultado.json`, `clientes/mi-futuro/monitoreo/2026-11-30-72h/PROCEDIMIENTO.md`, `clientes/mi-futuro/monitoreo/2026-11-30-72h/estado.json`, `clientes/mi-futuro/monitoreo/2026-11-30-72h/registro.md`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-info.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-pedidos.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-postventa.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-recepcion.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ejemplos-agentes.md`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/p-resumen-con-fecha-cierre.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/p-resumen.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/propuesta.md`, `lientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-30.md`
 - Guardar este archivo **no** significa que esté en GitHub.
 
 <!-- traspaso-json
 {
- "tarea_id": "T-20261129-01",
- "objetivo": "Mi Futuro: acceso completo en nivel 3 sobre la cuenta LucidBot [TEL…46] (ADR 0030)",
+ "tarea_id": "T-20261130-01",
+ "objetivo": "Mi Futuro: inventario por GET de la cuenta y ampliación de la autorización de nivel 3 con los recursos de la campaña Trasnochón",
  "cliente": "mi-futuro",
  "estado": "hecha",
- "siguiente_accion": "Generar el inventario por GET de la cuenta [TEL…46] y luego retomar las correcciones del BVA (T-20261120-01)",
+ "siguiente_accion": "Push de main a origin (Lucidbot-SMF) y luego retomar las correcciones del BVA (T-20261120-01)",
  "terminado": [
-  "Henry aplicó clientes/mi-futuro/politica.json (nivel 3, aprobador henry, 821 recursos); contenido idéntico a la propuesta, comprobado",
-  "Henry copió la autorización 2026-11-29-acceso-completo.json; hash idéntico a la propuesta",
-  "Henry cambió ETAPA_NIVEL_MAXIMO de 2 a 3 en politica.py (única línea en el diff)",
-  "La propuesta recuperó los 109 recursos de pruebas (carpeta 855269, PRUEBA_BVA_*) y recursos_hojas, que se iban a perder; la reversión exacta está en politica-anterior.json",
-  "El conector bloquea toda escritura en /broadcasts en cualquier nivel (difusión masiva)",
-  "ADR 0030 escrito y añadido al índice; estado.md y registro.md actualizados; commit local 55cb6b4 sin push"
+  "Inventarios por GET del 2026-[TEL…84] recursos cubiertos) y del 2026-[TEL…17] recursos nuevos de Trasnochón: 6 flujos, 3 campos, 8 etiquetas)",
+  "Henry aplicó la ampliación: politica.json y autorización idénticas a la propuesta (comprobado por huella)",
+  "permitir() con la autorización: 17/17 escritura_externa y prueba_sandbox permitidas; recurso no listado y cuenta [TEL…99] fuera de alcance; difusion_masiva bloqueada; 838 recursos",
+  "Prueba de higiene corregida con excepciones revisadas para cédulas y teléfonos sintéticos de Mi Futuro",
+  "docs/estado.md y tareas/registro.md actualizados; commit 41ce948",
+  "Remoto Git: origin apunta a henryquinterojimenez/Lucidbot-SMF; el remoto anterior se conserva como 'anterior'"
  ],
- "propuesto": [
-  "Texto nuevo de AGENTS.md §2.3 (hoy dice «Nivel 1-2 para todos los clientes»): debe reflejar el ADR 0030"
- ],
+ "propuesto": [],
  "pendiente": [
-  "Claude: inventario por GET en clientes/mi-futuro/auditorias/2026-11-29-inventario-recursos.md (citado por politica.json; aún no existe)",
-  "Henry: aplicar el cambio de AGENTS.md §2.3",
-  "Revisar los 3 fallos de la suite ajenos al cambio: higiene x2 (3 archivos de mi-futuro) y H8 (deny de settings)",
-  "Retomar T-20261120-01 (correcciones del BVA v2)"
+  "Claude: push de main a origin (Lucidbot-SMF) y enlazar main a origin/main",
+  "Claude: retomar las correcciones del BVA v2 (T-20261120-01) y T-20261101-05",
+  "Henry: entradas deny de H8 en .claude/settings.json (prueba test_comprobar_h8_h5a falla)",
+  "Henry: cambio de AGENTS.md §2.3 (ADR 0030)",
+  "Henry: decisión H16 (voz en la lección de prueba de Skool)",
+  "Henry: crear politica.json de neumocesar",
+  "Claude con Henry: revisión semanal de Skool (última 2026-11-14)",
+  "Henry: decidir si se traen los 57 commits que solo están en el remoto 'anterior'"
  ],
  "decisiones": [
-  "Henry eligió acceso a todos los recursos de la cuenta [TEL…46], incluida producción (se le recomendó solo pruebas)",
-  "ADR numerado 0030 para coincidir con politica.json; entre 0018 y 0030 no hay ADR"
+  "Henry 2026-11-30: cambiar el remoto de GitHub a henryquinterojimenez/Lucidbot-SMF; el anterior queda como 'anterior' sin borrar"
  ],
  "evidencias": [
-  "`docs/decisiones/0030-nivel-3-mi-futuro.md`",
+  "`clientes/mi-futuro/auditorias/2026-11-29-inventario-recursos.md`",
+  "`clientes/mi-futuro/auditorias/2026-11-30-inventario-recursos.md`",
+  "`clientes/mi-futuro/propuestas/2026-11-30-ampliacion-inventario/LEEME.md`",
   "`clientes/mi-futuro/politica.json`",
-  "`clientes/mi-futuro/autorizaciones/2026-11-29-acceso-completo.json`",
-  "`clientes/mi-futuro/propuestas/2026-11-29-acceso-completo/politica-anterior.json`",
-  "`herramientas/botops/conector_lucidbot.py`"
+  "`clientes/mi-futuro/autorizaciones/2026-11-29-acceso-completo.json`"
  ],
  "pruebas": [
-  "politica.permitir() con la autorización: PERMITIDO en escritura_externa, envio_mensaje, publicacion, campana y monitoreo_programado (flujo [TEL…20], campo PRUEBA_BVA_bva_pago, /contacts/{contact_id}/send/text); BLOQUEADO en otra cuenta, difusion_masiva, cruce_clientes, cambiar_politica y con autorización de otro cliente",
-  "cli.py permitir sin autorización: BLOQUEADO «requiere autorización previa» (el CLI no carga autorizaciones)",
-  "python -m unittest discover -s pruebas: 903 pruebas, 3 fallos ajenos (test_configuracion_actual, test_puerta_por_cliente_auditado[mi-futuro], test_sin_telefonos_ni_documentos_en_archivos_versionados), 1 omitida",
-  "python herramientas/validar_config.py: Configuración válida (4 avisos de longitud en skills de terceros)"
+  "python -m unittest discover -s pruebas: 903 pruebas, 2 fallos (higiene mi-futuro y H8) antes del arreglo",
+  "python -m unittest test_higiene_auditoria (en pruebas/): 6 pruebas OK tras el arreglo",
+  "script de comprobación de permitir(): escritura_externa 17/17 permitidos; difusion_masiva bloqueada"
  ],
  "bloqueos": [],
- "fecha": "2026-11-29T04:18:02-05:00",
+ "fecha": "2026-11-30T15:17:25-05:00",
  "equipo": "coorsistemas",
  "origen": "auto:pre_compact",
  "git": {
   "rama": "main",
-  "head": "3ac3a6c",
+  "head": "f37e692",
   "upstream": "origin/main",
   "cambios": [
-   "clientes/mi-futuro/campanas/trasnochon-sn/plan-oleadas.md",
-   "clientes/mi-futuro/versiones/2026-11-29-trasnochon/cambios-produccion.md",
-   "clientes/mi-futuro/versiones/2026-11-29-trasnochon/linea-base.json",
-   "lientes/mi-futuro/campanas/trasnochon-sn/PROMPT_CAMPANA_TRASNOCHON.md",
-   "motores/claude/prompts/acceso-completo-cliente.md",
-   "pruebas/datos-sinteticos/bva-multimedia/audio-sintetico.mp3",
-   "tareas/traspasos/2026-11-29T020823-coorsistemas-T-20261129-01.md",
-   "tareas/traspasos/auto/coorsistemas.md"
+   "clientes/mi-futuro/auditorias/2026-11-30-autoauditoria-bva/diseno.md",
+   "clientes/mi-futuro/auditorias/2026-11-30-autoauditoria-bva/panel.md",
+   "clientes/mi-futuro/evaluaciones/2026-11-30-optimizacion-prompts-bva/resultado.json",
+   "clientes/mi-futuro/monitoreo/2026-11-30-72h/PROCEDIMIENTO.md",
+   "clientes/mi-futuro/monitoreo/2026-11-30-72h/estado.json",
+   "clientes/mi-futuro/monitoreo/2026-11-30-72h/registro.md",
+   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-info.txt",
+   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-pedidos.txt",
+   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-postventa.txt",
+   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-recepcion.txt",
+   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ejemplos-agentes.md",
+   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/p-resumen-con-fecha-cierre.txt",
+   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/p-resumen.txt",
+   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/propuesta.md",
+   "lientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-30.md"
   ],
-  "sincronizacion": "10 commit(s) sin subir, 57 sin bajar (según el último fetch); 8 archivo(s) con cambios sin commit",
+  "sincronizacion": "2 commit(s) sin subir, 0 sin bajar (según el último fetch); 15 archivo(s) con cambios sin commit",
   "sincronizado": false
  },
- "heredado_de": "tareas/traspasos/2026-11-29T020823-coorsistemas-T-20261129-01.md",
- "huella": "837106d117b8aa62"
+ "heredado_de": "tareas/traspasos/2026-11-30T125024-coorsistemas-T-20261130-01.md",
+ "huella": "1cf76ead6815f1fe"
 }
 -->
