@@ -1,0 +1,17 @@
+[
+ "lucidbot:1207246:campo:obs_productos_frecuentes",
+ "lucidbot:1207246:campo:bva_frecuentes_salida",
+ "lucidbot:1207246:campo:bva_frecuentes_ctx",
+ "lucidbot:1207246:campo:bva_sugerencia_hecha",
+ "lucidbot:1207246:campo:obs_sugerencias_hechas",
+ "lucidbot:1207246:campo:permiso_guardar_fecha",
+ "lucidbot:1207246:campo-bot:bot_gustos_activo",
+ "lucidbot:1207246:etiqueta:gusta_carnes",
+ "lucidbot:1207246:etiqueta:gusta_frutas",
+ "lucidbot:1207246:etiqueta:gusta_verduras",
+ "lucidbot:1207246:etiqueta:gusta_viveres",
+ "lucidbot:1207246:etiqueta:gusta_abarrotes",
+ "lucidbot:1207246:etiqueta:gusta_aseo",
+ "lucidbot:1207246:etiqueta:gusta_hogar",
+ "lucidbot:1207246:etiqueta:gusta_cuidado_personal"
+]

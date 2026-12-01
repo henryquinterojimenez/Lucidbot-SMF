@@ -3,8 +3,9 @@
   "fin": "2026-12-03T14:10:00-05:00",
   "cupo_conversaciones": 30,
   "conversaciones_leidas": 0,
-  "ejecuciones": 21,
-  "ultima_ejecucion": "2026-12-01T10:22:00-05:00",
+  "ejecuciones": 23,
+  "ultima_ejecucion": "2026-12-01T12:22:00-05:00",
+  "bandeja_suspendida": "MON-05: cargar inbox abre sola la conversación más reciente (2026-12-01 11:23)",
   "cron_id": "4ea7738f",
   "decision_henry": "Métricas + 30 conversaciones; equipo encendido 72 h (2026-11-30)"
 }

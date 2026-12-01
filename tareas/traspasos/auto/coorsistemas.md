@@ -1,6 +1,6 @@
 # Traspaso automático · T-20261130-01 · mi-futuro
 
-**Fecha**: 2026-11-30T15:17:25-05:00 · **Equipo**: coorsistemas · **Origen**: auto:pre_compact · **Estado**: hecha
+**Fecha**: 2026-12-01T11:59:02-05:00 · **Equipo**: coorsistemas · **Origen**: auto:session_end · **Estado**: hecha
 
 **Objetivo**: Mi Futuro: inventario por GET de la cuenta y ampliación de la autorización de nivel 3 con los recursos de la campaña Trasnochón
 
@@ -49,9 +49,9 @@
 Push de main a origin (Lucidbot-SMF) y luego retomar las correcciones del BVA (T-20261120-01)
 
 ## Estado de Git (local)
-- Rama: main · HEAD: f37e692
-- Sincronización: 2 commit(s) sin subir, 0 sin bajar (según el último fetch); 15 archivo(s) con cambios sin commit
-- Cambios sin commit: `clientes/mi-futuro/auditorias/2026-11-30-autoauditoria-bva/diseno.md`, `clientes/mi-futuro/auditorias/2026-11-30-autoauditoria-bva/panel.md`, `clientes/mi-futuro/evaluaciones/2026-11-30-optimizacion-prompts-bva/resultado.json`, `clientes/mi-futuro/monitoreo/2026-11-30-72h/PROCEDIMIENTO.md`, `clientes/mi-futuro/monitoreo/2026-11-30-72h/estado.json`, `clientes/mi-futuro/monitoreo/2026-11-30-72h/registro.md`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-info.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-pedidos.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-postventa.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-recepcion.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ejemplos-agentes.md`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/p-resumen-con-fecha-cierre.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/p-resumen.txt`, `clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/propuesta.md`, `lientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-30.md`
+- Rama: main · HEAD: 6bf3824
+- Sincronización: 0 commit(s) sin subir, 0 sin bajar (según el último fetch); 12 archivo(s) con cambios sin commit
+- Cambios sin commit: `clientes/mi-futuro/monitoreo/2026-11-30-72h/estado.json`, `clientes/mi-futuro/monitoreo/2026-11-30-72h/registro.md`, `clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-30.md`, `clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/gustos-y-ofertas.md`, `clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/sesion-pruebas-2026-12-01.md`, `clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/LEEME.md`, `clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/autorizacion-2026-11-29-acceso-completo.json`, `clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/mapa-nombres.json`, `clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/politica.json`, `clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/recursos-gustos.json`, `conocimiento/guia-instalar-skills-en-otro-proyecto.md`, `lientes/mi-futuro/monitoreo/2026-11-30-72h/PROCEDIMIENTO.md`
 - Guardar este archivo **no** significa que esté en GitHub.
 
 <!-- traspaso-json
@@ -96,34 +96,31 @@ Push de main a origin (Lucidbot-SMF) y luego retomar las correcciones del BVA (T
   "script de comprobación de permitir(): escritura_externa 17/17 permitidos; difusion_masiva bloqueada"
  ],
  "bloqueos": [],
- "fecha": "2026-11-30T15:17:25-05:00",
+ "fecha": "2026-12-01T11:59:02-05:00",
  "equipo": "coorsistemas",
- "origen": "auto:pre_compact",
+ "origen": "auto:session_end",
  "git": {
   "rama": "main",
-  "head": "f37e692",
+  "head": "6bf3824",
   "upstream": "origin/main",
   "cambios": [
-   "clientes/mi-futuro/auditorias/2026-11-30-autoauditoria-bva/diseno.md",
-   "clientes/mi-futuro/auditorias/2026-11-30-autoauditoria-bva/panel.md",
-   "clientes/mi-futuro/evaluaciones/2026-11-30-optimizacion-prompts-bva/resultado.json",
-   "clientes/mi-futuro/monitoreo/2026-11-30-72h/PROCEDIMIENTO.md",
    "clientes/mi-futuro/monitoreo/2026-11-30-72h/estado.json",
    "clientes/mi-futuro/monitoreo/2026-11-30-72h/registro.md",
-   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-info.txt",
-   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-pedidos.txt",
-   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-postventa.txt",
-   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ag-recepcion.txt",
-   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/ejemplos-agentes.md",
-   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/p-resumen-con-fecha-cierre.txt",
-   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/prompts/p-resumen.txt",
-   "clientes/mi-futuro/propuestas/2026-11-30-optimizacion-prompts-bva/propuesta.md",
-   "lientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-30.md"
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/correcciones-2026-11-30.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/diseno/gustos-y-ofertas.md",
+   "clientes/mi-futuro/propuestas/2026-11-20-bot-ventas-atencion-v2/sesion-pruebas-2026-12-01.md",
+   "clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/LEEME.md",
+   "clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/autorizacion-2026-11-29-acceso-completo.json",
+   "clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/mapa-nombres.json",
+   "clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/politica.json",
+   "clientes/mi-futuro/propuestas/2026-12-01-nombres-finales-bva/recursos-gustos.json",
+   "conocimiento/guia-instalar-skills-en-otro-proyecto.md",
+   "lientes/mi-futuro/monitoreo/2026-11-30-72h/PROCEDIMIENTO.md"
   ],
-  "sincronizacion": "2 commit(s) sin subir, 0 sin bajar (según el último fetch); 15 archivo(s) con cambios sin commit",
+  "sincronizacion": "0 commit(s) sin subir, 0 sin bajar (según el último fetch); 12 archivo(s) con cambios sin commit",
   "sincronizado": false
  },
  "heredado_de": "tareas/traspasos/2026-11-30T125024-coorsistemas-T-20261130-01.md",
- "huella": "1cf76ead6815f1fe"
+ "huella": "88a64968d94a427b"
 }
 -->

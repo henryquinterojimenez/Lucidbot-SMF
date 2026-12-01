@@ -1,0 +1,56 @@
+{
+  "_nota": "PROPUESTA, no es la lista vigente. La lista vigente es conectores/siesa/consultas-permitidas.json y solo la edita una persona tras revisar estas consultas con el administrador de SIESA de Mi Futuro. Nombres de vistas y columnas SINTETICOS: las reales dependen de la version y del esquema de SIESA (U6, por comprobar). Las vistas vw_botops_* las crea el DBA o el proveedor de SIESA de Mi Futuro; BotOps no escribe en SIESA (siesa_escritura esta prohibida). Todas pasan por herramientas/botops/siesa_guard.py: SELECT, sin ';', sin comentarios, sin palabras de escritura, marcadores '?' = parametros tipados (str, int, fecha AAAA-MM-DD). Para acotar el volumen se consulta por ventanas de un dia (desde inclusivo, hasta exclusivo), sin TOP ni paginacion, porque la sintaxis de limite depende del motor.",
+  "usuario_bd": "usuario de solo lectura con SELECT unicamente sobre las vistas vw_botops_* (ninguna tabla base, ningun procedimiento)",
+  "datos_personales_que_salen_de_siesa": "Solo tercero_documento y tercero_telefono, y solo hacia el conector local del servidor de Mi Futuro, que los convierte en huella HMAC-SHA256 con una clave propia ANTES de enviar nada fuera de esa red. Ningun nombre, direccion ni correo.",
+  "consultas": {
+    "siesa_sedes": {
+      "descripcion": "Sedes y bodegas (dimension). Carga completa, pocas filas.",
+      "frecuencia": "semanal",
+      "datos_personales": false,
+      "sql": "SELECT sede_id, nombre_sede, activa FROM vw_botops_sedes",
+      "parametros": {}
+    },
+    "siesa_items_modificados_desde": {
+      "descripcion": "Catalogo de items modificados desde una fecha (productos normalizados). Primera carga: desde 2000-01-01.",
+      "frecuencia": "diaria, 02:00",
+      "datos_personales": false,
+      "sql": "SELECT item_id, descripcion, referencia, ean, marca, categoria, subcategoria, unidad_base, activo, fecha_modificacion FROM vw_botops_items WHERE fecha_modificacion >= ?",
+      "parametros": {"desde": "fecha"}
+    },
+    "siesa_facturas_cabecera_por_dia": {
+      "descripcion": "Cabeceras de factura de una ventana de un dia. Incluye anuladas (estado) para poder corregirlas. observaciones se usa solo para leer el codigo MF-PED-<n> si el asesor lo escribe (por comprobar que el campo existe).",
+      "frecuencia": "diaria, 02:00, ultimos 3 dias; semanal, ultimos 35 dias",
+      "datos_personales": true,
+      "sql": "SELECT factura_id, tipo_documento, prefijo, numero, fecha_documento, hora_documento, sede_id, punto_venta, tercero_documento, tercero_telefono, subtotal, descuento, impuesto, total, estado, forma_pago, vendedor_id, observaciones, fecha_modificacion FROM vw_botops_factura_cabecera WHERE fecha_documento >= ? AND fecha_documento < ?",
+      "parametros": {"desde": "fecha", "hasta": "fecha"}
+    },
+    "siesa_facturas_lineas_por_dia": {
+      "descripcion": "Lineas de las facturas de una ventana de un dia.",
+      "frecuencia": "diaria, 02:00, ultimos 3 dias; semanal, ultimos 35 dias",
+      "datos_personales": false,
+      "sql": "SELECT factura_id, linea, item_id, cantidad, precio_unitario, descuento, impuesto, total_linea FROM vw_botops_factura_linea WHERE fecha_documento >= ? AND fecha_documento < ?",
+      "parametros": {"desde": "fecha", "hasta": "fecha"}
+    },
+    "siesa_notas_credito_por_dia": {
+      "descripcion": "Devoluciones y notas credito de una ventana de un dia (restan ventas). Por comprobar si SIESA las modela como documento aparte.",
+      "frecuencia": "diaria, 02:00, ultimos 3 dias; semanal, ultimos 35 dias",
+      "datos_personales": true,
+      "sql": "SELECT nota_id, factura_id_origen, fecha_documento, sede_id, tercero_documento, total, motivo_codigo, fecha_modificacion FROM vw_botops_nota_credito WHERE fecha_documento >= ? AND fecha_documento < ?",
+      "parametros": {"desde": "fecha", "hasta": "fecha"}
+    },
+    "siesa_terceros_modificados_desde": {
+      "descripcion": "Terceros (clientes) modificados desde una fecha, sin nombre, direccion ni correo. Sirve para el tipo de cliente (hogar, negocio, mayorista) y la lista de precios.",
+      "frecuencia": "diaria, 02:00",
+      "datos_personales": true,
+      "sql": "SELECT tercero_documento, tercero_telefono, tipo_persona, ciudad, lista_precios, fecha_modificacion FROM vw_botops_terceros WHERE fecha_modificacion >= ?",
+      "parametros": {"desde": "fecha"}
+    },
+    "siesa_conteo_facturas_por_dia": {
+      "descripcion": "Control de calidad de la carga: numero de facturas y total por dia y sede, para comparar con lo cargado en Postgres y detectar lagunas (docs/monitoreo.md, paso 4).",
+      "frecuencia": "diaria, 03:00, ultimos 35 dias",
+      "datos_personales": false,
+      "sql": "SELECT fecha_documento, sede_id, COUNT(*) AS facturas, SUM(total) AS total FROM vw_botops_factura_cabecera WHERE fecha_documento >= ? AND fecha_documento < ? GROUP BY fecha_documento, sede_id",
+      "parametros": {"desde": "fecha", "hasta": "fecha"}
+    }
+  }
+}

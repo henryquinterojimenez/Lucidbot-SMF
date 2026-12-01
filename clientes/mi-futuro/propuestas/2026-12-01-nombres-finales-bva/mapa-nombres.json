@@ -1,0 +1,426 @@
+[
+ {
+  "actual": "lucidbot:1207246:carpeta:855269:PRUEBAS-BVA-2026-11",
+  "final": "lucidbot:1207246:carpeta:855269:BVA-V2"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_actividad_24h",
+  "final": "lucidbot:1207246:campo:actividad_24h"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_fecha_ultima_actividad",
+  "final": "lucidbot:1207246:campo:fecha_ultima_actividad"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_fecha_ultimo_msg_cliente",
+  "final": "lucidbot:1207246:campo:fecha_ultimo_msg_cliente"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_fecha_ultimo_aviso",
+  "final": "lucidbot:1207246:campo:fecha_ultimo_aviso"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_aviso_toca",
+  "final": "lucidbot:1207246:campo:bva_aviso_toca"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_intencion",
+  "final": "lucidbot:1207246:campo:bva_intencion"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_intencion_anterior",
+  "final": "lucidbot:1207246:campo:bva_intencion_anterior"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_tiene_pedido_anterior",
+  "final": "lucidbot:1207246:campo:bva_tiene_pedido_anterior"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_estado_conv",
+  "final": "lucidbot:1207246:campo:bva_estado_conv"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_modo",
+  "final": "lucidbot:1207246:campo:bva_modo"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_motivo_paso",
+  "final": "lucidbot:1207246:campo:bva_motivo_paso"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_intentos_sin_avance",
+  "final": "lucidbot:1207246:campo:bva_intentos_sin_avance"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_ya_dijo_de_nada",
+  "final": "lucidbot:1207246:campo:bva_ya_dijo_de_nada"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_pregunta_hecha",
+  "final": "lucidbot:1207246:campo:bva_pregunta_hecha"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_pregunta_pendiente",
+  "final": "lucidbot:1207246:campo:bva_pregunta_pendiente"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_hubo_pedido",
+  "final": "lucidbot:1207246:campo:bva_hubo_pedido"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_productos",
+  "final": "lucidbot:1207246:campo:bva_productos"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_productos_ultimo",
+  "final": "lucidbot:1207246:campo:bva_productos_ultimo"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_modalidad",
+  "final": "lucidbot:1207246:campo:bva_modalidad"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_barrio",
+  "final": "lucidbot:1207246:campo:bva_barrio"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_sede",
+  "final": "lucidbot:1207246:campo:bva_sede"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_pago",
+  "final": "lucidbot:1207246:campo:bva_pago"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_cuando",
+  "final": "lucidbot:1207246:campo:bva_cuando"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_falta",
+  "final": "lucidbot:1207246:campo:bva_falta"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_resumen_pedido",
+  "final": "lucidbot:1207246:campo:bva_resumen_pedido"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_origen",
+  "final": "lucidbot:1207246:campo:bva_origen"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_entrega_texto",
+  "final": "lucidbot:1207246:campo:bva_entrega_texto"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_decl_sede_preferida",
+  "final": "lucidbot:1207246:campo:decl_sede_preferida"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_decl_modalidad",
+  "final": "lucidbot:1207246:campo:decl_modalidad"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_decl_zona",
+  "final": "lucidbot:1207246:campo:decl_zona"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_decl_pago_habitual",
+  "final": "lucidbot:1207246:campo:decl_pago_habitual"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_decl_tipo_cliente",
+  "final": "lucidbot:1207246:campo:decl_tipo_cliente"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_obs_pedidos_solicitados",
+  "final": "lucidbot:1207246:campo:obs_pedidos_solicitados"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_obs_fecha_ultimo_pedido",
+  "final": "lucidbot:1207246:campo:obs_fecha_ultimo_pedido"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_obs_ultimo_pedido",
+  "final": "lucidbot:1207246:campo:obs_ultimo_pedido"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_permiso_guardar_pedido",
+  "final": "lucidbot:1207246:campo:permiso_guardar_pedido"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_permiso_ofertas",
+  "final": "lucidbot:1207246:campo:permiso_ofertas"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_permiso_fecha",
+  "final": "lucidbot:1207246:campo:permiso_fecha"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_permiso_origen",
+  "final": "lucidbot:1207246:campo:permiso_origen"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_pref_trato",
+  "final": "lucidbot:1207246:campo:pref_trato"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_pref_contacto",
+  "final": "lucidbot:1207246:campo:pref_contacto"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_dia_semana",
+  "final": "lucidbot:1207246:campo:bva_dia_semana"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_fecha_hoy",
+  "final": "lucidbot:1207246:campo:bva_fecha_hoy"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_es_festivo",
+  "final": "lucidbot:1207246:campo:bva_es_festivo"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_atendido",
+  "final": "lucidbot:1207246:etiqueta:atendido"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_entro_modo_humano",
+  "final": "lucidbot:1207246:etiqueta:entro_modo_humano"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_pendiente_apertura",
+  "final": "lucidbot:1207246:etiqueta:pendiente_apertura"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_pedido_solicitado",
+  "final": "lucidbot:1207246:etiqueta:pedido_solicitado"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_cliente_negocio",
+  "final": "lucidbot:1207246:etiqueta:cliente_negocio"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_queja",
+  "final": "lucidbot:1207246:etiqueta:queja"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_revisar_mensaje",
+  "final": "lucidbot:1207246:etiqueta:revisar_mensaje"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_no_contactar",
+  "final": "lucidbot:1207246:etiqueta:no_contactar"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_sedes_lista",
+  "final": "lucidbot:1207246:campo-bot:bot_sedes_lista"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_horarios_sedes",
+  "final": "lucidbot:1207246:campo-bot:bot_horarios_sedes"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_horario_chat",
+  "final": "lucidbot:1207246:campo-bot:bot_horario_chat"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_festivos",
+  "final": "lucidbot:1207246:campo-bot:bot_festivos"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_texto_vacantes_usted",
+  "final": "lucidbot:1207246:campo-bot:bot_texto_vacantes_usted"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_texto_vacantes_tu",
+  "final": "lucidbot:1207246:campo-bot:bot_texto_vacantes_tu"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_lo_de_siempre_activo",
+  "final": "lucidbot:1207246:campo-bot:bot_lo_de_siempre_activo"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_permiso_ofertas_activo",
+  "final": "lucidbot:1207246:campo-bot:bot_permiso_ofertas_activo"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_contacto_proveedores",
+  "final": "lucidbot:1207246:campo-bot:bot_contacto_proveedores"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_promocion_vigente",
+  "final": "lucidbot:1207246:campo-bot:bot_promocion_vigente"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_json",
+  "final": "lucidbot:1207246:campo:bva_json"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_respuesta",
+  "final": "lucidbot:1207246:campo:bva_respuesta"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_accion",
+  "final": "lucidbot:1207246:campo:bva_accion"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_hubo_avance",
+  "final": "lucidbot:1207246:campo:bva_hubo_avance"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_pregunta",
+  "final": "lucidbot:1207246:campo:bva_pregunta"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_adjunto_texto",
+  "final": "lucidbot:1207246:campo:bva_adjunto_texto"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_perfil_json",
+  "final": "lucidbot:1207246:campo:bva_perfil_json"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_ultimo_pedido_ctx",
+  "final": "lucidbot:1207246:campo:bva_ultimo_pedido_ctx"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_categorias_ctx",
+  "final": "lucidbot:1207246:campo:bva_categorias_ctx"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_sede_por_confirmar",
+  "final": "lucidbot:1207246:campo:bva_sede_por_confirmar"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_sin_ofertas",
+  "final": "lucidbot:1207246:campo:bva_sin_ofertas"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_decl_acepta_sustitutos",
+  "final": "lucidbot:1207246:campo:decl_acepta_sustitutos"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_obs_categorias",
+  "final": "lucidbot:1207246:campo:obs_categorias"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_pref_estilo",
+  "final": "lucidbot:1207246:campo:pref_estilo"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_pref_formato_entrada",
+  "final": "lucidbot:1207246:campo:pref_formato_entrada"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_categorias",
+  "final": "lucidbot:1207246:campo-bot:bot_categorias"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_categorias_sensibles",
+  "final": "lucidbot:1207246:campo-bot:bot_categorias_sensibles"
+ },
+ {
+  "actual": "lucidbot:1207246:campo-bot:PRUEBA_BVA_bot_promociones_por_categoria",
+  "final": "lucidbot:1207246:campo-bot:bot_promociones_por_categoria"
+ },
+ {
+  "actual": "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-RECEPCION",
+  "final": "lucidbot:1207246:agente-ia:BVA-AG-RECEPCION"
+ },
+ {
+  "actual": "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-PEDIDOS",
+  "final": "lucidbot:1207246:agente-ia:BVA-AG-PEDIDOS"
+ },
+ {
+  "actual": "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-INFO",
+  "final": "lucidbot:1207246:agente-ia:BVA-AG-INFO"
+ },
+ {
+  "actual": "lucidbot:1207246:agente-ia:PRUEBA-BVA-AG-POSTVENTA",
+  "final": "lucidbot:1207246:agente-ia:BVA-AG-POSTVENTA"
+ },
+ {
+  "actual": "lucidbot:1207246:funcion-ia:PRUEBA_BVA_CLASIFICAR",
+  "final": "lucidbot:1207246:funcion-ia:BVA_CLASIFICAR"
+ },
+ {
+  "actual": "lucidbot:1207246:funcion-ia:PRUEBA_BVA_CONTINUAR",
+  "final": "lucidbot:1207246:funcion-ia:BVA_CONTINUAR"
+ },
+ {
+  "actual": "lucidbot:1207246:funcion-ia:PRUEBA_BVA_PEDIDO_LISTO",
+  "final": "lucidbot:1207246:funcion-ia:BVA_PEDIDO_LISTO"
+ },
+ {
+  "actual": "lucidbot:1207246:funcion-ia:PRUEBA_BVA_PASAR_ASESOR",
+  "final": "lucidbot:1207246:funcion-ia:BVA_PASAR_ASESOR"
+ },
+ {
+  "actual": "lucidbot:1207246:funcion-ia:PRUEBA_BVA_RESPONDER",
+  "final": "lucidbot:1207246:funcion-ia:BVA_RESPONDER"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_funcion_ok",
+  "final": "lucidbot:1207246:campo:bva_funcion_ok"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_respuesta_libre",
+  "final": "lucidbot:1207246:campo:bva_respuesta_libre"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_tipo_cliente_dicho",
+  "final": "lucidbot:1207246:campo:bva_tipo_cliente_dicho"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_sede_mencionada",
+  "final": "lucidbot:1207246:campo:bva_sede_mencionada"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_tema",
+  "final": "lucidbot:1207246:campo:bva_tema"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_etapa_pedido",
+  "final": "lucidbot:1207246:campo:bva_etapa_pedido"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_etapa_fecha",
+  "final": "lucidbot:1207246:campo:bva_etapa_fecha"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_in_sede",
+  "final": "lucidbot:1207246:campo:bva_in_sede"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_in_sede_por_confirmar",
+  "final": "lucidbot:1207246:campo:bva_in_sede_por_confirmar"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_in_estilo",
+  "final": "lucidbot:1207246:campo:bva_in_estilo"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_acepta_sustitutos",
+  "final": "lucidbot:1207246:campo:bva_acepta_sustitutos"
+ },
+ {
+  "actual": "lucidbot:1207246:etiqueta:PRUEBA_BVA_pedido_revisado",
+  "final": "lucidbot:1207246:etiqueta:pedido_revisado"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_respuesta_txt",
+  "final": "lucidbot:1207246:campo:bva_respuesta_txt"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_productos_txt",
+  "final": "lucidbot:1207246:campo:bva_productos_txt"
+ },
+ {
+  "actual": "lucidbot:1207246:campo:PRUEBA_BVA_bva_adjunto_txt",
+  "final": "lucidbot:1207246:campo:bva_adjunto_txt"
+ },
+ {
+  "actual": "lucidbot:1207246:pipeline:PRUEBA-BVA-PEDIDOS",
+  "final": "lucidbot:1207246:pipeline:BVA-PEDIDOS"
+ }
+]
