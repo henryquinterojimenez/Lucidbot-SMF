@@ -73,6 +73,7 @@ El esquema completo está en `esquema.sql` (30 tablas, 6 esquemas, funciones, vi
 |---|---|---|
 | Catálogos | `sedes`, `categorias` (con `sensible`), `productos` (normalizados, con `siesa_item_id` y `ean`), `producto_alias`, `terminos_sensibles` | Unificar «galleta club social», «galletas Club Social» y el ítem de SIESA; filtrar lo sensible |
 | Personas | `clientes` (por id de contacto de LucidBot), `asesores`, `permisos_datos`, `permisos_historial`, `solicitudes_titular` | Quién es, qué permitió y cuándo; derechos del titular |
+| Equipo, corporativos y preferencias (§1.9, `esquema-ampliacion-2026-12-01.sql`) | `personal`, `personal_roles`, `proveedores_domicilio`, `pedido_asignaciones`, `empresas`, `empresa_contactos`, `listas_precios`, `lista_precio_items`, `preferencias_atencion`, `preferencias_historial` | Quién alista, entrega y atiende; empresas con crédito y lista de precios; clientes que piden no pasar por el menú |
 | Pedidos | `pedidos`, `pedido_lineas`, `pedido_historial` | Cada pedido cerrado es un registro; sus líneas, con cantidad, unidad y producto normalizado |
 | Promociones | `promociones`, `promocion_productos`, `promocion_categorias`, `promocion_sedes` | Vigencia, producto o categoría, sedes |
 | Facturas | `siesa_terceros`, `vinculos_cliente_tercero`, `facturas`, `factura_lineas`, `notas_credito`, `atribuciones` | Copia analítica de SIESA y cruce con pedidos |
@@ -154,6 +155,33 @@ Además: `revoke all on schema public from public`; sin permisos por defecto sob
 | Líneas de factura | 12 por tiquete | 6 a 18 millones: entre 1,5 y 4,5 GB al año si se cargan todas |
 
 Conclusión: el bot y la atención caben en cualquier plan; **las líneas de todas las facturas no caben en un plan gratuito y exigen decidir el alcance** (D-06): cabeceras de todas las facturas (para ventas totales y ticket medio) y líneas solo de las facturas con tercero identificado y de las que se cruzan con un pedido. El conteo real sale de `siesa_conteo_facturas_por_dia` (§4.2) antes de cargar nada.
+
+### 1.9 Ampliación del 2026-12-01: personal, corporativos y preferencias del cliente
+
+**Pedido de Henry (2026-12-01)**: que la base registre quiénes son los domiciliarios, alistadores, asesores y demás; la lista de clientes corporativos; los clientes que no quieren entrar al menú del bot y los que no quieren publicidad. **Respuestas de Henry**: domiciliarios propios **y** de empresas externas; algunos corporativos tienen crédito y los precios pueden variar (hay lista de precios); «sin menú» **lo pide el cliente**; se guarda el teléfono de los empleados. SQL en `esquema-ampliacion-2026-12-01.sql` (borrador sin ejecutar, se aplica después de `esquema.sql`).
+
+| Necesidad | Tablas | Decisiones |
+|---|---|---|
+| Quién es quién en el equipo | `personal`, `personal_roles`, `proveedores_domicilio` | Una persona, varios roles (asesor, vendedora, alistador, domiciliario, cajero, supervisor, administrador), cada uno con sede, turno y vigencia (`desde`/`hasta`): los cambios de turno no borran la historia. `vinculo` = propio o externo; el externo apunta a su empresa de domicilios. El teléfono se guarda y solo lo ve el administrador (políticas de filas). `core.asesores` queda enlazado por `personal_id` para no romper lo ya diseñado |
+| Quién hizo qué en cada pedido | `pedido_asignaciones` | Asesor, alistador, domiciliario, cajero. Reasignar cierra la fila anterior (`liberado_en`) y abre otra con motivo (`reasignado_sin_respuesta` para MON-07). Da los tiempos por persona y por rol en el tablero |
+| Clientes corporativos | `empresas`, `empresa_contactos`, `listas_precios`, `lista_precio_items` | La empresa tiene NIT, sede, **asesor de cuenta**, lista de precios, crédito (cupo y plazo solo si `credito`) y días habituales de pedido. Cada contacto de WhatsApp se une a su empresa con un papel (compra, autoriza, paga, recibe). Los precios viven en SIESA: la lista guarda la referencia de SIESA **[P]**; el detalle local solo si la lista no está en SIESA. `tipo_cliente` admite `corporativo` |
+| «No quiero el menú» | `preferencias_atencion`, `preferencias_historial` | Lo pide el cliente: origen `cliente_chat` o `asesor_por_pedido_del_cliente`, con la frase del cliente (tachada). Nunca lo decide el asesor por su cuenta |
+| «No quiero publicidad» | `permisos_datos` tipo `ofertas` = `no` (ya existe, §1.3 punto 2) | **No** se crea otra tabla: una sola fuente de verdad. Sigue recibiendo los avisos de su pedido (utilidad), nunca ofertas ni difusiones (§7.4) |
+| «No me escriban más» | `clientes.estado = 'baja'` + etiqueta `no_contactar` de LucidBot (ya existe) | Sin cambios |
+
+**Qué ve el bot** (`api.v_contexto_atencion`, dentro de `api.contexto_cliente`): `es_corporativo`, nombre corto de la empresa, `credito` (sí/no, nunca el cupo), `sin_menu` y el usuario de LucidBot del asesor de cuenta o preferido. No salen el teléfono de empleados, el NIT, el cupo ni el plazo.
+
+**Qué hace el bot con eso** (propuesta de flujo, a construir en la fase 2):
+
+1. Corporativo o `sin_menu` → RUTA salta el menú y va a PASO-ASESOR; si hay asesor de cuenta y la plataforma permite asignar a un administrador concreto («Asignar conversación a un administrador» existe en Acciones > Bandeja de entrada **[C]**, visto en el editor el 2026-12-01), se le asigna a esa persona; si no está en turno, al equipo.
+2. Corporativo con crédito → `decl_pago_habitual` puede quedar `credito`; la copia del pago a `decl_pago_habitual` (pendiente de PA-01) ya excluye el crédito de los clientes normales.
+3. Cliente que dice «no quiero el menú» o «quiero hablar siempre con una persona» → el agente de recepción lo marca (función nueva o campo `pref_sin_menu`) y la base guarda la historia.
+
+**Antes de la base (se puede hacer ya en LucidBot, fase 1)**: etiquetas `cliente_corporativo` y `sin_menu` puestas por el asesor desde la bandeja, y una condición al inicio de RUTA que las lea. La lista de corporativos se carga a mano o por importación de contactos. Esto exige una ampliación de la autorización de recursos (etiquetas nuevas); queda como propuesta.
+
+**Ley 1581**: empleados y contactos corporativos también son titulares. **Resuelto** (Henry, 2026-12-02): empleados y contratistas externos firman la autorización al vincularse (`personal.autorizacion_datos_en` guarda la fecha), y las empresas cliente ya tienen firmada la autorización de sus contactos corporativos. El bot no les vuelve a pedir permiso por ese motivo.
+
+**Por comprobar**: si SIESA tiene listas de precios con código y si la consulta con nombre puede leerlas (se añadiría a `consultas-siesa-propuestas.json`); qué variable entrega el usuario de LucidBot del asesor asignado (H-20, sonda S7).
 
 ---
 
